@@ -82,3 +82,9 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - 768: KPIs 2×2, cards in one column, tables hide Select + one column, compact pagination; sheet/dialogs stay (md).
 - Prototype: 342 links (tabs, nav, crumbs, every card's Accept/Edit/Dismiss/See the math, analysis rows → math sheet, overlay close/cancel/save, empty/error). Flows Assistant · AR · 1440 / 768. Cross-page targets (My listings, RFQ, Settings) can't be linked in Figma.
 - Audits: 17 frames, no text overflow, no overlaps.
+
+## Smart assistant EN (2026-12-10)
+- 17 EN frames via conv-en (page 3:5), EN row under each AR row; EN 768 overlays moved under the EN 1440 row.
+- Post-fixes: card Actions + sheet/dialog footers primary last (right); Edit price → Currency LTR, Dismiss reason → Select LTR (Dir swap resets swapped controls); overlays on top, sheet at right edge, toast bottom-right; active sidebar item count showed the placeholder "Confirmed" → set to 6 (Active state swap resets the count text); KPI caption shortened to "SAR from open items"; RFQ ids in History wrap inside the column.
+- Prototype: 342 EN links remapped, 34 language-switch links, flows Assistant · AR/EN · 1440/768.
+- Audits on 34 frames: no Arabic in EN, no cross-language links, no overflow, no overlaps.
