@@ -62,3 +62,11 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Audits: no frame overlaps; text-overflow audit 0 on all 12 frames.
 - Lib patch: pageTop handles the mobile Page Header (single round Icon Button primary, no secondary).
 - Open: 768 versions of Near expiry/Movements/Product and a 768 bottom-sheet for Add batch (768 tabs 3/4 link to 1440 frames for now).
+
+## Stock 768 + English (2026-12-10)
+- New AR 768: Near expiry 43:6658 (card head stacked: filter pills, then buttons), Movements 43:7526 (product, type, qty), Product 43:8190 (KPIs 2×2, chart, assistant, batches stacked), Add batch 43:8741 and Write-off 43:9372 (768 is md, so the side Sheet and the Dialog stay; bottom sheets only below 768).
+- Fix: near-expiry action pair now has the primary «طبّق الخصومات المقترحة» rightmost (1440, 768, write-off copy).
+- English: 17 EN frames via conv-en (page id patched at eval: `.replace("p.id==='3:3'","p.id==='3:4'")`). Post-fixes: EN action pairs keep primary at the end (right); product KPI order; money = "SAR n" everywhere (en-dict entries fixed); Field controls re-swapped after the Dir swap (Field Dir change resets a swapped Control to Input: Select/Date Field/Currency must be swapped again in EN); overlays moved to the top of the z-order and the EN sheet to the right edge (End).
+- Prototype: 49 links for 768 AR; EN 131 links remapped to EN twins; language switch 34 (each AR ↔ EN). Flows: Stock · AR/EN · 1440/768.
+- Audits on 34 frames: no Arabic left in EN, no cross-language links, no text overflow, no frame overlaps. Sections restacked 400 apart.
+- Known: the 768 mobile Page Header holds one round + button, so "Edit product" is only on 1440.
