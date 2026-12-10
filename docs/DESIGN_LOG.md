@@ -123,3 +123,12 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Gotcha: cards with FILL height inside a HUG row collapse and clip; measure HUG heights, then fix all cards to the tallest.
 - Prototype: 23 links (tabs, row 058 → comparison, crumbs, Award the best / Award on the pick → dialog → awarded, cancel/close, states). Flows Compare · AR · 1440 / 768. Cross-page targets (Open purchase order, Open RFQs from Empty) can't be linked in Figma.
 - Audits: 12 frames, no frame or section overlaps, text overflow 0.
+
+## Compare prices EN (2026-12-10)
+- 12 EN frames via conv-en (page id patched to 3:7), EN rows under the AR rows in each section; EN 768 frames under the EN 1440 row.
+- Frames: Awaiting 69:4883 / 768 69:7524 · Awarded 69:6443 / 768 69:8539 · RFQ-1448-058 comparison 69:9400 / 768 69:10391 · Award dialog 69:11166 / 768 69:13219 · Awarded (toast) 69:12201 · Loading 69:14043 · Empty 69:14752 · Error 69:15463.
+- en-dict additions: offer-line strings, "1.5 days", Gulf Medical Depot, pagination count, VAT line.
+- Post-fixes: overlays + toast on top of the z-order; dialog footer primary last (Cancel / Award and create PO); toast at bottom-right; sidebar "Confirmed" count set.
+- Overflow fixes: provider titles in the offer cards now wrap (Titles grows, Provider text FILL + HEIGHT) because the tag squeezed "Al Waha Supplies Co." / "Al Nukhba Medical Est."; partial-offer totals shown as whole riyals ("SAR 14,237") because Table Row columns can't be widened.
+- Prototype: 23 EN links remapped to EN twins (0 cross-language), language switch on all 24 frames, flows Compare · AR/EN · 1440/768.
+- Audits on 24 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
