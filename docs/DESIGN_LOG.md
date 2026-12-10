@@ -31,3 +31,12 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Published Tabs lack "Show tab 3/4" props (library publish behind the DS file) → tabs fixed at 3 here.
 - Skeleton has no Dir variant (blocks stay left in RTL).
 - Chart Card plot shapes are fixed samples (labels/values overridden only).
+
+## Dashboard fixes (2026-12-10, user feedback)
+- Tabs → Segmented style, right-aligned "Tabs row" in all 9 frames (pageTop patched).
+- Area chart fill → translucent: layer opacity 0.15, paint 100% (consumer files drop paint opacity on bound paints). Same change in DS Chart Card 32:401.
+- Fit audit (layout bounds) on all 9 frames: skeleton cards grown to 193 (Loading/Error), empty-state description now wraps inside the 360 card. Remaining: chart plot is fixed-size in the published Chart Card.
+- DS Chart Card 32:401 made responsive (Chart frame FILL + constraints). **Needs a Nabdi DS library publish**, then accept updates here so plots fill their cards (1440: 616/480, 768: 656).
+
+## DS changes to mirror in code (DS_CHANGES)
+- Chart Card: plot fills card width; area fill at 15% opacity of chart-1.
