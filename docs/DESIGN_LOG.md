@@ -42,3 +42,10 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Chart Card: plot fills card width; area fill at 15% opacity of chart-1.
 - DS published → chart instances swapped to the responsive Chart Card. White space under charts removed: card Spacer hidden, cards hug (384, equal height) at 1440 and 768.
 - Sidebar header (user ref, 2026-12-10): Nabdi tile (primary, logo On dark) at start → provider tile 32 + name/branch (1 line each, truncate) → Collapse sidebar icon button (sidebar-left) at end. Bottom "بدعم من" row removed. Rail: Nabdi tile, provider tile, Expand button stacked on top. Header's own "Toggle sidebar" hidden (lib hdr patched).
+
+## Dashboard EN (2026-12-10)
+- 9 EN frames (Overview/Purchasing/Sales × 1440+768, Loading/Empty/Error 1440), EN row under the AR row in each section; sections restacked (Overview 0, Purchasing 5520, Sales 10078, States 14576).
+- Built by converting AR clones with `conv-en` (_Scripts 26:3) + dictionary `en-dict` (26:2): Dir→LTR on every instance, text snapshot by layer path restored after the variant swap (translated), AR/* → EN/* text styles, own auto-layout rows mirrored, directional arrows flipped. Boot: `const D=JSON.parse((await figma.getNodeByIdAsync('26:2')).characters);const conv=eval((await figma.getNodeByIdAsync('26:3')).characters);await conv(sectionId,[arFrameIds],D);` — reuse for every module's EN row; add new copy to en-dict first.
+- Post-fixes: fixed-width table cells wrap (Table Row columns can't be resized in instances), legend labels, "SAR 4,350" (Impact column), initials RO in LTR sidebar/rail.
+- Prototype: 29 EN links remapped to EN frames; Language Switch links each AR frame ↔ its EN twin (18); flows Dashboard · EN · 1440 / 768 added.
+- Gotcha: on a fresh clone `findAll` doesn't descend into instance sublayers and sublayer wrappers aren't `===`-stable → use a manual children walk and compare ids.
