@@ -198,3 +198,11 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Prototype: 60 links (tabs, New listing from every list + empty state, gauze row → detail, edit/pause, sheet publish/draft/close, dialog confirm/cancel/close, toast action, states). Flows Listings · AR · 1440 / 768.
 - Audits on 18 frames: text overflow 0, no frame or section overlaps, no formal «تم», scrims/sheets fitted to frame height.
 - DS note: Input Group has no State property (Type / Size / Dir only).
+
+## My listings EN (2026-12-10)
+- 18 EN frames via conv-en (page 3:11), rows per section: AR 1440 → AR 768 → EN 1440 → EN 768.
+- Frames 1440 / 768: Active 106:8534 / 106:12368 · Paused & drafts 106:10228 / 106:13511 · Ended 106:11275 / 106:14318 · Gauze listing 106:15171 / 106:21201 · New listing 106:16256 / 106:23005 · Edit listing 106:19957 / 106:24100 · Pause dialog 106:18820 / 106:22077 · Published toast 106:17611 · Loading 106:25136 · Empty 106:25847 · Error 106:26564.
+- Post-fixes: 24 Field controls re-swapped (Select / Input / Input Group Currency); sheets moved to the right edge and fitted to frame height; footer primary last (6); scrim / overlay / toast on top; product cells left-aligned (24); 3 sale dates missing from the dict set by hand (29 / 25 / 22 Jumada II 1448).
+- EN fit: views cell second line "Sold 29 Jum. II 1448" (was "Last sale 29 Jumada II 1448"), stat caption "vs 3,420 at expiry", sales column "Before VAT". Currency value set to foreground (it rendered in the placeholder grey) on all 8 price fields.
+- Prototype: 64 links remapped to EN twins (0 cross-language), language switch on all 36 frames, flows Listings · AR/EN · 1440/768.
+- Audits on 36 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
