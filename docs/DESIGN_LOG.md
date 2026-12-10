@@ -1,0 +1,33 @@
+# Nabdi Supply — design log (Figma)
+
+Figma file: https://www.figma.com/design/JQwXya61gTBSESpw5yfQRy/Nabdi-Supply (Nabdi DS library enabled)
+Sources: brief `D:\INetwork\Nabdi\Design Tasks\DESIGN_CHAT_NABDI_SUPPLY.md`, owner blueprint `Nabdi_Supply_Blueprint_AR_Pro.pdf`.
+
+## Approved map (2026-12-10)
+Sidebar groups: Overview (Dashboard, Smart assistant) · Buying (Marketplace, RFQ, Compare prices, Purchase orders, Receiving & returns) · Selling (My listings, Sales orders) · Stock (Stock) · Finance (Invoices & payments, Reports) · Network (Providers «المزوّدون») · System (Notifications, Settings, Help).
+Frames: 1440 + 768 only. Arabic = default language, English designed after Arabic approval.
+
+## File organisation (mirrors Medical System 3, FBvLAE1PNXmeQDDfrxKZws)
+- One page per module; one dark section per screen/tab ("Module · Screen"), title at 120,120.
+- Inside a section: Arabic row first (y 320: 1440 at x 120, 768 at x 1720), English row below; grey label above each frame ("Desktop · 1440 — Arabic · RTL").
+- Frame names: `Module · AR|EN · Screen · 1440|768`.
+- Pages: Cover, Flow map, 16 module pages, Components · local, _Scripts.
+
+## _Scripts
+- `keymap` (3:20): library keys (text styles, effects, 95 sets incl. desktop shells, icons, variables).
+- `supply-lib` (4:2): builder lib. Boot: `const L=eval((await figma.getNodeByIdAsync('4:2')).characters);await L.init();L.L='AR'|'EN';`
+  Helpers: shell (sidebar/rail + Dashboard Header + Content), hdr, pageTop, table (Table Row composition), item/list, tile, card/cardHead, grid/eqRow, sec/lbl.
+
+## Local components (Components · local)
+- Supply Sidebar 5:2757 (Dir=RTL 5:1809 / LTR 5:2756) — detached DS Sidebar + library Sidebar Item instances (16 modules). Item layer name = English module name (set State=Active per page).
+- Supply Rail 5:3821 (RTL 5:3289 / LTR 5:3820) — 768 rail with Rail Item instances.
+
+## Progress
+- Dashboard AR (2026-12-10): sections Overview 7:69, Purchasing 12:849, Sales 13:1332, States 16:3209 (Loading/Empty/Error). 1440 + 768 for the three tabs; states 1440. 29 prototype links. Awaiting user OK → then English.
+
+## DS gaps / notes for the DS chat
+- DS Sidebar has 8 fixed items → Supply uses a local sidebar built from Sidebar Item instances.
+- DS Table holds 3 fixed rows/clinic columns → pages compose tables from Table Row instances (header + N rows, Product column grows).
+- Published Tabs lack "Show tab 3/4" props (library publish behind the DS file) → tabs fixed at 3 here.
+- Skeleton has no Dir variant (blocks stay left in RTL).
+- Chart Card plot shapes are fixed samples (labels/values overridden only).
