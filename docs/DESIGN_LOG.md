@@ -70,3 +70,15 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Prototype: 49 links for 768 AR; EN 131 links remapped to EN twins; language switch 34 (each AR ↔ EN). Flows: Stock · AR/EN · 1440/768.
 - Audits on 34 frames: no Arabic left in EN, no cross-language links, no text overflow, no frame overlaps. Sections restacked 400 apart.
 - Known: the 768 mobile Page Header holds one round + button, so "Edit product" is only on 1440.
+
+## Smart assistant AR (2026-12-10)
+- Page Smart assistant 3:5. Sections: Recommendations 47:57, Product analysis 49:3186, History 49:4308, Sheets & dialogs 48:891, States 50:8015.
+- Frames 1440 / 768: Recommendations 47:59 / 49:5128 · Product analysis 49:3188 / 49:6219 · History 49:4310 / 49:6921 · Math sheet 48:893 / 50:5813 · Edit 48:1639 / 50:6148 · Dismiss 48:2721 / 50:6430 · Accepted (toast) 48:4227 / 50:6704 · Loading 50:8930 · Empty 50:9497 · Error 50:9953.
+- New _Scripts: `mod-top` 46:2 (generic module shell: o.page, o.nav, o.title, o.desc, o.tabs, o.pri, o.sec2, o.exp, o.filter), `asst-kit` 46:3 (recommendation card builder: tile + title/meta + type badge, 4 metric boxes, why row, actions Accept/Edit/Dismiss + "See the math" link).
+- Content: 3 tabs (Recommendations · Product analysis · History). Type filter pills: All 18 · List 6 · Reorder 4 · Near expiry 8 (sell-first + price drops merged: Tabs max 4). 8 recommendation cards (2 list, 2 reorder, 2 sell first, 2 price drop), each with quantity, price, profit/loss (price drop shows the loss if sold vs if not), confidence badge (High/Medium/Low) and a one-line why.
+- Math sheet (480 wide): own sales 30/90 days + trend, market sold/available/median, quantity math (stock − cover target × daily − safety = surplus → rounded to cartons), price math (cost + min margin … market median), result + confidence note. Footer Edit / List on market.
+- Edit dialog: quantity (suggested 380, max 388) + price (range shown) + profit summary. Dismiss dialog: reason select ("helps the assistant learn"). Accepted: card removed, counts 17, success toast "380 boxes … are now listed" with View listing.
+- Product analysis: info alert with the formulas, table: daily sales (30 / 90 days), cover vs target, status (Surplus / Short / Balanced / Near expiry), recommendation. History: who did what, date, outcome (Accepted / Edited / Dismissed / Expired), impact (profit, RFQ number, loss).
+- 768: KPIs 2×2, cards in one column, tables hide Select + one column, compact pagination; sheet/dialogs stay (md).
+- Prototype: 342 links (tabs, nav, crumbs, every card's Accept/Edit/Dismiss/See the math, analysis rows → math sheet, overlay close/cancel/save, empty/error). Flows Assistant · AR · 1440 / 768. Cross-page targets (My listings, RFQ, Settings) can't be linked in Figma.
+- Audits: 17 frames, no text overflow, no overlaps.
