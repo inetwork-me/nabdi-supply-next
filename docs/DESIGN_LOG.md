@@ -175,3 +175,12 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Prototype: 55 links (tabs, cart buttons, every Add to cart → cart, gloves card / Bought-before row → product, crumbs, cart → checkout → order placed, keep shopping, states). Flows Market · AR · 1440 / 768. Cross-page targets (Request prices → RFQ, Track purchase orders → PO page) can't be linked in Figma.
 - DS gaps to raise in the Nabdi DS chat: Offer Card RTL badge is pinned with a MIN (left) constraint, so it clips when the card stretches (cards kept at native 296); Service Card has no spacer to pin price + CTA to the bottom (titles kept to one line so cards stay equal); no Product Card in the DS (Service Card used); Order Summary secure note mentions Apple Pay (rewritten per screen).
 - Audits on 17 frames: text overflow 0, no frame or section overlaps.
+
+## Marketplace + checkout EN (2026-12-10)
+- 17 EN frames via conv-en (page 3:10), each EN row under its AR rows (AR 1440 → AR 768 → EN 1440 → EN 768 per section).
+- Frames 1440 / 768: All products 95:7247 / 95:11405 · Deals 95:9031 / 95:12640 · Bought before 95:10283 / 95:13621 · Product 95:14460 / 95:15475 · Cart 95:16257 / 95:18698 · Checkout 95:17162 / 95:19368 · Order placed 95:17995 / 95:19997 · Loading 95:20504 · Empty 95:21321 · Error 95:22134.
+- Post-fixes: Field controls re-swapped (8: branch Select, Hijri Date Field, note Textarea at HUG, quantity Input); Order placed actions primary last (right); product cells / titles left-aligned (14); dict gained «عرض» → "Offer".
+- Order Summary: after conversion its lines showed the component's default labels (Subtotal / Offer discount / Coupon NABDI10) with our translated label in the value slot. The conversion matches texts by layer name and the summary's label layers are named after the default copy. Set the 4 EN summaries directly (cart: subtotal, delivery free, VAT; checkout: two providers, delivery, VAT). Watch for this whenever a DS composite names text layers after its default copy.
+- EN fit: Bought before provider names shortened in EN ("Al Shifa Medical", "Al Dawaa Pharmacy").
+- Prototype: 79 links remapped to EN twins (0 cross-language), language switch on all 34 frames, flows Market · AR/EN · 1440/768.
+- Audits on 34 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
