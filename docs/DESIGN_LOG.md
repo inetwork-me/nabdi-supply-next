@@ -184,3 +184,17 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - EN fit: Bought before provider names shortened in EN ("Al Shifa Medical", "Al Dawaa Pharmacy").
 - Prototype: 79 links remapped to EN twins (0 cross-language), language switch on all 34 frames, flows Market · AR/EN · 1440/768.
 - Audits on 34 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
+
+## My listings AR (2026-12-10)
+- Page My listings 3:11. Sections: Main 98:57, Detail 99:1832, States 100:5585.
+- Frames 1440 / 768: Active 98:59 / 103:4933 · Paused & drafts 98:1409 / 103:5998 · Ended 98:2216 / 103:6665 · Gauze listing 99:1834 / 103:7327 · New listing sheet 100:3308 / 103:7983 · Edit listing sheet 105:7602 / 105:8018 · Pause dialog 100:4994 / 103:7892 · Published toast 100:3617 · Loading 100:5587 · Empty 100:5722 · Error 100:5857.
+- Tabs «نشطة» / «موقوفة ومسودات» / «انتهت». Stats: listed value now 24,860, sales last 30 days 9,420 (+18%), profit on sales 1,240 (13.2%), views 1,329.
+- Columns: product + code · batch, sold («90 من 180 انباعت» / left), views + last sale (Hijri), listing status, price per box. Statuses: جديد, عرض قرب الانتهاء (gold Offer badge, it is a deal), يخلص قريب, نشط; مسودة, موقوف, موقوف تلقائي (fell below safety stock); انباعت كلها, انتهت صلاحيتها, انشالت.
+- Data follows the Smart assistant frames: alcohol swabs 380 × 17.50 (the assistant's accepted listing, +2,090 expected), gauze near-expiry at 18.40 (cost 19.00 → −0.60 per box, vs −3,420 if it expires), bandages 17.00, gauze roll B-2608-0129 24.00, thermometer 45.00, cannula B-2607-0381 72.00.
+- Gauze listing detail: 4 stats (listed 180, sold 90, views 412, result so far −54.00); batches in FEFO order (B-2609-0233 sells first, then B-2609-0251); equal-height P&L card (1,656.00 − 1,710.00 = −54.00 + why alert) and price vs market card (median 23.00, next cheapest 22.40, lowest allowed 15.20 + assistant alert); recent sales (3 orders, 40 + 30 + 20 = 90). Header Edit listing (primary) + Pause listing (Outline); at 768 the header drops Pause, so an Outline Pause button sits at the end of the page.
+- New listing sheet (End side): product, batch (earliest expiry, sells first), listed qty + price (Input Group Currency, suggested range in words), minimum order, delivery, summary (6,650.00 − 4,560.00 = +2,090.00), assistant Info alert; footer Save draft / List on the market → toast «انعرضت 380 علبة مسحات كحولية بالسوق» with «شوف العرض». Edit sheet: same form for the gauze listing, Warning-free Info alert explaining the below-cost price; Cancel / Save changes.
+- Pause dialog: listing, left, earliest expiry, open orders + Warning alert (assistant reminds after a week); Cancel / Pause listing → Paused tab.
+- Bidi: batch values put the Arabic first («تنتهي 03/1449 · B-2611-0457»).
+- Prototype: 60 links (tabs, New listing from every list + empty state, gauze row → detail, edit/pause, sheet publish/draft/close, dialog confirm/cancel/close, toast action, states). Flows Listings · AR · 1440 / 768.
+- Audits on 18 frames: text overflow 0, no frame or section overlaps, no formal «تم», scrims/sheets fitted to frame height.
+- DS note: Input Group has no State property (Type / Size / Dir only).
