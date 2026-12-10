@@ -254,3 +254,18 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Prototype: 71 links remapped to EN twins (0 cross-language), language switch on all 44 frames.
 - Audits on 44 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
 - Cross-module fix: conv-en mirrored the pagination Next arrow but left Previous pointing right in English. Previous now uses arrow-left-2 in every EN frame: Stock 12, Smart assistant 4, RFQ 6, Compare prices 2, Purchase orders 4, Receiving 3, Marketplace 6, My listings 7, Sales orders 8, Invoices 12 (64 buttons). The «Confirmed» sidebar badge issue only affected Sales orders (fixed earlier).
+
+## Reports AR (2026-12-10)
+- Page Reports 3:14. Sections: Main 130:57, Detail 131:2488, States.
+- Frames 1440 / 768: Profit & loss 130:59 / 132:4865 · Stock ageing 130:1484 / 132:5935 · Expiry losses 130:2413 / 132:6664 · Gauze by batch 131:2490 / 132:7387 · Export dialog 131:3260 / 132:7935 · Exported toast 131:3499 · Loading 132:3595 · Empty 132:3751 · Error 132:3902.
+- Tabs «الربح والخسارة» / «عمر المخزون» / «خسائر الانتهاء». Header Export report (primary). Filter: product/batch search, grouping (by product / oldest first / last 6 months), branch, period (last 6 months).
+- Each tab: 4 stats, a DS Chart Card Bar (top 5, axis in SAR thousand) + Chart Card Donut side by side (equal height), and a table.
+  - P&L: sales 52,380, cost 44,910, gross profit 7,470 (14.3%), expiry losses 1,860. Bar profit by product (gloves 1,707 · swabs 1,435 · masks 1,272 · gauze 992 · bandages 815); donut by category 43 / 26 / 24 / 7%. Table: product, sales and cost, sold (boxes · batches), margin badge (≥12% Success, 10–12% Secondary, <10% Warning), profit.
+  - Stock ageing: stock value 1,284,000 (matches the Dashboard donut), average age 64 days, older than 6 months 98,000 (7.6%), 14 slow-moving. Bar top 5 slow movers; donut by age 40 / 34 / 18 / 8%. Table: product, batch + received date, age + last sale, movement badge (راكد / بطيء), value at cost.
+  - Expiry losses: losses 1,860 (980 + 460 + 420), saved with near-expiry deals 3,366 (gauze: −54 instead of −3,420, matches My listings), expiring within 90 days 21,640, losses 3.6% of sales. Bar top 5 expiring; donut Rajab 18 / Shaban 37 / Ramadan 45% (3 slices, 4th hidden). Table: product, batch + expiry, quantity + unit cost, what happened (انتهت / انباعت بخصم), loss.
+- Detail «ربح وخسارة شاش معقم مقاس 10 سم» (row GZ-10-100 from P&L and from Expiry losses): 4 stats (390 boxes, 8,402.00, 7,410.00, +992.00 / 11.8%), Info alert on B-2609-0233 (sold at 18.40, saved 3,366), per-batch table B-2602-0071 +310 · B-2604-0112 +480 · B-2606-0188 +256 · B-2609-0233 −54 (gold Offer badge, it is a deal) · B-2609-0251 in stock 0.00, then equal-height Period summary + How profit is calculated cards.
+- Export dialog: report Select, format Radio Cards (formal A4 PDF selected / Excel), Hijri from–to dates, branch; Cancel / «صدّر» → toast «جهز التقرير» (6-page PDF, copy by email).
+- States: Loading (stats + chart skeletons), Empty («ما فيه أرقام لهالفترة» + «شوف آخر 6 أشهر»), Error.
+- Chart notes: Chart Card bar positions are locked instance transforms, so data was picked to match the component's 5 default bar heights (ratios checked); axis labels in thousands to stay inside the chart; donut slices set with arcData. Chart Cards cloned into vertical stacks lose FILL height → fixed 440 / 384 at 768.
+- Prototype: 44 links. Flows Reports · AR · 1440 / 768.
+- Audits on 14 frames: text overflow 0, no frame or section overlaps, no formal «تم», scrims fitted, no collapsed charts.
