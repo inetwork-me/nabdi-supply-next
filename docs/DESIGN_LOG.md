@@ -102,3 +102,12 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Prototype: 43 links (New RFQ, tabs both ways, row → detail, awaiting rows → submit sheet, crumbs, send → dialog → My RFQs, draft, all close/cancel, Empty/Error actions). Flows RFQ · AR · 1440 / 768. Cross-page targets (Compare offers, assistant tips) can't be linked in Figma.
 - Audits: 17 frames, no section overlaps, text-overflow 0 (Empty description widened).
 - Seen once: 11 DS text styles (Title, Label, Body, Price, Heading 2/3) failed `importStyleByKeyAsync` for a few minutes and then imported again; nothing was left unstyled.
+
+## RFQ EN (2026-12-10)
+- Correction: the RFQ module has 15 AR frames (not 17): My RFQs, Incoming, Detail, New RFQ, Send dialog, Submit offer at 1440 + 768, plus Loading/Empty/Error at 1440.
+- AR layout fix first: in New and Incoming the 1440 overlay and the 768 frame both sat at x 1720 → 768 frames moved to their own row.
+- 15 EN frames via conv-en (page id patched to 3:6), EN rows under AR rows; EN 768 frames moved under the EN 1440 row. en-dict additions: offer-provider names and their rating lines, "Won: …" captions.
+- Post-fixes: 36 Field controls re-swapped after the Dir swap (Select / Hijri Date Field / Currency with SAR / Textarea); overlays to the top of the z-order, sheet at the right edge; dialog/sheet footers and the New RFQ actions primary last (right); sidebar count "Confirmed" → 3; pagination + VAT line translated; "Awarded to …" shortened to "Won: …"; EN Empty block widened to 680.
+- Converter gotcha: sibling instances with the same name (the four "Control" items in a line-item row) get their texts restored into the wrong sibling after mirroring. EN line-item rows rebuilt by component type (product Select, qty Input, price Input Group, shelf-life Select, Remove) with values and widths. Give siblings unique names in future builds.
+- Prototype: 43 EN links remapped to EN twins (0 cross-language), language switch on all 30 frames, flows RFQ · AR/EN · 1440/768.
+- Audits on 30 frames: no Arabic in EN, no text overflow, no frame or section overlaps.
