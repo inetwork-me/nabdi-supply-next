@@ -221,3 +221,12 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Prototype: 49 links (tabs, rows 074 → detail and 070 → ship sheet, accept / decline, dialog and sheet footers + close, toast actions, crumbs, states). Flows Sales · AR · 1440 / 768. Cross-page (not possible in Figma): «راسل المشتري» → Messages, empty «شوف عروضي» → My listings.
 - Pagination with 2 pages hides the ellipsis and last-page item.
 - Audits on 17 frames: text overflow 0, no frame or section overlaps, no placeholder text, no formal «تم».
+
+## Sales orders EN (2026-12-10)
+- 17 EN frames via conv-en (page 3:12), rows per section: AR 1440 → AR 768 → EN 1440 → EN 768.
+- Frames 1440 / 768: New 115:7351 / 115:11007 · In progress 115:8827 / 115:11940 · Completed 115:9915 / 115:12788 · SO-1448-074 detail 115:13640 / 115:18904 · Decline dialog 115:14500 / 115:19543 · Ship sheet 115:16549 / 115:20239 · Accepted toast 115:15431 · Shipped toast 115:17794 · Loading 115:21242 · Empty 115:21953 · Error 115:22670.
+- Post-fixes: 14 Field controls re-swapped (Input / Select / Hijri Date Field / Textarea); ship sheet on the right edge, fitted to frame height; footer primary last; detail 768 action row Decline → Accept (primary last, right); scrim / overlay / toast on top; product cells left-aligned (16).
+- EN fit (date and product columns): "Today 9:40 AM / Due 4 Rajab 1448", "Yesterday 4:30 PM / Due 4 Rajab 1448", "Yesterday 11:20 AM / Arrives 2 Rajab 1448", "Shipped 2 days ago / Arrives today", "Swabs and sterile gauze"; items column "Before VAT".
+- Sidebar badge: the EN conversion put the Badge's default "Confirmed" on Sales orders; set back to 2 (1 on the Accepted toast frame).
+- Prototype: 49 links remapped to EN twins (0 cross-language), language switch on all 34 frames, flows Sales · AR/EN · 1440/768.
+- Audits on 34 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
