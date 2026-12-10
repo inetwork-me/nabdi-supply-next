@@ -40,3 +40,4 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 
 ## DS changes to mirror in code (DS_CHANGES)
 - Chart Card: plot fills card width; area fill at 15% opacity of chart-1.
+- DS published → chart instances swapped to the responsive Chart Card. White space under charts removed: card Spacer hidden, cards hug (384, equal height) at 1440 and 768.
