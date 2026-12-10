@@ -245,3 +245,12 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - States: Loading, Empty («ما عندك فواتير مبيعات للحين» + «شوف طلبات البيع»), Error.
 - Prototype: 71 links. Flows Invoices · AR · 1440 / 768. Not wired: Export statement (file download), Payments rows (no payment detail screen), empty-state «شوف طلبات البيع» (cross-page).
 - Audits on 22 frames: text overflow 0, no frame or section overlaps, no formal «تم», equal-height card rows.
+
+## Invoices & payments EN (2026-12-10)
+- 22 EN frames via conv-en (page 3:13), rows per section: AR 1440 → AR 768 → EN 1440 → EN 768. Flows Invoices · AR/EN · 1440/768.
+- Post-fixes: 24 Field controls re-swapped (Input Group Currency with foreground value / Select / Hijri Date Field / Input / Textarea); sheets on the right edge, fitted to frame height; footer primary last; detail 768 action row Record → Send (primary last, right); toasts bottom-right; product and title cells left-aligned (50).
+- EN fit: Table Row cells are instance sublayers (width locked at 120), so the amount cells on Purchase invoices and Payments tables use padding 0 / 4 to fit "SAR 12,236.00" and "−SAR 3,450.00"; buyer and seller names in the detail cards without the branch (it is in the address line); printed-copy description wraps.
+- «قيد التحويل» badge (missing from the dict) set to "Transfer in progress".
+- Prototype: 71 links remapped to EN twins (0 cross-language), language switch on all 44 frames.
+- Audits on 44 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
+- Cross-module fix: conv-en mirrored the pagination Next arrow but left Previous pointing right in English. Previous now uses arrow-left-2 in every EN frame: Stock 12, Smart assistant 4, RFQ 6, Compare prices 2, Purchase orders 4, Receiving 3, Marketplace 6, My listings 7, Sales orders 8, Invoices 12 (64 buttons). The «Confirmed» sidebar badge issue only affected Sales orders (fixed earlier).
