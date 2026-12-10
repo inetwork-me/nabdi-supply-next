@@ -49,3 +49,16 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Post-fixes: fixed-width table cells wrap (Table Row columns can't be resized in instances), legend labels, "SAR 4,350" (Impact column), initials RO in LTR sidebar/rail.
 - Prototype: 29 EN links remapped to EN frames; Language Switch links each AR frame ↔ its EN twin (18); flows Dashboard · EN · 1440 / 768 added.
 - Gotcha: on a fresh clone `findAll` doesn't descend into instance sublayers and sublayer wrappers aren't `===`-stable → use a manual children walk and compare ids.
+
+## Stock AR (2026-12-10)
+- Page Stock 3:4, sections restacked 400 apart: Products 31:57, Batches 33:985, Near expiry 33:1374, Movements 33:1763, Product detail 39:2710, Sheets & dialogs 40:3198, States 40:5792.
+- Frames: Products 1440 31:60 / 768 41:6627 · Batches 1440 34:986 / 768 41:7423 · Near expiry 35:1578 · Movements 36:2163 · Product (gloves M) 39:2712 · Add batch sheet 40:3200 · Write-off dialog 40:4389 · Loading 40:5794 · Empty 40:6359 · Error 40:6812.
+- Helpers on _Scripts: `stock-top` 33:2166 (shell + header + pageTop + 4 tabs + Filter Bar; `o.sec2` = custom secondary button, `noTabs`, `noExport`), `stock-kit` 34:2 (two-line cells, tableCard, Hijri→EN, save to en-dict).
+- Choices: «منتهية» merged into the «قرب الانتهاء» tab as a pill filter (Tabs max 4). Two-line cells (value + muted caption) carry the extra data the fixed Table Row columns can't. Movements: type badge (استلام/بيع/إتلاف/حجز/تحويل/تعديل), signed qty green/red, ref + party. Product page: 4 KPIs, product sales chart (boxes), assistant card (daily avg 42, lasts 44 days, reorder point 900, suggested 1,500, sell-first batch), batches table FEFO.
+- Add batch = Sheet (End) detached, body filled with DS Field instances: Product/Branch Select, batch no, qty, unit cost + price (Currency Input Group, side by side), expiry (Hijri Date Field), margin/profit summary. Write-off = Dialog default detached: batch + reason Select, qty, loss at cost (‎−760‎), Destructive primary.
+- "N%" inside Arabic wrapped in LRM marks (saline 0.9%, alcohol 70%, discount badges).
+- 768: rail, mobile Page Header (round + icon button), mobile Filter Bar, KPIs 2×2, table hides Select/expiry/profit (Products) and cost/profit (Batches), compact pagination.
+- Prototype: 85 links (tabs, sidebar Stock, crumbs, rows → product, Add batch → sheet, write-off → dialog, all close/cancel/save, Empty/Error actions). Flows Stock · AR · 1440 / 768. Figma can't link across pages, so Dashboard ↔ Stock sidebar links are not possible (each page is its own flow).
+- Audits: no frame overlaps; text-overflow audit 0 on all 12 frames.
+- Lib patch: pageTop handles the mobile Page Header (single round Icon Button primary, no secondary).
+- Open: 768 versions of Near expiry/Movements/Product and a 768 bottom-sheet for Add batch (768 tabs 3/4 link to 1440 frames for now).
