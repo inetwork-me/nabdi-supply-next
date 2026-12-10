@@ -206,3 +206,18 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - EN fit: views cell second line "Sold 29 Jum. II 1448" (was "Last sale 29 Jumada II 1448"), stat caption "vs 3,420 at expiry", sales column "Before VAT". Currency value set to foreground (it rendered in the placeholder grey) on all 8 price fields.
 - Prototype: 64 links remapped to EN twins (0 cross-language), language switch on all 36 frames, flows Listings · AR/EN · 1440/768.
 - Audits on 36 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
+
+## Sales orders AR (2026-12-10)
+- Page Sales orders 3:12. Sections: Main 108:57, Detail 110:1753, States 112:4049.
+- Frames 1440 / 768: New 109:1773 / 113:6932 · In progress 109:2749 / 113:7545 · Completed 109:3559 / 113:8214 · SO-1448-074 detail 110:1755 / 113:8876 · Decline dialog 111:2893 / 113:9337 · Ship sheet 111:3103 / 113:9439 · Accepted toast 111:3068 · Shipped toast 111:3410 · Loading 112:4051 · Empty 112:4195 · Error 112:4343.
+- Tabs «جديدة» / «قيد التنفيذ» / «مكتملة». Stats: new 2 (1 has 2 hours left), in progress 5 (1 ready to ship), sales last 30 days 9,420 (+18%), average time to accept 1.8 hours (target under 4). Sidebar badge = 2 new orders.
+- Columns at 1440: buyer + order id, products (count · boxes / names), date (received or accepted / needed by, Hijri), order status, total with VAT. At 768: buyer + id, status, total.
+- Statuses: بانتظار قبولك (Warning), باقي ساعتين للرد (Destructive), جاهز للشحن (Primary), قيد التجهيز (Secondary), في الطريق (Info), انسلّم (Success), مرفوض (Outline).
+- Detail SO-1448-074 (Al Shifa Medical Complex): Warning alert «رد قبل الساعة 1:40 م اليوم»; items table with the reserved batch per line (alcohol swabs 60 boxes B-2611-0457 «متوفر»; sterile gauze 30 boxes B-2609-0233 «تنباع أول», the near-expiry listing); three equal-height cards: buyer (Outline «راسل المشتري»), delivery & payment (Al Malaz branch, by 4 Rajab 1448, from Al Nakheel, own driver, 30-day terms), amount & profit (1,602.00 + 240.30 VAT = 1,842.30; batch cost 1,290.00; expected profit +312.00). Header Accept (primary) + Decline (Outline); at 768 the header drops Decline, so an Accept / Decline row sits at the end of the page and the table drops the actions, sell-order and quantity columns (quantity moves into the product line).
+- Decline dialog: buyer, order, amount + required reason Select («الكمية المطلوبة ما تكفي», the buyer sees it); Cancel / Destructive «ارفض الطلب» → New tab.
+- Accept → Accepted toast on In progress (counts move to 1 new / 6 in progress, badge 1): «قبلت طلب مجمع الشفاء الطبي» / batches reserved, prepare before 4 Rajab 1448; «شوف الطلب».
+- Ship sheet for SO-1448-070 (ready to ship, gauze roll 24 boxes, B-2608-0129, expires 20 Shaban 1448): shipment number, shipping method (own driver · Fahad Al Anazi), Hijri ship / arrival dates, cartons, note to buyer, Info alert (buyer gets the shipment number by SMS, WhatsApp and email). Cancel / «أكّد الشحن» → Shipped toast «انشحن طلب صيدلية الدواء الأول».
+- States: Loading (skeletons), Empty («ما وصلك طلب جديد» + «شوف عروضي»), Error (Destructive alert + Outline «حاول مرة ثانية»).
+- Prototype: 49 links (tabs, rows 074 → detail and 070 → ship sheet, accept / decline, dialog and sheet footers + close, toast actions, crumbs, states). Flows Sales · AR · 1440 / 768. Cross-page (not possible in Figma): «راسل المشتري» → Messages, empty «شوف عروضي» → My listings.
+- Pagination with 2 pages hides the ellipsis and last-page item.
+- Audits on 17 frames: text overflow 0, no frame or section overlaps, no placeholder text, no formal «تم».
