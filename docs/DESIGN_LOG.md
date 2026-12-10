@@ -269,3 +269,20 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Chart notes: Chart Card bar positions are locked instance transforms, so data was picked to match the component's 5 default bar heights (ratios checked); axis labels in thousands to stay inside the chart; donut slices set with arcData. Chart Cards cloned into vertical stacks lose FILL height → fixed 440 / 384 at 768.
 - Prototype: 44 links. Flows Reports · AR · 1440 / 768.
 - Audits on 14 frames: text overflow 0, no frame or section overlaps, no formal «تم», scrims fitted, no collapsed charts.
+
+## Reports EN (2026-12-10)
+- Page 3:14: 14 English frames (1440 + 768) next to the Arabic ones, 28 frames in total. All 44 links point to the English twins, the language switch is wired on every frame, and there are 4 flows (AR/EN × 1440/768).
+- conv-en fixes:
+  - Donut legends: switching to the English variant swapped values and labels and lost the percentages. Restored from the Arabic frames, and the slice arcs copied over.
+  - The 1440 chart rows collapsed to 50 px: fixed at 460.
+  - The Previous arrow is swapped to arrow-left-2.
+  - The Formal PDF radio card comes first.
+  - Export fields are Select and Hijri Date.
+- Copy:
+  - Short bar labels (BP, Gloves, Tape, Temp, Bags, Spatula).
+  - "Gauze batch sold on a deal", "Discounted", "At 18.40, was 23.00".
+  - Amount cells use padding 0/4.
+- Also fixed in Arabic:
+  - The Expiry losses filter had a second «آخر 6 أشهر»; it is now the sort «الأكبر خسارة» / "Biggest loss first".
+  - On the gauze detail, the Period summary card cut off its Profit row; the spacer is fixed so the cards hug their content at equal height.
+- Audit: no overlaps, no overflow, no Arabic in the English frames, no «تم».
