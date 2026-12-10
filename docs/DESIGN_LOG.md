@@ -132,3 +132,22 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Overflow fixes: provider titles in the offer cards now wrap (Titles grows, Provider text FILL + HEIGHT) because the tag squeezed "Al Waha Supplies Co." / "Al Nukhba Medical Est."; partial-offer totals shown as whole riyals ("SAR 14,237") because Table Row columns can't be widened.
 - Prototype: 23 EN links remapped to EN twins (0 cross-language), language switch on all 24 frames, flows Compare · AR/EN · 1440/768.
 - Audits on 24 frames: no Arabic in EN, text overflow 0, no frame or section overlaps.
+
+## Purchase orders AR (2026-12-10)
+- Page Purchase orders 3:8. Sections: Main 72:57, Detail 73:1809, Approve 73:2600, States 73:9061.
+- Frames 1440 / 768: In progress 72:59 / 73:6097 · Awaiting approval 72:1384 / 73:6783 · Completed 72:2162 / 73:7419 · PO-1448-125 detail 73:1811 / 73:8082 · Approve dialog 73:2602 / 73:8616 · Approved toast 73:2883 · Loading 73:9063 · Empty 73:9201 · Error 73:9337.
+- Tabs «جارية» / «بانتظار الاعتماد» / «مكتملة». Statuses: بانتظار قبول المزوّد, قبلها المزوّد, قيد التجهيز, في الطريق (in progress); مسودة, بانتظار الاعتماد, فوق حد الاعتماد (approval); مستلم, مستلم بنواقص, مقفل, ملغي (completed). Rows show source (RFQ / marketplace / assistant reorder). PO-1448-126 is the order created by the Compare award.
+- Detail PO-1448-125 (Al Waha, shipped): Booking Stepper detached and relabelled to 5 PO stages (اعتماد · قبول المزوّد · تجهيز · شحن · استلام) with شحن current; Draft and Closed live in the status badge. Items table with batch + expiry per line; three equal-height cards: order history, provider (contact, message), delivery & payment with VAT totals (7,350.00 + 1,102.50 = 8,452.50). Header: Receive shipment (primary) + Print order (Outline).
+- Approve dialog for PO-1448-124 (26,450 SAR, over the 20,000 limit): Warning alert explains the second approval by the finance manager; footer Cancel / Approve order. Toast frame shows the row as «بانتظار المدير المالي».
+- Bidi: a PO number followed by "؟" or starting an RTL line got scrambled ("124-PO-1448"). Dialog title rewritten without the number (number moved to a body line); page titles that start with a PO number get a leading RLM (U+200F); toast copy avoids ids.
+- Prototype: 34 links (tabs, row → detail, crumbs, row 124 → approve dialog → toast, cancel/close, states). Flows PO · AR · 1440 / 768. Receive shipment → Receiving page is cross-page (not linkable in Figma).
+
+## Receiving & returns AR (2026-12-10)
+- Page Receiving & returns 3:9. Sections: Main 74:57, Receive 75:3107, Confirm 76:3490, Return 76:4233, States 76:7537.
+- Frames 1440 / 768: Awaiting receipt 74:59 / 74:2966 · Receipts 74:1357 / 74:3811 · Returns 74:2161 / 74:4473 · Receive PO-1448-125 75:3109 / 76:5788 · Confirm dialog 76:3492 / 76:6553 · Received toast 76:3842 · Return sheet 76:4235 / 76:6671 · Loading 76:7539 · Empty 76:7676 · Error 76:7811.
+- Tabs «بانتظار الاستلام» / «سندات الاستلام» (GRN) / «المرتجعات». Return statuses: بانتظار المزوّد, وافق المزوّد, رجع كرصيد, رفضه المزوّد.
+- Receive form: per line ordered qty, received qty (Input, Invalid when short), batch number (Input), Hijri expiry (Date Field), condition (Select). 1440 = full-width line table; 768 = one bordered block per product with 2×2 fields. Warning alert for the mask mismatch (280 of 300 usable) + checkbox to open a return; receipt details (received by, Hijri date, notes) + summary (650 good, 20 damaged, 3 batches to Al Nakheel, received value 7,272.00 + 1,090.80 = 8,362.80; invoice on good quantity). Actions Confirm receipt / Save draft right-aligned.
+- Confirm dialog creates GRN-1448-092 and RET-1448-015; toast frame shows the new GRN row on top of Receipts (count 39).
+- Return sheet (End side): receipt, product + batch, quantity + reason, compensation (credit / refund), details, value with VAT (267.00 + 40.05 = 307.05), Info alert on what happens next. Footer Cancel / Send return request.
+- Prototype: 48 links (tabs, New return on every list, row → receive form, confirm → dialog → toast, save draft, sheet send/cancel/close, states). Flows Receiving · AR · 1440 / 768.
+- Audits: 30 frames on both pages, no frame or section overlaps, text overflow 0. Scrims/sheets re-fitted to frame height after cloning (a cloned 768 frame grew after its overlay was sized).
