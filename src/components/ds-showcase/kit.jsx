@@ -25,7 +25,7 @@ export function Section({ id, title, figma, code, children, className }) {
 export function Demo({ label, children, className }) {
   return (
     <div className="flex flex-col gap-2">
-      {label && <div className="type-label-xs text-muted-foreground">{label}</div>}
+      {label && <div dir="auto" className="type-label-xs text-muted-foreground">{label}</div>}
       <div className={cn('flex flex-wrap items-center gap-3', className)}>{children}</div>
     </div>
   )

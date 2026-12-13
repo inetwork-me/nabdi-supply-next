@@ -155,12 +155,12 @@ export function FilterBar({
                 className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [mask-image:linear-gradient(to_right,black_80%,transparent)] [scrollbar-width:none] rtl:[mask-image:linear-gradient(to_left,black_80%,transparent)]"
               >
                 {chipEls}
-                {onClearAll && (
-                  <Button variant="outline" size="sm" onClick={onClearAll} className="shrink-0 pe-6">
-                    {t('clearAll')}
-                  </Button>
-                )}
               </div>
+            )}
+            {count > 0 && onClearAll && (
+              <Button variant="outline" size="sm" onClick={onClearAll} className="shrink-0">
+                {t('clearAll')}
+              </Button>
             )}
           </div>
         )}

@@ -57,7 +57,7 @@ export function OrderSummary({
   const l = (k) => labels[k] ?? T[k][locale]
   const discount = discounts.reduce((s, d) => s + d.amount, 0)
   const t = computeTotals(subtotal, { discount, delivery })
-  const money = (h) => <bdi dir="ltr">{formatMoney(h, locale)}</bdi>
+  const money = (h) => <bdi>{formatMoney(h, locale)}</bdi>
 
   return (
     <section data-slot="order-summary" className={cn('flex flex-col gap-4 rounded-xl border border-border bg-card p-6 shadow-sm', className)}>

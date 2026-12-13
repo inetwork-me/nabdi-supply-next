@@ -8,6 +8,7 @@
 // Props pass through to the sidebar/rail: hiddenModules (per-branch / role visibility), counts, crumbs, unread.
 import * as React from 'react'
 import { useLocale } from 'next-intl'
+import { usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { DashboardHeader } from '@/components/nabdi/dashboard-header'
@@ -32,6 +33,13 @@ export function AppShell({
   const locale = useLocale()
   const [collapsed, setCollapsed] = React.useState(defaultCollapsed)
   const [drawer, setDrawer] = React.useState(false)
+  const pathname = usePathname()
+  // Close the slide-out sidebar after navigating.
+  const [lastPath, setLastPath] = React.useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    setDrawer(false)
+  }
   const shared = { hiddenModules, providerLogo, onSignOut, activeHref, ...(user ? { user } : {}) }
 
   return (

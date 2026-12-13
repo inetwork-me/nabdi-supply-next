@@ -5,6 +5,8 @@
 // Footer: reading order [Cancel, Action]; primary visually rightmost in both languages.
 import * as React from 'react'
 import { AlertDialog as AlertDialogPrimitive } from 'radix-ui'
+import { useLocale } from 'next-intl'
+import { primaryRightmost } from '@/lib/reading-order'
 import { cn } from '@/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import { overlayClass, dialogBoxClass, footerClass, DIALOG_SIZES } from '@/components/ui/dialog'
@@ -54,8 +56,13 @@ function AlertDialogHeader({ className, ...props }) {
   return <div data-slot="alert-dialog-header" className={cn('flex flex-col gap-1.5 text-start', className)} {...props} />
 }
 
-function AlertDialogFooter({ className, ...props }) {
-  return <div data-slot="alert-dialog-footer" className={cn(footerClass, className)} {...props} />
+function AlertDialogFooter({ className, children, ...props }) {
+  const locale = useLocale()
+  return (
+    <div data-slot="alert-dialog-footer" className={cn(footerClass, className)} {...props}>
+      {primaryRightmost(children, locale)}
+    </div>
+  )
 }
 
 function AlertDialogTitle({ className, ...props }) {

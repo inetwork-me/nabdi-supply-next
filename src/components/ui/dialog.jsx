@@ -7,6 +7,7 @@
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { Dialog as DialogPrimitive } from 'radix-ui'
+import { primaryRightmost } from '@/lib/reading-order'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 
@@ -101,10 +102,15 @@ function DialogBody({ className, ...props }) {
  * LTR → end-aligned (right), primary last = rightmost. RTL → the row is reversed and sits at the logical end
  * (left), so the primary is still visually rightmost (Supply Write-off dialog 40:4389).
  */
-const footerClass = 'flex flex-wrap items-center justify-end gap-2 rtl:flex-row-reverse rtl:justify-start'
+const footerClass = 'flex flex-wrap items-center justify-end gap-2'
 
-function DialogFooter({ className, ...props }) {
-  return <div data-slot="dialog-footer" className={cn(footerClass, className)} {...props} />
+function DialogFooter({ className, children, ...props }) {
+  const locale = useLocale()
+  return (
+    <div data-slot="dialog-footer" className={cn(footerClass, className)} {...props}>
+      {primaryRightmost(children, locale)}
+    </div>
+  )
 }
 
 function DialogTitle({ className, ...props }) {

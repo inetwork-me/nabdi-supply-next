@@ -39,6 +39,7 @@ import { Calendar } from '@/components/nabdi/calendar'
 import { CalendarSwitch } from '@/components/nabdi/calendar-switch'
 import { DatePickerPanel } from '@/components/nabdi/date-picker'
 import { DateField } from '@/components/nabdi/date-field'
+import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 
 const BUTTON_VARIANTS = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive', 'link', 'offer']
 const BUTTON_SIZES = ['sm', 'default', 'lg', 'xl']
@@ -385,6 +386,18 @@ function SelectSection() {
           </Select>
         </Demo>
       ))}
+      <Demo label="ResponsiveSelect · Select from 768 up, Bottom Sheet (48 px rows) below 768">
+        <ResponsiveSelect
+          className="w-60"
+          aria-label={l({ ar: 'الفرع', en: 'Branch' })}
+          defaultValue="nakheel"
+          options={[
+            { value: 'nakheel', label: l({ ar: 'فرع النخيل', en: 'Al Nakheel branch' }) },
+            { value: 'olaya', label: l({ ar: 'فرع العليا', en: 'Al Olaya branch' }) },
+            { value: 'malaz', label: l({ ar: 'فرع الملز', en: 'Al Malaz branch' }) },
+          ]}
+        />
+      </Demo>
       <Demo label="Select Content (17:446) · item highlighted + selected">
         <SelectContentStatic className="w-60">
           {CLINICS.map((c) => (

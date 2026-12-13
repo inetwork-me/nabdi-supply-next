@@ -2,6 +2,7 @@
 
 import { Children } from 'react'
 import { useLocale } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
@@ -21,7 +22,7 @@ export function ActionGroup({ className, children }) {
 
 /** action = { label, icon, onClick, href, linkAs, disabled } */
 function ActionButton({ action, variant, size }) {
-  const { label, icon, onClick, href, linkAs: L = 'a', disabled } = action
+  const { label, icon, onClick, href, linkAs: L = Link, disabled } = action
   const content = (
     <>
       {icon && <Icon name={icon} size={16} />}
@@ -42,7 +43,7 @@ function ActionButton({ action, variant, size }) {
 }
 
 function RoundPrimary({ action }) {
-  const { label, icon = 'add', onClick, href, linkAs: L = 'a' } = action
+  const { label, icon = 'add', onClick, href, linkAs: L = Link } = action
   const btn = href ? (
     <Button size="icon" shape="round" asChild aria-label={label} className="max-md:size-11">
       <L href={href}>

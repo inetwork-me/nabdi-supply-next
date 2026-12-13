@@ -12,7 +12,7 @@ const base = process.env.BASE || 'http://localhost:3300'
 mkdirSync('screenshots', { recursive: true })
 const browser = await chromium.launch()
 for (const w of widths) {
-  const page = await browser.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 })
+  const page = await browser.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' })
   for (const loc of locales) for (const r of routes) {
     const url = `${base}/${loc}${r}`
     await page.goto(url, { waitUntil: 'networkidle' })

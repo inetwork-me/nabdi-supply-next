@@ -269,7 +269,7 @@ export function Calendar({
                     type="button"
                     data-iso={c.iso}
                     tabIndex={c.iso === tabIso ? 0 : -1}
-                    disabled={dis}
+                    // aria-disabled (not disabled) so keyboard focus can still land on and pass blocked days.
                     aria-disabled={dis || undefined}
                     aria-current={isToday ? 'date' : undefined}
                     aria-label={formatReadout(c.iso, locale)}

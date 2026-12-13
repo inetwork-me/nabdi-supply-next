@@ -6,6 +6,8 @@
 // two equal-width buttons in reading order [secondary, primary] → primary visually rightmost in both languages.
 import * as React from 'react'
 import { Dialog as SheetPrimitive } from 'radix-ui'
+import { useLocale } from 'next-intl'
+import { primaryRightmost } from '@/lib/reading-order'
 import { cn } from '@/lib/utils'
 import { OverlayCloseButton, overlayClass, footerClass } from '@/components/ui/dialog'
 
@@ -73,13 +75,12 @@ function SheetBody({ className, ...props }) {
 }
 
 /** Pinned footer: buttons stretch to equal widths (flex-1). Reading order [secondary, primary]. */
-function SheetFooter({ className, ...props }) {
+function SheetFooter({ className, children, ...props }) {
+  const locale = useLocale()
   return (
-    <div
-      data-slot="sheet-footer"
-      className={cn(footerClass, 'shrink-0 flex-nowrap p-6 pt-0 *:flex-1 rtl:justify-start', className)}
-      {...props}
-    />
+    <div data-slot="sheet-footer" className={cn(footerClass, 'shrink-0 flex-nowrap p-6 pt-0 *:flex-1', className)} {...props}>
+      {primaryRightmost(children, locale)}
+    </div>
   )
 }
 

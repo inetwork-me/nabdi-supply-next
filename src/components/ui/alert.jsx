@@ -32,13 +32,14 @@ const ICON = {
   offer: 'gift',
 }
 
-function Alert({ className, variant = 'default', icon, action, children, ...props }) {
+/** `live`: announce it (role=alert) — only for errors that appear after an action, not static page banners. */
+function Alert({ className, variant = 'default', icon, action, live = false, children, ...props }) {
   const iconName = icon === undefined ? ICON[variant] : icon
   return (
     <div
       data-slot="alert"
       data-variant={variant}
-      role={variant === 'destructive' || variant === 'warning' ? 'alert' : 'status'}
+      role={live ? 'alert' : undefined}
       className={cn(alertVariants({ variant }), className)}
       {...props}
     >

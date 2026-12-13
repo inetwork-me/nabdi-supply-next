@@ -16,9 +16,14 @@ describe('money', () => {
     expect(formatMoney(sar(17089), 'en', { decimals: false })).toBe('SAR 17,089')
     expect(formatAmount(sar(4350), { decimals: 'auto' })).toBe('4,350')
   })
+  it('VAT rounds symmetrically', () => {
+    expect(vat(1250)).toBe(188)
+    expect(vat(-1250)).toBe(-188)
+  })
   it('negatives keep the minus in front', () => {
     expect(formatMoney(-sar(3450), 'en')).toBe('\u2212SAR 3,450.00')
-    expect(formatMoney(-sar(54), 'ar')).toBe('\u200E\u221254.00 ر.س')
+    expect(formatMoney(-sar(54), 'ar')).toBe('\u2066\u221254.00\u2069 ر.س')
+    expect(formatMoney(-sar(760), 'ar', { currency: false })).toBe('\u2066\u2212760.00\u2069')
     expect(formatMoney(sar(2090), 'en', { sign: 'always' })).toBe('+SAR 2,090.00')
   })
 })

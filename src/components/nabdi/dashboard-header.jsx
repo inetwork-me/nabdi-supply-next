@@ -57,6 +57,7 @@ export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSig
   const items = crumbs ?? fallbackCrumbs
   const router = useRouter()
   const [open, setOpen] = React.useState(false)
+  const openCommand = React.useCallback(() => setOpen(true), [])
   const [query, setQuery] = React.useState('')
 
   const go = (href) => {
@@ -98,7 +99,7 @@ export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSig
           placeholder={t('search')}
           value={query}
           shortcut
-          onShortcut={() => setOpen(true)}
+          onShortcut={openCommand}
           onChange={(e) => {
             const v = typeof e === 'string' ? e : e?.target?.value ?? ''
             setQuery(v)

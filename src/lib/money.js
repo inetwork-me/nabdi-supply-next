@@ -5,13 +5,16 @@
 export const VAT_RATE = 0.15
 const MINUS = '\u2212'
 const LRM = '\u200E'
+const LRI = '\u2066' // left-to-right isolate
+const PDI = '\u2069'
 
 export const sar = (riyals) => Math.round(Number(riyals) * 100)
 export const toRiyals = (halalas) => halalas / 100
 
 /** VAT on a net amount in halalas (rounded half up to the halala). */
 export function vat(netHalalas, rate = VAT_RATE) {
-  return Math.round(netHalalas * rate)
+  // Symmetric rounding so credit notes mirror invoices.
+  return Math.sign(netHalalas) * Math.round(Math.abs(netHalalas) * rate)
 }
 export function withVat(netHalalas, rate = VAT_RATE) {
   return netHalalas + vat(netHalalas, rate)
@@ -35,15 +38,16 @@ export function formatAmount(halalas, { decimals = true } = {}) {
 
 /**
  * "SAR 1,234.50" / "1,234.50 ر.س". opts: { decimals, sign: 'auto'|'always'|'never', currency: true }
- * Negative in Arabic gets an LRM so the minus stays in front inside RTL text (also wrap in <bdi>).
+ * Arabic: the signed number is wrapped in an LTR isolate so the minus stays in front, and ر.س always sits
+ * after the number in reading order (visually on its left), for positive and negative amounts alike.
  */
 export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true } = {}) {
   const n = formatAmount(halalas, { decimals })
   const neg = halalas < 0
   const s = neg && sign !== 'never' ? MINUS : !neg && sign === 'always' && halalas !== 0 ? '+' : ''
   if (locale === 'ar') {
-    const body = `${s}${n}`
-    return currency ? `${s ? LRM : ''}${body} ر.س` : `${s ? LRM : ''}${body}`
+    const body = s ? `${LRI}${s}${n}${PDI}` : n
+    return currency ? `${body} ر.س` : body
   }
   return currency ? `${s}SAR ${n}` : `${s}${n}`
 }

@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCaption } from '@/components/ui/table'
 
@@ -11,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  *   - below md: stacked list cards. Only columns with `mobile` show there:
  *       title (top start) · status (top end) · meta (lines under the title, muted) · amount (bottom end).
  * rows, getRowKey(row) (default row.id), selectedKeys (Set|array) → selected row state.
- * rowHref(row) → whole row is a link (stretched over the row, focus ring); linkAs = Link component (default <a>).
+ * rowHref(row) → whole row is a link (stretched over the row, focus ring); linkAs = Link component (default: locale-aware next-intl Link).
  * onRowClick(row) → clickable row without a URL (Enter/Space too).
  * rowActions(row) → node in the last cell (e.g. Ghost sm `more` icon button opening a DropdownMenu); sits above the row link.
  * rowLabel(row) → accessible name of the row link (defaults to the title cell's text if it is a string).
@@ -37,7 +38,7 @@ function useKeyHelpers({ getRowKey, selectedKeys }) {
   return { keyOf, isSel: (r) => sel.has(keyOf(r)) }
 }
 
-function RowLink({ href, linkAs: L = 'a', label, children }) {
+function RowLink({ href, linkAs: L = Link, label, children }) {
   return (
     <L href={href} aria-label={label} className={cn('text-inherit no-underline', STRETCH)}>
       {children}
@@ -49,7 +50,12 @@ function clickProps(onRowClick, row) {
   if (!onRowClick) return {}
   return {
     tabIndex: 0,
-    onClick: () => onRowClick(row),
+    onClick: (e) => {
+      // Clicks on the row's own controls (⋯ menu, checkbox, links) don't open the row.
+      const hit = e.target.closest?.('button,a,input,label,[role=menuitem],[role=checkbox]')
+      if (hit && hit !== e.currentTarget && e.currentTarget.contains(hit)) return
+      onRowClick(row)
+    },
     onKeyDown: (e) => {
       if (e.target !== e.currentTarget) return
       if (e.key === 'Enter' || e.key === ' ') {

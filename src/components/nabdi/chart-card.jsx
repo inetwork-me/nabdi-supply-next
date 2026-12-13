@@ -23,7 +23,11 @@ import { useMediaQuery } from '@/hooks/use-media-query'
  */
 const COLORS = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)']
 
-export const compactTick = (v) => (Math.abs(v) >= 1000 ? `${formatNumber(v / 1000, { maximumFractionDigits: 1 })}K` : formatNumber(v))
+/** Axis ticks in thousands: "300K" in English, «300 ألف» in Arabic (Figma Dashboard 7:72). */
+export const compactTick = (v, locale = 'en') =>
+  Math.abs(v) >= 1000
+    ? `${formatNumber(v / 1000, { maximumFractionDigits: 1 })}${locale === 'ar' ? ' ألف' : 'K'}`
+    : formatNumber(v)
 
 export function ChartCard({
   type = 'area',
@@ -36,7 +40,7 @@ export function ChartCard({
   series = [{ key: 'value', label: '' }],
   footer,
   valueFormatter = formatNumber,
-  yTickFormatter = compactTick,
+  yTickFormatter,
   nameKey = 'label',
   valueKey = 'value',
   total,
@@ -45,7 +49,9 @@ export function ChartCard({
   ariaLabel,
   className,
 }) {
-  const rtl = useLocale() === 'ar'
+  const locale = useLocale()
+  const rtl = locale === 'ar'
+  const yTick = yTickFormatter ?? ((v) => compactTick(v, locale))
   const reduce = useMediaQuery('(prefers-reduced-motion: reduce)')
   const animate = !reduce
 
@@ -59,9 +65,9 @@ export function ChartCard({
     <XAxis dataKey={xKey} reversed={rtl} tickLine={false} axisLine={false} tickMargin={8} interval="preserveStartEnd" minTickGap={8} />
   )
   const yAxis = (
-    <YAxis orientation={rtl ? 'right' : 'left'} tickLine={false} axisLine={false} tickMargin={6} width={44} tickFormatter={yTickFormatter} />
+    <YAxis orientation={rtl ? 'right' : 'left'} tickLine={false} axisLine={false} tickMargin={6} width={44} tickFormatter={yTick} />
   )
-  const grid = <CartesianGrid vertical={false} strokeDasharray="0" />
+  const grid = <CartesianGrid vertical={false} strokeDasharray="4 4" />
   const tooltip = <ChartTooltip cursor content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
   const margin = { top: 8, right: 8, left: 8, bottom: 0 }
 
