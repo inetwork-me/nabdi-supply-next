@@ -1,1 +1,186 @@
-{}
+{
+  "title": "Compare prices",
+  "subtitle": "Compare offers side by side on price, shelf life, delivery and rating, then award the best in one click.",
+  "crumbs": {
+    "home": "Home",
+    "compare": "Compare prices"
+  },
+  "tabs": {
+    "awaiting": "Awaiting award",
+    "awarded": "Awarded"
+  },
+  "actions": {
+    "exportList": "Export list",
+    "exportComparison": "Export comparison",
+    "awardBest": "Award the best",
+    "awardThis": "Award this offer",
+    "openPo": "Open purchase order",
+    "clearFilters": "Clear filters",
+    "filters": "Filters",
+    "more": "More options",
+    "tryAgain": "Try again",
+    "openRfqs": "Open RFQs",
+    "viewComparison_proposed": "View comparison",
+    "viewRfq_proposed": "View RFQ",
+    "compareOffers_proposed": "Compare offers",
+    "requestMissing_proposed": "Request quotes for the missing items"
+  },
+  "kpi": {
+    "awaiting": "Awaiting award",
+    "pastDeadline": "{count} past the deadline",
+    "expectedSaving": "Expected saving",
+    "ifAwardBest": "If you award the best",
+    "averageSaving": "Average saving",
+    "last90Days": "Last 90 days",
+    "timeToAward": "Time to award",
+    "timeToAwardValue": "{days} days",
+    "fromFirstOffer": "From the first offer",
+    "awarded": "Awarded",
+    "saved": "Saved",
+    "vsLastPrice": "Versus the last purchase price",
+    "topProvider": "Top awarded provider",
+    "topProviderCaption": "{count} of {total} RFQs",
+    "timeToAwardDays_proposed": "{days, plural, one {# day} other {# days}}"
+  },
+  "filters": {
+    "search": "Search by RFQ number or product",
+    "allBranches": "All branches",
+    "allStatuses": "All statuses",
+    "period": {
+      "30d": "Last 30 days",
+      "90d": "Last 90 days",
+      "year_proposed": "This year",
+      "all_proposed": "All time"
+    },
+    "results": "{count, plural, =0 {No RFQs} one {# RFQ} other {# RFQs}}",
+    "branch": "Branch",
+    "period_label": "Period",
+    "status": "Status",
+    "statusOptions": {
+      "ready": "Ready to compare",
+      "past": "Deadline passed"
+    },
+    "poStatus_proposed": {
+      "inProgress": "In progress",
+      "received": "Received",
+      "closed": "Closed"
+    }
+  },
+  "table": {
+    "rfq": "RFQ",
+    "offers": "Offers",
+    "offersClose": "Offers close",
+    "status": "Status",
+    "expectedSaving": "Expected saving",
+    "awardedTo": "Awarded to",
+    "awardedOn": "Awarded on",
+    "purchaseOrder": "Purchase order",
+    "saved": "Saved",
+    "provider": "Provider",
+    "coverage": "Coverage",
+    "delivery": "Delivery",
+    "totalWithVat": "Total with VAT",
+    "rfqCaption": "{title} · {count, plural, one {# product} other {# products}}",
+    "offersCount": "{count, plural, =0 {No offers} one {# offer} other {# offers}}",
+    "bestTotal": "Best total {amount}",
+    "daysLeft": "{days, plural, =0 {Last day} one {# day left} other {# days left}}",
+    "deadlinePassed": "Deadline passed",
+    "ofOffers": "· of {count, plural, one {# offer} other {# offers}}",
+    "coveredOf": "· {covered} of {all} products",
+    "missing": "Missing {items}",
+    "cheapestItem": "Cheapest {product} {price}",
+    "otherPricesNear": "Other prices near the best",
+    "nearestExpiry": "Nearest expiry {expiry}",
+    "showing": "Showing {from} to {to} of {total, plural, one {# RFQ} other {# RFQs}}",
+    "rowMenu": "RFQ options",
+    "days_proposed": "{days, plural, one {# day} other {# days}}"
+  },
+  "status": {
+    "ready": "Ready to compare",
+    "deadlinePassed": "Deadline passed",
+    "partial": "Partial offer"
+  },
+  "detail": {
+    "title": "Compare offers · {id}",
+    "subtitle": "{title} · {products, plural, one {# product} other {# products}} · {offers, plural, one {# offer} other {# offers}} · Offers close {date}",
+    "pickTitle": "The assistant suggests awarding {provider}",
+    "pickDesc": "Lowest total among full offers ({total} with VAT), {saving} below your last purchase, delivers in {days, plural, one {# day} other {# days}}, and the longest shelf life (to {expiry}).",
+    "pickNone_proposed": "No offer covers every product. Compare the partial offers below.",
+    "awardedTitle": "RFQ awarded to {provider}",
+    "awardedDesc": "We created purchase order {po} for {total} and told the other providers.",
+    "awardedDescNoNotify_proposed": "We created purchase order {po} for {total}.",
+    "awardedDescPending_proposed": "We created purchase order {po} for {total}. It needs approval because it is over the limit.",
+    "tagPick": "Assistant pick",
+    "tagCheapestOn": "Cheapest on {count, plural, one {# item} other {# items}}",
+    "tagPayOnDelivery": "Pay on delivery",
+    "tagAwarded": "Awarded",
+    "ordersFulfilled": "{count} orders fulfilled",
+    "unitPriceBeforeVat": "Unit price before VAT",
+    "nearestExpiry": "Nearest expiry",
+    "expiryValue": "{expiry} · in {months, plural, one {# month} other {# months}}",
+    "delivery": "Delivery",
+    "deliveryValue": "{days, plural, one {# day} other {# days}} · {date}",
+    "payment": "Payment",
+    "covers": "Covers",
+    "coversValue": "{covered} of {all} products",
+    "beforeVat": "Before VAT",
+    "vat": "VAT {pct}",
+    "totalWithVat": "Total with VAT",
+    "partialTitle": "Partial offers",
+    "partialDesc": "They don’t cover every product. You can fill the gap from another offer or a new RFQ.",
+    "noOffersTitle_proposed": "No offers on this RFQ yet",
+    "noOffersDesc_proposed": "As soon as providers reply, their offers show up here.",
+    "pickParts_proposed": {
+      "cheapest": "Lowest total among full offers ({total} with VAT)",
+      "saving": "{saving} below your last purchase",
+      "delivery": "delivers in {days, plural, one {# day} other {# days}}",
+      "shelf": "and the longest shelf life (to {expiry})"
+    },
+    "notFound_proposed": "We couldn’t find this RFQ",
+    "noExpiry_proposed": "No expiry date"
+  },
+  "paymentTerms": {
+    "net-30": "Net 30 days",
+    "net-15_proposed": "Net 15 days",
+    "net-60_proposed": "Net 60 days",
+    "cod": "Cash on delivery",
+    "prepaid_proposed": "Paid in advance"
+  },
+  "award": {
+    "title": "Award this RFQ to {provider}?",
+    "description": "The offer becomes a purchase order and the provider is notified right away.",
+    "rfq": "RFQ",
+    "rfqValue": "{id} · {count, plural, one {# product} other {# products}}",
+    "deliverTo": "Deliver to",
+    "deliverToValue": "{branch} · {date}",
+    "payment": "Payment",
+    "purchaseOrder": "Purchase order",
+    "poNew": "{po} (new)",
+    "totalWithVat": "Total with VAT",
+    "notifyOthers": "Tell the other providers their offers weren’t chosen",
+    "cancel": "Cancel",
+    "confirm": "Award and create PO",
+    "close": "Close"
+  },
+  "toast": {
+    "awardedTitle": "RFQ awarded to {provider}",
+    "awardedDesc": "Purchase order {po}",
+    "open": "Open",
+    "pendingTitle_proposed": "RFQ awarded to {provider}; the PO is waiting for approval"
+  },
+  "errors": {
+    "rfqNotOpen_proposed": "This RFQ is no longer open for award.",
+    "offerNotFound_proposed": "We couldn’t find this offer. Refresh the page and try again.",
+    "alreadyAwarded_proposed": "You already awarded this RFQ.",
+    "notFound_proposed": "We couldn’t find this RFQ"
+  },
+  "states": {
+    "emptyTitle": "No offers to compare yet",
+    "emptyDesc": "As soon as offers arrive on your RFQs, they show up here side by side so you can award the best.",
+    "errorTitle": "We couldn’t load the offers",
+    "errorDesc": "Something went wrong with the connection. Try again, and contact support if it keeps happening.",
+    "awardedEmptyTitle_proposed": "You haven’t awarded any RFQ yet",
+    "awardedEmptyDesc_proposed": "Once you award an offer, the RFQ and its purchase order show up here.",
+    "noResultsTitle_proposed": "No RFQs match your search"
+  }
+}

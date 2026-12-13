@@ -1,1 +1,186 @@
-{}
+{
+  "title": "مقارنة الأسعار",
+  "subtitle": "قارن العروض جنب بعض بالسعر والصلاحية والتوصيل والتقييم، ورسّي على الأفضل بضغطة.",
+  "crumbs": {
+    "home": "الرئيسية",
+    "compare": "مقارنة الأسعار"
+  },
+  "tabs": {
+    "awaiting": "بانتظار الترسية",
+    "awarded": "رسّيناها"
+  },
+  "actions": {
+    "exportList": "صدّر القائمة",
+    "exportComparison": "صدّر المقارنة",
+    "awardBest": "رسّي على الأفضل",
+    "awardThis": "رسّي على هالعرض",
+    "openPo": "افتح أمر الشراء",
+    "clearFilters": "مسح الفلاتر",
+    "filters": "الفلاتر",
+    "more": "خيارات أكثر",
+    "tryAgain": "جرّب مرة ثانية",
+    "openRfqs": "افتح طلبات التسعير",
+    "viewComparison_proposed": "شوف المقارنة",
+    "viewRfq_proposed": "شوف الطلب",
+    "compareOffers_proposed": "قارن العروض",
+    "requestMissing_proposed": "اطلب تسعير للناقص"
+  },
+  "kpi": {
+    "awaiting": "بانتظار الترسية",
+    "pastDeadline": "{count, plural, one {طلب واحد انتهت مهلته} other {# انتهت مهلتها}}",
+    "expectedSaving": "التوفير المتوقع",
+    "ifAwardBest": "لو رسّيت على الأفضل",
+    "averageSaving": "متوسط التوفير",
+    "last90Days": "آخر 90 يوم",
+    "timeToAward": "وقت الترسية",
+    "timeToAwardValue": "{days} يوم",
+    "fromFirstOffer": "من وصول أول عرض",
+    "awarded": "رسّيناها",
+    "saved": "وفّرت",
+    "vsLastPrice": "مقارنة بآخر سعر شراء",
+    "topProvider": "أكثر مزوّد رسّيت عليه",
+    "topProviderCaption": "{count} من {total} طلب",
+    "timeToAwardDays_proposed": "{days, plural, one {يوم} two {يومين} few {# أيام} many {# يوم} other {# يوم}}"
+  },
+  "filters": {
+    "search": "دوّر برقم الطلب أو المنتج",
+    "allBranches": "كل الفروع",
+    "allStatuses": "كل الحالات",
+    "period": {
+      "30d": "آخر 30 يوم",
+      "90d": "آخر 90 يوم",
+      "year_proposed": "هالسنة",
+      "all_proposed": "الكل"
+    },
+    "results": "{count, plural, zero {ما فيه طلبات} one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}}",
+    "branch": "الفرع",
+    "period_label": "الفترة",
+    "status": "الحالة",
+    "statusOptions": {
+      "ready": "جاهز للمقارنة",
+      "past": "انتهت المهلة"
+    },
+    "poStatus_proposed": {
+      "inProgress": "قيد التنفيذ",
+      "received": "مستلم",
+      "closed": "مقفل"
+    }
+  },
+  "table": {
+    "rfq": "الطلب",
+    "offers": "العروض",
+    "offersClose": "آخر موعد",
+    "status": "الحالة",
+    "expectedSaving": "التوفير المتوقع",
+    "awardedTo": "رسا على",
+    "awardedOn": "تاريخ الترسية",
+    "purchaseOrder": "أمر الشراء",
+    "saved": "وفّرت",
+    "provider": "المزوّد",
+    "coverage": "التغطية",
+    "delivery": "التوصيل",
+    "totalWithVat": "الإجمالي مع الضريبة",
+    "rfqCaption": "{title} · {count, plural, one {منتج واحد} two {منتجين} few {# منتجات} many {# منتج} other {# منتج}}",
+    "offersCount": "{count, plural, zero {لا عروض} one {عرض واحد} two {عرضين} few {# عروض} many {# عرض} other {# عرض}}",
+    "bestTotal": "أفضل إجمالي {amount}",
+    "daysLeft": "{days, plural, zero {آخر يوم} one {باقي يوم} two {باقي يومين} few {باقي # أيام} many {باقي # يوم} other {باقي # يوم}}",
+    "deadlinePassed": "انتهت المهلة",
+    "ofOffers": "· من {count, plural, one {عرض واحد} two {عرضين} few {# عروض} many {# عرض} other {# عرض}}",
+    "coveredOf": "· {covered} من {all} منتجات",
+    "missing": "ناقص {items}",
+    "cheapestItem": "أرخص {product} {price}",
+    "otherPricesNear": "باقي الأسعار قريبة من الأفضل",
+    "nearestExpiry": "أقرب انتهاء {expiry}",
+    "showing": "عرض {from} إلى {to} من {total, plural, one {طلب واحد} two {طلبين} few {# طلبات} many {# طلب} other {# طلب}}",
+    "rowMenu": "خيارات الطلب",
+    "days_proposed": "{days, plural, one {يوم} two {يومين} few {# أيام} many {# يوم} other {# يوم}}"
+  },
+  "status": {
+    "ready": "جاهز للمقارنة",
+    "deadlinePassed": "انتهت المهلة",
+    "partial": "عرض جزئي"
+  },
+  "detail": {
+    "title": "مقارنة عروض {id}",
+    "subtitle": "{title} · {products, plural, one {منتج واحد} two {منتجين} few {# منتجات} many {# منتج} other {# منتج}} · {offers, plural, one {عرض واحد} two {عرضين} few {# عروض} many {# عرض} other {# عرض}} · آخر موعد {date}",
+    "pickTitle": "المساعد يقترح ترسّي على {provider}",
+    "pickDesc": "أقل إجمالي بين العروض الكاملة ({total} مع الضريبة)، أرخص من آخر شراء بـ {saving}، يوصل خلال {days, plural, one {يوم} two {يومين} few {# أيام} many {# يوم} other {# يوم}}، وأطول صلاحية لين {expiry}.",
+    "pickNone_proposed": "ما فيه عرض يغطي كل المنتجات، قارن العروض الجزئية تحت.",
+    "awardedTitle": "رسا الطلب على {provider}",
+    "awardedDesc": "أنشأنا أمر الشراء {po} بـ {total}، وبلّغنا باقي المزوّدين.",
+    "awardedDescNoNotify_proposed": "أنشأنا أمر الشراء {po} بـ {total}.",
+    "awardedDescPending_proposed": "أنشأنا أمر الشراء {po} بـ {total}، وينتظر الاعتماد لأنه فوق الحد.",
+    "tagPick": "اقتراح المساعد",
+    "tagCheapestOn": "أرخص في {count, plural, one {منتج واحد} two {منتجين} few {# منتجات} many {# منتج} other {# منتج}}",
+    "tagPayOnDelivery": "دفع عند الاستلام",
+    "tagAwarded": "رسا عليه",
+    "ordersFulfilled": "{count} طلب منفّذ",
+    "unitPriceBeforeVat": "سعر الوحدة قبل الضريبة",
+    "nearestExpiry": "أقرب انتهاء",
+    "expiryValue": "{expiry} · بعد {months, plural, one {شهر} two {شهرين} few {# أشهر} many {# شهر} other {# شهر}}",
+    "delivery": "التوصيل",
+    "deliveryValue": "{days, plural, one {يوم} two {يومين} few {# أيام} many {# يوم} other {# يوم}} · {date}",
+    "payment": "الدفع",
+    "covers": "يغطي",
+    "coversValue": "{covered} من {all} منتجات",
+    "beforeVat": "قبل الضريبة",
+    "vat": "ضريبة القيمة المضافة {pct}",
+    "totalWithVat": "الإجمالي مع الضريبة",
+    "partialTitle": "عروض جزئية",
+    "partialDesc": "ما تغطي كل المنتجات. تقدر تكمّل الناقص من عرض ثاني أو تطلب تسعير جديد له.",
+    "noOffersTitle_proposed": "ما وصلت عروض على هالطلب للحين",
+    "noOffersDesc_proposed": "أول ما يرد المزوّدين بتلقى عروضهم هنا.",
+    "pickParts_proposed": {
+      "cheapest": "أقل إجمالي بين العروض الكاملة ({total} مع الضريبة)",
+      "saving": "أرخص من آخر شراء بـ {saving}",
+      "delivery": "يوصل خلال {days, plural, one {يوم} two {يومين} few {# أيام} many {# يوم} other {# يوم}}",
+      "shelf": "وأطول صلاحية لين {expiry}"
+    },
+    "notFound_proposed": "ما لقينا طلب التسعير هذا",
+    "noExpiry_proposed": "بدون تاريخ انتهاء"
+  },
+  "paymentTerms": {
+    "net-30": "آجل 30 يوم",
+    "net-15_proposed": "آجل 15 يوم",
+    "net-60_proposed": "آجل 60 يوم",
+    "cod": "نقد عند الاستلام",
+    "prepaid_proposed": "دفع مقدّم"
+  },
+  "award": {
+    "title": "ترسّي الطلب على {provider}؟",
+    "description": "يتحوّل العرض لأمر شراء، ونبلّغ المزوّد على طول.",
+    "rfq": "الطلب",
+    "rfqValue": "{id} · {count, plural, one {منتج واحد} two {منتجين} few {# منتجات} many {# منتج} other {# منتج}}",
+    "deliverTo": "التوصيل لـ",
+    "deliverToValue": "{branch} · {date}",
+    "payment": "الدفع",
+    "purchaseOrder": "أمر الشراء",
+    "poNew": "{po} (جديد)",
+    "totalWithVat": "الإجمالي مع الضريبة",
+    "notifyOthers": "بلّغ باقي المزوّدين إن الطلب ما رسا عليهم",
+    "cancel": "إلغاء",
+    "confirm": "رسّي وأنشئ أمر الشراء",
+    "close": "إغلاق"
+  },
+  "toast": {
+    "awardedTitle": "رسّينا الطلب على {provider}",
+    "awardedDesc": "أمر الشراء {po}",
+    "open": "افتحه",
+    "pendingTitle_proposed": "رسّينا الطلب على {provider}، وأمر الشراء ينتظر الاعتماد"
+  },
+  "errors": {
+    "rfqNotOpen_proposed": "هالطلب ما عاد مفتوح للترسية.",
+    "offerNotFound_proposed": "ما لقينا هالعرض، حدّث الصفحة وجرّب مرة ثانية.",
+    "alreadyAwarded_proposed": "هالطلب رسّيته من قبل.",
+    "notFound_proposed": "ما لقينا الطلب"
+  },
+  "states": {
+    "emptyTitle": "ما فيه عروض تقارنها للحين",
+    "emptyDesc": "أول ما توصلك عروض على طلبات التسعير، تلقاها هنا جنب بعض عشان ترسّي على الأفضل.",
+    "errorTitle": "ما قدرنا نحمّل العروض",
+    "errorDesc": "صار خلل في الاتصال. جرّب مرة ثانية، ولو تكرر الخطأ كلّم الدعم.",
+    "awardedEmptyTitle_proposed": "ما رسّيت على أي طلب للحين",
+    "awardedEmptyDesc_proposed": "أول ما ترسّي على عرض، تلقى الطلب وأمر الشراء هنا.",
+    "noResultsTitle_proposed": "ما لقينا طلبات تطابق بحثك"
+  }
+}
