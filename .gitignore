@@ -47,3 +47,4 @@ next-env.d.ts
 
 # local JSON store working copy (seed lives in data/seed)
 /data/db/
+/data/.write.lock

@@ -1,15 +1,34 @@
 import 'server-only'
-import { readCollection, updateCollection } from './store'
+import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
 import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
+import { listedByBatch } from '@/lib/domain/assistant'
 
 /**
  * Shared stock writes (Stock module, Smart assistant, later Receiving). Each one keeps the batch, a stockDocs record and
  * a movements row consistent. Callers pass the session user id. All quantities are whole units; money is halalas.
  */
 
-const BATCH_NO = /^B-\d{4}-\d{4}$/
+const BATCH_NO = /^B-\d{2}(0[1-9]|1[0-2])-\d{4}$/
+const MAX_QTY = 1_000_000
+
+/** A real calendar date in ISO form (rejects 2027-02-30, 2027-13-45). */
+export function isRealIsoDate(x) {
+  if (typeof x !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false
+  const d = new Date(`${x}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === x
+}
+
+/** Whole quantity 1..MAX_QTY given as a number (not true, not "5"). */
+const isQty = (q) => typeof q === 'number' && Number.isInteger(q) && q >= 1 && q <= MAX_QTY
+
+/** Units of a batch that can leave stock now: on hand − reserved − held by active/paused listings (DATA_MODEL 6.36). */
+export async function writeOffMax(batch) {
+  const listings = await readCollection('listings')
+  const held = listedByBatch([batch], listings).get(batch.id) ?? 0
+  return Math.max(0, batch.qtyOnHand - (batch.qtyReserved ?? 0) - held)
+}
 
 async function nowIso() {
   const settings = await readCollection('settings')
@@ -28,15 +47,21 @@ async function nextMovementId() {
  * Write off `qty` of a batch (default: all on hand). Reason {ar,en}. Returns { docId, lossHalalas, batch }.
  * Rules: qty integer 1..(on hand − reserved); the batch ends `written-off` when nothing is left, else keeps its status.
  */
-export async function writeOffBatch({ batchId, qty, reason, userId }) {
+export function writeOffBatch(args) {
+  return withStoreLock(() => writeOffBatchLocked(args))
+}
+
+/** Same as writeOffBatch, for callers already inside withStoreLock (e.g. accepting a write-off recommendation). */
+export async function writeOffBatchLocked({ batchId, qty, reason, userId }) {
   const { today, at } = await nowIso()
   const batches = await readCollection('batches')
   const batch = batches.find((b) => b.id === batchId)
   if (!batch) throw new ActionError('batchNotFound', 404)
   if (batch.status === 'written-off' || batch.qtyOnHand <= 0) throw new ActionError('batchEmpty')
-  const max = batch.qtyOnHand - (batch.qtyReserved ?? 0)
-  const q = qty == null ? max : Number(qty)
-  if (!Number.isInteger(q) || q < 1) throw new ActionError('qtyInvalid')
+  const max = await writeOffMax(batch)
+  if (max < 1) throw new ActionError('qtyTooHigh')
+  const q = qty == null ? max : qty
+  if (!isQty(q)) throw new ActionError('qtyInvalid')
   if (q > max) throw new ActionError('qtyTooHigh')
 
   const year = toHijri(today).year
@@ -61,17 +86,21 @@ export async function writeOffBatch({ batchId, qty, reason, userId }) {
  * known product and branch, qty integer ≥ 1, cost and price integer halalas > 0, expiry ISO after today (or null for no-expiry items).
  * Records a `manual` stockDoc and a `receive` movement.
  */
-export async function addBatch({ batchId, productId, branchId, qty, costHalalas, priceHalalas, expiry, userId }) {
+export function addBatch(args) {
+  return withStoreLock(() => addBatchLocked(args))
+}
+
+async function addBatchLocked({ batchId, productId, branchId, qty, costHalalas, priceHalalas, expiry, userId }) {
   const { today, at } = await nowIso()
   if (!BATCH_NO.test(String(batchId ?? ''))) throw new ActionError('batchNoInvalid')
   const [batches, products, org] = await Promise.all([readCollection('batches'), readCollection('products'), readCollection('org')])
   if (batches.some((b) => b.id === batchId)) throw new ActionError('batchExists', 409)
   if (!products.some((p) => p.id === productId)) throw new ActionError('productNotFound', 404)
   if (!(org.branches ?? []).some((b) => b.id === branchId)) throw new ActionError('branchNotFound', 404)
-  const q = Number(qty)
-  if (!Number.isInteger(q) || q < 1) throw new ActionError('qtyInvalid')
-  for (const v of [costHalalas, priceHalalas]) if (!Number.isInteger(v) || v <= 0) throw new ActionError('priceInvalid')
-  if (expiry != null && (!/^\d{4}-\d{2}-\d{2}$/.test(expiry) || expiry <= today)) throw new ActionError('expiryInvalid')
+  const q = qty
+  if (!isQty(q)) throw new ActionError('qtyInvalid')
+  for (const v of [costHalalas, priceHalalas]) if (typeof v !== 'number' || !Number.isInteger(v) || v <= 0 || v > 100_000_000) throw new ActionError('priceInvalid')
+  if (expiry != null && (!isRealIsoDate(expiry) || expiry <= today)) throw new ActionError('expiryInvalid')
 
   const year = toHijri(today).year
   const docs = await readCollection('stockDocs')

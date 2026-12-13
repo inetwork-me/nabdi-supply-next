@@ -95,6 +95,47 @@ export async function updateCollection(collection, fn) {
   return next
 }
 
+const LOCK_FILE = path.join(DATA_DIR, '.write.lock')
+const LOCK_STALE_MS = 15000
+let inProcess = Promise.resolve()
+
+async function acquireFileLock() {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const h = await fs.open(LOCK_FILE, 'wx')
+      await h.writeFile(String(Date.now()))
+      await h.close()
+      return
+    } catch (e) {
+      if (e?.code !== 'EEXIST') throw e
+      const st = await fs.stat(LOCK_FILE).catch(() => null)
+      if (st && Date.now() - st.mtimeMs > LOCK_STALE_MS) { await fs.rm(LOCK_FILE, { force: true }); continue }
+      if (attempt > 600) throw Object.assign(new Error('store busy'), { code: 'storeBusy', status: 503 })
+      await pause(10 + Math.min(attempt, 20) * 5)
+    }
+  }
+}
+
+/**
+ * Run a multi-collection write as one unit: re-read, check, write. Serialised in this process AND across processes
+ * / module instances (a lock file next to data/db), so two requests can't both pass a check on the same stock.
+ * Everything that checks-then-writes (write-off, add batch, accept a recommendation …) must run inside withStoreLock.
+ * `fn` gets no arguments; use readCollection / updateCollection inside it as usual.
+ */
+export function withStoreLock(fn) {
+  const run = inProcess.then(async () => {
+    await resetting
+    await acquireFileLock()
+    try {
+      return await fn()
+    } finally {
+      await fs.rm(LOCK_FILE, { force: true })
+    }
+  })
+  inProcess = run.catch(() => {})
+  return run
+}
+
 /** Drop the working copy so the next read re-seeds (tests and the dev "reset demo data" route). Waits for pending writes. */
 export async function resetStore() {
   const run = async () => {
