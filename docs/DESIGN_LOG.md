@@ -345,3 +345,23 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - Flows: "Settings · AR · 1440" and "Settings · AR · 768".
 - Not wired: "Add branch" (no branch sheet designed). Cancel and the other Save buttons don't navigate, because a link to the same frame isn't allowed.
 - Audit: no overlaps, no overflow, no clipped frames, no «تم».
+
+## Settings · English (page 3:16)
+- 16 English frames, ids 151:6349 … 151:19777: 5 sections × 1440/768, invite sheet ×2, invite and saved toasts, loading, error. The page now has 32 frames.
+- Prototype: 70 links per language, plus the language switch on all 32 frames. Flows: "Settings · EN · 1440" and "Settings · EN · 768".
+- Conversion repairs:
+  - Field types swapped back:
+    - Select: business type, city, branch, role, the 768 "Section" field.
+    - Phone input group: contact mobile.
+    - Currency input group: auto-approve limit.
+  - In LTR, the primary button is last and right-aligned. The sheet is on the right and the toast at the bottom right.
+  - 30 two-line cells got back their grey caption second line.
+- EN copy fixes (the table columns are fixed inside the row instances and can't be widened):
+  - Last sign-in on two lines: Today / 9:12 AM, Yesterday / 4:15 PM, Not yet / signed in.
+  - Role lines shortened: "Receiving and batches", "Invoices and reports".
+  - "Procurement manager" in the users table became "Purchasing lead".
+  - The branch table shows "Al Nakheel" / "Riyadh" instead of "Al Nakheel branch" / "Riyadh · Al Nakheel".
+  - Subtitle reads "SAR 1,284,000".
+  - Padding of the first column set to 8/0. Dictionary updated.
+- Both languages: the contact mobile now shows a real number (55 418 7721) instead of the grey placeholder.
+- Audit: no overlaps, no overflow, no Arabic in the English frames, no clipped frames.
