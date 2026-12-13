@@ -1,1 +1,236 @@
-{}
+{
+  "title": "Stock",
+  "subtitle": "All your products and batches across branches. Nearest expiry sells first.",
+  "crumbs": { "home": "Home", "products": "Products" },
+  "actions": {
+    "uploadExcel": "Upload Excel",
+    "addBatch": "Add batch",
+    "exportList": "Export list",
+    "editProduct": "Edit product",
+    "clearFilters": "Clear filters",
+    "clearAll": "Clear all",
+    "filters": "Filters",
+    "more": "More options",
+    "tryAgain": "Try again"
+  },
+  "menu": {
+    "viewProduct": "View product",
+    "addBatch": "Add batch",
+    "editProduct": "Edit product",
+    "requestQuotes": "Request quotes",
+    "writeOff": "Record write-off",
+    "listOnMarket": "List on the market",
+    "viewRecommendation": "View recommendation",
+    "openReference": "Open reference"
+  },
+  "tabs": { "label": "Stock sections", "products": "Products", "batches": "Batches", "nearExpiry": "Near expiry", "movements": "Movements" },
+  "kpi": {
+    "stockValue": "Stock value",
+    "atCost": "at batch cost",
+    "products": "Products",
+    "batchesInBranches": "batches in {count, plural, one {{n} branch} other {{n} branches}}",
+    "nearExpiry": "Near expiry",
+    "batchesWithinDays": "batches within {days} days",
+    "reorder": "Reorder",
+    "runOutWithinWeek": "run out within a week"
+  },
+  "filters": {
+    "searchProducts": "Search product, SKU or batch no.",
+    "searchBatches": "Search batch no. or product",
+    "searchMovements": "Search product, batch or reference",
+    "allStatuses": "All statuses",
+    "allBranches": "All branches",
+    "allCategories": "All categories",
+    "allMovements": "All movements",
+    "last7Days": "Last 7 days",
+    "last30Days": "Last 30 days",
+    "last90Days": "Last 90 days",
+    "allTime": "All time",
+    "withinDays": "Within {days} days",
+    "branch": "Branch",
+    "status": "Status",
+    "category": "Category",
+    "window": "Expires within",
+    "period": "Period",
+    "type": "Movement type",
+    "resultsProducts": "{count, plural, one {{n} product} other {{n} products}}",
+    "resultsBatchesFefo": "{count, plural, one {{n} batch} other {{n} batches}} · nearest expiry first",
+    "resultsBatches": "{count, plural, one {{n} batch} other {{n} batches}}",
+    "resultsMovements": "{count, plural, one {{n} movement} other {{n} movements}}"
+  },
+  "columns": {
+    "selectAll": "Select all rows",
+    "selectRow": "Select {name}",
+    "product": "Product",
+    "stock": "Stock",
+    "nearestExpiry": "Nearest expiry",
+    "status": "Status",
+    "value": "Value",
+    "batch": "Batch",
+    "costAndPrice": "Cost & price",
+    "expiry": "Expiry",
+    "expectedProfit": "Expected profit",
+    "qtyAndBranch": "Qty & branch",
+    "suggested": "Suggested",
+    "valueAtCost": "Value at cost",
+    "productAndBatch": "Product & batch",
+    "reference": "Reference",
+    "date": "Date",
+    "type": "Type",
+    "quantity": "Quantity"
+  },
+  "cells": {
+    "qtyUnit": "{qty} {unit}",
+    "batchCount": "{count, plural, one {{n} batch} other {{n} batches}}",
+    "inDays": "in {days} days",
+    "today": "expires today",
+    "expiredYesterday": "expired yesterday",
+    "expiredDaysAgo": "expired {n} days ago",
+    "noExpiry": "No expiry date",
+    "cost": "Cost {amount}",
+    "price": "Price {amount}",
+    "costShort": "Cost {amount}",
+    "priceShort": "Price {amount}",
+    "codeCategory": "{code} · {category}",
+    "batchCaption": "{product} · {qty} {unit} · {branch}"
+  },
+  "productStatus": {
+    "listed": "Listed",
+    "near-expiry": "Near expiry",
+    "reorder": "Reorder",
+    "in-stock": "In stock",
+    "partly-reserved": "Partly reserved",
+    "out": "Out of stock"
+  },
+  "batchStatus": {
+    "expired": "Expired",
+    "near-expiry": "Near expiry",
+    "listed": "Listed",
+    "in-stock": "In stock",
+    "reserved": "Reserved",
+    "written-off": "Written off",
+    "sold-out": "Sold out",
+    "sellFirst": "Sell first",
+    "available": "Available",
+    "new": "New"
+  },
+  "pagination": {
+    "showingProducts": "Showing {from} to {to} of {total} products",
+    "showingBatches": "Showing {from} to {to} of {total} batches",
+    "showingMovements": "Showing {from} to {to} of {total} movements"
+  },
+  "nearExpiry": {
+    "alertTitle": "{count} batches expire within {days} days, worth {amount}",
+    "alertBody": "The assistant suggests discounting {discount} of them and listing them first, and writing off {expired} expired batches.",
+    "pills": "Filter batches",
+    "pillAll": "All · {count}",
+    "pillNear": "Near expiry · {count}",
+    "pillExpired": "Expired · {count}",
+    "writeOffExpired": "Write off expired",
+    "applyDiscounts": "Apply suggested discounts",
+    "suggest": {
+      "writeOff": "Write off",
+      "discount": "Suggest {pct} off",
+      "listFirst": "List first",
+      "listed": "Listed"
+    }
+  },
+  "movements": {
+    "types": { "receive": "Received", "write-off": "Write-off", "reserve": "Reserved", "sale": "Sale", "transfer": "Transfer", "adjust": "Adjustment", "return": "Return" },
+    "refs": { "writeOff": "Write-off · {reason}", "manual": "Added by hand" }
+  },
+  "product": {
+    "subtitle": "SKU {code} · {category} · Main supplier: {provider}",
+    "subtitleNoProvider": "SKU {code} · {category}",
+    "kpi": {
+      "available": "Available now",
+      "availableCaption": "{unit} in {batches}",
+      "valueAtCost": "Value at cost",
+      "valueCaption": "SAR · avg {amount} per {unit}",
+      "sales30": "Sales, last 30 days",
+      "sales30Caption": "{unit} · {qty} a day",
+      "expectedProfit": "Expected profit",
+      "profitCaption": "SAR if all sold"
+    },
+    "chart": {
+      "title": "Product sales",
+      "subtitle": "In {unit} · last 6 months · {year} AH",
+      "footer": "{month} sales {qty} {unit}",
+      "series": "Sales",
+      "months": { "1": "Muh", "2": "Saf", "3": "Rab I", "4": "Rab II", "5": "Jum I", "6": "Jum II", "7": "Raj", "8": "Sha", "9": "Ram", "10": "Shaw", "11": "Dhu Q", "12": "Dhu H" },
+      "monthsLong": { "1": "Muharram", "2": "Safar", "3": "Rabi I", "4": "Rabi II", "5": "Jumada I", "6": "Jumada II", "7": "Rajab", "8": "Shaban", "9": "Ramadan", "10": "Shawwal", "11": "Dhu al-Qadah", "12": "Dhu al-Hijjah" }
+    },
+    "assistant": {
+      "title": "What the assistant says",
+      "subtitle": "Numbers from your sales and supplier lead time",
+      "updatedDaily": "Updated daily",
+      "avgDaily": "Average daily sales",
+      "last90Days": "Last 90 days",
+      "lasts": "Stock lasts",
+      "atCurrentRate": "At the current rate",
+      "reorderPoint": "Reorder point",
+      "reorderPointSub": "{lead}-day lead time + {safety} days buffer",
+      "suggestedQty": "Suggested quantity",
+      "suggestedQtySub": "Covers {days} days after receiving",
+      "sellFirst": "Sell first",
+      "sellFirstSub": "{batch} · expires in {days} days",
+      "days": "{days} days",
+      "listAtDiscount": "List batch at a discount",
+      "requestQuotes": "Request quotes"
+    },
+    "batches": { "title": "Batches", "subtitle": "Sorted by nearest expiry, which sells first", "branchQty": "{branch} · {qty} {unit}" }
+  },
+  "addBatch": {
+    "title": "Add batch",
+    "description": "Record a batch you received by hand. Batches from purchase orders are added automatically.",
+    "product": "Product",
+    "pickProduct": "Choose a product",
+    "batchNo": "Batch number",
+    "batchNoHelp": "Printed on the carton or supplier invoice",
+    "branch": "Branch",
+    "quantity": "Quantity",
+    "quantityHelp": "In {unit}",
+    "unitCost": "Unit cost",
+    "sellingPrice": "Selling price",
+    "expiry": "Expiry date",
+    "expiryHelp": "You can pick a Gregorian date in the calendar",
+    "margin": "Margin",
+    "expectedProfit": "Expected batch profit",
+    "assistantSuggests": "Assistant suggests",
+    "sellAt": "Sell at {amount}",
+    "cancel": "Cancel",
+    "save": "Save batch",
+    "toast": "Batch {batch} added",
+    "errors": {
+      "batchNoRequired": "Enter the batch number",
+      "batchNoTaken": "This number is already used by another batch",
+      "expiryPast": "Expiry must be after today"
+    }
+  },
+  "writeOff": {
+    "title": "Record batch write-off",
+    "description": "The quantity leaves stock and is booked as a loss at cost. This can’t be undone after saving.",
+    "batch": "Batch",
+    "batchOption": "{product} · {batch}",
+    "quantity": "Quantity",
+    "quantityHelp": "All that is left in the batch · {branch}",
+    "reason": "Reason",
+    "reasons": { "expired": "Expired", "damaged": "Damaged", "recalled": "Recalled by supplier", "countShortage": "Count shortage" },
+    "unitCost": "Unit cost",
+    "lossAtCost": "Loss at cost",
+    "cancel": "Cancel",
+    "confirm": "Record write-off",
+    "toast": "{qty} {unit} of {batch} written off"
+  },
+  "empty": {
+    "title": "No stock yet",
+    "description": "Add your first batch by hand or upload an Excel file with your products and batches, and the assistant starts working out what to order and what to sell first.",
+    "noResults": "Nothing matches your search",
+    "noNearExpiry": "No batches near expiry"
+  },
+  "error": {
+    "title": "We couldn’t load your stock",
+    "description": "Last updated {time}. Check your connection and try again, your data is safe."
+  },
+  "loading": "Loading your stock…"
+}

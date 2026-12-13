@@ -1,1 +1,236 @@
-{}
+{
+  "title": "المخزون",
+  "subtitle": "كل منتجاتك وتشغيلاتها في كل الفروع. الأقرب انتهاءً يُباع أول.",
+  "crumbs": { "home": "الرئيسية", "products": "المنتجات" },
+  "actions": {
+    "uploadExcel": "ارفع ملف Excel",
+    "addBatch": "أضف تشغيلة",
+    "exportList": "صدّر القائمة",
+    "editProduct": "عدّل المنتج",
+    "clearFilters": "مسح الفلاتر",
+    "clearAll": "مسح الكل",
+    "filters": "الفلاتر",
+    "more": "خيارات أكثر",
+    "tryAgain": "جرّب مرة ثانية"
+  },
+  "menu": {
+    "viewProduct": "شوف المنتج",
+    "addBatch": "أضف تشغيلة",
+    "editProduct": "عدّل المنتج",
+    "requestQuotes": "اطلب تسعير",
+    "writeOff": "سجّل إتلاف",
+    "listOnMarket": "اعرضها بالسوق",
+    "viewRecommendation": "شوف التوصية",
+    "openReference": "افتح المرجع"
+  },
+  "tabs": { "label": "أقسام المخزون", "products": "المنتجات", "batches": "التشغيلات", "nearExpiry": "قرب الانتهاء", "movements": "الحركات" },
+  "kpi": {
+    "stockValue": "قيمة المخزون",
+    "atCost": "بسعر التكلفة",
+    "products": "المنتجات",
+    "batchesInBranches": "تشغيلة في {count, plural, one {فرع واحد} two {فرعين} few {{n} فروع} other {{n} فرع}}",
+    "nearExpiry": "قرب الانتهاء",
+    "batchesWithinDays": "تشغيلة خلال {days} يوم",
+    "reorder": "تحتاج إعادة طلب",
+    "runOutWithinWeek": "تخلص خلال أسبوع"
+  },
+  "filters": {
+    "searchProducts": "دوّر باسم المنتج، الرمز أو رقم التشغيلة",
+    "searchBatches": "دوّر برقم التشغيلة أو اسم المنتج",
+    "searchMovements": "دوّر بالمنتج، التشغيلة أو رقم المرجع",
+    "allStatuses": "كل الحالات",
+    "allBranches": "كل الفروع",
+    "allCategories": "كل الفئات",
+    "allMovements": "كل الحركات",
+    "last7Days": "آخر 7 أيام",
+    "last30Days": "آخر 30 يوم",
+    "last90Days": "آخر 90 يوم",
+    "allTime": "كل الفترات",
+    "withinDays": "خلال {days} يوم",
+    "branch": "الفرع",
+    "status": "الحالة",
+    "category": "الفئة",
+    "window": "مدة الانتهاء",
+    "period": "الفترة",
+    "type": "نوع الحركة",
+    "resultsProducts": "{n} منتج",
+    "resultsBatchesFefo": "{n} تشغيلة · الأقرب انتهاءً أول",
+    "resultsBatches": "{n} تشغيلة",
+    "resultsMovements": "{n} حركة"
+  },
+  "columns": {
+    "selectAll": "اختر كل الصفوف",
+    "selectRow": "اختر {name}",
+    "product": "المنتج",
+    "stock": "المخزون",
+    "nearestExpiry": "أقرب انتهاء",
+    "status": "الحالة",
+    "value": "القيمة",
+    "batch": "التشغيلة",
+    "costAndPrice": "التكلفة والبيع",
+    "expiry": "الانتهاء",
+    "expectedProfit": "الربح المتوقع",
+    "qtyAndBranch": "الكمية والفرع",
+    "suggested": "المقترح",
+    "valueAtCost": "القيمة بالتكلفة",
+    "productAndBatch": "المنتج والتشغيلة",
+    "reference": "المرجع",
+    "date": "التاريخ",
+    "type": "النوع",
+    "quantity": "الكمية"
+  },
+  "cells": {
+    "qtyUnit": "{qty} {unit}",
+    "batchCount": "{count, plural, one {تشغيلة وحدة} two {تشغيلتين} few {{n} تشغيلات} many {{n} تشغيلة} other {{n} تشغيلة}}",
+    "inDays": "بعد {days} يوم",
+    "today": "تنتهي اليوم",
+    "expiredYesterday": "انتهت أمس",
+    "expiredDaysAgo": "انتهت قبل {days, plural, few {{n} أيام} other {{n} يوم}}",
+    "noExpiry": "بدون تاريخ انتهاء",
+    "cost": "التكلفة {amount}",
+    "price": "البيع {amount}",
+    "costShort": "{amount}",
+    "priceShort": "بيع {amount}",
+    "codeCategory": "{code} · {category}",
+    "batchCaption": "{product} · {qty} {unit} · {branch}"
+  },
+  "productStatus": {
+    "listed": "معروض بالسوق",
+    "near-expiry": "قرب الانتهاء",
+    "reorder": "تحتاج إعادة طلب",
+    "in-stock": "متوفر",
+    "partly-reserved": "محجوز جزئياً",
+    "out": "خلص"
+  },
+  "batchStatus": {
+    "expired": "منتهية",
+    "near-expiry": "قرب الانتهاء",
+    "listed": "معروضة بالسوق",
+    "in-stock": "متوفرة",
+    "reserved": "محجوزة",
+    "written-off": "متلفة",
+    "sold-out": "خلصت",
+    "sellFirst": "بِع أول",
+    "available": "متاحة",
+    "new": "جديدة"
+  },
+  "pagination": {
+    "showingProducts": "عرض {from} إلى {to} من {total} منتج",
+    "showingBatches": "عرض {from} إلى {to} من {total} تشغيلة",
+    "showingMovements": "عرض {from} إلى {to} من {total} حركة"
+  },
+  "nearExpiry": {
+    "alertTitle": "{count} تشغيلة تنتهي خلال {days} يوم، قيمتها {amount}",
+    "alertBody": "المساعد يقترح تخفّض سعر {discount} منها وتعرضها بالسوق أول، وتسجّل {expired} تشغيلات منتهية كإتلاف.",
+    "pills": "تصفية التشغيلات",
+    "pillAll": "الكل · {count}",
+    "pillNear": "قرب الانتهاء · {count}",
+    "pillExpired": "منتهية · {count}",
+    "writeOffExpired": "سجّل إتلاف المنتهية",
+    "applyDiscounts": "طبّق الخصومات المقترحة",
+    "suggest": {
+      "writeOff": "سجّلها كإتلاف",
+      "discount": "خصم {pct} مقترح",
+      "listFirst": "اعرضها أول",
+      "listed": "معروضة بالسوق"
+    }
+  },
+  "movements": {
+    "types": { "receive": "استلام", "write-off": "إتلاف", "reserve": "حجز", "sale": "بيع", "transfer": "تحويل", "adjust": "تعديل", "return": "مرتجع" },
+    "refs": { "writeOff": "إتلاف · {reason}", "manual": "إضافة يدوية" }
+  },
+  "product": {
+    "subtitle": "SKU {code} · {category} · المورد الأساسي: {provider}",
+    "subtitleNoProvider": "SKU {code} · {category}",
+    "kpi": {
+      "available": "المتاح الحين",
+      "availableCaption": "{unit} في {batches}",
+      "valueAtCost": "قيمته بالتكلفة",
+      "valueCaption": "ر.س · متوسط {amount} لل{unit}",
+      "sales30": "مبيعات آخر 30 يوم",
+      "sales30Caption": "{unit} · {qty} باليوم",
+      "expectedProfit": "الربح المتوقع",
+      "profitCaption": "ر.س لو انباعت كلها"
+    },
+    "chart": {
+      "title": "مبيعات المنتج",
+      "subtitle": "بال{unit} · آخر 6 أشهر · {year} هـ",
+      "footer": "مبيعات {month} {qty} {unit}",
+      "series": "المبيعات",
+      "months": { "1": "محرم", "2": "صفر", "3": "ربيع 1", "4": "ربيع 2", "5": "جمادى 1", "6": "جمادى 2", "7": "رجب", "8": "شعبان", "9": "رمضان", "10": "شوال", "11": "ذو القعدة", "12": "ذو الحجة" },
+      "monthsLong": { "1": "محرم", "2": "صفر", "3": "ربيع الأول", "4": "ربيع الآخر", "5": "جمادى الأولى", "6": "جمادى الآخرة", "7": "رجب", "8": "شعبان", "9": "رمضان", "10": "شوال", "11": "ذو القعدة", "12": "ذو الحجة" }
+    },
+    "assistant": {
+      "title": "وش يقول المساعد",
+      "subtitle": "أرقام محسوبة من مبيعاتك ومهلة المورد",
+      "updatedDaily": "يتحدث كل يوم",
+      "avgDaily": "متوسط البيع اليومي",
+      "last90Days": "آخر 90 يوم",
+      "lasts": "يكفيك المخزون",
+      "atCurrentRate": "على نفس معدل البيع",
+      "reorderPoint": "نقطة إعادة الطلب",
+      "reorderPointSub": "مهلة المورد {lead} يوم + احتياطي {safety} أيام",
+      "suggestedQty": "الكمية المقترحة",
+      "suggestedQtySub": "تكفي {days} يوم بعد الاستلام",
+      "sellFirst": "بِع أول",
+      "sellFirstSub": "{batch} · تنتهي بعد {days} يوم",
+      "days": "{days} يوم",
+      "listAtDiscount": "اعرض التشغيلة بخصم",
+      "requestQuotes": "اطلب تسعير {qty} {unit}"
+    },
+    "batches": { "title": "التشغيلات", "subtitle": "مرتبة بالأقرب انتهاءً، وهي اللي تنباع أول", "branchQty": "{branch} · {qty} {unit}" }
+  },
+  "addBatch": {
+    "title": "أضف تشغيلة",
+    "description": "سجّل تشغيلة استلمتها يدوي. التشغيلات اللي توصل من أوامر الشراء تنضاف لحالها.",
+    "product": "المنتج",
+    "pickProduct": "اختر المنتج",
+    "batchNo": "رقم التشغيلة",
+    "batchNoHelp": "مكتوب على الكرتون أو فاتورة المورد",
+    "branch": "الفرع",
+    "quantity": "الكمية",
+    "quantityHelp": "بال{unit}",
+    "unitCost": "تكلفة ال{unit}",
+    "sellingPrice": "سعر البيع",
+    "expiry": "تاريخ الانتهاء",
+    "expiryHelp": "تقدر تختار بالميلادي من التقويم",
+    "margin": "هامش الربح",
+    "expectedProfit": "الربح المتوقع للتشغيلة",
+    "assistantSuggests": "المساعد يقترح",
+    "sellAt": "بيع بـ {amount}",
+    "cancel": "إلغاء",
+    "save": "احفظ التشغيلة",
+    "toast": "انضافت التشغيلة {batch}",
+    "errors": {
+      "batchNoRequired": "اكتب رقم التشغيلة",
+      "batchNoTaken": "هالرقم مسجّل لتشغيلة ثانية",
+      "expiryPast": "تاريخ الانتهاء لازم يكون بعد اليوم"
+    }
+  },
+  "writeOff": {
+    "title": "سجّل إتلاف تشغيلة",
+    "description": "الكمية تنخصم من المخزون وتنحسب خسارة بسعر التكلفة. ما تقدر تتراجع بعد الحفظ.",
+    "batch": "التشغيلة",
+    "batchOption": "{product} · {batch}",
+    "quantity": "الكمية",
+    "quantityHelp": "كل المتبقي في التشغيلة · {branch}",
+    "reason": "السبب",
+    "reasons": { "expired": "انتهت صلاحيتها", "damaged": "تالفة", "recalled": "سحبها المورد", "countShortage": "نقص في الجرد" },
+    "unitCost": "تكلفة ال{unit}",
+    "lossAtCost": "الخسارة بالتكلفة",
+    "cancel": "إلغاء",
+    "confirm": "سجّل الإتلاف",
+    "toast": "انسجّل إتلاف {qty} {unit} من {batch}"
+  },
+  "empty": {
+    "title": "ما عندك مخزون للحين",
+    "description": "أضف أول تشغيلة يدوي أو ارفع ملف Excel فيه منتجاتك وتشغيلاتها، والمساعد يبدأ يحسب لك وش تطلب ووش تبيع أول.",
+    "noResults": "ما لقينا شي يطابق بحثك",
+    "noNearExpiry": "ما عندك تشغيلات قريبة من الانتهاء"
+  },
+  "error": {
+    "title": "ما قدرنا نجيب المخزون",
+    "description": "آخر تحديث {time}. تأكد من الاتصال وجرّب مرة ثانية، بياناتك محفوظة."
+  },
+  "loading": "نجيب المخزون…"
+}
