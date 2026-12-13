@@ -156,9 +156,13 @@ export function withStoreLock(fn) {
 export async function resetStore() {
   const run = async () => {
     await Promise.all([...locks.values()])
-    await fs.rm(DB_DIR, { recursive: true, force: true })
+    // Windows: a reader can briefly hold a file open (ENOTEMPTY / EBUSY / EPERM on rm) — retry with a short back-off.
+    await fs.rm(DB_DIR, { recursive: true, force: true, maxRetries: 10, retryDelay: 50 })
     ensuring.clear()
   }
-  resetting = resetting.then(run)
-  return resetting
+  const done = resetting.then(run)
+  // A failed reset must not poison every later read/write/reset in this instance: the chain always recovers;
+  // the caller of this reset still gets the error.
+  resetting = done.catch((e) => { ensuring.clear(); console.error('[store] reset failed', e) })
+  return done
 }
