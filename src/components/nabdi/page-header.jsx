@@ -73,7 +73,7 @@ export function PageHeader({ title, description, primary, secondary, actions, ta
   return (
     <div data-slot="page-header" className={cn('flex flex-col gap-4 lg:gap-6', className)}>
       {/* Desktop */}
-      <div className={cn(desk, 'flex-wrap items-center justify-between gap-x-6 gap-y-4')}>
+      <div className={cn(desk, 'flex-wrap items-end justify-between gap-x-6 gap-y-4')}>
         <div className="flex min-w-0 flex-1 basis-80 flex-col gap-2">
           <H className="type-h2 text-foreground">{title}</H>
           {description && <p className="type-body text-muted-foreground">{description}</p>}

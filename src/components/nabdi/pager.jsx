@@ -18,7 +18,7 @@ import {
 /**
  * Pager (Figma Pagination 24:321).
  * variant: 'default' (Prev · pages · Next) | 'compact' (two Outline icon buttons + «صفحة 2 من 10») |
- *          'responsive' (default: compact below md, default from md).
+ *          'responsive' (default: compact below lg — the 768 frames use it — default from lg).
  * page is 1-based. Give onPageChange(page) for buttons, or getHref(page) for links (linkAs = Link component).
  * With 2 pages there is no ellipsis/last page (just 1 2).
  */
@@ -108,8 +108,8 @@ export function Pager({ variant = 'responsive', page, pageCount, onPageChange, g
   if (variant === 'compact') return <Compact {...props} className={className} />
   return (
     <div className={className}>
-      <Compact {...props} className="md:hidden" />
-      <Default {...props} className="hidden md:flex" />
+      <Compact {...props} className="lg:hidden" />
+      <Default {...props} className="hidden lg:flex" />
     </div>
   )
 }
