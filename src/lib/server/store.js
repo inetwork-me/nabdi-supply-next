@@ -18,10 +18,28 @@ let resetting = Promise.resolve()
 
 const fileOf = (collection) => path.join(DB_DIR, `${collection}.json`)
 
-async function writeAtomic(file, text) {
+const RETRY = new Set(['EPERM', 'EBUSY', 'EACCES'])
+const pause = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/**
+ * Write file.tmp then rename over the target. On Windows a rename can fail with EPERM/EBUSY while another reader
+ * holds the target open: retry a few times with a short back-off. `ifMissing`: seeding only — if another instance
+ * created the file meanwhile, keep theirs.
+ */
+async function writeAtomic(file, text, { ifMissing = false } = {}) {
   const tmp = `${file}.${process.pid}.${Date.now()}.${Math.random().toString(36).slice(2)}.tmp`
   await fs.writeFile(tmp, text)
-  await fs.rename(tmp, file)
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await fs.rename(tmp, file)
+      return
+    } catch (e) {
+      const exists = await fs.access(file).then(() => true, () => false)
+      if (ifMissing && exists) { await fs.rm(tmp, { force: true }); return }
+      if (!RETRY.has(e?.code) || attempt >= 6) { await fs.rm(tmp, { force: true }); throw e }
+      await pause(15 * (attempt + 1))
+    }
+  }
 }
 
 function ensure(collection) {
@@ -34,7 +52,7 @@ function ensure(collection) {
         await fs.mkdir(DB_DIR, { recursive: true })
         let seed = '[]' // missing seed → empty list
         try { seed = await fs.readFile(path.join(SEED_DIR, `${collection}.json`), 'utf8') } catch {}
-        await writeAtomic(file, seed)
+        await writeAtomic(file, seed, { ifMissing: true })
       }
       return file
     })()
