@@ -1,0 +1,3 @@
+[
+  { "id": "role-admin", "name": { "ar": "مدير النظام", "en": "Admin" }, "modules": "*" }
+]

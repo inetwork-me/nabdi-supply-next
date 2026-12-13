@@ -1,0 +1,10 @@
+{
+  "id": "org-rayhan",
+  "name": { "ar": "صيدلية الريحان الطبية", "en": "Al Rayhan Medical Pharmacy" },
+  "shortName": { "ar": "صيدلية الريحان", "en": "Al Rayhan" },
+  "branches": [
+    { "id": "br-nakheel", "name": { "ar": "فرع النخيل", "en": "Al Nakheel branch" }, "shortName": { "ar": "فرع النخيل", "en": "Al Nakheel" }, "buy": true, "sell": true, "modules": {} },
+    { "id": "br-olaya", "name": { "ar": "فرع العليا", "en": "Al Olaya branch" }, "shortName": { "ar": "فرع العليا", "en": "Al Olaya" }, "buy": true, "sell": true, "modules": {} },
+    { "id": "br-malaz", "name": { "ar": "فرع الملز", "en": "Al Malaz branch" }, "shortName": { "ar": "فرع الملز", "en": "Al Malaz" }, "buy": true, "sell": false, "modules": { "listings": false, "sales-orders": false } }
+  ]
+}

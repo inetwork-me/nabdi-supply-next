@@ -1,0 +1,19 @@
+/**
+ * Sidebar count badges (Badge primary soft). Each count comes from its collection; hidden modules get none.
+ * readCollection is injected so this stays testable.
+ */
+export async function shellCounts({ readCollection, hiddenModules = [] }) {
+  const hidden = new Set(hiddenModules)
+  const safe = async (name) => {
+    try { const r = await readCollection(name); return Array.isArray(r) ? r : [] } catch { return [] }
+  }
+  const [recs, rfqs, sos, notes] = await Promise.all([safe('recommendations'), safe('rfqs'), safe('salesOrders'), safe('notifications')])
+  const counts = {
+    assistant: recs.filter((r) => r.status === 'open').length,
+    rfq: rfqs.filter((r) => r.direction === 'incoming' && r.myStatus === 'awaiting').length,
+    'sales-orders': sos.filter((s) => s.status === 'new').length,
+    notifications: notes.filter((n) => !n.read).length,
+  }
+  for (const k of Object.keys(counts)) if (hidden.has(k) || !counts[k]) delete counts[k]
+  return counts
+}

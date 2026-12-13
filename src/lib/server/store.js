@@ -17,7 +17,7 @@ async function ensure(collection) {
     await fs.access(file)
   } catch {
     await fs.mkdir(DB_DIR, { recursive: true })
-    let seed = '[]'
+    let seed = '[]' // missing seed → empty list
     try { seed = await fs.readFile(path.join(SEED_DIR, `${collection}.json`), 'utf8') } catch {}
     await fs.writeFile(file, seed)
   }
