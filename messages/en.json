@@ -1,0 +1,4 @@
+{
+  "app": { "name": "Nabdi Supply", "tagline": "A marketplace between Nabdi providers with a smart stock assistant" },
+  "ds": { "title": "Nabdi Design System", "description": "Every design system component the Nabdi Supply pages use, in Arabic and English." }
+}

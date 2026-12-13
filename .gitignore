@@ -44,3 +44,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /screenshots/
+
+# local JSON store working copy (seed lives in data/seed)
+/data/db/
