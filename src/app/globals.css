@@ -284,7 +284,7 @@
   * { @apply border-border outline-ring/50; }
   body { @apply bg-background text-foreground font-sans antialiased; }
   html[lang="ar"] { --font-sans: var(--font-arabic); letter-spacing: 0; }
-  html[lang="ar"] body { line-height: 1.75; }
+  body { line-height: var(--lh-body); }
 }
 
 /* Brand gradient: bg-linear-135 from-gradient-from to-gradient-to */
@@ -305,3 +305,67 @@
   &:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent); }
 }
 
+/* ---- Text styles (Figma EN/* and AR/*; same names, AR = taller line-heights, zero tracking) ----
+   Use `type-<name>` (NOT text-<name>: tailwind-merge would treat it as a colour and drop it).
+   type-display · type-h1…h4 · type-title · type-body-lg · type-body · type-body-sm · type-label · type-label-sm · type-label-xs · type-caption · type-price-lg · type-price */
+:root {
+  --lh-display: 56px;
+  --lh-h1: 40px;
+  --lh-h2: 36px;
+  --lh-h3: 32px;
+  --lh-h4: 28px;
+  --lh-title: 28px;
+  --lh-body-lg: 28px;
+  --lh-body: 24px;
+  --lh-body-sm: 20px;
+  --lh-label: 24px;
+  --lh-label-sm: 20px;
+  --lh-label-xs: 16px;
+  --lh-caption: 16px;
+  --lh-price-lg: 32px;
+  --lh-price: 24px;
+  --tr-display: -0.025em;
+  --tr-h1: -0.025em;
+  --tr-h2: -0.025em;
+  --tr-h3: -0.015em;
+  --tr-h4: -0.01em;
+  --tr-price-lg: -0.01em;
+}
+html[lang="ar"] {
+  --lh-display: 72px;
+  --lh-h1: 56px;
+  --lh-h2: 48px;
+  --lh-h3: 40px;
+  --lh-h4: 32px;
+  --lh-title: 30px;
+  --lh-body-lg: 32px;
+  --lh-body: 28px;
+  --lh-body-sm: 24px;
+  --lh-label: 28px;
+  --lh-label-sm: 24px;
+  --lh-label-xs: 20px;
+  --lh-caption: 20px;
+  --lh-price-lg: 36px;
+  --lh-price: 24px;
+  --tr-display: 0;
+  --tr-h1: 0;
+  --tr-h2: 0;
+  --tr-h3: 0;
+  --tr-h4: 0;
+  --tr-price-lg: 0;
+}
+@utility type-display { font-size: 3rem; line-height: var(--lh-display); font-weight: 700; letter-spacing: var(--tr-display); }
+@utility type-h1 { font-size: 2.25rem; line-height: var(--lh-h1); font-weight: 700; letter-spacing: var(--tr-h1); }
+@utility type-h2 { font-size: 1.875rem; line-height: var(--lh-h2); font-weight: 600; letter-spacing: var(--tr-h2); }
+@utility type-h3 { font-size: 1.5rem; line-height: var(--lh-h3); font-weight: 600; letter-spacing: var(--tr-h3); }
+@utility type-h4 { font-size: 1.25rem; line-height: var(--lh-h4); font-weight: 600; letter-spacing: var(--tr-h4); }
+@utility type-title { font-size: 1.125rem; line-height: var(--lh-title); font-weight: 600; }
+@utility type-body-lg { font-size: 1.125rem; line-height: var(--lh-body-lg); font-weight: 400; }
+@utility type-body { font-size: 1rem; line-height: var(--lh-body); font-weight: 400; }
+@utility type-body-sm { font-size: 0.875rem; line-height: var(--lh-body-sm); font-weight: 400; }
+@utility type-label { font-size: 1rem; line-height: var(--lh-label); font-weight: 500; }
+@utility type-label-sm { font-size: 0.875rem; line-height: var(--lh-label-sm); font-weight: 500; }
+@utility type-label-xs { font-size: 0.75rem; line-height: var(--lh-label-xs); font-weight: 500; }
+@utility type-caption { font-size: 0.75rem; line-height: var(--lh-caption); font-weight: 400; }
+@utility type-price-lg { font-size: 1.5rem; line-height: var(--lh-price-lg); font-weight: 700; letter-spacing: var(--tr-price-lg); font-variant-numeric: tabular-nums; }
+@utility type-price { font-size: 1rem; line-height: var(--lh-price); font-weight: 600; font-variant-numeric: tabular-nums; }

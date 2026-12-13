@@ -7,7 +7,7 @@ import path from 'node:path'
 
 const names = process.argv.slice(2)
 if (!names.length) { console.error('give component names'); process.exit(1) }
-execSync(`npx --yes shadcn@latest add ${names.join(' ')} --yes`, { stdio: 'inherit' })
+execSync(`npx --yes shadcn@latest add ${names.join(' ')} --yes --overwrite`, { stdio: 'inherit' })
 
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = path.join(d, f); return statSync(p).isDirectory() ? walk(p) : [p] })
 for (const file of [...walk('src/components'), ...walk('src/hooks').filter(Boolean)].filter((f) => /\.jsx?$/.test(f))) {
