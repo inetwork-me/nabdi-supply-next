@@ -1,0 +1,109 @@
+import 'server-only'
+import { readCollection, updateCollection, withStoreLock } from './store'
+import { ActionError } from './http'
+import { nextDocNo } from '@/lib/domain/ids'
+import { next as nextPoStatus, poTotalWithVat } from '@/lib/domain/po-status'
+import { toHijri } from '@/lib/dates'
+
+/**
+ * Shared purchasing writes (Wave 3: RFQ, Compare, Purchase orders, Receiving; the assistant's reorder later).
+ * Functions ending in `Locked` must run inside withStoreLock (they re-read, check and write without taking the lock);
+ * the plain versions take the lock themselves. Money in halalas; business time from settings.today.
+ */
+
+/** Business "now": the app's today at the current Riyadh wall-clock time. */
+export async function businessNow() {
+  const settings = await readCollection('settings')
+  const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Riyadh' }).format(new Date())
+  return { today: settings.today, at: `${settings.today}T${time}:00+03:00`, thresholds: settings.thresholds ?? {} }
+}
+
+/**
+ * Next document number in a collection, e.g. allocateDocNoLocked('purchaseOrders', 'PO') → "PO-1448-127".
+ * Width comes from existing ids with the same prefix and year (ids.js). Inside withStoreLock only.
+ */
+export async function allocateDocNoLocked(collection, prefix, { today } = {}) {
+  const rows = await readCollection(collection)
+  const t = today ?? (await businessNow()).today
+  const ids = (Array.isArray(rows) ? rows : []).map((r) => r.id).filter((id) => String(id).startsWith(`${prefix}-`))
+  return nextDocNo(ids, prefix, toHijri(t).year)
+}
+
+const isQty = (q) => typeof q === 'number' && Number.isInteger(q) && q >= 1 && q <= 1_000_000
+const isMoney = (v) => typeof v === 'number' && Number.isInteger(v) && v > 0 && v <= 100_000_000
+
+/**
+ * Create a PO and submit it: auto-approved (status `approved`, approval by "auto") when its total incl. VAT is under
+ * thresholds.autoApprovePoUnderHalalas, else `pending-approval`. lines: [{ productId, qty, priceHalalas, batchNo?, expiry? }].
+ * Returns the stored PO. Used by Compare's award (source 'rfq') and later by the marketplace checkout (source 'market').
+ */
+export async function createPurchaseOrderLocked({ providerId, rfqId = null, offerId = null, branchId, title, lines, source = 'rfq', paymentTerms = null, expectedAt = null, deliverTo = null, note = null, userId }) {
+  const { today, at, thresholds } = await businessNow()
+  const [providers, products, org] = await Promise.all([readCollection('providers'), readCollection('products'), readCollection('org')])
+  if (!providers.some((p) => p.id === providerId)) throw new ActionError('providerNotFound', 404)
+  if (!(org.branches ?? []).some((b) => b.id === branchId)) throw new ActionError('branchNotFound', 404)
+  if (!Array.isArray(lines) || lines.length === 0) throw new ActionError('linesRequired')
+  for (const l of lines) {
+    if (!products.some((p) => p.id === l.productId)) throw new ActionError('productNotFound', 404)
+    if (!isQty(l.qty)) throw new ActionError('qtyInvalid')
+    if (!isMoney(l.priceHalalas)) throw new ActionError('priceInvalid')
+  }
+  const id = await allocateDocNoLocked('purchaseOrders', 'PO', { today })
+  const draft = {
+    id, providerId, rfqId, offerId, branchId, title: title ?? null,
+    lines: lines.map((l) => ({ productId: l.productId, qty: l.qty, priceHalalas: l.priceHalalas, batchNo: l.batchNo ?? null, expiry: l.expiry ?? null })),
+    status: 'draft', source, paymentTerms, approvals: [], createdBy: userId, createdAt: at,
+    expectedAt, shippedAt: null, deliveredAt: null, invoiceId: null, trackingNo: null, receiptIds: [],
+    history: [{ status: 'draft', at, byUserId: userId }], note, deliverTo,
+  }
+  const status = nextPoStatus(draft, 'submit', { thresholds })
+  const po = {
+    ...draft,
+    status,
+    approvals: status === 'approved' ? [{ userId: null, at, decision: 'auto-approved' }] : [],
+    history: [...draft.history, { status, at, byUserId: status === 'approved' ? null : userId }],
+    totalHalalas: poTotalWithVat(draft),
+  }
+  await updateCollection('purchaseOrders', (rows) => [...rows, po])
+  return po
+}
+
+export function createPurchaseOrder(args) {
+  return withStoreLock(() => createPurchaseOrderLocked(args))
+}
+
+const STAMP = { ship: 'shippedAt', deliver: 'deliveredAt', close: 'closedAt', cancel: 'cancelledAt', decline: 'cancelledAt' }
+
+/**
+ * Move a PO by an event (approve, reject, accept, decline, prepare, ship, deliver, close, cancel; see po-status.js).
+ * Appends history; approve/reject also append to approvals; ship/deliver/close/cancel stamp their time.
+ * patch: extra fields to set in the same write (e.g. { receiptIds, trackingNo }). Illegal move → 409 'poTransition'.
+ */
+export async function advancePoLocked(poId, event, { userId, patch = {}, note } = {}) {
+  const { at, thresholds } = await businessNow()
+  const pos = await readCollection('purchaseOrders')
+  const po = pos.find((p) => p.id === poId)
+  if (!po) throw new ActionError('poNotFound', 404)
+  let status
+  try {
+    status = nextPoStatus(po, event, { thresholds })
+  } catch {
+    throw new ActionError('poTransition', 409)
+  }
+  let updated
+  await updateCollection('purchaseOrders', (rows) => rows.map((p) => {
+    if (p.id !== poId) return p
+    updated = {
+      ...p, ...patch, status,
+      history: [...(p.history ?? []), { status, at, byUserId: userId ?? null, ...(note ? { note } : {}) }],
+      ...(event === 'approve' || event === 'reject' ? { approvals: [...(p.approvals ?? []), { userId, at, decision: event === 'approve' ? 'approved' : 'rejected', ...(note ? { note } : {}) }] } : {}),
+      ...(STAMP[event] ? { [STAMP[event]]: at } : {}),
+    }
+    return updated
+  }))
+  return updated
+}
+
+export function advancePo(poId, event, opts) {
+  return withStoreLock(() => advancePoLocked(poId, event, opts))
+}
