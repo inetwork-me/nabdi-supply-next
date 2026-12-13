@@ -179,13 +179,15 @@ export async function getPoDetail(id) {
     },
     lines: po.lines.map((l, i) => {
       const p = productsById[l.productId]
+      // After receiving, the batch the goods went into (receipt line) stands in for a batch the PO didn't name.
+      const got = receiptLines.find((r) => r.productId === l.productId && r.batchId && (r.qtyReceived ?? 0) > 0)
       return {
         key: `${l.productId}-${i}`, productId: l.productId, name: p?.name ?? null, code: p?.code ?? null, unit: p?.unit ?? null,
         qty: l.qty, priceHalalas: l.priceHalalas, totalHalalas: Math.round(l.qty * l.priceHalalas),
-        batchNo: l.batchNo ?? null, expiry: l.expiry ?? null, status: lineStatus(po, l, receiptLines),
+        batchNo: l.batchNo ?? got?.batchId ?? null, expiry: l.expiry ?? got?.expiry ?? null, status: lineStatus(po, l, receiptLines),
       }
     }),
-    batchesSet: po.lines.some((l) => l.batchNo),
+    batchesSet: po.lines.some((l) => l.batchNo) || receiptLines.some((r) => r.batchId),
     totals: { netHalalas: net, vatHalalas: vat(net), totalHalalas: net + vat(net) },
     invoice: invoice && { id: invoice.id, status: invoice.status ?? null },
     history: historyEvents(po).map((e) => ({ ...e, user: person(usersById[e.userId]) })),
