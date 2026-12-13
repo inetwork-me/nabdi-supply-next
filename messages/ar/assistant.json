@@ -47,7 +47,7 @@
     "lastsNow": "يكفيك الحين",
     "expires": "تنتهي",
     "expiresIn": "بعد {days}",
-    "expiredAgo": "من {days}",
+    "expiredAgo": "{count, plural, few {من {n} أيام} other {من {n} يوم}}",
     "expired": "انتهت",
     "ifSold": "لو انباعت",
     "ifNotSold": "لو ما انباعت",
@@ -193,6 +193,7 @@
     "errorQty": "اكتب كمية صحيحة أكبر من صفر",
     "errorPriceFloor": "السعر أقل من أقل سعر ({floor})",
     "errorPrice": "اكتب سعر أكبر من صفر",
+    "errorPriceCeiling": "السعر أعلى من أعلى سعر ({ceiling})",
     "errorDiscount": "الخصم لازم يكون بين {min} و {max}"
   },
   "dismiss": {
@@ -236,6 +237,7 @@
     "qtyAboveMax": "الكمية أكثر من المسموح.",
     "qtyAboveFree": "الكمية أكثر من المتاح في التشغيلات.",
     "priceBelowFloor": "السعر أقل من أقل سعر.",
+    "priceAboveCeiling": "السعر أعلى من أعلى سعر (وسط السوق).",
     "discountInvalid": "نسبة الخصم برّا الحدود.",
     "reasonRequired": "اختر السبب أو اكتبه."
   },

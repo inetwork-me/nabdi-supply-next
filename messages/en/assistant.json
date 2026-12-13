@@ -47,7 +47,7 @@
     "lastsNow": "Lasts now",
     "expires": "Expires",
     "expiresIn": "in {days}",
-    "expiredAgo": "{days} ago",
+    "expiredAgo": "{count, plural, one {{n} day ago} other {{n} days ago}}",
     "expired": "Expired",
     "ifSold": "If sold",
     "ifNotSold": "If not sold",
@@ -193,6 +193,7 @@
     "errorQty": "Enter a whole quantity above zero",
     "errorPriceFloor": "Price is below the floor ({floor})",
     "errorPrice": "Enter a price above zero",
+    "errorPriceCeiling": "Price is above the ceiling ({ceiling})",
     "errorDiscount": "The discount must be between {min} and {max}"
   },
   "dismiss": {
@@ -236,6 +237,7 @@
     "qtyAboveMax": "The quantity is above the allowed maximum.",
     "qtyAboveFree": "The quantity is above what the batches have free.",
     "priceBelowFloor": "The price is below the floor.",
+    "priceAboveCeiling": "The price is above the ceiling (market median).",
     "discountInvalid": "The discount is out of range.",
     "reasonRequired": "Pick or write a reason."
   },

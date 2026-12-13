@@ -1,5 +1,6 @@
-// Smart assistant (Wave 2): tabs route, the AR/EN switch keeps the tab, the math sheet opens, accepting a list card
-// shows the toast, removes the card and drops the sidebar badge, then edit and dismiss. Data is reset after the run.
+// Smart assistant (Wave 2): tabs route, the AR/EN switch keeps the tab, the math sheet opens, deep links open overlays,
+// accepting a list card shows the toast, removes the card and drops the sidebar badge, then edit and dismiss; the
+// actions are serialised (parallel accepts make one RFQ) and validate edits. Data is reset after the run.
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { DIR, SWITCH_TO, mainNav, trackErrors } from './helpers.mjs'
@@ -69,6 +70,27 @@ for (const locale of ['ar', 'en']) {
       await expect(sheet).toBeHidden()
     })
 
+    test('deep link ?rec=&open= opens the overlay; closing clears the params', async ({ page }) => {
+      await page.goto(`/${locale}/assistant?rec=rec-071&open=edit`)
+      const dialog = page.getByRole('dialog', { name: t.edit.title })
+      await expect(dialog).toBeVisible()
+      await expect(dialog.getByLabel(t.edit.discount)).toHaveValue('15')
+      await page.keyboard.press('Escape')
+      await expect(dialog).toBeHidden()
+      await expect(page).toHaveURL(new RegExp(`/${locale}/assistant/?$`))
+      await page.goto(`/${locale}/assistant?rec=rec-068&open=math`)
+      await expect(page.getByRole('dialog').getByText(t.math.yourSales, { exact: true })).toBeVisible()
+    })
+
+    test('?type=near-expiry selects the near-expiry pill; ?state previews the states', async ({ page }) => {
+      await page.goto(`/${locale}/assistant?type=near-expiry`)
+      await expect(page.getByRole('tab', { name: new RegExp(`^${esc(t.types.nearExpiry.split('{')[0].trim())}`) })).toHaveAttribute('aria-selected', 'true')
+      await page.goto(`/${locale}/assistant?state=empty`)
+      await expect(page.getByText(t.empty.title)).toBeVisible()
+      await page.goto(`/${locale}/assistant/history?state=error`)
+      await expect(page.locator('[data-slot="alert"][role="alert"]')).toContainText(t.error.title)
+    })
+
     test('analysis rows open the math sheet', async ({ page }) => {
       await page.goto(`/${locale}/assistant/analysis`)
       await page.getByRole('table').getByRole('row').nth(1).click()
@@ -121,5 +143,42 @@ test.describe('assistant · writes', () => {
 
     await page.getByRole('tab', { name: t.tabs.history }).click()
     await expect(page.getByRole('row', { name: /ميزان حرارة رقمي.*تعديل لـ 30/ })).toBeVisible()
+  })
+
+  const post = (request, name, data) => request.post(`/api/actions/assistant/${name}`, { data })
+
+  test('three parallel accepts on a reorder card make exactly one RFQ; the others get 409 recNotOpen', async ({ request }) => {
+    const res = await Promise.all([0, 1, 2].map(() => post(request, 'accept', { id: 'rec-070' })))
+    const statuses = res.map((r) => r.status()).sort()
+    expect(statuses).toEqual([200, 409, 409])
+    for (const r of res.filter((x) => x.status() === 409)) expect((await r.json()).error).toBe('recNotOpen')
+    const ok = await res.find((r) => r.status() === 200).json()
+    expect(ok.result.href).toBe('/rfq')
+    const rfqs = await (await request.get('/api/rfqs?recommendationId=rec-070')).json()
+    expect(rfqs).toHaveLength(1)
+    expect(rfqs[0].status).toBe('draft')
+  })
+
+  test('edits are validated: above the ceiling, nothing changed, no field', async ({ request }) => {
+    // rec-081 list chlorhexidine: price band 28.08–35.35 SAR, suggested 34.00
+    let r = await post(request, 'edit', { id: 'rec-081', priceHalalas: 3600 })
+    expect([r.status(), (await r.json()).error]).toEqual([400, 'priceAboveCeiling'])
+    r = await post(request, 'edit', { id: 'rec-081', qty: 120, priceHalalas: 3400 })
+    expect([r.status(), (await r.json()).error]).toEqual([400, 'invalidBody'])
+    r = await post(request, 'edit', { id: 'rec-081' })
+    expect([r.status(), (await r.json()).error]).toEqual([400, 'invalidBody'])
+    const card = (await (await request.get('/api/recommendations?id=rec-081')).json())[0]
+    expect(card.status).toBe('open')
+  })
+
+  test('accepting a drop-price card sets the batch deal price', async ({ request }) => {
+    const r = await post(request, 'edit', { id: 'rec-068', discountPct: 15 })
+    expect(r.status()).toBe(200)
+    const { result } = await r.json()
+    const batch = (await (await request.get('/api/batches?id=B-2609-0233')).json())[0]
+    expect(batch.dealPriceHalalas).toBeGreaterThan(0)
+    const listing = (await (await request.get(`/api/listings?id=${result.listingId ?? ''}`)).json())[0]
+    if (listing) expect(batch.dealPriceHalalas).toBe(listing.priceHalalas)
+    expect(result.href === '/listings' || result.href.startsWith('/stock/batches?q=')).toBe(true)
   })
 })

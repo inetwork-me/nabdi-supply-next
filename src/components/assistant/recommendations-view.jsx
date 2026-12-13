@@ -8,7 +8,7 @@ import { AssistantFilterBar } from './assistant-filter-bar'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { Empty } from '@/components/ui/empty'
 import { formatAmount } from '@/lib/money'
-import { REC_MORE, REC_PAGE, TYPE_GROUPS, typeGroup } from '@/lib/domain/assistant-view'
+import { REC_MORE, REC_PAGE, TYPE_GROUPS, normalizeTypeGroup, typeGroup } from '@/lib/domain/assistant-view'
 import { RecommendationCard } from './recommendation-card'
 import { MathSheet } from './math-sheet'
 import { EditDialog } from './edit-dialog'
@@ -20,29 +20,46 @@ import { useDebouncedQuery, useUrlState } from './use-url-state'
 
 /**
  * Recommendations tab (map 4.2): stats · Filter Bar · type pills · 2-column card grid (equal-height rows) · load more.
- * Overlays (Math sheet, Edit, Dismiss) are client state on top of the page.
+ * Overlays (Math sheet, Edit, Dismiss) are client state on top of the page. Deep link: `?rec=<id>&open=math|edit|dismiss`
+ * opens that card's sheet or dialog (when the card is in the filtered list); closing clears both params (router.replace).
+ * `?type=` takes all | list | reorder | nearExpiry, and near-expiry as an alias of nearExpiry.
  */
+const OVERLAYS = ['math', 'edit', 'dismiss']
+
 export function RecommendationsView({ items, counts, total, stats, branches, market, today, anyOpen }) {
   const url = useUrlState()
   const f = useAssistantFmt({ today, market })
   const t = f.t
   const search = useDebouncedQuery(url, 'q', {})
-  const type = url.get('type', 'all')
+  const type = normalizeTypeGroup(url.get('type', 'all'))
   const branch = url.get('branch', 'all')
   const confidence = url.get('confidence', 'all')
   const filterKey = `${url.get('q')}|${type}|${branch}|${confidence}`
   const [paging, setPaging] = useState({ key: filterKey, shown: REC_PAGE })
   const shown = paging.key === filterKey ? paging.shown : REC_PAGE
   const [removed, setRemoved] = useState(() => new Set())
-  const [overlay, setOverlay] = useState(null) // { kind: 'math'|'edit'|'dismiss', id }
-  const { accept, edit, dismiss, busyId } = useRecActions(f, { onDone: (id) => { setRemoved((s) => new Set(s).add(id)); setOverlay(null) } })
+  const deepRec = url.get('rec')
+  const deepOpen = url.get('open')
+  const deepKey = deepRec && OVERLAYS.includes(deepOpen) ? `${deepOpen}:${deepRec}` : null
+  const [overlay, setOverlay] = useState(() => (deepKey ? { kind: deepOpen, id: deepRec } : null)) // { kind: 'math'|'edit'|'dismiss', id }
+  const [seenDeep, setSeenDeep] = useState(deepKey)
+  if (deepKey !== seenDeep) {
+    // A new deep link arrived while the page stayed mounted (client navigation): open what it names.
+    setSeenDeep(deepKey)
+    if (deepKey) setOverlay({ kind: deepOpen, id: deepRec })
+  }
+  const closeOverlay = () => {
+    setOverlay(null)
+    if (deepRec || deepOpen) url.set({ rec: null, open: null })
+  }
+  const { accept, edit, dismiss, busyId } = useRecActions(f, { onDone: (id) => { setRemoved((s) => new Set(s).add(id)); closeOverlay() } })
 
   const visible = useMemo(() => items.filter((r) => !removed.has(r.id)), [items, removed])
   const gone = items.length - visible.length
   const totalNow = total - gone
   const list = visible.slice(0, shown)
   const current = overlay ? items.find((r) => r.id === overlay.id) : null
-  const close = (open) => { if (!open) setOverlay(null) }
+  const close = (open) => { if (!open) closeOverlay() }
 
   if (!anyOpen) return <RecommendationsEmpty />
 

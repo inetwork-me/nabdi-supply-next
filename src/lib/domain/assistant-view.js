@@ -5,6 +5,12 @@
 
 export const NEAR_EXPIRY_TYPES = ['sell-first', 'drop-price', 'write-off']
 export const TYPE_GROUPS = ['all', 'list', 'reorder', 'nearExpiry']
+/** `?type=` values the Recommendations tab reads; `near-expiry` is an alias of `nearExpiry` (links from other modules). */
+export const TYPE_ALIASES = { 'near-expiry': 'nearExpiry' }
+export const normalizeTypeGroup = (type) => {
+  const t = TYPE_ALIASES[type] ?? type
+  return TYPE_GROUPS.includes(t) ? t : 'all'
+}
 export const OUTCOMES = ['accepted', 'edited', 'dismissed', 'expired']
 export const DISMISS_REASONS = ['otherPlan', 'priceWrong', 'qtyWrong', 'notSelling']
 export const PERIODS = ['7d', '30d', '90d', 'all']
@@ -13,6 +19,18 @@ export const REC_PAGE = 8 // first page of cards (Figma)
 export const REC_MORE = 10 // «اعرض 10 توصيات ثانية»
 export const ANALYSIS_PAGE = 10
 export const HISTORY_PAGE = 8
+
+/**
+ * Plural category for the unit messages: the number itself up to 10; above 10 (and for fractions) the singular-noun
+ * form, as Saudi copy and Figma write it («610 علبة», «102 يوم») rather than CLDR "few" for x03–x10 («610 علب»).
+ */
+export const pluralCount = (n) => (Number.isInteger(n) && n <= 10 ? n : 11)
+
+/** Params for metric.expiredAgo: whole days since expiry (≥ 1), always with the number shown. */
+export const expiredAgoParams = (daysLeft, fmt = String) => {
+  const d = Math.max(1, Math.round(Math.abs(Number(daysLeft) || 0)))
+  return { count: pluralCount(d), n: fmt(d) }
+}
 
 /** Type → the type pill it belongs to. */
 export const typeGroup = (type) => (type === 'list' ? 'list' : type === 'reorder' ? 'reorder' : 'nearExpiry')
@@ -26,18 +44,23 @@ export function impactOf(rec) {
   return Math.max(Math.abs(e.profitHalalas ?? 0), e.lossIfUnsoldHalalas ?? 0)
 }
 
-const ROTATION = ['list', 'reorder', 'sell-first', 'drop-price', 'write-off']
-const byDayThenImpact = (a, b) => (day(b.createdAt) < day(a.createdAt) ? -1 : day(b.createdAt) > day(a.createdAt) ? 1 : 0) || impactOf(b) - impactOf(a) || String(a.id).localeCompare(String(b.id))
+const ROTATION = ['list', 'reorder', 'sell-first', 'drop-price']
+const seq = (r) => Number(String(r.id).replace(/\D/g, '')) || 0
+/** The order the engine raised the cards in: its id sequence (ties: the id string). */
+const byRaised = (a, b) => seq(a) - seq(b) || String(a.id).localeCompare(String(b.id))
 
 /**
- * Open cards in the Figma reading order: the types take turns (list · reorder · sell-first · drop-price · write-off),
- * and inside each type the newest day comes first, then the biggest impact.
+ * Open cards in the Figma reading order (map §4.2): the designed types take turns in rounds — each round shows the next
+ * card of every type (list · reorder · sell-first · drop-price), and inside a type and inside a round the cards keep
+ * the order the engine raised them in. Seed: rec-065…072 = swabs, syringes, cannula, gauze drop, thermometer, masks,
+ * bandages drop, gauze roll (round 2 raised the drop before the sell-first). Write-off cards (and any other type)
+ * come after the rotation, in raised order.
  */
 export function sortOpen(recs) {
-  const queues = ROTATION.map((type) => recs.filter((r) => r.type === type).sort(byDayThenImpact))
-  const other = recs.filter((r) => !ROTATION.includes(r.type)).sort(byDayThenImpact)
+  const queues = ROTATION.map((type) => recs.filter((r) => r.type === type).sort(byRaised))
+  const other = recs.filter((r) => !ROTATION.includes(r.type)).sort(byRaised)
   const out = []
-  for (let i = 0; queues.some((q) => q.length > i); i++) for (const q of queues) if (q[i]) out.push(q[i])
+  for (let i = 0; queues.some((q) => q.length > i); i++) out.push(...queues.map((q) => q[i]).filter(Boolean).sort(byRaised))
   return [...out, ...other]
 }
 
@@ -62,7 +85,8 @@ export function filterOpen(recs, { q, branch, confidence, type = 'all' } = {}, p
     .filter((r) => matchesQuery(searchText(r, productsById[r.productId]), q))
   const counts = { all: base.length, list: 0, reorder: 0, nearExpiry: 0 }
   for (const r of base) counts[typeGroup(r.type)]++
-  const items = !type || type === 'all' ? base : base.filter((r) => typeGroup(r.type) === type)
+  const group = normalizeTypeGroup(type)
+  const items = group === 'all' ? base : base.filter((r) => typeGroup(r.type) === group)
   return { items, counts, total: items.length }
 }
 
@@ -182,7 +206,7 @@ export function applyEdit(rec, { qty, priceHalalas, discountPct } = {}) {
 
 /**
  * Validate an edit against the card's bounds. Returns null when fine, else an error key
- * (qtyInvalid, qtyAboveMax, priceInvalid, priceBelowFloor, discountInvalid).
+ * (fieldNotEditable, qtyInvalid, qtyAboveMax, priceInvalid, priceBelowFloor, priceAboveCeiling, discountInvalid).
  */
 export function validateEdit(rec, { qty, priceHalalas, discountPct } = {}) {
   const b = editBounds(rec)
@@ -195,12 +219,29 @@ export function validateEdit(rec, { qty, priceHalalas, discountPct } = {}) {
     if (!b.price) return 'fieldNotEditable'
     if (!Number.isInteger(priceHalalas) || priceHalalas <= 0) return 'priceInvalid'
     if (priceHalalas < b.price.min) return 'priceBelowFloor'
+    if (b.price.max != null && priceHalalas > b.price.max) return 'priceAboveCeiling'
   }
   if (discountPct != null) {
     if (!b.discount) return 'fieldNotEditable'
     if (!Number.isInteger(discountPct) || discountPct < b.discount.min || discountPct > b.discount.max) return 'discountInvalid'
   }
   return null
+}
+
+/**
+ * An edit must carry at least one field the card's type allows, and differ from the card in at least one of them.
+ * Returns null when fine, else 'fieldNotEditable' (a field the type doesn't allow) or 'invalidBody'.
+ * Values compare as numbers ("30" = 30); validation of the values themselves is validateEdit's job.
+ */
+export function editFieldsError(rec, edits = {}) {
+  const keyOf = { qty: 'qty', priceHalalas: 'price', discountPct: 'discount' }
+  const allowed = editBounds(rec).fields
+  const sent = Object.keys(keyOf).filter((k) => edits[k] != null && edits[k] !== '')
+  if (sent.some((k) => !allowed.includes(keyOf[k]))) return 'fieldNotEditable'
+  if (!sent.length) return 'invalidBody'
+  const a = rec?.action ?? {}
+  const same = sent.every((k) => a[k] != null && Number(edits[k]) === Number(a[k]))
+  return same ? 'invalidBody' : null
 }
 
 /** Dismiss reason: one of DISMISS_REASONS, or free text (1..200 chars after trimming). Returns the stored value or null. */

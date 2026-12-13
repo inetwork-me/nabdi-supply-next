@@ -1,22 +1,25 @@
 import 'server-only'
 import { cache } from 'react'
-import { readCollection, updateCollection } from './store'
+import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
 import { getStockState } from './stock'
-import { writeOffBatch } from './stock-actions'
+import { writeOffBatchLocked } from './stock-actions'
 import { isLive } from '@/lib/domain/stock'
 import { availableQty } from '@/lib/domain/fefo'
 import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
 import {
   ANALYSIS_PAGE, HISTORY_PAGE, analysisRow, applyEdit, assistantStats, editBounds, filterAnalysis, filterHistory, filterOpen,
-  lastRunAt, normalizeReason, paginate, sortAnalysis, validateEdit,
+  editFieldsError, lastRunAt, normalizeReason, paginate, sortAnalysis, validateEdit,
 } from '@/lib/domain/assistant-view'
+import stockAr from '../../../messages/ar/stock.json'
+import stockEn from '../../../messages/en/stock.json'
 
 /**
  * Smart assistant · server reads and the accept / edit / dismiss writes.
- * Reads return plain JSON for the client views; every write updates `recommendations` last, so a failed
- * side effect (listing, RFQ, write-off) leaves the card open.
+ * Reads return plain JSON for the client views. Every write runs inside withStoreLock: re-read the card (open or
+ * 409 recNotOpen), do the side effect, then set the decision last, so a failed side effect leaves the card open and
+ * two parallel accepts can't both pass the check.
  */
 
 // ── Reads ──
@@ -160,13 +163,21 @@ async function branchSells(branchId) {
  * Per type:
  *   list        publish the linked draft listing (or create one active listing) with qty/price → result.listingId
  *   drop-price  publish the linked draft as a deal at the new price (was = batch price); else reprice the batch's active
- *               listing; else set batches.dealPriceHalalas → result.listingId | result.batchId
+ *               listing; and always sets batches.dealPriceHalalas to the new price → result.listingId | result.batchId
  *   sell-first  in a selling branch: publish the linked draft (or create a listing) at the card's price → result.listingId;
  *               in a branch that doesn't sell: accepted only ("use this batch first")
  *   reorder     a draft RFQ (direction mine, one line, source assistant) → result.rfqId, href /rfq
- *   write-off   writeOffBatch (reason Expired) → result.docId
+ *   write-off   writeOffBatchLocked (reason key `expired`) → result.docId
+ * Listing and RFQ ids are allocated inside the lock.
  */
-export async function acceptRecommendation({ id, edits = null, userId }) {
+export function acceptRecommendation(args) {
+  return withStoreLock(() => acceptLocked(args))
+}
+
+/** Write-off reason key → {ar, en}, the same labels the Stock write-off dialog stores. */
+const writeOffReason = (key) => ({ ar: stockAr.writeOff.reasons[key], en: stockEn.writeOff.reasons[key] })
+
+async function acceptLocked({ id, edits = null, userId }) {
   const rec = await openRec(id)
   const { at, today } = await nowIso()
   const raw = edits ?? {}
@@ -179,7 +190,7 @@ export async function acceptRecommendation({ id, edits = null, userId }) {
 
   if (rec.type === 'list') {
     const listingId = await publishListing(rec, { qty: v.qty, priceHalalas: v.priceHalalas, batchIds: (i.picks ?? []).map((p) => p.batchId).concat(rec.batchId ? [rec.batchId] : []).filter((x, k, a) => a.indexOf(x) === k), minPriceHalalas: i.floorHalalas, at })
-    result = { listingId, href: `/listings/${listingId}` }
+    result = { listingId, href: '/listings' }
   } else if (rec.type === 'drop-price') {
     const listings = await readCollection('listings')
     const draft = listings.find((l) => l.recommendationId === rec.id && l.status === 'draft')
@@ -187,21 +198,22 @@ export async function acceptRecommendation({ id, edits = null, userId }) {
     if (draft || !active) {
       if (draft || (await branchSells(rec.branchId))) {
         const listingId = await publishListing(rec, { qty: v.qty, priceHalalas: v.priceHalalas, batchIds: [rec.batchId], deal: true, wasPriceHalalas: i.batchPriceHalalas, minPriceHalalas: v.priceHalalas, at })
-        result = { listingId, href: `/listings/${listingId}`, batchId: rec.batchId }
+        result = { listingId, href: '/listings', batchId: rec.batchId }
       } else {
-        await updateCollection('batches', (rows) => rows.map((b) => (b.id === rec.batchId ? { ...b, dealPriceHalalas: v.priceHalalas } : b)))
-        result = { batchId: rec.batchId, href: `/stock/batches/${rec.batchId}` }
+        result = { batchId: rec.batchId, href: `/stock/batches?q=${encodeURIComponent(rec.batchId)}` }
       }
     } else {
       await updateCollection('listings', (rows) => rows.map((l) => (l.id !== active.id ? l : { ...l, priceHalalas: v.priceHalalas, isDeal: true, wasPriceHalalas: l.wasPriceHalalas ?? l.priceHalalas, lastEventAt: at })))
-      result = { listingId: active.id, href: `/listings/${active.id}`, batchId: rec.batchId }
+      result = { listingId: active.id, href: '/listings', batchId: rec.batchId }
     }
+    // The batch always carries the new deal price (Stock › batches shows it), whatever happened to the listing.
+    await updateCollection('batches', (rows) => rows.map((b) => (b.id === rec.batchId ? { ...b, dealPriceHalalas: v.priceHalalas } : b)))
   } else if (rec.type === 'sell-first') {
     if (await branchSells(rec.branchId)) {
       const listingId = await publishListing(rec, { qty: v.qty, priceHalalas: v.priceHalalas, batchIds: [rec.batchId], minPriceHalalas: i.batchCostHalalas, at })
-      result = { listingId, href: `/listings/${listingId}` }
+      result = { listingId, href: '/listings' }
     } else {
-      result = { batchId: rec.batchId, href: `/stock/batches/${rec.batchId}` }
+      result = { batchId: rec.batchId, href: `/stock/batches?q=${encodeURIComponent(rec.batchId)}` }
     }
   } else if (rec.type === 'reorder') {
     const rfqs = await readCollection('rfqs')
@@ -215,7 +227,7 @@ export async function acceptRecommendation({ id, edits = null, userId }) {
     await updateCollection('rfqs', (rows) => [...rows, row])
     result = { rfqId, href: '/rfq' }
   } else if (rec.type === 'write-off') {
-    const out = await writeOffBatch({ batchId: rec.batchId, qty: v.qty, reason: { ar: 'انتهت صلاحيتها', en: 'Expired' }, userId })
+    const out = await writeOffBatchLocked({ batchId: rec.batchId, qty: v.qty, reason: writeOffReason('expired'), userId })
     result = { docId: out.docId, lossHalalas: out.lossHalalas, batchId: rec.batchId }
   } else {
     throw new ActionError('recTypeUnknown')
@@ -245,21 +257,29 @@ export async function acceptRecommendation({ id, edits = null, userId }) {
   return { recommendation: updated, result }
 }
 
-/** Edit = accept with the edited values; only the fields the card's type allows (see editBounds). */
-export async function editRecommendation({ id, qty, priceHalalas, discountPct, userId }) {
-  const rec = await openRec(id)
-  const allowed = editBounds(rec).fields
-  const edits = {}
-  if (qty != null && qty !== '') edits.qty = qty
-  if (priceHalalas != null && priceHalalas !== '') edits.priceHalalas = priceHalalas
-  if (discountPct != null && discountPct !== '') edits.discountPct = discountPct
-  const keyOf = { qty: 'qty', priceHalalas: 'price', discountPct: 'discount' }
-  if (Object.keys(edits).some((k) => !allowed.includes(keyOf[k]))) throw new ActionError('fieldNotEditable')
-  return acceptRecommendation({ id, edits, userId })
+/**
+ * Edit = accept with the edited values; only the fields the card's type allows (see editBounds).
+ * No editable field sent, or nothing differs from the card → invalidBody.
+ */
+export function editRecommendation({ id, qty, priceHalalas, discountPct, userId }) {
+  return withStoreLock(async () => {
+    const rec = await openRec(id)
+    const edits = {}
+    if (qty != null && qty !== '') edits.qty = qty
+    if (priceHalalas != null && priceHalalas !== '') edits.priceHalalas = priceHalalas
+    if (discountPct != null && discountPct !== '') edits.discountPct = discountPct
+    const fieldErr = editFieldsError(rec, edits)
+    if (fieldErr) throw new ActionError(fieldErr)
+    return acceptLocked({ id, edits, userId })
+  })
 }
 
 /** Dismiss with a reason (a designed reason key or free text). */
-export async function dismissRecommendation({ id, reason, userId }) {
+export function dismissRecommendation(args) {
+  return withStoreLock(() => dismissLocked(args))
+}
+
+async function dismissLocked({ id, reason, userId }) {
   const rec = await openRec(id)
   const r = normalizeReason(reason)
   if (!r) throw new ActionError('reasonRequired')

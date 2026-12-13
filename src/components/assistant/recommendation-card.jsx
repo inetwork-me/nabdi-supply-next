@@ -96,7 +96,7 @@ export function metrics(rec, f) {
       return [
         { label: f.t('metric.quantity'), value: f.qty(a.qty, p) },
         { label: f.t('metric.lossAtCost'), value: f.whole(-(a.costHalalas ?? 0)), tint: 'destructive' },
-        { label: f.t('metric.expires'), value: left != null && left < 0 ? f.t('metric.expiredAgo', { days: f.days(-left) }) : f.t('metric.expired'), tint: 'destructive' },
+        { label: f.t('metric.expires'), value: left != null && left < 0 ? f.expiredAgo(left) : f.t('metric.expired'), tint: 'destructive' },
       ]
     default:
       return []

@@ -204,7 +204,7 @@ export function mathContent(f, { rec, row, market }) {
         description: t('math.descriptionWriteOff', { batch: ltr(rec.batchId), product: prod, branch }),
         groups: [
           { label: t('math.batchMath'), boxed: true, lines: [
-            { label: t('math.expiredSince'), value: left != null && left < 0 ? t('metric.expiredAgo', { days: f.days(-left) }) : t('metric.expired'), tint: 'destructive' },
+            { label: t('math.expiredSince'), value: left != null && left < 0 ? f.expiredAgo(left) : t('metric.expired'), tint: 'destructive' },
             { label: t('math.qtyLeft'), value: f.qty(a.qty, p) },
             { label: t('math.unitCost'), value: f.money(i.batchCostHalalas) },
             { label: t('metric.lossAtCost'), value: f.whole(-(a.costHalalas ?? 0)), tint: 'destructive' },

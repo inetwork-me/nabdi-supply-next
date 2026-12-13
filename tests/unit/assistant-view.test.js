@@ -30,6 +30,7 @@ describe('open recommendations', () => {
     const order = sortOpen(recs.filter((r) => r.status === 'open'))
     expect(order[0].id).toBe('rec-065')
     expect(order.slice(0, 4).map((r) => r.type)).toEqual(['list', 'reorder', 'sell-first', 'drop-price'])
+    expect(order.at(-1).type).toBe('write-off')
   })
   it('groups near-expiry types', () => {
     expect(['sell-first', 'drop-price', 'write-off'].map(typeGroup)).toEqual(['nearExpiry', 'nearExpiry', 'nearExpiry'])

@@ -8,7 +8,7 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui
 import { CurrencyInput } from '@/components/nabdi/currency-input'
 import { SummaryBox } from '@/components/supply/summary-box'
 import { sar } from '@/lib/money'
-import { applyEdit, editBounds, validateEdit } from '@/lib/domain/assistant-view'
+import { applyEdit, editBounds, editFieldsError, validateEdit } from '@/lib/domain/assistant-view'
 
 /**
  * Edit dialog (map 4.4). Designed for `list` only (quantity + price, Summary box: expected profit, left in stock).
@@ -42,12 +42,14 @@ function EditForm({ rec, f, onSubmit, onCancel, busy }) {
     ...(b.fields.includes('discount') ? { discountPct: toInt(discount) } : {}),
   }
   const err = validateEdit(rec, values)
-  const ok = !err
+  // Nothing differs from the card → the server would answer invalidBody; keep Save off until a value changes.
+  const unchanged = !err && editFieldsError(rec, values) === 'invalidBody'
+  const ok = !err && !unchanged
   const v = ok ? applyEdit(rec, values) : null
   const show = touched || (qty !== String(a.qty ?? '') || discount !== String(a.discountPct ?? ''))
   const money = f.money
   const qtyErr = show && (err === 'qtyInvalid' ? t('edit.errorQty') : err === 'qtyAboveMax' ? t(rec.type === 'write-off' ? 'edit.errorQtyMaxWriteOff' : 'edit.errorQtyMax', { max: f.num(b.qty?.max, 0) }) : null)
-  const priceErr = show && (err === 'priceInvalid' ? t('edit.errorPrice') : err === 'priceBelowFloor' ? t('edit.errorPriceFloor', { floor: money(b.price?.min) }) : null)
+  const priceErr = show && (err === 'priceInvalid' ? t('edit.errorPrice') : err === 'priceBelowFloor' ? t('edit.errorPriceFloor', { floor: money(b.price?.min) }) : err === 'priceAboveCeiling' ? t('edit.errorPriceCeiling', { ceiling: money(b.price?.max) }) : null)
   const discErr = show && err === 'discountInvalid' ? t('edit.errorDiscount', { min: f.pct(b.discount.min), max: f.pct(b.discount.max) }) : null
 
   const summary = (() => {
@@ -123,7 +125,7 @@ function EditForm({ rec, f, onSubmit, onCancel, busy }) {
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>{t('edit.cancel')}</Button>
-        <Button type="submit" variant={rec.type === 'write-off' ? 'destructive' : 'default'} loading={busy}>{t(COPY[rec.type]?.submit ?? 'edit.submit')}</Button>
+        <Button type="submit" variant={rec.type === 'write-off' ? 'destructive' : 'default'} loading={busy} disabled={unchanged}>{t(COPY[rec.type]?.submit ?? 'edit.submit')}</Button>
       </DialogFooter>
     </form>
   )

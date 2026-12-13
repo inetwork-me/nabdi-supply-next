@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { formatMoney, formatPercent } from '@/lib/money'
 import { daysBetween, formatNumber, pick } from '@/lib/format'
 import { ltr } from '@/lib/domain/ids'
+import { expiredAgoParams, pluralCount } from '@/lib/domain/assistant-view'
 
 const UNIT_KEYS = ['box', 'unit', 'bag', 'bottle', 'piece', 'roll']
 
@@ -26,11 +27,11 @@ export function useAssistantFmt({ today, market = {} } = {}) {
       const u = product?.unit?.en
       return UNIT_KEYS.includes(u) ? u : 'box'
     }
-    // Plural category: the number itself up to 10; above 10 (and for fractions) the singular-noun form, as Saudi copy
-    // and Figma write it («610 علبة», «102 يوم») rather than the CLDR "few" for x03–x10 («610 علب»).
-    const cat = (n) => (Number.isInteger(n) && n <= 10 ? n : 11)
+    const cat = pluralCount
     const qty = (n, product) => t(`units.${unitKey(product)}`, { count: cat(Number(n) || 0), n: num(n) })
     const days = (n) => { const d = Math.round(Number(n) || 0); return t('units.days', { count: cat(d), n: num(d, 0) }) }
+    // Write-off "Expires" metric: «من 1 يوم» / «1 day ago» — the number always shows (units.days drops it for 1 and 2).
+    const expiredAgo = (daysLeft) => t('metric.expiredAgo', expiredAgoParams(daysLeft, (d) => num(d, 0)))
     const pct = (n, decimals = 0) => formatPercent(n, { decimals, locale })
     const signedPct = (n) => (n == null ? null : `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatPercent(Math.abs(n), { decimals: 0, locale })}`)
     const name = (p) => pick(p?.name, locale)
@@ -78,6 +79,6 @@ export function useAssistantFmt({ today, market = {} } = {}) {
           return ''
       }
     }
-    return { locale, t, num, money, whole, qty, days, pct, signedPct, name, branchName, daysLeft, whyOf, unitKey }
+    return { locale, t, num, money, whole, qty, days, expiredAgo, pct, signedPct, name, branchName, daysLeft, whyOf, unitKey }
   }, [locale, t, today, market])
 }
