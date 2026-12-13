@@ -18,6 +18,6 @@ export async function getSession() {
   const role = roles.find((r) => r.id === user?.roleId)
   const branch = org.branches?.find((b) => b.id === (settings.currentBranchId ?? user?.branchId)) ?? org.branches?.[0]
   const hiddenModules = hiddenModulesFor({ branch, role })
-  const counts = await shellCounts({ readCollection, branch, hiddenModules })
+  const counts = await shellCounts({ readCollection, hiddenModules, today: settings?.today })
   return { org, branch, user, role, settings, hiddenModules, counts, unread: (counts.notifications ?? 0) > 0 }
 }
