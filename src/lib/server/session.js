@@ -15,8 +15,15 @@ export async function getSession() {
     readCollection('settings'),
   ])
   const user = users.find((u) => u.id === settings.currentUserId) ?? users[0]
-  const role = roles.find((r) => r.id === user?.roleId)
-  const branch = org.branches?.find((b) => b.id === (settings.currentBranchId ?? user?.branchId)) ?? org.branches?.[0]
+  // A user whose role is missing gets role null → only the always-on modules (fail closed).
+  const role = user ? (roles.find((r) => r.id === user.roleId) ?? null) : undefined
+  const branches = org.branches ?? []
+  const allowed = (b) => !user || user.branchIds === 'all' || !Array.isArray(user.branchIds) || user.branchIds.includes(b.id)
+  const branch =
+    branches.find((b) => b.id === settings.currentBranchId && allowed(b)) ??
+    branches.find((b) => Array.isArray(user?.branchIds) && b.id === user.branchIds[0]) ??
+    branches.find(allowed) ??
+    branches[0]
   const hiddenModules = hiddenModulesFor({ branch, role })
   const counts = await shellCounts({ readCollection, hiddenModules, today: settings?.today })
   return { org, branch, user, role, settings, hiddenModules, counts, unread: (counts.notifications ?? 0) > 0 }

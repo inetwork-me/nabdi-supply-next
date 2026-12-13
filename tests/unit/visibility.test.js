@@ -45,13 +45,13 @@ describe('isModuleVisible', () => {
     expect(isModuleVisible('stock', { branch: { modules: { stock: false } }, role: { modules: ['stock'] } })).toBe(false)
   })
 
-  it('missing branch, role or context shows everything', () => {
+  it('missing branch or context shows everything (role null = missing role, see below)', () => {
     for (const m of MODULE_KEYS) {
       expect(isModuleVisible(m)).toBe(true)
       expect(isModuleVisible(m, {})).toBe(true)
       expect(isModuleVisible(m, { branch: MALAZ })).toBe(m !== 'listings' && m !== 'sales-orders')
       expect(isModuleVisible(m, { role: ALL })).toBe(true)
-      expect(isModuleVisible(m, { branch: null, role: null })).toBe(true)
+      expect(isModuleVisible(m, { branch: null })).toBe(true)
     }
   })
 })
@@ -80,5 +80,16 @@ describe('hiddenModulesFor', () => {
   it('keeps MODULE_KEYS order', () => {
     const hidden = hiddenModulesFor({ branch: MALAZ, role: ALL })
     expect(hidden).toEqual(MODULE_KEYS.filter((m) => hidden.includes(m)))
+  })
+
+  it('a role without valid modules, or a missing role (null), shows only the always-on modules', () => {
+    for (const role of [null, {}, { modules: 'x' }]) {
+      expect(isModuleVisible('stock', { role })).toBe(false)
+      expect(isModuleVisible('dashboard', { role })).toBe(true)
+    }
+  })
+
+  it('a branch switch cannot hide Settings (where branch modules are switched back on)', () => {
+    expect(isModuleVisible('settings', { branch: { modules: { settings: false } }, role: { modules: '*' } })).toBe(true)
   })
 })
