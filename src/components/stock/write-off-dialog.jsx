@@ -56,7 +56,7 @@ function WriteOffForm({ form, initialBatchId, onDone }) {
     if (!batch) return
     setPending(true)
     try {
-      await postAction('/api/actions/stock/write-off', { batchId, qty: Number(qty), reason })
+      await postAction('/api/actions/stock/write-off', { batchId, qty: q, reason })
       notify.success(t('toast', { qty: f.n(q), unit: f.unit(batch.unit, q), batch: batchId }))
       onDone()
       router.refresh()
@@ -96,7 +96,13 @@ function WriteOffForm({ form, initialBatchId, onDone }) {
           {error ? (
             <FieldError id="wo-qty-d">{error}</FieldError>
           ) : (
-            batch && <FieldDescription id="wo-qty-d">{t('quantityHelp', { branch: f.branch(batch.branchId) })}</FieldDescription>
+            batch && (
+              <FieldDescription id="wo-qty-d">
+                {batch.listed > 0
+                  ? t('quantityHelpListed', { listed: f.n(batch.listed), unit: f.unit(batch.unit, batch.listed), branch: f.branch(batch.branchId) })
+                  : t('quantityHelp', { branch: f.branch(batch.branchId) })}
+              </FieldDescription>
+            )
           )}
         </Field>
         <Field>

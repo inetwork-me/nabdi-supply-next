@@ -11,7 +11,7 @@ import { PAGE_SIZE, PRODUCT_STATUSES, paginate, toCsv } from '@/lib/domain/stock
 import { StockActionsProvider, StockPageTop, useStockActions } from './stock-frame'
 import { StockEmpty } from './stock-states'
 import { StockFilters, FilterSelect, useDebouncedSearch } from './stock-filters'
-import { NoResults, RowMenu, TableCard, TableFooter, ToneBadge, selectColumn, useSelection } from './stock-table'
+import { NoResults, RowMenu, TableCard, TableFooter, ToneBadge } from './stock-table'
 import { PRODUCT_TONE, downloadCsv, useStockFormat, useStockQuery } from './use-stock'
 
 const DEFAULTS = {}
@@ -32,7 +32,6 @@ function ProductsInner({ data }) {
   const actions = useStockActions()
   const search = useDebouncedSearch(query.get('q') === 'all' ? '' : query.get('q'), (q) => query.set({ q }))
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE.products)
-  const sel = useSelection(pg.rows)
   const k = data.kpis
 
   if (data.empty) {
@@ -77,7 +76,6 @@ function ProductsInner({ data }) {
   ]
 
   const columns = [
-    selectColumn(sel, (r) => f.pick(r.name)),
     {
       key: 'product', header: t('columns.product'), mobile: 'title',
       cell: (r) => <TwoLine value={f.pick(r.name)} caption={t('cells.codeCategory', { code: ltr(r.code), category: f.pick(r.category) })} />,
@@ -121,7 +119,7 @@ function ProductsInner({ data }) {
         ) : (
           <>
             <DataTable
-              columns={columns} rows={pg.rows} selectedKeys={sel.selected} caption={t('tabs.products')}
+              columns={columns} rows={pg.rows} caption={t('tabs.products')}
               rowHref={(r) => `/stock/products/${r.id}`} rowLabel={(r) => f.pick(r.name)} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}
             />

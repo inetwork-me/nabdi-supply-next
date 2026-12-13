@@ -6,6 +6,7 @@ import {
   productBatchStatus, byExpiry, suggestionFor,
 } from '@/lib/domain/stock-views'
 import { addDays } from '@/lib/dates'
+import { listedByBatch } from '@/lib/domain/assistant'
 
 /**
  * Stock-only reads (WAVE2_SCREEN_MAP §3). Every function returns plain, serialisable data for the client views;
@@ -34,6 +35,18 @@ function recsByBatch(recs) {
   return out
 }
 
+/**
+ * Units each batch holds for active/paused market listings (same rule as the shared writeOffMax).
+ * Returns (batch) => { max, listed }: max = on hand − reserved − listed, never below 0.
+ */
+async function limitsFor(state) {
+  const held = listedByBatch(state.batches, await readCollection('listings'))
+  return (b) => {
+    const listed = held.get(b.id) ?? 0
+    return { max: Math.max(0, b.qtyOnHand - (b.qtyReserved ?? 0) - listed), listed }
+  }
+}
+
 /** Data for the Add batch sheet and the Write-off dialog (all branches, independent of the page filters). */
 async function formData(state) {
   const settings = await readCollection('settings')
@@ -45,12 +58,13 @@ async function formData(state) {
   const median = Object.fromEntries((stats ?? []).map((s) => [s.productId, s.medianHalalas]))
   const products = Object.values(state.productsById)
     .map((p) => ({ ...lean(p), suggestedPriceHalalas: latestPrice[p.id] ?? median[p.id] ?? null }))
+  const limit = await limitsFor(state)
   const writeOff = state.batches
-    .filter((b) => isLive(b) && b.qtyOnHand - (b.qtyReserved ?? 0) > 0)
+    .filter((b) => isLive(b) && limit(b).max > 0)
     .sort((a, b) => (a.status === 'expired') === (b.status === 'expired') ? byExpiry(a, b) : a.status === 'expired' ? -1 : 1)
     .map((b) => ({
       id: b.id, productId: b.productId, productName: state.productsById[b.productId]?.name, unit: state.productsById[b.productId]?.unit,
-      branchId: b.branchId, max: b.qtyOnHand - (b.qtyReserved ?? 0), costHalalas: b.costHalalas, expired: b.status === 'expired',
+      branchId: b.branchId, ...limit(b), costHalalas: b.costHalalas, expired: b.status === 'expired',
     }))
   return {
     today: state.today,
@@ -119,10 +133,11 @@ export async function getProductsTab({ branch = 'all', q = '', status = 'all', c
 /** Batches tab rows. */
 export async function getBatchesTab({ branch = 'all', q = '', status = 'all' } = {}) {
   const { all, scoped } = await states(branch)
+  const limit = await limitsFor(all)
   const rows = filterBatches(scoped.batches, { q, status, productsById: scoped.productsById }).map((b) => ({
     id: b.id, productId: b.productId, product: lean(scoped.productsById[b.productId]), branchId: b.branchId,
     qtyOnHand: b.qtyOnHand, costHalalas: b.costHalalas, priceHalalas: b.priceHalalas ?? 0, expiry: b.expiry,
-    daysToExpiry: b.daysToExpiry, status: b.status, live: isLive(b), max: b.qtyOnHand - (b.qtyReserved ?? 0),
+    daysToExpiry: b.daysToExpiry, status: b.status, live: isLive(b), ...limit(b),
   }))
   return { empty: isEmptyStock(all), rows, branches: branchList(all.org), form: await formData(all) }
 }
@@ -132,11 +147,12 @@ export async function getNearExpiryTab({ branch = 'all', q = '', window = 90, pi
   const { all, scoped } = await states(branch)
   const recs = await openRecs()
   const byBatch = recsByBatch(recs)
+  const limit = await limitsFor(all)
   const v = nearExpiryView(scoped.batches, { window, q, pill, productsById: scoped.productsById, openRecsByBatch: byBatch })
   const rows = v.rows.map((b) => ({
     id: b.id, productId: b.productId, product: lean(scoped.productsById[b.productId]), branchId: b.branchId,
     qtyOnHand: b.qtyOnHand, costHalalas: b.costHalalas, expiry: b.expiry, daysToExpiry: b.daysToExpiry, status: b.status,
-    suggestion: suggestionFor(b, byBatch), max: b.qtyOnHand - (b.qtyReserved ?? 0),
+    suggestion: suggestionFor(b, byBatch), ...limit(b),
   }))
   return { empty: isEmptyStock(all), rows, counts: v.counts, alert: v.alert, branches: branchList(all.org), form: await formData(all) }
 }
@@ -194,6 +210,7 @@ export async function getProductDetail(id) {
   const product = all.productsById[id]
   if (!product) return null
   const row = all.products.find((r) => r.productId === id)
+  const limit = await limitsFor(all)
   const [movements, providers, recs, settings] = await Promise.all([
     readCollection('movements'), readCollection('providers'), openRecs(), readCollection('settings'),
   ])
@@ -242,7 +259,7 @@ export async function getProductDetail(id) {
     batches: batches.map((b) => ({
       id: b.id, productId: b.productId, product: lean(product), branchId: b.branchId, qtyOnHand: b.qtyOnHand, costHalalas: b.costHalalas,
       priceHalalas: b.priceHalalas ?? 0, expiry: b.expiry, daysToExpiry: b.daysToExpiry, status: b.status,
-      display: productBatchStatus(b, { firstId: first?.id, today: all.today }), max: b.qtyOnHand - (b.qtyReserved ?? 0),
+      display: productBatchStatus(b, { firstId: first?.id, today: all.today }), ...limit(b),
     })),
     branches: branchList(all.org),
     currentBranchId: settings.currentBranchId,

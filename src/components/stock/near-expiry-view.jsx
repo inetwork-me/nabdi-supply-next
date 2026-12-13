@@ -79,7 +79,7 @@ function NearInner({ data }) {
   const menu = (r) => [
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${r.productId}`) },
     { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: r.status === 'expired', onSelect: () => router.push('/listings') },
-    { key: 'r', label: t('menu.viewRecommendation'), icon: 'magic-star', onSelect: () => router.push('/assistant') },
+    { key: 'r', label: t('menu.viewRecommendation'), icon: 'magic-star', onSelect: () => router.push('/assistant?type=near-expiry') },
     { key: 'w', label: t('menu.writeOff'), icon: 'trash', variant: 'destructive', separatorBefore: true, disabled: r.max <= 0, onSelect: () => actions.writeOff(r.id) },
   ]
 
@@ -98,10 +98,12 @@ function NearInner({ data }) {
     },
   ]
 
-  const writeOffExpired = () => {
-    const picked = pg.rows.find((r) => sel.selected.has(r.id)) ?? data.rows.find((r) => r.status === 'expired')
-    actions.writeOff(picked?.id ?? null)
-  }
+  // «سجّل إتلاف المنتهية»: the dialog lists only the expired batches that can still be written off.
+  const expiredIds = data.form.writeOff.filter((b) => b.expired).map((b) => b.id)
+  const writeOffExpired = () => actions.writeOff(expiredIds[0] ?? null, expiredIds)
+  // Bulk bar for the checked rows: write off (dialog limited to them) or list at a discount.
+  const picked = data.rows.filter((r) => sel.selected.has(r.id))
+  const pickedWritable = picked.filter((r) => r.max > 0).map((r) => r.id)
 
   const onExport = () => {
     const head = [t('columns.batch'), t('columns.product'), t('filters.branch'), t('columns.quantity'), t('columns.expiry'), t('columns.valueAtCost')]
@@ -133,16 +135,37 @@ function NearInner({ data }) {
             </TabsList>
           </Tabs>
           <ActionGroup>
-            <Button variant="outline" size="sm" onClick={writeOffExpired} disabled={!data.form.writeOff.length}>
+            <Button variant="outline" size="sm" onClick={writeOffExpired} disabled={!expiredIds.length}>
               <Icon name="trash" size={16} />
               {t('nearExpiry.writeOffExpired')}
             </Button>
-            <Button size="sm" onClick={() => router.push('/assistant')}>
+            <Button size="sm" onClick={() => router.push('/assistant?type=near-expiry')}>
               <Icon name="discount-shape" size={16} />
               {t('nearExpiry.applyDiscounts')}
             </Button>
           </ActionGroup>
         </div>
+        {picked.length > 0 && (
+          <div
+            role="region" aria-label={t('nearExpiry.bulk.label')}
+            className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-2 max-lg:hidden"
+          >
+            <span className="type-label text-foreground">{t('nearExpiry.bulk.selected', { count: picked.length, n: f.n(picked.length) })}</span>
+            <ActionGroup>
+              <Button variant="outline" size="sm" onClick={() => sel.toggleAll(false)}>
+                {t('nearExpiry.bulk.clear')}
+              </Button>
+              <Button variant="outline" size="sm" onClick={() => router.push('/listings')} disabled={picked.every((r) => r.status === 'expired')}>
+                <Icon name="tag" size={16} />
+                {t('nearExpiry.bulk.listDiscounted')}
+              </Button>
+              <Button variant="destructive" size="sm" onClick={() => actions.writeOff(pickedWritable[0] ?? null, pickedWritable)} disabled={!pickedWritable.length}>
+                <Icon name="trash" size={16} />
+                {t('nearExpiry.bulk.writeOff')}
+              </Button>
+            </ActionGroup>
+          </div>
+        )}
         {pg.total === 0 ? (
           <NoResults title={query.active ? undefined : t('empty.noNearExpiry')} onClear={query.active ? () => query.clear() : undefined} />
         ) : (

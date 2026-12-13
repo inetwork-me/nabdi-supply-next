@@ -1,7 +1,10 @@
 {
   "title": "Stock",
   "subtitle": "All your products and batches across branches. Nearest expiry sells first.",
-  "crumbs": { "home": "Home", "products": "Products" },
+  "crumbs": {
+    "home": "Home",
+    "products": "Products"
+  },
   "actions": {
     "uploadExcel": "Upload Excel",
     "addBatch": "Add batch",
@@ -23,7 +26,13 @@
     "viewRecommendation": "View recommendation",
     "openReference": "Open reference"
   },
-  "tabs": { "label": "Stock sections", "products": "Products", "batches": "Batches", "nearExpiry": "Near expiry", "movements": "Movements" },
+  "tabs": {
+    "label": "Stock sections",
+    "products": "Products",
+    "batches": "Batches",
+    "nearExpiry": "Near expiry",
+    "movements": "Movements"
+  },
   "kpi": {
     "stockValue": "Stock value",
     "atCost": "at batch cost",
@@ -133,11 +142,29 @@
       "discount": "Suggest {pct} off",
       "listFirst": "List first",
       "listed": "Listed"
+    },
+    "bulk": {
+      "label": "Selected batches",
+      "selected": "{count, plural, one {{n} batch selected} other {{n} batches selected}}",
+      "clear": "Clear selection",
+      "listDiscounted": "List at a discount",
+      "writeOff": "Record write-off"
     }
   },
   "movements": {
-    "types": { "receive": "Received", "write-off": "Write-off", "reserve": "Reserved", "sale": "Sale", "transfer": "Transfer", "adjust": "Adjustment", "return": "Return" },
-    "refs": { "writeOff": "Write-off · {reason}", "manual": "Added by hand" }
+    "types": {
+      "receive": "Received",
+      "write-off": "Write-off",
+      "reserve": "Reserved",
+      "sale": "Sale",
+      "transfer": "Transfer",
+      "adjust": "Adjustment",
+      "return": "Return"
+    },
+    "refs": {
+      "writeOff": "Write-off · {reason}",
+      "manual": "Added by hand"
+    }
   },
   "product": {
     "subtitle": "SKU {code} · {category} · Main supplier: {provider}",
@@ -157,8 +184,34 @@
       "subtitle": "In {unit} · last 6 months · {year} AH",
       "footer": "{month} sales {qty} {unit}",
       "series": "Sales",
-      "months": { "1": "Muh", "2": "Saf", "3": "Rab I", "4": "Rab II", "5": "Jum I", "6": "Jum II", "7": "Raj", "8": "Sha", "9": "Ram", "10": "Shaw", "11": "Dhu Q", "12": "Dhu H" },
-      "monthsLong": { "1": "Muharram", "2": "Safar", "3": "Rabi I", "4": "Rabi II", "5": "Jumada I", "6": "Jumada II", "7": "Rajab", "8": "Shaban", "9": "Ramadan", "10": "Shawwal", "11": "Dhu al-Qadah", "12": "Dhu al-Hijjah" }
+      "months": {
+        "1": "Muh",
+        "2": "Saf",
+        "3": "Rab I",
+        "4": "Rab II",
+        "5": "Jum I",
+        "6": "Jum II",
+        "7": "Raj",
+        "8": "Sha",
+        "9": "Ram",
+        "10": "Shaw",
+        "11": "Dhu Q",
+        "12": "Dhu H"
+      },
+      "monthsLong": {
+        "1": "Muharram",
+        "2": "Safar",
+        "3": "Rabi I",
+        "4": "Rabi II",
+        "5": "Jumada I",
+        "6": "Jumada II",
+        "7": "Rajab",
+        "8": "Shaban",
+        "9": "Ramadan",
+        "10": "Shawwal",
+        "11": "Dhu al-Qadah",
+        "12": "Dhu al-Hijjah"
+      }
     },
     "assistant": {
       "title": "What the assistant says",
@@ -178,7 +231,11 @@
       "listAtDiscount": "List batch at a discount",
       "requestQuotes": "Request quotes"
     },
-    "batches": { "title": "Batches", "subtitle": "Sorted by nearest expiry, which sells first", "branchQty": "{branch} · {qty} {unit}" }
+    "batches": {
+      "title": "Batches",
+      "subtitle": "Sorted by nearest expiry, which sells first",
+      "branchQty": "{branch} · {qty} {unit}"
+    }
   },
   "addBatch": {
     "title": "Add batch",
@@ -214,8 +271,14 @@
     "batchOption": "{product} · {batch}",
     "quantity": "Quantity",
     "quantityHelp": "All that is left in the batch · {branch}",
+    "quantityHelpListed": "What’s left after the {listed} {unit} held by your market listing · {branch}",
     "reason": "Reason",
-    "reasons": { "expired": "Expired", "damaged": "Damaged", "recalled": "Recalled by supplier", "countShortage": "Count shortage" },
+    "reasons": {
+      "expired": "Expired",
+      "damaged": "Damaged",
+      "recalled": "Recalled by supplier",
+      "countShortage": "Count shortage"
+    },
     "unitCost": "Unit cost",
     "lossAtCost": "Loss at cost",
     "cancel": "Cancel",

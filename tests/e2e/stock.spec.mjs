@@ -18,6 +18,14 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const crumbNow = (page) => page.getByRole('navigation', { name: 'breadcrumb' }).locator('[aria-current="page"]')
 const urlRe = (locale, path) => new RegExp(`/${locale}${esc(path)}/?(?:[?#].*)?$`)
 
+/** Click until `target` shows: the first click can land before hydration on a cold dev compile. */
+async function clickUntil(trigger, target) {
+  await expect(async () => {
+    await trigger.click()
+    await expect(target).toBeVisible({ timeout: 2_000 })
+  }).toPass({ timeout: 30_000 })
+}
+
 async function resetData(request) {
   await request.post('/api/dev/reset', { headers: { 'x-dev-reset': '1' } })
 }
@@ -60,6 +68,38 @@ test('a product row opens the product page', async ({ page }) => {
   await expect(crumbNow(page)).toHaveText('Nitrile gloves size M (100 pcs)')
 })
 
+test('the write-off dialog max leaves out units held by market listings', async ({ page }) => {
+  // B-2610-0156: 800 on hand − 100 reserved − 200 held by the active listing lst-015 (FEFO first) = 500.
+  await page.goto('/en/stock/products/prd-gloves-m')
+  const item = page.getByRole('menuitem', { name: 'Record write-off' })
+  await clickUntil(page.getByRole('button', { name: 'More options · B-2610-0156' }), item)
+  await item.click()
+  const dialog = page.getByRole('dialog', { name: 'Record batch write-off' })
+  await expect(dialog.getByLabel('Quantity')).toHaveValue('500')
+  await expect(dialog.getByText(/after the 200 .+ held by your market listing/)).toBeVisible()
+  await dialog.getByRole('button', { name: 'Cancel' }).click()
+  await expect(dialog).toBeHidden()
+})
+
+test('?sheet=add-batch opens the Add batch sheet and closing it clears the link', async ({ page }) => {
+  await page.goto('/en/stock/batches?status=listed&sheet=add-batch&productId=prd-gloves-m')
+  const sheet = page.getByRole('dialog', { name: 'Add batch' })
+  await expect(sheet).toBeVisible()
+  await expect(sheet.getByRole('combobox', { name: 'Product' })).toContainText('Nitrile gloves size M')
+  await page.keyboard.press('Escape')
+  await expect(sheet).toBeHidden()
+  await expect(page).toHaveURL(/\/en\/stock\/batches\?status=listed$/)
+})
+
+test('state previews render on the tab pages', async ({ page }) => {
+  await page.goto('/en/stock/movements?state=empty')
+  await expect(page.getByText('No stock yet')).toBeVisible()
+  await page.goto('/en/stock/batches?state=error')
+  await expect(page.getByText('We couldn’t load your stock')).toBeVisible()
+  await page.goto('/en/stock/near-expiry?state=loading')
+  await expect(page.locator('[aria-busy="true"]').first()).toBeVisible()
+})
+
 test.describe('writes', () => {
   test.describe.configure({ mode: 'serial' })
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'writes run once (desktop project)'))
@@ -70,9 +110,8 @@ test.describe('writes', () => {
   test('add a batch', async ({ page }) => {
     const id = 'B-2612-9901'
     await page.goto('/en/stock')
-    await page.getByRole('button', { name: 'Add batch', exact: true }).click()
     const sheet = page.getByRole('dialog', { name: 'Add batch' })
-    await expect(sheet).toBeVisible()
+    await clickUntil(page.getByRole('button', { name: 'Add batch', exact: true }), sheet)
     await sheet.getByRole('combobox', { name: 'Product' }).click()
     await page.getByRole('option', { name: 'Nitrile gloves size M (100 pcs)' }).click()
     await sheet.getByLabel('Batch number').fill(id)
@@ -91,8 +130,8 @@ test.describe('writes', () => {
 
     // The same number again is refused with the common error under the field.
     await page.goto('/en/stock')
-    await page.getByRole('button', { name: 'Add batch', exact: true }).click()
     const again = page.getByRole('dialog', { name: 'Add batch' })
+    await clickUntil(page.getByRole('button', { name: 'Add batch', exact: true }), again)
     await again.getByRole('combobox', { name: 'Product' }).click()
     await page.getByRole('option', { name: 'Nitrile gloves size M (100 pcs)' }).click()
     await again.getByLabel('Batch number').fill(id)
@@ -107,9 +146,8 @@ test.describe('writes', () => {
     await page.goto('/en/stock/near-expiry')
     const table = page.getByRole('table')
     const before = await table.innerText()
-    await page.getByRole('button', { name: 'Write off expired' }).click()
     const dialog = page.getByRole('dialog', { name: 'Record batch write-off' })
-    await expect(dialog).toBeVisible()
+    await clickUntil(page.getByRole('button', { name: 'Write off expired' }), dialog)
     const picked = (await dialog.getByRole('combobox', { name: 'Batch' }).innerText()).match(/B-\d{4}-\d{4}/)[0]
     expect(before).toContain(picked) // the dialog makes the page inert, so check the table text read before it opened
     await dialog.getByRole('button', { name: 'Record write-off' }).click()

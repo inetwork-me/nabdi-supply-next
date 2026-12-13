@@ -5,7 +5,7 @@ import { getNearExpiryTab } from '@/lib/server/stock-views'
 import { NEAR_WINDOWS } from '@/lib/domain/stock-views'
 import { NearExpiryView } from '@/components/stock/near-expiry-view'
 import { StockLoading } from '@/components/stock/stock-states'
-import { StockReadError, one } from '../_shared'
+import { StockReadError, one, previewState } from '../_shared'
 
 export default async function Page({ params, searchParams }) {
   const { locale } = await params
@@ -20,6 +20,9 @@ export default async function Page({ params, searchParams }) {
 async function Content({ locale, searchParams }) {
   await connection()
   const sp = await searchParams
+  const preview = previewState(sp)
+  if (preview === 'loading') return <StockLoading tab="nearExpiry" kpis={false} />
+  if (preview === 'error') return <StockReadError tab="nearExpiry" locale={locale} />
   const w = Number(one(sp.window, '90'))
   const pill = one(sp.pill)
   let data
@@ -32,5 +35,5 @@ async function Content({ locale, searchParams }) {
     console.error('[stock] near-expiry read failed', e)
   }
   if (!data) return <StockReadError tab="nearExpiry" locale={locale} />
-  return <NearExpiryView data={data} />
+  return <NearExpiryView data={preview === 'empty' ? { ...data, empty: true } : data} />
 }

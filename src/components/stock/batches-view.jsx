@@ -10,7 +10,7 @@ import { BATCH_STATUSES, PAGE_SIZE, batchProfit, paginate, toCsv } from '@/lib/d
 import { StockActionsProvider, StockPageTop, useStockActions } from './stock-frame'
 import { StockEmpty } from './stock-states'
 import { StockFilters, FilterSelect, useDebouncedSearch } from './stock-filters'
-import { NoResults, RowMenu, TableCard, TableFooter, ToneBadge, selectColumn, useSelection } from './stock-table'
+import { NoResults, RowMenu, TableCard, TableFooter, ToneBadge } from './stock-table'
 import { BATCH_TONE, downloadCsv, useStockFormat, useStockQuery } from './use-stock'
 
 const DEFAULTS = {}
@@ -40,7 +40,6 @@ function BatchesInner({ data }) {
   const actions = useStockActions()
   const search = useDebouncedSearch(query.get('q') === 'all' ? '' : query.get('q'), (q) => query.set({ q }))
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE.batches)
-  const sel = useSelection(pg.rows)
 
   if (data.empty) {
     return (
@@ -76,7 +75,6 @@ function BatchesInner({ data }) {
   ]
 
   const columns = [
-    selectColumn(sel, (r) => r.id),
     { key: 'batch', header: t('columns.batch'), mobile: 'title', cell: (r) => <TwoLine value={<bdi dir="ltr">{r.id}</bdi>} caption={caption(r)} /> },
     {
       key: 'cost', header: t('columns.costAndPrice'), width: 200, hideBelow: 'lg',
@@ -107,7 +105,7 @@ function BatchesInner({ data }) {
         ) : (
           <>
             <DataTable
-              columns={columns} rows={pg.rows} selectedKeys={sel.selected} caption={t('tabs.batches')}
+              columns={columns} rows={pg.rows} caption={t('tabs.batches')}
               rowHref={(r) => `/stock/products/${r.productId}`} rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.product?.name)}`} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
             />

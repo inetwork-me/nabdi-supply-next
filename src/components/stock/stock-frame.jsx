@@ -4,7 +4,8 @@
 // Tabs are routes: Segmented Tabs (manual activation) whose triggers push the locale-aware route.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { useRouter } from '@/i18n/navigation'
+import { useSearchParams } from 'next/navigation'
+import { usePathname, useRouter } from '@/i18n/navigation'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
@@ -21,18 +22,37 @@ export const STOCK_TABS = [
 ]
 
 const Ctx = React.createContext({ addBatch: () => {}, writeOff: () => {}, comingSoon: () => {} })
-/** { addBatch(productId?), writeOff(batchId?), comingSoon() } */
+/** { addBatch(productId?), writeOff(batchId?, onlyIds?), comingSoon() }; onlyIds limits the dialog's batch list. */
 export const useStockActions = () => React.useContext(Ctx)
 
-/** Holds the Add batch sheet and Write-off dialog for the page. `form` = stock-views formData. */
+/**
+ * Holds the Add batch sheet and Write-off dialog for the page. `form` = stock-views formData.
+ * Deep link: `?sheet=add-batch&productId=<id>` on any Stock route opens the sheet; closing it drops both params (replace).
+ */
 export function StockActionsProvider({ form, children }) {
   const tc = useTranslations('common')
-  const [sheet, setSheet] = React.useState({ open: false, productId: null })
-  const [dialog, setDialog] = React.useState({ open: false, batchId: null })
+  const router = useRouter()
+  const pathname = usePathname()
+  const sp = useSearchParams()
+  const urlSheet = sp.get('sheet') === 'add-batch'
+  const urlProduct = sp.get('productId')
+  const [state, setSheet] = React.useState({ open: false, productId: null })
+  const sheet = urlSheet ? { open: true, productId: urlProduct } : state
+  const closeSheet = (open) => {
+    setSheet((s) => ({ ...s, open }))
+    if (!open && urlSheet) {
+      const next = new URLSearchParams(sp.toString())
+      next.delete('sheet')
+      next.delete('productId')
+      const qs = next.toString()
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+    }
+  }
+  const [dialog, setDialog] = React.useState({ open: false, batchId: null, only: null })
   const value = React.useMemo(
     () => ({
       addBatch: (productId = null) => setSheet({ open: true, productId }),
-      writeOff: (batchId = null) => setDialog({ open: true, batchId }),
+      writeOff: (batchId = null, only = null) => setDialog({ open: true, batchId, only }),
       comingSoon: () => notify.info(tc('comingSoon')),
     }),
     [tc],
@@ -42,8 +62,11 @@ export function StockActionsProvider({ form, children }) {
       {children}
       {form && (
         <>
-          <AddBatchSheet open={sheet.open} onOpenChange={(open) => setSheet((s) => ({ ...s, open }))} form={form} productId={sheet.productId} />
-          <WriteOffDialog open={dialog.open} onOpenChange={(open) => setDialog((s) => ({ ...s, open }))} form={form} batchId={dialog.batchId} />
+          <AddBatchSheet open={sheet.open} onOpenChange={closeSheet} form={form} productId={sheet.productId} />
+          <WriteOffDialog
+            open={dialog.open} onOpenChange={(open) => setDialog((s) => ({ ...s, open }))} batchId={dialog.batchId}
+            form={dialog.only ? { ...form, writeOff: form.writeOff.filter((b) => dialog.only.includes(b.id)) } : form}
+          />
         </>
       )}
     </Ctx.Provider>
