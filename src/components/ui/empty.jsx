@@ -1,118 +1,57 @@
-import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
+import { Icon } from '@/components/icons'
 
-function Empty({
-  className,
-  ...props
-}) {
+/**
+ * Empty (Figma 13:291): icon wrap size-12 primary-soft (24 px icon), Title, Body sm muted description, action.
+ * <Empty icon="box" title="…" description="…" action={<Button>…</Button>} />
+ * or compose: <Empty><EmptyMedia icon="box" /><EmptyTitle/>…</Empty>. Max 360 wide by default (override with className).
+ */
+function Empty({ className, icon, title, description, action, children, ...props }) {
   return (
     <div
       data-slot="empty"
-      className={cn(
-        "flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12",
-        className
-      )}
+      className={cn('mx-auto flex w-full max-w-[360px] flex-col items-center gap-3 px-6 py-8 text-center', className)}
       {...props}
-    />
+    >
+      {icon && <EmptyMedia icon={icon} />}
+      {(title || description) && (
+        <EmptyHeader>
+          {title && <EmptyTitle>{title}</EmptyTitle>}
+          {description && <EmptyDescription>{description}</EmptyDescription>}
+        </EmptyHeader>
+      )}
+      {children}
+      {action && <EmptyContent>{action}</EmptyContent>}
+    </div>
   )
 }
 
-function EmptyHeader({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="empty-header"
-      className={cn(
-        "flex max-w-sm flex-col items-center gap-2 text-center",
-        className
-      )}
-      {...props}
-    />
-  )
+function EmptyHeader({ className, ...props }) {
+  return <div data-slot="empty-header" className={cn('flex flex-col items-center gap-1', className)} {...props} />
 }
 
-const emptyMediaVariants = cva(
-  "mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
-  {
-    variants: {
-      variant: {
-        default: "bg-transparent",
-        icon: "flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-)
-
-function EmptyMedia({
-  className,
-  variant = "default",
-  ...props
-}) {
+function EmptyMedia({ className, icon, children, ...props }) {
   return (
     <div
       data-slot="empty-icon"
-      data-variant={variant}
-      className={cn(emptyMediaVariants({ variant, className }))}
+      className={cn('flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft p-3 text-primary', className)}
       {...props}
-    />
+    >
+      {icon ? <Icon name={icon} size={24} /> : children}
+    </div>
   )
 }
 
-function EmptyTitle({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="empty-title"
-      className={cn("text-lg font-medium tracking-tight", className)}
-      {...props}
-    />
-  )
+function EmptyTitle({ className, ...props }) {
+  return <div data-slot="empty-title" className={cn('type-title text-foreground', className)} {...props} />
 }
 
-function EmptyDescription({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="empty-description"
-      className={cn(
-        "text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
-        className
-      )}
-      {...props}
-    />
-  )
+function EmptyDescription({ className, ...props }) {
+  return <div data-slot="empty-description" className={cn('type-body-sm text-muted-foreground text-balance', className)} {...props} />
 }
 
-function EmptyContent({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="empty-content"
-      className={cn(
-        "flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance",
-        className
-      )}
-      {...props}
-    />
-  )
+function EmptyContent({ className, ...props }) {
+  return <div data-slot="empty-content" className={cn('mt-1 flex flex-wrap items-center justify-center gap-2', className)} {...props} />
 }
 
-export {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-  EmptyDescription,
-  EmptyContent,
-  EmptyMedia,
-}
+export { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia }

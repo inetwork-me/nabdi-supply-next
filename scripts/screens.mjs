@@ -3,7 +3,9 @@
 import { chromium } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 
-const routes = process.argv.slice(2).length ? process.argv.slice(2) : ['/ds']
+// Git Bash rewrites '/ds' into 'C:/Program Files/Git/ds': undo that, and accept 'ds' without a slash.
+const norm = (r) => '/' + r.replace(/\\/g, '/').replace(/^[A-Za-z]:\/.*?\/Git\//, '').replace(/^\/+/, '')
+const routes = (process.argv.slice(2).length ? process.argv.slice(2) : ['/ds']).map(norm)
 const widths = (process.env.WIDTHS || '1440,768').split(',').map(Number)
 const locales = (process.env.LOCALES || 'ar,en').split(',')
 const base = process.env.BASE || 'http://localhost:3300'

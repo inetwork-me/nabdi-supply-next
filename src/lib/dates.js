@@ -91,7 +91,7 @@ export function formatGregorianNumeric(iso) {
 /** Readout line: "Wed 29 Jumada II 1448 AH · 9 Dec 2026" / Arabic equivalent with هـ. */
 export function formatReadout(iso, locale = 'ar') {
   const suffix = locale === 'ar' ? 'هـ' : 'AH'
-  return `${formatHijri(iso, locale, { weekday: true })} ${suffix} · ${formatGregorian(iso, locale)}`
+  return `${formatHijri(iso, locale, { weekday: true })}${locale === 'ar' ? '' : ' '}${suffix} · ${formatGregorian(iso, locale)}`
 }
 
 /**

@@ -1,43 +1,70 @@
-// TODO(icons): replace lucide-react with <Icon name> from @/components/icons
-"use client"
+'use client'
 
-import {
-  CircleCheckIcon,
-  InfoIcon,
-  Loader2Icon,
-  OctagonXIcon,
-  TriangleAlertIcon,
-} from "lucide-react"
-import { useTheme } from "next-themes"
-import { Toaster as Sonner } from "sonner";
+import { Toaster as Sonner } from 'sonner'
+import { cn } from '@/lib/utils'
+import { Icon } from '@/components/icons'
+import { Button } from '@/components/ui/button'
+import { useMediaQuery } from '@/hooks/use-media-query'
 
-const Toaster = ({
-  ...props
-}) => {
-  const { theme = "system" } = useTheme()
-
-  return (
-    <Sonner
-      theme={theme}
-      className="toaster group"
-      icons={{
-        success: <CircleCheckIcon className="size-4" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
-        loading: <Loader2Icon className="size-4 animate-spin" />,
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)"
-        }
-      }
-      {...props}
-    />
-  );
+/**
+ * Toast (Figma 13:209). Fire toasts ONLY through `notify.*` (src/components/nabdi/notify.js), never `toast()`.
+ * <Toaster dir> is mounted once in Providers: bottom at the logical end on desktop (left in Arabic), top on mobile.
+ */
+const TONE = {
+  success: { icon: 'tick-circle', wrap: 'bg-success-soft text-success' },
+  info: { icon: 'info-circle', wrap: 'bg-info-soft text-info' },
+  warning: { icon: 'danger', wrap: 'bg-warning-soft text-warning-soft-foreground' },
+  error: { icon: 'info-circle', wrap: 'bg-destructive-soft text-destructive' },
 }
 
-export { Toaster }
+/** The drawn toast; also usable as a static demo. action = { label, onClick }. */
+function ToastCard({ tone = 'success', title, description, action, onDismiss, dismissLabel, className }) {
+  const t = TONE[tone] ?? TONE.success
+  return (
+    <div
+      data-slot="toast"
+      data-tone={tone}
+      className={cn(
+        'flex w-full items-start gap-3 rounded-xl border border-border bg-popover px-4 py-3.5 text-popover-foreground shadow-lg md:w-[360px]',
+        className,
+      )}
+    >
+      <span className={cn('flex size-7 shrink-0 items-center justify-center rounded-full p-1.5', t.wrap)}>
+        <Icon name={t.icon} size={16} />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <div className="type-label-sm text-foreground">{title}</div>
+        {description && <div className="type-caption text-muted-foreground">{description}</div>}
+      </div>
+      {action && (
+        <Button variant="outline" size="sm" className="shrink-0 self-center" onClick={action.onClick}>
+          {action.label}
+        </Button>
+      )}
+      {onDismiss && (
+        <Button variant="ghost" size="icon-sm" className="-me-1 shrink-0 self-center" aria-label={dismissLabel} onClick={onDismiss}>
+          <Icon name="nabdi-x" size={16} />
+        </Button>
+      )}
+    </div>
+  )
+}
+
+function Toaster({ dir = 'ltr', ...props }) {
+  const desktop = useMediaQuery('(min-width: 768px)')
+  const position = desktop ? (dir === 'rtl' ? 'bottom-left' : 'bottom-right') : 'top-center'
+  return (
+    <Sonner
+      dir={dir}
+      position={position}
+      gap={12}
+      visibleToasts={4}
+      className="toaster group"
+      style={{ '--width': '360px' }}
+      toastOptions={{ unstyled: true, className: 'w-full' }}
+      {...props}
+    />
+  )
+}
+
+export { Toaster, ToastCard }

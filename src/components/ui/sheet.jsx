@@ -1,82 +1,61 @@
-// TODO(icons): replace lucide-react with <Icon name> from @/components/icons
-"use client"
+'use client'
 
-import * as React from "react"
-import { cn } from "@/lib/utils"
-import { XIcon } from "lucide-react"
-import { Dialog as SheetPrimitive } from "radix-ui"
+// Nabdi Sheet (DS 21:482): logical sides. side="end" (default) = right in LTR, left in RTL; "start" the opposite.
+// Panel: full height, bg-card, shadow-lg, border on the INNER edge only. Widths: default 400, size="lg" 480
+// (assistant Math sheet). Header pinned (title + description + close X), body scrolls, footer pinned with
+// two equal-width buttons in reading order [secondary, primary] → primary visually rightmost in both languages.
+import * as React from 'react'
+import { Dialog as SheetPrimitive } from 'radix-ui'
+import { cn } from '@/lib/utils'
+import { OverlayCloseButton, overlayClass, footerClass } from '@/components/ui/dialog'
 
-function Sheet({
-  ...props
-}) {
+function Sheet(props) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />
 }
 
-function SheetTrigger({
-  ...props
-}) {
+function SheetTrigger(props) {
   return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
 }
 
-function SheetClose({
-  ...props
-}) {
+function SheetClose(props) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
-function SheetPortal({
-  ...props
-}) {
+function SheetPortal(props) {
   return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />
 }
 
-function SheetOverlay({
-  className,
-  ...props
-}) {
-  return (
-    <SheetPrimitive.Overlay
-      data-slot="sheet-overlay"
-      className={cn(
-        "fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
-        className
-      )}
-      {...props}
-    />
-  )
+function SheetOverlay({ className, ...props }) {
+  return <SheetPrimitive.Overlay data-slot="sheet-overlay" className={cn(overlayClass, className)} {...props} />
 }
 
-function SheetContent({
-  className,
-  children,
-  side = "right",
-  showCloseButton = true,
-  ...props
-}) {
+const SIDES = {
+  end: 'inset-y-0 end-0 border-s data-[state=open]:slide-in-from-end data-[state=closed]:slide-out-to-end',
+  start: 'inset-y-0 start-0 border-e data-[state=open]:slide-in-from-start data-[state=closed]:slide-out-to-start',
+}
+const WIDTHS = { default: 'w-[min(400px,100%)]', lg: 'w-[min(480px,100%)]' }
+
+function SheetContent({ className, children, side = 'end', size = 'default', showCloseButton = true, closeLabel, ...props }) {
+  // Accept the shadcn physical names too, mapped to logical sides.
+  const s = side === 'right' ? 'end' : side === 'left' ? 'start' : side
   return (
     <SheetPortal>
       <SheetOverlay />
       <SheetPrimitive.Content
         data-slot="sheet-content"
+        data-side={s}
         className={cn(
-          "fixed z-50 flex flex-col gap-4 bg-background shadow-lg transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500",
-          side === "right" &&
-            "inset-y-0 end-0 h-full w-3/4 border-s data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:max-w-sm",
-          side === "left" &&
-            "inset-y-0 start-0 h-full w-3/4 border-e data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
-          side === "top" &&
-            "inset-x-0 top-0 h-auto border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
-          side === "bottom" &&
-            "inset-x-0 bottom-0 h-auto border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
-          className
+          'fixed z-50 flex h-full flex-col border-border bg-card text-card-foreground shadow-lg outline-none data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-300',
+          SIDES[s] ?? SIDES.end,
+          WIDTHS[size] ?? WIDTHS.default,
+          className,
         )}
         {...props}
       >
         {children}
         {showCloseButton && (
-          <SheetPrimitive.Close className="absolute top-4 end-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[state=open]:bg-secondary">
-            <XIcon className="size-4" />
-            <span className="sr-only">Close</span>
+          <SheetPrimitive.Close asChild>
+            <OverlayCloseButton label={closeLabel} className="absolute top-5 end-5 max-md:top-3.5 max-md:end-3.5" />
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Content>
@@ -84,65 +63,34 @@ function SheetContent({
   )
 }
 
-function SheetHeader({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="sheet-header"
-      className={cn("flex flex-col gap-1.5 p-4", className)}
-      {...props}
-    />
-  )
+function SheetHeader({ className, ...props }) {
+  return <div data-slot="sheet-header" className={cn('flex shrink-0 flex-col gap-1.5 p-6 pb-0 pe-14 text-start', className)} {...props} />
 }
 
-function SheetFooter({
-  className,
-  ...props
-}) {
+/** Scrolling body between the pinned header and footer (gap 6 between fields as in Figma's p-6 gap-6 panel). */
+function SheetBody({ className, ...props }) {
+  return <div data-slot="sheet-body" className={cn('flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6', className)} {...props} />
+}
+
+/** Pinned footer: buttons stretch to equal widths (flex-1). Reading order [secondary, primary]. */
+function SheetFooter({ className, ...props }) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("mt-auto flex flex-col gap-2 p-4", className)}
+      className={cn(footerClass, 'shrink-0 flex-nowrap p-6 pt-0 *:flex-1 rtl:justify-start', className)}
       {...props}
     />
   )
 }
 
-function SheetTitle({
-  className,
-  ...props
-}) {
+function SheetTitle({ className, ...props }) {
+  return <SheetPrimitive.Title data-slot="sheet-title" className={cn('type-title text-foreground', className)} {...props} />
+}
+
+function SheetDescription({ className, ...props }) {
   return (
-    <SheetPrimitive.Title
-      data-slot="sheet-title"
-      className={cn("font-semibold text-foreground", className)}
-      {...props}
-    />
+    <SheetPrimitive.Description data-slot="sheet-description" className={cn('type-body-sm text-muted-foreground', className)} {...props} />
   )
 }
 
-function SheetDescription({
-  className,
-  ...props
-}) {
-  return (
-    <SheetPrimitive.Description
-      data-slot="sheet-description"
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  )
-}
-
-export {
-  Sheet,
-  SheetTrigger,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetFooter,
-  SheetTitle,
-  SheetDescription,
-}
+export { Sheet, SheetBody, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger }

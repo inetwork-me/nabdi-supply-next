@@ -1,43 +1,68 @@
-import * as React from "react"
-import { cva } from "class-variance-authority";
-import { cn } from "@/lib/utils"
-import { Slot } from "radix-ui"
+import * as React from 'react'
+import { cva } from 'class-variance-authority'
+import { Slot } from 'radix-ui'
+import { cn } from '@/lib/utils'
 
+/**
+ * Badge (Figma 8:146): variant × tone (solid | soft). Default = primary soft.
+ * h-5 px-2 rounded-md Label xs (AR line-height 20 → 24 high). The border is drawn as an inset ring
+ * so it never changes the height. Offer only for offers/points; Sale only for discounts.
+ */
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-full border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
+  [
+    'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md px-2 py-0.5 type-label-xs',
+    'min-h-5 transition-[color,box-shadow] focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none',
+    "[&>svg]:pointer-events-none [&>svg:not([class*='size-'])]:size-3",
+  ],
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
-        secondary:
-          "bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
-        destructive:
-          "bg-destructive text-white focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40 [a&]:hover:bg-destructive/90",
-        outline:
-          "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
-        ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 [a&]:hover:underline",
+        primary: '',
+        secondary: '',
+        outline: 'inset-ring inset-ring-border text-foreground',
+        success: '',
+        warning: '',
+        info: '',
+        destructive: '',
+        offer: '',
+        sale: '',
       },
+      tone: { solid: '', soft: '' },
     },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
+    compoundVariants: [
+      { variant: 'primary', tone: 'solid', className: 'bg-primary text-primary-foreground' },
+      { variant: 'primary', tone: 'soft', className: 'bg-primary-soft text-primary' },
+      { variant: 'secondary', tone: 'solid', className: 'bg-secondary text-secondary-foreground' },
+      { variant: 'secondary', tone: 'soft', className: 'bg-muted text-muted-foreground inset-ring inset-ring-border' },
+      { variant: 'success', tone: 'solid', className: 'bg-success text-success-foreground' },
+      { variant: 'success', tone: 'soft', className: 'bg-success-soft text-success-soft-foreground' },
+      { variant: 'warning', tone: 'solid', className: 'bg-warning text-warning-foreground' },
+      { variant: 'warning', tone: 'soft', className: 'bg-warning-soft text-warning-soft-foreground' },
+      { variant: 'info', tone: 'solid', className: 'bg-info text-info-foreground' },
+      { variant: 'info', tone: 'soft', className: 'bg-info-soft text-info-soft-foreground' },
+      { variant: 'destructive', tone: 'solid', className: 'bg-destructive text-destructive-foreground' },
+      { variant: 'destructive', tone: 'soft', className: 'bg-destructive-soft text-destructive-soft-foreground' },
+      { variant: 'offer', tone: 'solid', className: 'bg-offer text-offer-foreground' },
+      { variant: 'offer', tone: 'soft', className: 'bg-offer-soft text-offer-soft-foreground' },
+      { variant: 'sale', tone: 'solid', className: 'bg-sale text-sale-foreground' },
+      { variant: 'sale', tone: 'soft', className: 'bg-destructive-soft text-destructive-soft-foreground' },
+    ],
+    defaultVariants: { variant: 'primary', tone: 'soft' },
+  },
 )
 
-function Badge({
-  className,
-  variant = "default",
-  asChild = false,
-  ...props
-}) {
-  const Comp = asChild ? Slot.Root : "span"
+// shadcn names used by generated components → Nabdi names.
+const ALIAS = { default: 'primary' }
 
+function Badge({ className, variant = 'primary', tone = 'soft', asChild = false, ...props }) {
+  const Comp = asChild ? Slot.Root : 'span'
+  const v = ALIAS[variant] ?? variant
   return (
     <Comp
       data-slot="badge"
-      data-variant={variant}
-      className={cn(badgeVariants({ variant }), className)}
+      data-variant={v}
+      data-tone={tone}
+      className={cn(badgeVariants({ variant: v, tone }), className)}
       {...props}
     />
   )

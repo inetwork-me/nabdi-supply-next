@@ -1,112 +1,59 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
-function Card({
-  className,
-  ...props
-}) {
+/**
+ * Card (Figma 14:146): rounded-xl border bg-card shadow-sm, p-6 (p-4 below md), gap-6 (Supply cards use gap-4: className="gap-4").
+ * Equal-height rows: put cards in a grid (they stretch) and add className="h-full" where the parent is not a grid;
+ * CardFooter has mt-auto, so it stays pinned to the bottom.
+ */
+function Card({ className, ...props }) {
   return (
     <div
       data-slot="card"
-      className={cn(
-        "flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm",
-        className
-      )}
+      className={cn('flex flex-col gap-6 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm md:p-6', className)}
       {...props}
     />
   )
 }
 
-function CardHeader({
-  className,
-  ...props
-}) {
+function CardHeader({ className, ...props }) {
   return (
     <div
       data-slot="card-header"
       className={cn(
-        "@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6",
-        className
+        'grid auto-rows-min grid-rows-[auto_auto] items-start gap-x-4 gap-y-0.5 has-data-[slot=card-action]:grid-cols-[1fr_auto]',
+        className,
       )}
       {...props}
     />
   )
 }
 
-function CardTitle({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="card-title"
-      className={cn("leading-none font-semibold", className)}
-      {...props}
-    />
-  )
+function CardTitle({ className, as: Comp = 'h3', ...props }) {
+  return <Comp data-slot="card-title" className={cn('type-title text-foreground', className)} {...props} />
 }
 
-function CardDescription({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="card-description"
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  )
+function CardDescription({ className, ...props }) {
+  return <p data-slot="card-description" className={cn('type-body-sm text-muted-foreground', className)} {...props} />
 }
 
-function CardAction({
-  className,
-  ...props
-}) {
+/** Header action at the logical end (e.g. Outline sm Button or a trend Badge). */
+function CardAction({ className, ...props }) {
   return (
     <div
       data-slot="card-action"
-      className={cn(
-        "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
-        className
-      )}
+      className={cn('col-start-2 row-span-2 row-start-1 flex items-center gap-2 self-start justify-self-end', className)}
       {...props}
     />
   )
 }
 
-function CardContent({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="card-content"
-      className={cn("px-6", className)}
-      {...props}
-    />
-  )
+function CardContent({ className, ...props }) {
+  return <div data-slot="card-content" className={cn('min-w-0', className)} {...props} />
 }
 
-function CardFooter({
-  className,
-  ...props
-}) {
-  return (
-    <div
-      data-slot="card-footer"
-      className={cn("flex items-center px-6 [.border-t]:pt-6", className)}
-      {...props}
-    />
-  )
+/** Footer pinned to the bottom. For button pairs use <ActionGroup> (page-header.jsx) so the primary is rightmost. */
+function CardFooter({ className, ...props }) {
+  return <div data-slot="card-footer" className={cn('mt-auto flex items-center gap-2', className)} {...props} />
 }
 
-export {
-  Card,
-  CardHeader,
-  CardFooter,
-  CardTitle,
-  CardAction,
-  CardDescription,
-  CardContent,
-}
+export { Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent }

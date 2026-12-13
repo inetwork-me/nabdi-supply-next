@@ -1,34 +1,23 @@
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
-function Kbd({
-  className,
-  ...props
-}) {
+/** Kbd (Figma 8:197): h-[18px] px-1 rounded-sm bg-muted border, Label xs muted. Always LTR ("⌘K"). */
+function Kbd({ className, ...props }) {
   return (
     <kbd
       data-slot="kbd"
+      dir="ltr"
       className={cn(
-        "pointer-events-none inline-flex h-5 w-fit min-w-5 items-center justify-center gap-1 rounded-sm bg-muted px-1 font-sans text-xs font-medium text-muted-foreground select-none",
+        'pointer-events-none inline-flex h-[18px] w-fit min-w-[18px] items-center justify-center gap-0.5 rounded-sm border border-border bg-muted px-1 font-sans type-label-xs leading-none text-muted-foreground select-none',
         "[&_svg:not([class*='size-'])]:size-3",
-        "[[data-slot=tooltip-content]_&]:bg-background/20 [[data-slot=tooltip-content]_&]:text-background dark:[[data-slot=tooltip-content]_&]:bg-background/10",
-        className
+        className,
       )}
       {...props}
     />
   )
 }
 
-function KbdGroup({
-  className,
-  ...props
-}) {
-  return (
-    <kbd
-      data-slot="kbd-group"
-      className={cn("inline-flex items-center gap-1", className)}
-      {...props}
-    />
-  )
+function KbdGroup({ className, ...props }) {
+  return <kbd data-slot="kbd-group" dir="ltr" className={cn('inline-flex items-center gap-1', className)} {...props} />
 }
 
 export { Kbd, KbdGroup }
