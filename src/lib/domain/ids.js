@@ -6,7 +6,7 @@
 const LRI = '⁦' // left-to-right isolate
 const PDI = '⁩' // pop directional isolate
 
-export const DOC_PREFIXES = ['PO', 'SO', 'RFQ', 'INV', 'GRN', 'RET', 'PAY', 'OFR']
+export const DOC_PREFIXES = ['PO', 'SO', 'RFQ', 'INV', 'GRN', 'RET', 'PAY', 'OFR', 'WO', 'MAN']
 
 const WIDE = ['INV', 'PAY', 'OFR']
 

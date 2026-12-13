@@ -40,3 +40,15 @@ describe('money', () => {
     expect(formatMoney(sar(2090), 'en', { sign: 'always' })).toBe('+SAR 2,090.00')
   })
 })
+
+import { compactAmount, formatMoney as fm } from '@/lib/money'
+describe('compact money (768 KPIs)', () => {
+  it('millions and thousands per locale', () => {
+    expect(compactAmount(128456000, 'en')).toBe('1.28M')
+    expect(compactAmount(128456000, 'ar')).toBe('1.28 مليون')
+    expect(compactAmount(34218000, 'en')).toBe('342K')
+    expect(compactAmount(95000, 'en')).toBe('950')
+    expect(fm(128456000, 'ar', { compact: true })).toBe('1.28 مليون ر.س')
+    expect(fm(128456000, 'en', { compact: true })).toBe('SAR 1.28M')
+  })
+})

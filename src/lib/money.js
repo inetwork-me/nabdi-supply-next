@@ -41,6 +41,15 @@ export function totals(netHalalas, { discount = 0, delivery = 0, rate = VAT_RATE
   return { subtotal: netHalalas, discount, delivery, vat: tax, total: taxable + tax }
 }
 
+/** Compact riyals for tight 768 layouts: 1,284,560 → "1.28M" / «1.28 مليون»; 342,180 → "342K" / «342 ألف»; under 1,000 as is. */
+export function compactAmount(halalas, locale = 'en') {
+  const r = Math.abs(halalas) / 100
+  const fmt = (v) => v.toLocaleString('en-US', { maximumFractionDigits: v < 10 ? 2 : v < 100 ? 1 : 0 })
+  if (r >= 1e6) return locale === 'ar' ? `${fmt(r / 1e6)} مليون` : `${fmt(r / 1e6)}M`
+  if (r >= 1e3) return locale === 'ar' ? `${fmt(r / 1e3)} ألف` : `${fmt(r / 1e3)}K`
+  return fmt(r)
+}
+
 /** Number only: "1,234.50" (decimals: true | false | 'auto' → drop ".00"). */
 export function formatAmount(halalas, { decimals = true } = {}) {
   const abs = Math.abs(halalas) / 100
@@ -53,8 +62,8 @@ export function formatAmount(halalas, { decimals = true } = {}) {
  * Arabic: the signed number is wrapped in an LTR isolate so the minus stays in front, and ر.س always sits
  * after the number in reading order (visually on its left), for positive and negative amounts alike.
  */
-export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true } = {}) {
-  const n = formatAmount(halalas, { decimals })
+export function formatMoney(halalas, locale = 'ar', { decimals = true, sign = 'auto', currency = true, compact = false } = {}) {
+  const n = compact ? compactAmount(halalas, locale) : formatAmount(halalas, { decimals })
   const neg = halalas < 0
   const s = neg && sign !== 'never' ? MINUS : !neg && sign === 'always' && halalas !== 0 ? '+' : ''
   if (locale === 'ar') {

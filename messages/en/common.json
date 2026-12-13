@@ -3,6 +3,17 @@
     "network": "We couldn't reach the server. Check your connection and try again.",
     "server": "Something went wrong on our side. Try again.",
     "invalidBody": "The data sent was incomplete or invalid.",
-    "notFound": "We couldn't find that record."
-  }
+    "notFound": "We couldn't find that record.",
+    "batchNotFound": "We couldn't find that batch.",
+    "batchEmpty": "This batch has nothing left.",
+    "qtyInvalid": "Enter a whole quantity above zero.",
+    "qtyTooHigh": "That is more than the batch has available.",
+    "batchNoInvalid": "Use a batch number like B-2612-0091.",
+    "batchExists": "That batch number is already recorded.",
+    "productNotFound": "We couldn't find that product.",
+    "branchNotFound": "We couldn't find that branch.",
+    "priceInvalid": "Enter a price above zero.",
+    "expiryInvalid": "The expiry date must be after today."
+  },
+  "comingSoon": "This step arrives in a later wave."
 }
