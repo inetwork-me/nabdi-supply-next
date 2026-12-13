@@ -1,0 +1,8 @@
+{
+  "errors": {
+    "network": "We couldn't reach the server. Check your connection and try again.",
+    "server": "Something went wrong on our side. Try again.",
+    "invalidBody": "The data sent was incomplete or invalid.",
+    "notFound": "We couldn't find that record."
+  }
+}
