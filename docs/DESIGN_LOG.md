@@ -300,3 +300,15 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - States: Loading, Empty («ما اشتريت من أي مزوّد للحين» + browse directory), Error.
 - Prototype: 50 links, flows Providers · AR · 1440 / 768. Not wireable here (cross-page): «اطلب أسعار منهم» → RFQ New, «راسلهم» → no messaging module yet.
 - Audit (17 frames): text overflow 0, frame/section overlaps 0, no formal «تم», scrims and sheets fitted.
+
+## Providers EN (2026-12-13)
+- Page 3:15: 17 English frames (1440 + 768) next to the Arabic ones, 34 in total. 50 links remapped to the English twins (none cross language), language switch on all 34 frames, 4 flows (AR/EN × 1440/768).
+- Post-fixes:
+  - The invite fields are Input and the notes are Textarea.
+  - The sheet sits on the right edge; footer primary last; toasts bottom-right.
+  - The Previous arrow is swapped (14 buttons); the Tags row and the checkbox row are left-aligned.
+- Conversion repairs:
+  - 64 two-line cells lost their small grey second line (Caption, muted-foreground); restored.
+  - Ratings turned fully amber after the text swap; now only the ★ is amber.
+- EN copy: column headers "Purchases" / "6-month sales", "Invoice overdue / 10 days · SAR 518.00", "Sell your products", "CR and licence checked", "From 41 buyers", "Surplus stock", "Monitors and cannulas", badge "In review" (dictionary updated). Amount cells padding 0/4.
+- Audit: no overlaps, no overflow, no Arabic in the English frames.
