@@ -131,8 +131,8 @@ export function buildOpenRecs({ recommend, specs, engineListCount, products, bat
 const TITLE = {
   list: (q, p) => listTitle(q, p),
   reorder: (q, p) => t(`Reorder ${q} ${plural[p.unit.en] ?? p.unit.en} of ${p.name.en}`, `اطلب ${q} ${p.unit.ar} ${p.name.ar}`),
-  'sell-first': (q, p, b) => t(`Sell batch ${b} first`, `بِع التشغيلة ${b} أول`),
-  'drop-price': (q, p, b, d) => t(`Drop ${p.name.en} price by ${d}%`, `نزّل سعر ${p.name.ar} ${d}%`),
+  'sell-first': (q, p, b) => t(`Sell batch ${b} first`, `بِع تشغيلة ${b} أول`),
+  'drop-price': (q, p, b, d) => t(`Drop ${p.name.en} price by ${d}%`, `خفّض سعر ${p.name.ar} ${d}%`),
   'write-off': (q, p, b) => t(`Write off batch ${b}`, `أتلف التشغيلة ${b}`),
 }
 const DECIDERS = { list: ['u-reem', 'u-sara'], reorder: ['u-fahad-d', 'u-turki', 'u-reem'], 'sell-first': ['u-reem', 'u-sara'], 'drop-price': ['u-reem'], 'write-off': ['u-saad', 'u-hessa'] }
