@@ -169,4 +169,41 @@ test.describe('approvals', () => {
     const notMine = await request.post('/api/actions/purchase-orders/approve', { data: { poId: 'PO-1448-124' }, headers: { cookie: 'nabdi-dev-act-as=u-saad' } })
     expect(notMine.status()).toBe(403)
   })
+  test('a sent-back draft can be resubmitted → pending the approver again', async ({ page, request }) => {
+    await resetData(request)
+    const back = await request.post('/api/actions/purchase-orders/reject', { data: { poId: 'PO-1448-122' } })
+    expect(back.status()).toBe(200)
+    await page.goto('/en/purchase-orders/PO-1448-122')
+    await expect(page.getByText('Draft', { exact: true }).first()).toBeVisible()
+    await clickUntil(page.getByRole('button', { name: 'Resubmit for approval' }).first(), page.getByText('Sent for approval', { exact: true }).first())
+    await expect(page.getByRole('button', { name: 'Resubmit for approval' })).toHaveCount(0)
+    await page.goto('/en/purchase-orders/approval')
+    await expect(rowOf(page, 'PO-1448-122')).toBeVisible()
+    // Only a draft can be resubmitted.
+    const again = await request.post('/api/actions/purchase-orders/submit', { data: { poId: 'PO-1448-122' } })
+    expect(again.status()).toBe(409)
+  })
+
+  test('cancelling a draft from an RFQ award reopens the RFQ', async ({ page, request }) => {
+    await resetData(request)
+    const award = await request.post('/api/actions/compare/award', { data: { rfqId: 'RFQ-1448-048', offerId: 'OFR-1448-0481', notifyOthers: false } })
+    expect(award.status()).toBe(200)
+    const { poId, status } = await award.json()
+    expect(status).toBe('pending-approval') // RFQ-048 is over the auto-approve limit
+    expect(poId).toBeTruthy()
+    const back = await request.post('/api/actions/purchase-orders/reject', { data: { poId } })
+    expect(back.status()).toBe(200)
+    await page.goto(`/en/purchase-orders/${poId}`)
+    const dialog = page.getByRole('dialog', { name: /Cancel/ })
+    await clickUntil(page.getByRole('button', { name: 'Cancel order' }).first(), dialog)
+    await dialog.getByRole('button', { name: 'Cancel order' }).click()
+    await expect(page.getByText('Cancelled', { exact: true }).first()).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Cancel order' })).toHaveCount(0)
+    // Cancel is draft-only.
+    const again = await request.post('/api/actions/purchase-orders/cancel', { data: { poId } })
+    expect(again.status()).toBe(409)
+    // The RFQ is back to offers-in: it can be awarded again.
+    const reAward = await request.post('/api/actions/compare/award', { data: { rfqId: 'RFQ-1448-048', offerId: 'OFR-1448-0483', notifyOthers: false } })
+    expect(reAward.status()).toBe(200)
+  })
 })

@@ -28,7 +28,8 @@
     "cancelOrder_proposed": "ألغِ الأمر",
     "openOrder_proposed": "افتح الأمر",
     "viewProduct_proposed": "شوف المنتج",
-    "backToList_proposed": "ارجع لأوامر الشراء"
+    "backToList_proposed": "ارجع لأوامر الشراء",
+    "resubmit_proposed": "أرسله للاعتماد مرة ثانية"
   },
   "tabs": {
     "inProgress": "جارية",
@@ -121,7 +122,8 @@
     "shipped": "مشحون",
     "received_proposed": "مستلم",
     "short_proposed": "ناقص {qty}",
-    "notShipped_proposed": "بانتظار الشحن"
+    "notShipped_proposed": "بانتظار الشحن",
+    "damaged_proposed": "{qty} تالف"
   },
   "detail": {
     "subtitle": "{created} {date} · {arrival}",
@@ -235,7 +237,11 @@
     "sentToProvider_proposed": "راح للمزوّد يقبله",
     "open": "افتحه",
     "sentBack_proposed": "رجع الأمر للتعديل",
-    "sentBackBody_proposed": "{id} رجع لمسودة، واللي أنشأه يقدر يعدّله ويرسله من جديد"
+    "sentBackBody_proposed": "{id} رجع لمسودة، واللي أنشأه يقدر يعدّله ويرسله من جديد",
+    "resubmitted_proposed": "انرسل الأمر للاعتماد",
+    "resubmittedBody_proposed": "ينتظر اعتماد {name}",
+    "cancelled_proposed": "انلغى الأمر",
+    "rfqReopened_proposed": "{id} رجع مفتوح للترسية"
   },
   "states": {
     "emptyTitle": "ما عندك أوامر شراء للحين",
@@ -251,7 +257,9 @@
   "confirmCancel_proposed": {
     "title": "تلغي أمر الشراء؟",
     "body": "المزوّد يوصله إشعار بالإلغاء، وما تقدر ترجعه بعدها.",
-    "submit": "ألغِ الأمر"
+    "submit": "ألغِ الأمر",
+    "draftBody": "الأمر ما وصل المزوّد، ولو جاء من طلب تسعير يرجع الطلب مفتوح للترسية. ما تقدر ترجع الأمر بعد الإلغاء.",
+    "keep": "لا، خلّه"
   },
   "errors": {
     "poNotFound": "ما لقينا أمر الشراء",

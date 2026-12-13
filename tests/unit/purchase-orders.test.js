@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
   approvalState, displayStatus, poStage, productsSummary, tabOf, filterRows, periodStart, inProgressKpis, approvalKpis,
-  completedKpis, outcome, historyEvents, lineStatus, lateDays, whatsappHref, byIdDesc, TAB_STATUSES, STATUS_TONE,
+  completedKpis, outcome, reopenRfq, rfqToReopen, historyEvents, lineStatus, lateDays, whatsappHref, byIdDesc, TAB_STATUSES, STATUS_TONE,
 } from '@/lib/domain/purchase-orders'
 import { applyApproval } from '@/lib/domain/po-status'
 import { sar } from '@/lib/money'
@@ -86,7 +86,11 @@ describe('cells', () => {
   it('line status', () => {
     const po = byId['PO-1448-116']
     const masks = po.lines.find((l) => l.productId === 'prd-masks')
-    expect(lineStatus(po, masks, [{ productId: 'prd-masks', qtyReceived: 280, qtyDamaged: 20 }])).toEqual({ key: 'short', qty: 40 })
+    // GRN-1448-089: 300 ordered, 280 good, 20 damaged → 20 damaged, 0 short (qtyReceived already excludes damaged).
+    expect(lineStatus(po, masks, [{ productId: 'prd-masks', qtyOrdered: 300, qtyReceived: 280, qtyDamaged: 20 }])).toEqual({ key: 'issues', damaged: 20, short: 0 })
+    expect(lineStatus(po, masks, [{ productId: 'prd-masks', qtyReceived: 270, qtyDamaged: 20 }])).toEqual({ key: 'issues', damaged: 20, short: 10 })
+    expect(lineStatus(po, masks, [{ productId: 'prd-masks', qtyReceived: 290, qtyDamaged: 0, qtyShort: 10 }])).toEqual({ key: 'issues', damaged: 0, short: 10 })
+    expect(lineStatus(po, masks, [{ productId: 'prd-masks', qtyReceived: 300, qtyDamaged: 0 }])).toEqual({ key: 'received' })
     expect(lineStatus(byId['PO-1448-125'], byId['PO-1448-125'].lines[0])).toEqual({ key: 'shipped' })
     expect(lineStatus(byId['PO-1448-124'], byId['PO-1448-124'].lines[0])).toEqual({ key: 'notShipped' })
   })
@@ -151,5 +155,25 @@ describe('filters and KPIs (seed)', () => {
     expect(k.count).toBeGreaterThan(0)
     expect(k.received).toBeLessThanOrEqual(k.count)
     expect(k.withNotes).toBeGreaterThanOrEqual(1)
+  })
+})
+
+describe('cancel a draft PO reopens its RFQ', () => {
+  const rfqs = [
+    { id: 'RFQ-1', direction: 'mine', status: 'awarded', poId: 'PO-1', awardedOfferId: 'o1', awardedAt: 'x', awardedBy: 'u-reem' },
+    { id: 'RFQ-2', direction: 'mine', status: 'offers-in', poId: null },
+  ]
+  const offers = [
+    { id: 'o1', rfqId: 'RFQ-1', status: 'awarded' }, { id: 'o2', rfqId: 'RFQ-1', status: 'declined' }, { id: 'o3', rfqId: 'RFQ-2', status: 'received' },
+  ]
+  it('finds only the RFQ whose award made the PO', () => {
+    expect(rfqToReopen(rfqs, 'PO-1')?.id).toBe('RFQ-1')
+    expect(rfqToReopen(rfqs, 'PO-9')).toBe(null)
+  })
+  it('clears the award and puts the offers back to received', () => {
+    const r = reopenRfq(rfqs[0], offers)
+    expect(r.rfq).toMatchObject({ id: 'RFQ-1', status: 'offers-in', poId: null, awardedOfferId: null, awardedAt: null, awardedBy: null })
+    expect(r.offers.map((o) => o.status)).toEqual(['received', 'received', 'received'])
+    expect(r.offers[2]).toBe(offers[2])
   })
 })

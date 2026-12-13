@@ -3,23 +3,28 @@
 // Purchase orders list tabs (map §4.1 In progress 72:59 · §4.2 Awaiting approval 72:1384 · §4.3 Completed 72:2162).
 // KPIs → Filter Bar → table card (rows → detail; approvable rows → Approve dialog `?approve=`).
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { Card } from '@/components/ui/card'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { FilterBar } from '@/components/nabdi/filter-bar'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { StatCard } from '@/components/nabdi/stat-card'
-import { notify } from '@/components/nabdi/notify'
 import { DEFAULT_PERIOD, PAGE_SIZE, PERIODS, RECEIVABLE } from '@/lib/domain/purchase-orders'
 import { paginate, toCsv } from '@/lib/domain/stock-views'
-import { ApproveDialog, usePoActions } from './approve-dialog'
+import { ApproveDialog, CancelPoDialog, usePoActions } from './approve-dialog'
 import { NoRows, RowMenu, StatusBadge, TableFooter } from './parts'
 import { PoPageTop } from './po-frame'
 import { PoEmpty } from './po-states'
 import { downloadCsv, usePoFormat, usePoQuery } from './use-po'
 
 const DEFAULTS = { period: DEFAULT_PERIOD }
+
+/** Repeat a past order: a new RFQ from its RFQ, else prefilled with its first line (the RFQ module supports both). */
+export function repeatHref(r) {
+  if (r.rfqId) return `/rfq/new?from=${encodeURIComponent(r.rfqId)}`
+  if (r.firstLine) return `/rfq/new?product=${encodeURIComponent(r.firstLine.productId)}&qty=${r.firstLine.qty}`
+  return '/rfq/new'
+}
 
 /** Search field state that commits to the URL 300 ms after typing stops. */
 function useDebouncedSearch(value, commit) {
@@ -46,8 +51,8 @@ export function PoListView({ data }) {
   const tab = data.tab
   const query = usePoQuery(DEFAULTS)
   const router = useRouter()
-  const tc = useTranslations('common')
-  const { sendBack } = usePoActions()
+  const { sendBack, submit } = usePoActions()
+  const [cancelId, setCancelId] = React.useState(null)
   const q = query.get('q')
   const search = useDebouncedSearch(q === 'all' ? '' : q, (v) => query.set({ q: v }))
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE)
@@ -72,8 +77,12 @@ export function PoListView({ data }) {
       items.push({ key: 'a', label: t('actions.approveOrder'), icon: 'tick-circle', onSelect: () => openApprove(r.id) })
       items.push({ key: 'b', label: t('actions.sendBack_proposed'), icon: 'arrow-swap-horizontal', onSelect: () => sendBack(r.id) })
     }
+    if (r.status === 'draft') {
+      items.push({ key: 's', label: t('actions.resubmit_proposed'), icon: 'send-2', onSelect: () => submit(r.id) })
+      items.push({ key: 'c', label: t('actions.cancelOrder_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => setCancelId(r.id) })
+    }
     if (RECEIVABLE.includes(r.status)) items.push({ key: 'r', label: t('actions.receiveShipment'), icon: 'truck-fast', onSelect: () => router.push(`/receiving/${r.id}`) })
-    if (tab === 'completed' && r.status !== 'cancelled') items.push({ key: 'p', label: t('actions.repeatOrder_proposed'), icon: 'repeat', onSelect: () => notify.info(tc('comingSoon')) })
+    if (tab === 'completed' && r.status !== 'cancelled') items.push({ key: 'p', label: t('actions.repeatOrder_proposed'), icon: 'repeat', onSelect: () => router.push(repeatHref(r)) })
     return items
   }
 
@@ -166,6 +175,7 @@ export function PoListView({ data }) {
           </>
         )}
       </Card>
+      <CancelPoDialog poId={cancelId} onOpenChange={(o) => !o && setCancelId(null)} />
       <ApproveDialog row={approveRow} limitHalalas={data.limitHalalas} branches={data.branches} open={!!approveRow} onOpenChange={(o) => !o && closeApprove()} />
     </>
   )

@@ -63,7 +63,69 @@ export function usePoActions() {
     },
     [t, router, errorText],
   )
-  return { approve, sendBack }
+  const submit = React.useCallback(
+    async (poId) => {
+      try {
+        const res = await postAction('/api/actions/purchase-orders/submit', { poId })
+        const description = res.status === 'approved' ? t('toast.sentToProvider_proposed') : res.approver ? t('toast.resubmittedBody_proposed', { name: f.pick(res.approver.name) }) : undefined
+        notify.success(t('toast.resubmitted_proposed'), { description })
+        router.refresh()
+        return true
+      } catch (err) {
+        notify.error(errorText(err.code))
+        router.refresh()
+        return false
+      }
+    },
+    [t, f, router, errorText],
+  )
+  const cancel = React.useCallback(
+    async (poId) => {
+      try {
+        const res = await postAction('/api/actions/purchase-orders/cancel', { poId })
+        notify.success(t('toast.cancelled_proposed'), { description: res.reopenedRfqId ? t('toast.rfqReopened_proposed', { id: ltr(res.reopenedRfqId) }) : undefined })
+        router.refresh()
+        return true
+      } catch (err) {
+        notify.error(errorText(err.code))
+        router.refresh()
+        return false
+      }
+    },
+    [t, router, errorText],
+  )
+  return { approve, sendBack, submit, cancel }
+}
+
+/** Confirm before cancelling a draft PO (not designed: `confirmCancel_proposed` copy). poId null = closed. */
+export function CancelPoDialog({ poId, onOpenChange }) {
+  const t = useTranslations('purchaseOrders')
+  const { cancel } = usePoActions()
+  const [pending, setPending] = React.useState(false)
+  const run = async () => {
+    setPending(true)
+    const done = await cancel(poId)
+    setPending(false)
+    if (done) onOpenChange(false)
+  }
+  return (
+    <ResponsiveDialog kind="dialog" open={!!poId} onOpenChange={onOpenChange}>
+      <ResponsiveDialogContent>
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{t('confirmCancel_proposed.title')}</ResponsiveDialogTitle>
+          <ResponsiveDialogDescription>{t('confirmCancel_proposed.draftBody')}</ResponsiveDialogDescription>
+        </ResponsiveDialogHeader>
+        <ResponsiveDialogFooter>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
+            {t('confirmCancel_proposed.keep')}
+          </Button>
+          <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending}>
+            {t('confirmCancel_proposed.submit')}
+          </Button>
+        </ResponsiveDialogFooter>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
+  )
 }
 
 /**

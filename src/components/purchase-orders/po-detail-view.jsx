@@ -3,7 +3,6 @@
 // PO detail (Figma AR 73:1811 · EN 78:12563 · 768 73:8082 / 78:13524; map §4.4).
 // Header (Print + Receive shipment / Approve) → Status card (stepper) → Items → [History · Provider · Delivery & payment].
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
@@ -12,14 +11,13 @@ import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { Stepper } from '@/components/nabdi/stepper'
-import { notify } from '@/components/nabdi/notify'
 import { ListRow, ListRows } from '@/components/supply/list-row'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { SummaryBox } from '@/components/supply/summary-box'
 import { ActionRow } from '@/components/supply/action-row'
 import { RECEIVABLE } from '@/lib/domain/purchase-orders'
 import { ltr } from '@/lib/domain/ids'
-import { ApproveDialog, usePoActions } from './approve-dialog'
+import { ApproveDialog, CancelPoDialog, usePoActions } from './approve-dialog'
 import { KeyValue, RowMenu, StatusBadge } from './parts'
 import { usePoFormat, usePoQuery } from './use-po'
 
@@ -28,7 +26,6 @@ const STEP_KEYS = ['approval', 'providerAccept', 'preparing', 'shipping', 'recei
 const LINE_STATUS = {
   shipped: { tone: 'shipped', key: 'lineStatus.shipped' },
   received: { tone: 'delivered', key: 'lineStatus.received_proposed' },
-  short: { tone: 'deliveredShort', key: 'lineStatus.short_proposed' },
   notShipped: { tone: 'draft', key: 'lineStatus.notShipped_proposed' },
   cancelled: { tone: 'cancelled', key: 'status.cancelled' },
 }
@@ -44,17 +41,20 @@ const HISTORY_ICON = {
 export function PoDetailView({ data }) {
   const f = usePoFormat(data.branches)
   const { t } = f
-  const tc = useTranslations('common')
   const query = usePoQuery()
-  const { sendBack } = usePoActions()
+  const { sendBack, submit } = usePoActions()
+  const [cancelOpen, setCancelOpen] = React.useState(false)
   const { po, row, provider } = data
+  const isDraft = po.status === 'draft'
   const providerName = f.pick(provider?.name)
   const canApprove = !!row.approval?.canApprove
   const receivable = RECEIVABLE.includes(po.status)
   const approveOpen = canApprove && query.sp.get('approve') === po.id
 
-  // Header actions: Print (Outline) · [Send back (Outline)] · primary (Approve / Receive shipment).
-  const primary = canApprove
+  // Header actions: Print (Outline) · [Send back | Cancel order (Outline)] · primary (Approve / Resubmit / Receive shipment).
+  const primary = isDraft
+    ? { label: t('actions.resubmit_proposed'), icon: 'send-2', onClick: () => submit(po.id) }
+    : canApprove
     ? { label: t('actions.approveOrder'), icon: 'tick-circle', onClick: () => query.set({ approve: po.id }) }
     : receivable
       ? { label: t('actions.receiveShipment'), icon: 'tick-circle', href: `/receiving/${po.id}` }
@@ -69,6 +69,12 @@ export function PoDetailView({ data }) {
       <Button key="back" variant="outline" onClick={() => sendBack(po.id)}>
         <Icon name="arrow-swap-horizontal" size={16} />
         {t('actions.sendBack_proposed')}
+      </Button>
+    ),
+    isDraft && (
+      <Button key="cancel" variant="outline" onClick={() => setCancelOpen(true)}>
+        <Icon name="close-circle" size={16} />
+        {t('actions.cancelOrder_proposed')}
       </Button>
     ),
     primary &&
@@ -125,7 +131,7 @@ export function PoDetailView({ data }) {
       <ItemsCard data={data} f={f} />
       <div className="grid items-stretch gap-4 lg:grid-cols-3 lg:gap-6">
         <HistoryCard data={data} f={f} className="order-3 lg:order-1" />
-        <ProviderCard provider={provider} f={f} onNoContact={() => notify.info(tc('comingSoon'))} className="order-2" />
+        <ProviderCard provider={provider} f={f} className="order-2" />
         <DeliveryCard data={data} f={f} className="order-1 lg:order-3" />
       </div>
       <ActionRow>
@@ -133,6 +139,12 @@ export function PoDetailView({ data }) {
           <Icon name="printer" size={16} />
           {t('actions.printOrder')}
         </Button>
+        {isDraft && (
+          <Button variant="outline" onClick={() => setCancelOpen(true)}>
+            <Icon name="close-circle" size={16} />
+            {t('actions.cancelOrder_proposed')}
+          </Button>
+        )}
         {canApprove && (
           <Button variant="outline" onClick={() => sendBack(po.id)}>
             <Icon name="arrow-swap-horizontal" size={16} />
@@ -140,6 +152,7 @@ export function PoDetailView({ data }) {
           </Button>
         )}
       </ActionRow>
+      <CancelPoDialog poId={cancelOpen ? po.id : null} onOpenChange={setCancelOpen} />
       <ApproveDialog
         row={canApprove ? row : null} limitHalalas={data.limitHalalas} branches={data.branches} open={approveOpen}
         onOpenChange={(o) => !o && query.set({ approve: null })}
@@ -199,8 +212,17 @@ function ItemsCard({ data, f }) {
   const qtyUnit = (l) => `${f.n(l.qty)} ${f.unit(l.unit, l.qty)}`
   const expires = (l) => (l.expiry ? t('detail.items.expires', { date: f.hijriMonth(l.expiry) }) : null)
   const lineBadge = (l) => {
+    if (l.status.key === 'issues') {
+      // Damaged and short shown apart (qtyReceived counts good units only).
+      return (
+        <div className="flex flex-wrap gap-1">
+          {l.status.damaged > 0 && <StatusBadge status="cancelled" label={t('lineStatus.damaged_proposed', { qty: f.n(l.status.damaged) })} />}
+          {l.status.short > 0 && <StatusBadge status="deliveredShort" label={t('lineStatus.short_proposed', { qty: f.n(l.status.short) })} />}
+        </div>
+      )
+    }
     const s = LINE_STATUS[l.status.key] ?? LINE_STATUS.notShipped
-    return <StatusBadge status={s.tone} label={t(s.key, { qty: f.n(l.status.qty ?? 0) })} />
+    return <StatusBadge status={s.tone} label={t(s.key)} />
   }
   const columns = [
     { key: 'product', header: t('detail.items.product'), mobile: 'title', cell: (l) => <TwoLine value={f.pick(l.name)} caption={<bdi dir="ltr">{l.code}</bdi>} /> },
@@ -291,7 +313,7 @@ function HistoryCard({ data, f, className }) {
   )
 }
 
-function ProviderCard({ provider, f, onNoContact, className }) {
+function ProviderCard({ provider, f, className }) {
   const { t } = f
   if (!provider) return <Card className={cn('h-full', className)} />
   const meta = t('detail.provider.meta', { rating: Number(provider.rating ?? 0).toFixed(1), count: f.n(provider.ordersFulfilled ?? 0), city: f.pick(provider.city) })
@@ -308,21 +330,17 @@ function ProviderCard({ provider, f, onNoContact, className }) {
         {provider.contact?.phone && <KeyValue label={t('detail.provider.mobile')} value={<bdi dir="ltr">{provider.contact.phone}</bdi>} />}
         {provider.repliesWithinHour && <KeyValue label={t('detail.provider.usuallyReplies')} value={t('detail.provider.withinHour')} />}
       </dl>
-      <div className="mt-auto pt-3">
-        {provider.whatsapp ? (
+      {/* No contact number → no action (hidden rather than a dead button). */}
+      {provider.whatsapp && (
+        <div className="mt-auto pt-3">
           <Button variant="outline" className="w-full" asChild>
             <a href={provider.whatsapp} target="_blank" rel="noopener noreferrer">
               <Icon name="message" size={16} />
               {t('actions.messageProvider')}
             </a>
           </Button>
-        ) : (
-          <Button variant="outline" className="w-full" onClick={onNoContact}>
-            <Icon name="message" size={16} />
-            {t('actions.messageProvider')}
-          </Button>
-        )}
-      </div>
+        </div>
+      )}
     </Card>
   )
 }

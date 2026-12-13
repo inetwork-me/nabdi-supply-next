@@ -22,10 +22,11 @@ const person = (u) => (u ? { id: u.id, name: u.name, title: u.title } : null)
 
 /**
  * The user the PO pages act for: the session user, or (outside production) the user named by the act-as cookie.
+ * Pass { session } from actionSession('purchase-orders') in action routes (role check); pages read getSession().
  * Returns { user, role, limitHalalas (role limit or null), secondApproverId, thresholds, today, users, roles }.
  */
-export async function getActor() {
-  const session = await getSession()
+export async function getActor({ session: given } = {}) {
+  const session = given ?? (await getSession())
   const [users, roles] = await Promise.all([readCollection('users'), readCollection('roles')])
   let user = session.user
   if (process.env.NODE_ENV !== 'production') {
@@ -56,7 +57,8 @@ async function base() {
   ])
   const byId = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]))
   const receiptsByPo = {}
-  for (const r of receipts) (receiptsByPo[r.poId] ??= []).push(r)
+  // Draft receipts (a receive in progress) are not documents yet.
+  for (const r of receipts) if (r.status !== 'draft') (receiptsByPo[r.poId] ??= []).push(r)
   return {
     actor, pos, org,
     providersById: byId(providers),
@@ -104,6 +106,7 @@ function rowOf(po, b) {
     lateDays: lateDays(po),
     totalHalalas: poTotalWithVat(po),
     paymentTerms: po.paymentTerms ?? null,
+    firstLine: po.lines?.[0] ? { productId: po.lines[0].productId, qty: po.lines[0].qty } : null,
     products: productsSummary(po, productsById),
     outcome: TAB_STORED.completed.includes(po.status) ? outcome(po, { receipts, invoice: invoicesById[po.invoiceId] ?? null }) : null,
     approval: po.status === 'pending-approval' ? approvalFor(po, b) : null,

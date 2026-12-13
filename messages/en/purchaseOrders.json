@@ -28,7 +28,8 @@
     "cancelOrder_proposed": "Cancel order",
     "openOrder_proposed": "Open order",
     "viewProduct_proposed": "View product",
-    "backToList_proposed": "Back to purchase orders"
+    "backToList_proposed": "Back to purchase orders",
+    "resubmit_proposed": "Resubmit for approval"
   },
   "tabs": {
     "inProgress": "In progress",
@@ -121,7 +122,8 @@
     "shipped": "Shipped",
     "received_proposed": "Received",
     "short_proposed": "{qty} short",
-    "notShipped_proposed": "Not shipped yet"
+    "notShipped_proposed": "Not shipped yet",
+    "damaged_proposed": "{qty} damaged"
   },
   "detail": {
     "subtitle": "{created} on {date} · {arrival}",
@@ -235,7 +237,11 @@
     "sentToProvider_proposed": "Sent to the provider to accept",
     "open": "Open",
     "sentBack_proposed": "Sent back for changes",
-    "sentBackBody_proposed": "{id} is a draft again; whoever created it can edit and resubmit it"
+    "sentBackBody_proposed": "{id} is a draft again; whoever created it can edit and resubmit it",
+    "resubmitted_proposed": "Sent for approval",
+    "resubmittedBody_proposed": "Waiting for {name} to approve",
+    "cancelled_proposed": "Order cancelled",
+    "rfqReopened_proposed": "{id} is open for award again"
   },
   "states": {
     "emptyTitle": "No purchase orders yet",
@@ -251,7 +257,9 @@
   "confirmCancel_proposed": {
     "title": "Cancel this purchase order?",
     "body": "The provider gets a cancellation notice, and you can’t undo it.",
-    "submit": "Cancel order"
+    "submit": "Cancel order",
+    "draftBody": "The provider never got this order. If it came from an RFQ, that RFQ opens for award again. You can’t undo the cancellation.",
+    "keep": "Keep it"
   },
   "errors": {
     "poNotFound": "We couldn’t find this purchase order",

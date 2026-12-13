@@ -253,8 +253,10 @@ export function historyEvents(po) {
 }
 
 /**
- * Item line status on the detail: shipped → shipped; received → received / short n (from the GRN lines);
- * cancelled → cancelled; earlier → notShipped.
+ * Item line status on the detail: shipped → shipped; received → received, or the issues from the GRN lines
+ * (qtyReceived counts good units only; damaged = Σ qtyDamaged; short = Σ qtyShort when given, else
+ * ordered − Σ qtyReceived − Σ qtyDamaged); cancelled → cancelled; earlier → notShipped.
+ * Returns { key: 'received' | 'issues' | …, damaged, short }.
  */
 export function lineStatus(po, line, receiptLines = []) {
   if (po.status === 'shipped') return { key: 'shipped' }
@@ -262,11 +264,26 @@ export function lineStatus(po, line, receiptLines = []) {
   if (po.status === 'delivered' || po.status === 'closed') {
     const rl = receiptLines.filter((r) => r.productId === line.productId)
     if (!rl.length) return { key: 'received' }
-    const good = rl.reduce((s, r) => s + (r.qtyReceived ?? 0) - (r.qtyDamaged ?? 0), 0)
-    const short = line.qty - good
-    return short > 0 ? { key: 'short', qty: short } : { key: 'received' }
+    const sum = (k) => rl.reduce((t, r) => t + (r[k] ?? 0), 0)
+    const received = sum('qtyReceived')
+    const damaged = sum('qtyDamaged')
+    const short = rl.some((r) => r.qtyShort != null) ? sum('qtyShort') : Math.max(0, line.qty - received - damaged)
+    return damaged > 0 || short > 0 ? { key: 'issues', damaged, short } : { key: 'received' }
   }
   return { key: 'notShipped' }
+}
+
+/** Only the RFQ whose award produced this PO (rfqs.poId) reopens when the PO is cancelled. */
+export function rfqToReopen(rfqs, poId) {
+  return (rfqs ?? []).find((r) => r.poId === poId && r.direction !== 'incoming') ?? null
+}
+
+/** The RFQ and its offers after the awarded PO is cancelled: open for award again (Compare can award it anew). */
+export function reopenRfq(rfq, offers) {
+  return {
+    rfq: { ...rfq, status: 'offers-in', poId: null, awardedOfferId: null, awardedAt: null, awardedBy: null },
+    offers: offers.map((o) => (o.rfqId === rfq.id && ['awarded', 'declined'].includes(o.status) ? { ...o, status: 'received' } : o)),
+  }
 }
 
 /** The 768 / tablet "receive now" rule: the goods can be received from these statuses (Receiving's route). */
