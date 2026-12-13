@@ -116,10 +116,9 @@ for (const locale of LOCALES) {
           const res = await request.get(`/${locale}/settings/${section}`)
           expect(res.status(), section).toBe(200)
         }
-        // Unknown section → not-found. KNOWN ISSUE: the (app) layout streams under <Suspense>, so notFound() lands
-        // after the 200 header (soft 404: not-found UI + robots noindex). Assert the not-found render, not the status.
+        // Unknown section → hard 404 (each section is its own fixed route).
+        expect((await request.get(`/${locale}/settings/no-such-section`)).status()).toBe(404)
         await page.goto(`/${locale}/settings/no-such-section`)
-        await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1)
         await expect(page.getByRole('heading', { level: 1, name: settings.label[locale], exact: true })).toHaveCount(0)
 
         for (const section of SETTINGS_SECTIONS) {
