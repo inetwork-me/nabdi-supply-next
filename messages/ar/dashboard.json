@@ -1,1 +1,289 @@
-{}
+{
+  "title": "لوحة التحكم",
+  "greeting": {
+    "morning": "صباح الخير يا {name}، عندك {count} قرارات تنتظرك اليوم · {date} هـ",
+    "evening": "مساء الخير يا {name}، عندك {count} قرارات تنتظرك اليوم · {date} هـ",
+    "morningNone": "صباح الخير يا {name} · {date} هـ",
+    "eveningNone": "مساء الخير يا {name} · {date} هـ"
+  },
+  "actions": {
+    "uploadShortage": "رفع قائمة نواقص",
+    "newRfq": "طلب تسعير جديد",
+    "repeatOrder": "إعادة طلب سابق",
+    "listProduct": "اعرض منتج"
+  },
+  "tabs": {
+    "label": "أقسام لوحة التحكم",
+    "overview": "نظرة عامة",
+    "purchasing": "المشتريات",
+    "sales": "المبيعات"
+  },
+  "crumbs": {
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "purchasing": "المشتريات",
+    "sales": "المبيعات"
+  },
+  "common": {
+    "vsLastMonth": "عن الشهر الماضي",
+    "allRecommendations": "كل التوصيات",
+    "rowMenu": "خيارات",
+    "loading": "نحمّل الأرقام…"
+  },
+  "rel": {
+    "today": "اليوم",
+    "tomorrow": "غداً",
+    "inDays": "بعد {days, plural, one {يوم} two {يومين} few {{days} أيام} other {{days} يوم}}",
+    "yesterday": "أمس",
+    "daysAgo": "قبل {days, plural, one {يوم} two {يومين} few {{days} أيام} other {{days} يوم}}"
+  },
+  "relInline": {
+    "today": "اليوم",
+    "tomorrow": "غداً",
+    "inDays": "بعد {days, plural, one {يوم} two {يومين} few {{days} أيام} other {{days} يوم}}",
+    "yesterday": "أمس",
+    "daysAgo": "قبل {days, plural, one {يوم} two {يومين} few {{days} أيام} other {{days} يوم}}"
+  },
+  "units": {
+    "qty": "{n} {label}"
+  },
+  "overview": {
+    "alerts": {
+      "expiringTitle": "{count, plural, one {تشغيلة وحدة تنتهي} two {تشغيلتين تنتهي} few {{count} تشغيلات تنتهي} other {{count} تشغيلة تنتهي}} خلال 30 يوم",
+      "expiringText": "قيمتها {amount}، والمساعد يقترح تخفّض سعرها وتعرضها أول.",
+      "expiredTitle": "تشغيلة انتهت صلاحيتها",
+      "expiredTitleMany": "{count, plural, two {تشغيلتين انتهت صلاحيتها} few {{count} تشغيلات انتهت صلاحيتها} other {{count} تشغيلة انتهت صلاحيتها}}",
+      "expiredText": "{product} · {id} انتهت {when}، سجّلها كإتلاف.",
+      "offersTitle": "وصلتك {count} عروض جديدة",
+      "offersText": "على طلب التسعير {id} ({product})، قارنها الحين.",
+      "open": "افتح"
+    },
+    "kpi": {
+      "stockValue": "قيمة المخزون",
+      "listed": "المعروض بالسوق",
+      "salesMonth": "مبيعات الشهر",
+      "netProfit": "صافي الربح",
+      "margin": "هامش الربح {pct}",
+      "nearExpiry": "قيمة قرب الانتهاء",
+      "nearExpiryCaption": "تشغيلة خلال 90 يوم",
+      "openRfqs": "طلبات تسعير مفتوحة",
+      "openRfqsCaption": "فيها عروض جديدة"
+    },
+    "salesChart": {
+      "title": "المبيعات",
+      "subtitle": "آخر 6 أشهر · {year} هـ",
+      "footerBest": "مبيعات {month} {amount}، أعلى شهر هالسنة.",
+      "footerDelta": "مبيعات {month} {amount}، {pct} عن الشهر اللي قبله.",
+      "tooltip": "{month} {year}",
+      "monthsShort": {
+        "1": "محرم",
+        "2": "صفر",
+        "3": "ربيع 1",
+        "4": "ربيع 2",
+        "5": "جمادى 1",
+        "6": "جمادى 2",
+        "7": "رجب",
+        "8": "شعبان",
+        "9": "رمضان",
+        "10": "شوال",
+        "11": "ذو القعدة",
+        "12": "ذو الحجة"
+      },
+      "thousands": "{n} ألف"
+    },
+    "stockChart": {
+      "title": "قيمة المخزون حسب الحالة",
+      "subtitle": "بسعر التكلفة",
+      "centreUnit": "ألف ر.س",
+      "inStock": "متوفر",
+      "listed": "معروض بالسوق",
+      "reserved": "محجوز",
+      "nearExpiry": "قرب الانتهاء",
+      "footer": "معروض بالسوق {pct} من مخزونك، والمساعد يقترح ترفعه لـ {target}.",
+      "footerNoTarget": "معروض بالسوق {pct} من مخزونك."
+    },
+    "recs": {
+      "title": "توصيات المساعد الذكي",
+      "subtitle": "مبنية على مبيعاتك ومخزونك وحركة السوق آخر 30 يوم",
+      "colProduct": "المنتج",
+      "colRecommendation": "التوصية",
+      "colReason": "السبب",
+      "colType": "النوع",
+      "colImpact": "الأثر",
+      "captionList": "{id} · {qty}",
+      "captionExpiry": "{id} · تنتهي {date}",
+      "captionCover": "المتوفر يكفي {days} أيام",
+      "doList": "اعرض {qty} بـ {price}",
+      "doDrop": "خفّض {pct} واعرض {qty}",
+      "doReorder": "أعد طلب {qty}",
+      "doSellFirst": "بِع {qty} أول بـ {price}",
+      "doWriteOff": "سجّل إتلاف {qty}",
+      "whySurplus": "فائض {days} يوم تغطية",
+      "whyExpiry": "تنتهي خلال {days} يوم",
+      "whyBelowReorder": "أقل من حد إعادة الطلب",
+      "whyExpired": "انتهت صلاحيتها",
+      "typeList": "اعرض بالسوق",
+      "typeDrop": "خفّض السعر",
+      "typeReorder": "أعد الطلب",
+      "typeSellFirst": "بِع أول",
+      "typeWriteOff": "إتلاف",
+      "impactCost": "تكلفة {amount}",
+      "accept": "اقبل",
+      "edit": "عدّل",
+      "dismiss": "تجاهل",
+      "seeMath": "شوف الحسبة",
+      "acceptedTitle": "انقبلت التوصية",
+      "empty": "ما فيه توصيات مفتوحة الحين"
+    }
+  },
+  "purchasing": {
+    "kpi": {
+      "inPricing": "طلبات قيد التسعير",
+      "inPricingCaption": "عرض وصل لك",
+      "inShipping": "قيد الشحن",
+      "arrives": {
+        "today": "يوصل اليوم",
+        "tomorrow": "يوصل غداً",
+        "inDays": "يوصل بعد يومين",
+        "date": "يوصل {date}"
+      },
+      "purchasesMonth": "مشتريات الشهر",
+      "savings": "التوفير",
+      "savingsCaption": "عن متوسط سعر السوق"
+    },
+    "decisions": {
+      "title": "تحتاج قرارك",
+      "subtitle": "{count} أمور تنتظرك قبل نهاية اليوم",
+      "offersTitle": "{count} عروض بانتظار اعتمادك",
+      "offersMeta": "{id} · {product} · أفضل عرض {amount}",
+      "compare": "قارن العروض",
+      "arrivedTitle": "شحنة وصلت للفرع",
+      "arrivedMeta": "{id} · {provider} · وصلت {time}",
+      "receive": "استلم",
+      "returnTitle": "مرتجع بانتظار ردّك",
+      "returnMeta": "{id} · {offer}",
+      "review": "راجع",
+      "empty": "ما عندك قرارات معلّقة"
+    },
+    "alerts": {
+      "title": "تنبيهات المخزون",
+      "subtitle": "{count} منتج أقل من حد إعادة الطلب",
+      "rfqAll": "اطلب تسعير للكل",
+      "row": "المتوفر {qty} · الحد {limit} · يكفي {days} أيام",
+      "rowNoLimit": "المتوفر {qty} · يكفي {days} أيام",
+      "autoReorderSoon": "قريباً: إعادة طلب تلقائي عبر NabdiTech",
+      "empty": "كل منتجاتك فوق حد إعادة الطلب"
+    },
+    "orders": {
+      "title": "آخر أوامر الشراء",
+      "all": "كل الأوامر",
+      "colOrder": "رقم الطلب والمزوّد",
+      "colItems": "البنود",
+      "colDelivery": "التوصيل",
+      "colStatus": "الحالة",
+      "colValue": "القيمة",
+      "itemsMore": "{product} · {count} أصناف",
+      "arrivedToday": "وصلت اليوم",
+      "arrivedOn": "وصلت {date}",
+      "open": "افتح الطلب",
+      "receive": "استلم",
+      "track": "تتبّع",
+      "status": {
+        "draft": "مسودة",
+        "pending-approval": "بانتظار الاعتماد",
+        "approved": "بانتظار قبول المزوّد",
+        "accepted": "قبلها المزوّد",
+        "preparing": "جاري التجهيز",
+        "shipped": "قيد الشحن",
+        "delivered": "توصّل",
+        "closed": "مغلق",
+        "cancelled": "ملغي"
+      }
+    }
+  },
+  "sales": {
+    "kpi": {
+      "salesValue": "قيمة المبيعات",
+      "winRate": "نسبة الفوز",
+      "winRateCaption": "نقاط · من العروض المرسلة",
+      "winRateCaptionNoDelta": "من العروض المرسلة",
+      "fillRate": "اكتمال الطلبات",
+      "fillRateCaption": "نقاط عن الشهر الماضي",
+      "prepTime": "زمن التجهيز",
+      "prepTimeValue": "{n} يوم",
+      "prepTimeCaption": "الهدف يومين"
+    },
+    "incoming": {
+      "title": "طلبات تسعير تحتاج ردّك",
+      "subtitle": "{count} طلبات جديدة تناسب فئاتك ومدينتك",
+      "all": "كل الطلبات الواردة",
+      "rowTitle": "{id} · {buyer}",
+      "rowMeta": "{first}{more} · {closes}",
+      "moreItems": "{count, plural, one { + صنف} two { + صنفين} few { + {count} أصناف} other { + {count} صنف}}",
+      "closes": {
+        "hours": "ينتهي بعد {n} ساعات",
+        "today": "ينتهي اليوم",
+        "tomorrow": "ينتهي بكرة",
+        "inDays": "ينتهي بعد {days, plural, two {يومين} few {{days} أيام} other {{days} يوم}}",
+        "closed": "انتهى"
+      },
+      "sendOffer": "قدّم عرض",
+      "empty": "ما فيه طلبات تسعير تنتظر ردّك"
+    },
+    "shipping": {
+      "title": "حالة الشحن",
+      "subtitle": "طلبات البيع هالأسبوع",
+      "ready": "جاهز للشحن · {count}",
+      "readyOne": "{a}",
+      "readyMeta": "{a} و {b}",
+      "readyMany": "{count} طلبات",
+      "printWaybill": "اطبع البوليصة",
+      "shipped": "انشحن · {count}",
+      "shippedMeta": "آخرها {id} وصل {when}",
+      "shippedMetaNone": "ولا طلب وصل للحين",
+      "track": "تتبّع",
+      "late": "متأخر · {count}",
+      "lateMeta": "{id} متأخر {days, plural, one {يوم} two {يومين} few {{days} أيام} other {{days} يوم}} عن الموعد",
+      "followUp": "تابع",
+      "empty": "ما فيه طلبات بيع هالأسبوع"
+    },
+    "orders": {
+      "title": "آخر طلبات البيع",
+      "all": "كل الطلبات",
+      "colOrder": "رقم الطلب والمشتري",
+      "colDue": "موعد التسليم",
+      "deliveredToday": "وصل اليوم",
+      "deliveredOn": "وصل {date}",
+      "open": "افتح الطلب",
+      "status": {
+        "new": "جديد",
+        "accepted": "مقبول",
+        "preparing": "قيد التجهيز",
+        "ready": "جاهز للشحن",
+        "shipped": "في الطريق",
+        "delivered": "توصّل",
+        "late": "متأخر",
+        "declined": "مرفوض",
+        "cancelled": "ملغي"
+      }
+    }
+  },
+  "states": {
+    "emptyTitle": "لوحتك فاضية للحين",
+    "emptyText": "أضف مخزونك أو ارفع ملف Excel، والمساعد يبدأ يحلل مبيعاتك ويقترح لك وش تعرض بالسوق.",
+    "emptyAction": "أضف مخزونك",
+    "step1Title": "1. أضف مخزونك",
+    "step1Text": "يدوي أو من ملف Excel، مع رقم التشغيلة وتاريخ الانتهاء لكل دفعة.",
+    "step1Action": "ارفع ملف Excel",
+    "step2Title": "2. أرسل أول طلب تسعير",
+    "step2Text": "اختار المنتجات والكميات، ويوصلك عروض من مزوّدين معتمدين.",
+    "step2Action": "طلب تسعير جديد",
+    "step3Title": "3. اعرض منتج بالسوق",
+    "step3Text": "خل غيرك من المنشآت يشوف فائضك ويشتريه.",
+    "step3Action": "اعرض منتج",
+    "errorTitle": "ما قدرنا نحدّث الأرقام",
+    "errorText": "آخر تحديث {time}. تأكد من الاتصال وجرّب مرة ثانية.",
+    "errorTextNoTime": "تأكد من الاتصال وجرّب مرة ثانية.",
+    "retry": "أعد المحاولة"
+  }
+}

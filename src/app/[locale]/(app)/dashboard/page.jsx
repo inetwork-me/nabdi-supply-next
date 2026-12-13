@@ -1,8 +1,9 @@
 import { setRequestLocale } from 'next-intl/server'
-import { ModulePlaceholder } from '@/components/supply/module-placeholder'
+import { DashboardScreen } from '@/components/dashboard/dashboard-screen'
 
-export default async function Page({ params }) {
+/** Dashboard › Overview (Figma 7:72). */
+export default async function Page({ params, searchParams }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ModulePlaceholder module="dashboard" />
+  return <DashboardScreen tab="overview" locale={locale} searchParams={searchParams} />
 }

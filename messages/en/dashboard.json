@@ -1,1 +1,289 @@
-{}
+{
+  "title": "Dashboard",
+  "greeting": {
+    "morning": "Good morning {name}, {count, plural, one {# decision is} other {# decisions are}} waiting for you today · {date} AH",
+    "evening": "Good evening {name}, {count, plural, one {# decision is} other {# decisions are}} waiting for you today · {date} AH",
+    "morningNone": "Good morning {name} · {date} AH",
+    "eveningNone": "Good evening {name} · {date} AH"
+  },
+  "actions": {
+    "uploadShortage": "Upload shortage list",
+    "newRfq": "New RFQ",
+    "repeatOrder": "Repeat a past order",
+    "listProduct": "List a product"
+  },
+  "tabs": {
+    "label": "Dashboard sections",
+    "overview": "Overview",
+    "purchasing": "Purchasing",
+    "sales": "Sales"
+  },
+  "crumbs": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "purchasing": "Purchasing",
+    "sales": "Sales"
+  },
+  "common": {
+    "vsLastMonth": "vs last month",
+    "allRecommendations": "All recommendations",
+    "rowMenu": "Options",
+    "loading": "Loading the numbers…"
+  },
+  "rel": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {days, plural, one {# day} other {# days}}",
+    "yesterday": "yesterday",
+    "daysAgo": "{days, plural, one {# day} other {# days}} ago"
+  },
+  "relInline": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "inDays": "in {days, plural, one {# day} other {# days}}",
+    "yesterday": "yesterday",
+    "daysAgo": "{days, plural, one {# day} other {# days}} ago"
+  },
+  "units": {
+    "qty": "{n} {qty, plural, one {{unit, select, box {box} bag {bag} bottle {bottle} piece {piece} roll {roll} other {unit}}} other {{unit, select, box {boxes} bag {bags} bottle {bottles} piece {pieces} roll {rolls} other {units}}}}"
+  },
+  "overview": {
+    "alerts": {
+      "expiringTitle": "{count, plural, one {# batch expires} other {# batches expire}} within 30 days",
+      "expiringText": "Worth {amount}. The assistant suggests a lower price and listing them first.",
+      "expiredTitle": "A batch has expired",
+      "expiredTitleMany": "{count} batches have expired",
+      "expiredText": "{product} · {id} expired {when}. Record it as a write-off.",
+      "offersTitle": "{count, plural, one {# new offer arrived} other {# new offers arrived}}",
+      "offersText": "On {id} ({product}). Compare them now.",
+      "open": "Open"
+    },
+    "kpi": {
+      "stockValue": "Stock value",
+      "listed": "Listed on market",
+      "salesMonth": "Sales this month",
+      "netProfit": "Net profit",
+      "margin": "Margin {pct}",
+      "nearExpiry": "Near-expiry value",
+      "nearExpiryCaption": "batches within 90 days",
+      "openRfqs": "Open RFQs",
+      "openRfqsCaption": "with new offers"
+    },
+    "salesChart": {
+      "title": "Sales",
+      "subtitle": "Last 6 months · {year} AH",
+      "footerBest": "{month} sales {amount}, the best month this year.",
+      "footerDelta": "{month} sales {amount}, {pct} vs the month before.",
+      "tooltip": "{month} {year}",
+      "monthsShort": {
+        "1": "Muh",
+        "2": "Saf",
+        "3": "Rab I",
+        "4": "Rab II",
+        "5": "Jum I",
+        "6": "Jum II",
+        "7": "Raj",
+        "8": "Sha",
+        "9": "Ram",
+        "10": "Shaw",
+        "11": "Dhu Q",
+        "12": "Dhu H"
+      },
+      "thousands": "{n}K"
+    },
+    "stockChart": {
+      "title": "Stock value by status",
+      "subtitle": "At batch cost",
+      "centreUnit": "SAR K",
+      "inStock": "In stock",
+      "listed": "Listed",
+      "reserved": "Reserved",
+      "nearExpiry": "Near expiry",
+      "footer": "{pct} of your stock is listed; the assistant suggests raising it to {target}.",
+      "footerNoTarget": "{pct} of your stock is listed."
+    },
+    "recs": {
+      "title": "Smart assistant recommendations",
+      "subtitle": "Based on your sales, stock and market movement over the last 30 days",
+      "colProduct": "Product",
+      "colRecommendation": "Recommendation",
+      "colReason": "Reason",
+      "colType": "Type",
+      "colImpact": "Impact",
+      "captionList": "{id} · {qty}",
+      "captionExpiry": "{id} · expires {date}",
+      "captionCover": "Stock covers {days} days",
+      "doList": "List {qty} at {price}",
+      "doDrop": "Drop price {pct}, list {qty}",
+      "doReorder": "Reorder {qty}",
+      "doSellFirst": "Sell {qty} first at {price}",
+      "doWriteOff": "Write off {qty}",
+      "whySurplus": "{days} days of surplus cover",
+      "whyExpiry": "Expires within {days} days",
+      "whyBelowReorder": "Below reorder point",
+      "whyExpired": "Expired",
+      "typeList": "List",
+      "typeDrop": "Drop price",
+      "typeReorder": "Reorder",
+      "typeSellFirst": "Sell first",
+      "typeWriteOff": "Write-off",
+      "impactCost": "{amount}",
+      "accept": "Accept",
+      "edit": "Edit",
+      "dismiss": "Dismiss",
+      "seeMath": "See the math",
+      "acceptedTitle": "Recommendation accepted",
+      "empty": "No open recommendations right now"
+    }
+  },
+  "purchasing": {
+    "kpi": {
+      "inPricing": "RFQs in pricing",
+      "inPricingCaption": "offers received",
+      "inShipping": "In shipping",
+      "arrives": {
+        "today": "arrives today",
+        "tomorrow": "arrives tomorrow",
+        "inDays": "arrives in 2 days",
+        "date": "arrives {date}"
+      },
+      "purchasesMonth": "Purchases this month",
+      "savings": "Savings",
+      "savingsCaption": "vs market median"
+    },
+    "decisions": {
+      "title": "Needs your decision",
+      "subtitle": "{count, plural, one {# thing is} other {# things are}} waiting for you today",
+      "offersTitle": "{count, plural, one {# offer} other {# offers}} awaiting approval",
+      "offersMeta": "{id} · {product} · best offer {amount}",
+      "compare": "Compare offers",
+      "arrivedTitle": "A shipment has arrived",
+      "arrivedMeta": "{id} · {provider} · arrived {time}",
+      "receive": "Receive",
+      "returnTitle": "A return needs your reply",
+      "returnMeta": "{id} · {offer}",
+      "review": "Review",
+      "empty": "Nothing is waiting for you"
+    },
+    "alerts": {
+      "title": "Stock alerts",
+      "subtitle": "{count, plural, one {# product} other {# products}} below the reorder point",
+      "rfqAll": "RFQ for all",
+      "row": "{qty} left · reorder at {limit} · {days} days",
+      "rowNoLimit": "{qty} left · {days} days",
+      "autoReorderSoon": "Soon: auto-reorder via NabdiTech",
+      "empty": "All your products are above the reorder point"
+    },
+    "orders": {
+      "title": "Latest purchase orders",
+      "all": "All orders",
+      "colOrder": "Order & provider",
+      "colItems": "Items",
+      "colDelivery": "Delivery",
+      "colStatus": "Status",
+      "colValue": "Value",
+      "itemsMore": "{product} · {count} items",
+      "arrivedToday": "Arrived today",
+      "arrivedOn": "Arrived {date}",
+      "open": "Open order",
+      "receive": "Receive",
+      "track": "Track",
+      "status": {
+        "draft": "Draft",
+        "pending-approval": "Awaiting approval",
+        "approved": "Awaiting provider",
+        "accepted": "Accepted by provider",
+        "preparing": "Preparing",
+        "shipped": "In shipping",
+        "delivered": "Delivered",
+        "closed": "Closed",
+        "cancelled": "Cancelled"
+      }
+    }
+  },
+  "sales": {
+    "kpi": {
+      "salesValue": "Sales value",
+      "winRate": "Win rate",
+      "winRateCaption": "pts · of offers sent",
+      "winRateCaptionNoDelta": "of offers sent",
+      "fillRate": "Order fill rate",
+      "fillRateCaption": "pts vs last month",
+      "prepTime": "Preparation time",
+      "prepTimeValue": "{n} days",
+      "prepTimeCaption": "Target: 2 days"
+    },
+    "incoming": {
+      "title": "RFQs waiting for your offer",
+      "subtitle": "{count} new requests match your categories and city",
+      "all": "All incoming",
+      "rowTitle": "{id} · {buyer}",
+      "rowMeta": "{first}{more} · {closes}",
+      "moreItems": " + {count, plural, one {# item} other {# items}}",
+      "closes": {
+        "hours": "closes in {n} hours",
+        "today": "closes today",
+        "tomorrow": "closes tomorrow",
+        "inDays": "closes in {days} days",
+        "closed": "closed"
+      },
+      "sendOffer": "Send offer",
+      "empty": "No RFQs are waiting for your offer"
+    },
+    "shipping": {
+      "title": "Shipping status",
+      "subtitle": "Sales orders this week",
+      "ready": "Ready to ship · {count}",
+      "readyOne": "{a}",
+      "readyMeta": "{a} and {b}",
+      "readyMany": "{count} orders",
+      "printWaybill": "Print waybill",
+      "shipped": "Shipped · {count}",
+      "shippedMeta": "Latest {id} delivered {when}",
+      "shippedMetaNone": "None delivered yet",
+      "track": "Track",
+      "late": "Late · {count}",
+      "lateMeta": "{id} is {days, plural, one {# day} other {# days}} late",
+      "followUp": "Follow up",
+      "empty": "No sales orders this week"
+    },
+    "orders": {
+      "title": "Latest sales orders",
+      "all": "All orders",
+      "colOrder": "Order & buyer",
+      "colDue": "Due",
+      "deliveredToday": "Delivered today",
+      "deliveredOn": "Delivered {date}",
+      "open": "Open order",
+      "status": {
+        "new": "New",
+        "accepted": "Accepted",
+        "preparing": "Preparing",
+        "ready": "Ready to ship",
+        "shipped": "On the way",
+        "delivered": "Delivered",
+        "late": "Late",
+        "declined": "Declined",
+        "cancelled": "Cancelled"
+      }
+    }
+  },
+  "states": {
+    "emptyTitle": "Your dashboard is empty for now",
+    "emptyText": "Add your stock or upload an Excel file, and the assistant will start analysing your sales and suggesting what to list.",
+    "emptyAction": "Add your stock",
+    "step1Title": "1. Add your stock",
+    "step1Text": "Manually or from Excel, with batch number and expiry for each lot.",
+    "step1Action": "Upload Excel",
+    "step2Title": "2. Send your first RFQ",
+    "step2Text": "Pick products and quantities, and receive offers from verified providers.",
+    "step2Action": "New RFQ",
+    "step3Title": "3. List a product",
+    "step3Text": "Let other providers see and buy your surplus.",
+    "step3Action": "List a product",
+    "errorTitle": "We couldn’t refresh the numbers",
+    "errorText": "Last updated {time}. Check your connection and try again.",
+    "errorTextNoTime": "Check your connection and try again.",
+    "retry": "Try again"
+  }
+}
