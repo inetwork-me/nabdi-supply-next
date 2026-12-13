@@ -286,3 +286,17 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - The Expiry losses filter had a second «آخر 6 أشهر»; it is now the sort «الأكبر خسارة» / "Biggest loss first".
   - On the gauze detail, the Period summary card cut off its Profit row; the spacer is fixed so the cards hug their content at equal height.
 - Audit: no overlaps, no overflow, no Arabic in the English frames, no «تم».
+
+## Providers AR (2026-12-13)
+- Page Providers 3:15. Sections: Main 140:57, Detail 141:3706, Invite 143:5671, States 143:7444. 17 frames.
+- Frames 1440 / 768: I buy from 140:59 / 140:2975 · They buy from me 140:1364 / 140:3820 · Nabdi directory 140:2171 / 140:4486 · Al Waha 141:3708 / 142:4621 · Rate dialog 141:4533 / 142:5293 · Rated toast 141:4751 · Invite sheet 143:5673 / 143:5889 · Invite sent toast 143:5854 · Loading 143:7446 · Empty 143:7583 · Error 143:7720.
+- Tabs «أشتري منهم» / «يشترون مني» / «دليل نبضي». Header: Invite a provider (primary) + Export list (Outline). Rating shown as "★ 4.7" text with the star in `warning` (amber), the same as Compare prices; never gold.
+  - I buy from: 12 providers (2 preferred), purchases 68,940 (61% from two), 91% on time (58 shipments), your average rating ★ 4.4. Rows: Al Waha 21,920 (★ 4.7, 93%, Preferred) · Gulf Medical Depot 21,480 (★ 4.6, 94%, Preferred) · Nova 7,210 (★ 4.3, Active) · Al Riaya Trading 6,450 (★ 3.9, 71%, Under watch).
+  - They buy from me: 18 buyers, sales 52,380 (matches Reports), 11 repeat buyers, 22 days average time to pay vs 30-day terms. Al Riaya Dispensary is a late payer (the 518.00 overdue invoice from Invoices).
+  - Nabdi directory: 214 providers, 63 cover your products, 188 verified, 41 near you. Made-up names: Al Mada Medical Supplies, Hayat Pharma Distribution, Al Salam Specialist Hospital (sells surplus), Al Aman Medical Devices (verification in review).
+- Al Waha profile: Verified + Preferred badges, last dealing today; stats 14 POs · 21,920 · 93% on time (13 of 14) · ★ 4.7 from 41 businesses. Order history table: PO-1448-125 (12,236.00, invoice WH-INV-20931 unpaid, «قيّمه الحين») · 109 (5,060) · 097 (1,644) · 088 (2,980, one day late, ★ 3). The four sum to 21,920. Equal-height cards: About (CR, VAT, warehouses, delivery, terms, contact) and Rating breakdown (on time 4.8, batch quality and shelf life 4.7, prices 4.4, response 4.9).
+- Rate dialog: 4 criteria with 5 library star icons each (amber selected, muted unselected), optional note Textarea, «اعرض تقييمي باسم منشأتي» checkbox; Cancel / «أرسل التقييم» → toast «وصل تقييمك», row badge → ★ 4.8 Success.
+- Invite sheet (reuses the Invoices send sheet): business name, contact mobile, email (Input fields), channels WhatsApp ✓ / SMS / Email ✓ (never app-only), optional message, Info alert (no account needed, 14-day link) → toast «انرسلت الدعوة».
+- States: Loading, Empty («ما اشتريت من أي مزوّد للحين» + browse directory), Error.
+- Prototype: 50 links, flows Providers · AR · 1440 / 768. Not wireable here (cross-page): «اطلب أسعار منهم» → RFQ New, «راسلهم» → no messaging module yet.
+- Audit (17 frames): text overflow 0, frame/section overlaps 0, no formal «تم», scrims and sheets fitted.
