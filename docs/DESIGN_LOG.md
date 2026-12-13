@@ -416,3 +416,17 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - The other 5 topics (one sample article only).
   - Mark all as read at 768.
 - Audit: no overlaps, no overflow, no clipped frames, no «تم».
+
+## Notifications & Help · English (page 3:17)
+- 23 English frames, ids 161:7935 … 161:26178, mirroring every Arabic frame. The page now has 46 frames.
+- Prototype:
+  - 103 links per language.
+  - The language switch on all 46 frames.
+  - 8 flows: Notifications and Help × AR/EN × 1440/768.
+- Conversion repairs:
+  - Topic and Email summary swapped back to Select, and "What's the problem?" to Textarea.
+  - In LTR: sheets on the right, primary buttons last, toasts at the bottom right.
+  - Left-aligned: notification times and New badges (right column); topic icons, popular chips, the attach button and the feedback row.
+  - The sidebar Notifications count showed the badge's default "Confirmed" after the Dir swap; set back to 5 on 10 frames.
+  - Topic cards made equal height again per row in both languages, with the count pinned to the bottom.
+- Audit: no overlaps, no overflow, no Arabic in the English frames, no clipped frames.
