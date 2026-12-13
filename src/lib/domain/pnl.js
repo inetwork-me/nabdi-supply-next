@@ -1,7 +1,9 @@
 /**
  * Batch P&L. All money is integer halalas; each line is rounded once, then lines are summed.
  * Rule (brief §6): profit per batch = (sale price − batch cost) × qty − fees − write-off loss.
+ * Revenue is always net of VAT: a sale line with pricesIncludeVat uses netFromGross(round(qty × price)) per line.
  */
+import { netFromGross } from '@/lib/money'
 
 /** Margin in percent of revenue, one decimal; null when there is no revenue. */
 export function marginPct(profit, revenue) {
@@ -21,13 +23,15 @@ function finish(row) {
 /**
  * Per-batch P&L rows.
  * - sale line: revenue = round(qty × priceHalalas), cost = round(qty × batch.costHalalas), fees = feesHalalas (line total).
+ *   With line.pricesIncludeVat (or the pricesIncludeVat option as the default for every line) the price is gross:
+ *   revenue = netFromGross(round(qty × priceHalalas)), so VAT never counts as revenue or profit.
  * - write-off: loss = round(qty × batch.costHalalas), qty not counted as sold.
  * - profit = revenue − cost − fees − writeOffLoss; marginPct = profit / revenue (1 decimal, null without revenue).
  * With `periodOf(at)` the rows are split per batch and period (row.period), ready for rollUp(…, 'period').
  * Throws when a sale or write-off names an unknown batch.
  * @returns {{batchId, productId, period?, qty, revenue, cost, fees, writeOffQty, writeOffLoss, profit, marginPct}[]}
  */
-export function batchPnl({ sales = [], batches = [], writeOffs = [], periodOf } = {}) {
+export function batchPnl({ sales = [], batches = [], writeOffs = [], periodOf, pricesIncludeVat = false } = {}) {
   const byId = new Map(batches.map((b) => [b.id, b]))
   const rows = new Map()
   const rowFor = (batchId, productId, at) => {
@@ -41,7 +45,8 @@ export function batchPnl({ sales = [], batches = [], writeOffs = [], periodOf } 
   for (const s of sales) {
     const { row, cost } = rowFor(s.batchId, s.productId, s.at)
     row.qty += s.qty
-    row.revenue += Math.round(s.qty * s.priceHalalas)
+    const gross = Math.round(s.qty * s.priceHalalas)
+    row.revenue += (s.pricesIncludeVat ?? pricesIncludeVat) ? netFromGross(gross) : gross
     row.cost += Math.round(s.qty * cost)
     row.fees += Math.round(s.feesHalalas ?? 0)
   }

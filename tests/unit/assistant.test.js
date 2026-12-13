@@ -14,7 +14,7 @@ const batch = (id, productId, qtyOnHand, expiry, cost, price, extra = {}) => ({
 
 const swabs = { id: 'prd-swabs', cartonSize: 20, minMarginPct: 15, avgDaily30: 6, avgDaily90: 5.4, trendPct: 11 }
 const swabBatches = [
-  batch('B-2611-0457', 'prd-swabs', 300, '2027-08-17', 12, 17.5, { status: 'listed' }),
+  batch('B-2611-0457', 'prd-swabs', 300, '2027-08-17', 12, 17.5), // not on a listing yet, so all 610 are free
   batch('B-2611-0290', 'prd-swabs', 250, '2027-04-29', 12, 17.5),
   batch('B-2612-0061', 'prd-swabs', 60, '2027-11-05', 12, 17.5, { branchId: 'br-olaya' }),
 ]
@@ -72,6 +72,102 @@ describe('assistant: the Figma math sheet (alcohol swabs)', () => {
   it('branch scope keeps only that branch\'s stock', () => {
     const r = recommend({ products: [swabs], batches: swabBatches, market: swabMarket, thresholds, today, branchId: 'br-olaya' })
     expect(r).toEqual([]) // 60 boxes in Al Olaya: no surplus
+  })
+})
+
+describe('assistant: reserved and already-listed stock', () => {
+  it('reserved units are not free: cover drops below lead + safety, so a reorder fires', () => {
+    const syr = { id: 'prd-syr', cartonSize: 20, avgDaily30: 4, avgDaily90: 4 }
+    const free = [batch('B-1', 'prd-syr', 60, '2027-06-18', 40, 48)]
+    expect(recommend({ products: [syr], batches: free, thresholds, today })).toEqual([]) // 60 / 4 = 15 days ≥ 3 + 7
+    const r = recommend({ products: [syr], batches: [{ ...free[0], qtyReserved: 30 }], thresholds, today })
+    expect(r).toHaveLength(1)
+    expect(r[0]).toMatchObject({ type: 'reorder', inputs: { stock: 30, onHandQty: 60, reservedQty: 30, coverDays: 7.5, needQty: 130, qty: 140 } })
+  })
+  it('reserved units shrink the surplus and are never picked', () => {
+    const b = swabBatches.map((x) => (x.id === 'B-2611-0290' ? { ...x, qtyReserved: 100 } : x))
+    const list = recommend({ products: [swabs], batches: b, market: swabMarket, thresholds, today })[0]
+    expect(list.inputs).toMatchObject({ stock: 510, surplus: 288, reservedQty: 100 })
+    expect(list.inputs.picks.map((p) => [p.batchId, p.qty])).toEqual([['B-2611-0290', 150], ['B-2611-0457', 130]])
+  })
+  it('stock on an active listing is not listed again', () => {
+    const listings = [{ batchIds: ['B-2611-0457', 'B-2611-0290'], qtyListed: 380, status: 'active' }]
+    const r = recommend({ products: [swabs], batches: swabBatches, market: swabMarket, listings, thresholds, today })
+    // 380 spread FEFO: 250 from 0290, 130 from 0457 → free 230 = 170 + 60; surplus 8 → under one carton
+    expect(r).toEqual([])
+  })
+  it('a partial listing leaves the rest listable; paused listings hold stock, draft and ended do not', () => {
+    const part = recommend({ products: [swabs], batches: swabBatches, market: swabMarket, listings: [{ batchIds: ['B-2611-0290'], qtyListed: 100, status: 'paused' }], thresholds, today })[0]
+    expect(part.inputs).toMatchObject({ stock: 510, listedQty: 100, surplus: 288 })
+    expect(part.action.qty).toBe(280)
+    expect(part.inputs.picks.map((p) => [p.batchId, p.qty])).toEqual([['B-2611-0290', 150], ['B-2611-0457', 130]])
+    for (const status of ['draft', 'ended']) {
+      const r = recommend({ products: [swabs], batches: swabBatches, market: swabMarket, listings: [{ batchIds: ['B-2611-0290'], qtyListed: 250, status }], thresholds, today })
+      expect(r[0].action.qty).toBe(380)
+    }
+  })
+  it('listedQty map works the same way', () => {
+    const r = recommend({ products: [swabs], batches: swabBatches, market: swabMarket, listedQty: { 'B-2611-0290': 250, 'B-2611-0457': 130 }, thresholds, today })
+    expect(r).toEqual([])
+  })
+})
+
+describe('assistant: one batch, one card', () => {
+  it('a batch expiring today gives a single drop-price card, never also a list card', () => {
+    const p = { id: 'prd-x', cartonSize: 10, avgDaily30: 2, avgDaily90: 2 }
+    const r = recommend({ products: [p], batches: [batch('B-TODAY', 'prd-x', 500, today, 10, 20)], market: { 'prd-x': { sold: 1000, available: 0, medianHalalas: sar(20) } }, thresholds, today })
+    expect(r.map((x) => [x.type, x.batchId])).toEqual([['drop-price', 'B-TODAY']])
+  })
+  it('sell-first and write-off batches are left out of the list allocation', () => {
+    const p = { id: 'prd-x', cartonSize: 10, avgDaily30: 2, avgDaily90: 2 }
+    const b = [
+      batch('B-OLD', 'prd-x', 30, '2026-12-01', 10, 20),
+      batch('B-SOON', 'prd-x', 50, '2027-02-28', 10, 20), // 80 days: sells in time, later batch exists → sell first
+      batch('B-LATE', 'prd-x', 400, '2027-12-31', 10, 20),
+    ]
+    const r = recommend({ products: [p], batches: b, market: { 'prd-x': { sold: 1000, available: 0, medianHalalas: sar(20) } }, thresholds, today })
+    expect(r.map((x) => x.type)).toEqual(['write-off', 'sell-first', 'list'])
+    const list = r[2]
+    expect(list.inputs.picks.map((x) => x.batchId)).toEqual(['B-LATE'])
+    expect(list.action.qty).toBe(370) // free 450 − 60 − 14 = 376 → 370
+  })
+  it('a batch within dropPriceWithinDays is never listed, even with no card of its own', () => {
+    const p = { id: 'prd-x', cartonSize: 10, avgDaily30: 2, avgDaily90: 2 }
+    const b = [batch('B-SOON', 'prd-x', 400, '2026-12-30', 10, 20)]
+    const r = recommend({ products: [p], batches: b, market: { 'prd-x': { sold: 1000, available: 0, medianHalalas: sar(20) } }, thresholds: { ...thresholds, nearExpiryWindowDays: 10 }, today })
+    expect(r).toEqual([])
+  })
+})
+
+describe('assistant: list cards per branch, selling branches only', () => {
+  const twoBranches = [
+    batch('B-OL-1', 'prd-swabs', 100, '2027-04-01', 12, 17.5, { branchId: 'br-olaya' }),
+    ...swabBatches.slice(0, 2),
+  ]
+  it('picks in two branches give two cards, each rounded to the carton', () => {
+    const r = recommend({ products: [swabs], batches: twoBranches, market: swabMarket, thresholds, today })
+    expect(r.map((x) => [x.type, x.branchId, x.action.qty])).toEqual([['list', 'br-olaya', 100], ['list', 'br-nakheel', 320]])
+    expect(r[0].inputs.picks.map((p) => p.batchId)).toEqual(['B-OL-1'])
+    expect(r[1].inputs.picks.map((p) => [p.batchId, p.qty])).toEqual([['B-2611-0290', 250], ['B-2611-0457', 70]])
+    expect(new Set(r.map((x) => x.id)).size).toBe(2)
+    expect(r[1].inputs).toMatchObject({ stock: 650, totalListQty: 420, branchCards: 2, surplus: 428 })
+  })
+  it('a non-selling branch gives no list card; the stock comes from the selling branch', () => {
+    const r = recommend({ products: [swabs], batches: twoBranches, market: swabMarket, thresholds, today, sellableBranchIds: ['br-nakheel'] })
+    expect(r.map((x) => [x.type, x.branchId, x.action.qty])).toEqual([['list', 'br-nakheel', 420]])
+    expect(recommend({ products: [swabs], batches: swabBatches, market: swabMarket, thresholds, today, branchId: 'br-nakheel', sellableBranchIds: ['br-olaya'] })).toEqual([])
+    expect(recommend({ products: [swabs], batches: swabBatches, market: swabMarket, thresholds, today, sellableBranchIds: [] })).toEqual([])
+  })
+  it('a non-selling branch gets sell-first (use first) instead of drop-price; write-off still applies', () => {
+    const gauze = { id: 'prd-gauze', cartonSize: 10, avgDaily30: 6, avgDaily90: 6.2 }
+    const b = [
+      batch('B-EXP', 'prd-gauze', 40, '2026-12-09', 19, 23, { branchId: 'br-malaz' }),
+      batch('B-NEAR', 'prd-gauze', 180, '2026-12-25', 19, 23, { branchId: 'br-malaz' }),
+    ]
+    const r = recommend({ products: [gauze], batches: b, thresholds, today, sellableBranchIds: ['br-nakheel'] })
+    expect(r.map((x) => [x.type, x.batchId ?? null])).toEqual([['write-off', 'B-EXP'], ['sell-first', 'B-NEAR']])
+    expect(r[1]).toMatchObject({ confidence: 'low', inputs: { leftover: 90, branchSells: false } })
+    expect(r[1].why.map((w) => w.key)).toContain('branchDoesNotSell')
   })
 })
 

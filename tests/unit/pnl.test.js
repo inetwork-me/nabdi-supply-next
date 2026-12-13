@@ -43,6 +43,16 @@ describe('pnl.batchPnl', () => {
     expect(r.revenue).toBe(2000) // 1000.2 → 1000 per line, not round(2000.4)
     expect(Number.isInteger(r.cost)).toBe(true)
   })
+  it('VAT-inclusive prices: revenue is net per line', () => {
+    const [r] = batchPnl({ batches, sales: [{ batchId: 'B-SW', qty: 40, priceHalalas: sar(12.95), pricesIncludeVat: true }] })
+    expect(r.revenue).toBe(sar(450.43)) // not 518.00
+    expect(r.cost).toBe(sar(480))
+    expect(r.profit).toBe(sar(-29.57))
+    const [opt] = batchPnl({ batches, pricesIncludeVat: true, sales: [{ batchId: 'B-SW', qty: 40, priceHalalas: sar(12.95) }] })
+    expect(opt.revenue).toBe(sar(450.43))
+    const [mixed] = batchPnl({ batches, pricesIncludeVat: true, sales: [{ batchId: 'B-SW', qty: 40, priceHalalas: sar(12.95), pricesIncludeVat: false }] })
+    expect(mixed.revenue).toBe(sar(518))
+  })
   it('empty inputs', () => {
     expect(batchPnl({})).toEqual([])
     expect(batchPnl()).toEqual([])

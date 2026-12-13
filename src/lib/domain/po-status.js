@@ -10,9 +10,13 @@ export const PO_STATUSES = ['draft', 'pending-approval', 'approved', 'accepted',
 /** Stepper steps (pending-approval sits on the "approved" step, still current; cancelled has no step). */
 export const STEPS = ['draft', 'approved', 'accepted', 'preparing', 'shipped', 'delivered', 'closed']
 
-/** Allowed PO moves. Cancel is possible until the provider ships; nothing leaves closed or cancelled. */
+/**
+ * Allowed PO moves. Cancel is possible until the provider ships; nothing leaves closed or cancelled.
+ * A draft leaves only by `submit` (→ pending-approval, or straight to approved when auto-approved) or `cancel`;
+ * the draft → approved jump is internal to submit and not a move in this table, so `approve` on a draft throws.
+ */
 export const PO_TRANSITIONS = {
-  draft: ['pending-approval', 'approved', 'cancelled'],
+  draft: ['pending-approval', 'cancelled'],
   'pending-approval': ['approved', 'draft', 'cancelled'],
   approved: ['accepted', 'cancelled'],
   accepted: ['preparing', 'cancelled'],
@@ -60,17 +64,18 @@ export function shouldAutoApprove(po, thresholds = {}) {
 }
 
 /**
- * Next PO status for an event. submit (from draft) → 'approved' when shouldAutoApprove, else 'pending-approval'.
- * Other events: approve, reject, accept, decline, prepare, ship, deliver, close, cancel.
- * Throws on an unknown event or an illegal move.
+ * Next PO status for an event. submit (only from draft) → 'pending-approval', which is then approved internally
+ * ('approved') when shouldAutoApprove. Other events: approve, reject, accept, decline, prepare, ship, deliver,
+ * close, cancel. Throws on an unknown event or an illegal move (e.g. approve on a draft).
  */
 export function next(po, event, { thresholds } = {}) {
   const from = po?.status
-  let to
-  if (event === 'submit') to = shouldAutoApprove(po, thresholds) ? 'approved' : 'pending-approval'
-  else to = PO_EVENTS[event]
+  if (event === 'submit') {
+    if (from !== 'draft') throw new Error(`po: cannot submit from ${from}`)
+    return shouldAutoApprove(po, thresholds) ? 'approved' : 'pending-approval'
+  }
+  const to = PO_EVENTS[event]
   if (!to) throw new Error(`po: unknown event ${event}`)
-  if (event === 'submit' && from !== 'draft') throw new Error(`po: cannot submit from ${from}`)
   if (!canTransition(from, to)) throw new Error(`po: cannot ${event} from ${from}`)
   return to
 }

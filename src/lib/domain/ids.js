@@ -1,32 +1,41 @@
 /**
- * Document numbers: PREFIX-<Hijri year>-<sequence>, e.g. PO-1448-126, INV-1448-0318.
- * Sequence width: 4 for INV, 3 for everything else (PO, SO, RFQ, GRN, RET), unless given.
+ * Document numbers: PREFIX-<Hijri year>-<sequence>, e.g. PO-1448-126, INV-1448-0318, PAY-1448-0141.
+ * Sequence width: inferred from the existing ids of that prefix and year (the widest seen);
+ * with none, the default map: 4 for INV, PAY and OFR, 3 for everything else (PO, SO, RFQ, GRN, RET).
  */
 const LRI = '⁦' // left-to-right isolate
 const PDI = '⁩' // pop directional isolate
 
-export const DOC_PREFIXES = ['PO', 'SO', 'RFQ', 'INV', 'GRN', 'RET']
+export const DOC_PREFIXES = ['PO', 'SO', 'RFQ', 'INV', 'GRN', 'RET', 'PAY', 'OFR']
 
-/** Default sequence width per prefix: INV → 4, others → 3. */
+const WIDE = ['INV', 'PAY', 'OFR']
+
+/** Default sequence width per prefix: INV, PAY, OFR → 4, others → 3. */
 export function docWidth(prefix) {
-  return prefix === 'INV' ? 4 : 3
+  return WIDE.includes(prefix) ? 4 : 3
 }
 
 const esc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * Next document number = highest existing sequence for this prefix and Hijri year + 1, zero-padded to `width`.
- * Ids of other prefixes or years are ignored; numbers longer than `width` are never truncated.
- * nextDocNo(['PO-1448-125'], 'PO', 1448) → 'PO-1448-126'.
+ * Next document number = highest existing sequence for this prefix and Hijri year + 1, zero-padded.
+ * Width: `width` when given; else the widest sequence among existing ids of this prefix and year; else docWidth(prefix).
+ * Ids of other prefixes or years are ignored; numbers longer than the width are never truncated.
+ * nextDocNo(['PO-1448-125'], 'PO', 1448) → 'PO-1448-126';  nextDocNo(['PAY-1448-0141'], 'PAY', 1448) → 'PAY-1448-0142'.
  */
-export function nextDocNo(existingIds = [], prefix, hijriYear, width = docWidth(prefix)) {
+export function nextDocNo(existingIds = [], prefix, hijriYear, width) {
   const re = new RegExp(`^${esc(prefix)}-${esc(hijriYear)}-(\\d+)$`)
   let max = 0
-  for (const id of existingIds) {
+  let seen = 0
+  for (const id of existingIds ?? []) {
     const m = re.exec(String(id))
-    if (m) max = Math.max(max, Number(m[1]))
+    if (m) {
+      max = Math.max(max, Number(m[1]))
+      seen = Math.max(seen, m[1].length)
+    }
   }
-  return `${prefix}-${hijriYear}-${String(max + 1).padStart(width, '0')}`
+  const w = width ?? (seen || docWidth(prefix))
+  return `${prefix}-${hijriYear}-${String(max + 1).padStart(w, '0')}`
 }
 
 /**

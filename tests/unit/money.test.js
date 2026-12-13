@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { vat, totals, formatMoney, formatAmount, sar, linesTotal } from '@/lib/money'
+import { vat, totals, formatMoney, formatAmount, sar, linesTotal, netFromGross, vatFromGross, withVat } from '@/lib/money'
 
 describe('money', () => {
   it('VAT 15% in halalas', () => {
@@ -19,6 +19,19 @@ describe('money', () => {
   it('VAT rounds symmetrically', () => {
     expect(vat(1250)).toBe(188)
     expect(vat(-1250)).toBe(-188)
+  })
+  it('net and VAT inside a VAT-inclusive amount', () => {
+    expect(netFromGross(sar(115))).toBe(sar(100))
+    expect(vatFromGross(sar(115))).toBe(sar(15))
+    expect(netFromGross(51800)).toBe(45043) // 40 × 12.95 inclusive → 450.43 net (450.4348)
+    expect(vatFromGross(51800)).toBe(6757)
+    expect(netFromGross(1)).toBe(1) // 0.87 → 1
+    expect(netFromGross(-51800)).toBe(-45043) // symmetric
+    expect(vatFromGross(-51800)).toBe(-6757)
+    expect(netFromGross(0)).toBe(0)
+    expect(Object.is(netFromGross(-0), 0)).toBe(true)
+    for (const n of [1, 99, 12345, 1739130]) expect(netFromGross(withVat(n))).toBe(n) // round trip
+    expect(netFromGross(sar(110), 0.1)).toBe(sar(100))
   })
   it('negatives keep the minus in front', () => {
     expect(formatMoney(-sar(3450), 'en')).toBe('\u2212SAR 3,450.00')

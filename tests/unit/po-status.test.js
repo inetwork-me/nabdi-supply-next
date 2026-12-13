@@ -37,6 +37,11 @@ describe('po state machine', () => {
       expect(s).toBe(to)
     }
   })
+  it('draft leaves only via submit (or cancel)', () => {
+    expect(next({ status: 'draft', total: 100 }, 'submit', { thresholds })).toBe('approved')
+    expect(next({ status: 'draft', total: 100 }, 'submit')).toBe('pending-approval') // no threshold → needs approval
+    expect(next({ status: 'draft' }, 'cancel')).toBe('cancelled')
+  })
   it('submit over the limit waits for approval, then approve or reject', () => {
     const big = { status: 'draft', total: sar(26450) }
     expect(next(big, 'submit', { thresholds })).toBe('pending-approval')
@@ -53,6 +58,9 @@ describe('po state machine', () => {
     expect(() => next({ status: 'closed' }, 'cancel')).toThrow()
     expect(() => next({ status: 'approved' }, 'submit', { thresholds })).toThrow()
     expect(() => next({ status: 'draft' }, 'teleport')).toThrow(/unknown/)
+    expect(() => next({ status: 'draft' }, 'approve')).toThrow(/cannot approve from draft/)
+    expect(canTransition('draft', 'approved')).toBe(false)
+    expect(() => next({ status: 'pending-approval' }, 'submit', { thresholds })).toThrow(/submit/)
     expect(canTransition('draft', 'shipped')).toBe(false)
     expect(canTransition('cancelled', 'draft')).toBe(false)
     expect(canTransition('nope', 'draft')).toBe(false)

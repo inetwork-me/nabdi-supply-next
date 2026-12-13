@@ -19,6 +19,18 @@ export function vat(netHalalas, rate = VAT_RATE) {
 export function withVat(netHalalas, rate = VAT_RATE) {
   return netHalalas + vat(netHalalas, rate)
 }
+/**
+ * Net amount inside a VAT-inclusive (gross) amount: round(gross × 100 / (100 + rate × 100)), i.e. gross / 1.15,
+ * rounded half up to the halala and symmetric (like vat()) so a refund mirrors the sale.
+ */
+export function netFromGross(grossHalalas, rate = VAT_RATE) {
+  const pct = Math.round(rate * 10000) // basis points, avoids 1.15 float error
+  return Math.sign(grossHalalas) * Math.round((Math.abs(grossHalalas) * 10000) / (10000 + pct)) || 0
+}
+/** VAT inside a VAT-inclusive amount = gross − netFromGross(gross). */
+export function vatFromGross(grossHalalas, rate = VAT_RATE) {
+  return grossHalalas - netFromGross(grossHalalas, rate)
+}
 /** Sum of line totals: lines = [{ qty, unit }] (unit in halalas). */
 export function linesTotal(lines) {
   return lines.reduce((s, l) => s + Math.round(l.qty * l.unit), 0)
