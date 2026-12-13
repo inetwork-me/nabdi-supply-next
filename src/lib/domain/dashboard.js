@@ -251,7 +251,6 @@ export function stockAlerts(productRows = [], thresholds = {}) {
 
 // ── RFQs, offers, decisions ─────────────────────────────────────────────────
 
-const OPEN_MINE = new Set(['sent', 'offers-in'])
 
 /** My open RFQs (sent / offers-in) with their received offers; `fresh` = offers received on `today`. */
 export function openRfqs({ rfqs = [], offers = [], today, branchIds }) {
