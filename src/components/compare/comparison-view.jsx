@@ -6,7 +6,7 @@
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
-import { usePathname, useRouter } from '@/i18n/navigation'
+import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { postAction } from '@/lib/client/api'
 import { ltr } from '@/lib/domain/ids'
 import { shortName } from '@/lib/domain/compare'
@@ -110,15 +110,37 @@ export function ComparisonView({ data }) {
       key: 'delivery', header: t('table.delivery'), width: 170, hideBelow: 'lg',
       cell: (p) => <TwoLine value={p.deliveryDays ? t('table.days_proposed', { days: p.deliveryDays }) : '—'} caption={p.expiry ? t('table.nearestExpiry', { expiry: f.hijriMonth(p.expiry) }) : null} />,
     },
-    { key: 'status', header: t('table.status'), width: 130, hideBelow: 'lg', mobile: 'status', cell: () => <Badge variant="warning" tone="soft">{t('status.partial')}</Badge> },
+    { key: 'status', header: t('table.status'), width: 130, hideBelow: 'lg', mobile: 'status', cell: (p) =>
+      p.status === 'awarded' ? <Badge variant="success" tone="soft">{t('status.ordered_proposed')}</Badge>
+        : p.expired ? <Badge variant="destructive" tone="soft">{t('detail.tagExpired_proposed')}</Badge>
+          : <Badge variant="warning" tone="soft">{t('status.partial')}</Badge> },
     { key: 'total', header: t('table.totalWithVat'), width: 120, hideBelow: 'lg', cell: (p) => <span className="type-price text-foreground"><bdi>{f.money2(p.gross)}</bdi></span> },
   ]
   const partialMenu = (p) => [
-    { key: 'a', label: t('actions.awardThis'), icon: 'tick-circle', disabled: awarded, onSelect: () => setAward(p.id) },
+    { key: 'a', label: t('actions.awardThis'), icon: 'tick-circle', disabled: !p.canAward, onSelect: () => setAward(p.id) },
+    ...(p.status === 'awarded' && orderOf(p.id) ? [{ key: 'po', label: t('actions.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${orderOf(p.id).poId}`) }] : []),
     { key: 'm', label: t('actions.requestMissing_proposed'), icon: 'add', onSelect: () => router.push(`/rfq/new?from=${encodeURIComponent(r.id)}&missing=${encodeURIComponent(p.missingIds.join(','))}`) },
   ]
 
-  const awardTarget = awardId ? all.find((c) => c.id === awardId) : null
+  const orderOf = (offerId) => data.orders.find((o) => o.offerId === offerId)
+  const awardTarget = awardId ? all.find((c) => c.id === awardId && c.canAward) : null
+  const join = (names) => names.map((n) => shortName(f.pick(n))).join(f.locale === 'ar' ? '، ' : ', ')
+  const ordersAlert = () =>
+    !awarded && data.orders.length > 0 ? (
+      <Alert variant="success" icon="tick-circle">
+        <AlertTitle>{t('detail.ordersTitle_proposed')}</AlertTitle>
+        <AlertDescription>
+          <ul className="flex flex-col gap-1">
+            {data.orders.map((o) => (
+              <li key={o.offerId}>
+                {t('detail.orderLine_proposed', { items: join(o.products), provider: f.pick(o.provider) })}{' '}
+                <Link href={`/purchase-orders/${o.poId}`} className="font-medium underline underline-offset-2"><bdi dir="ltr">{o.poId}</bdi></Link>
+              </li>
+            ))}
+          </ul>
+        </AlertDescription>
+      </Alert>
+    ) : null
 
   return (
     <>
@@ -133,6 +155,7 @@ export function ComparisonView({ data }) {
         ] : undefined}
       />
       {awarded ? awardedAlert() : pickAlert()}
+      {ordersAlert()}
 
       {data.offersCount === 0 ? (
         <Card className="min-h-[320px] items-center justify-center">
@@ -172,7 +195,9 @@ export function ComparisonView({ data }) {
         open={!!awardTarget && !awarded} offer={awardTarget} rfq={r}
         onClose={() => setAward(null)} errText={errText}
         onAwarded={(res, offer) => {
-          const toastTitle = res.status === 'pending-approval' ? t('toast.pendingTitle_proposed', { provider: f.pick(offer.provider) }) : t('toast.awardedTitle', { provider: f.pick(offer.provider) })
+          const toastTitle = res.partial
+            ? t('toast.partialTitle_proposed', { items: join(offer.orderProducts), provider: f.pick(offer.provider) })
+            : res.status === 'pending-approval' ? t('toast.pendingTitle_proposed', { provider: f.pick(offer.provider) }) : t('toast.awardedTitle', { provider: f.pick(offer.provider) })
           notify.success(toastTitle, { description: t('toast.awardedDesc', { po: ltr(res.poId) }), action: { label: t('toast.open'), onClick: () => router.push(`/purchase-orders/${res.poId}`) } })
           router.replace(pathname, { scroll: false })
           router.refresh()
@@ -213,12 +238,21 @@ function AwardDialog({ open, offer, rfq, onClose, onAwarded, errText }) {
                 <Line label={t('award.deliverTo')} value={t('award.deliverToValue', { branch: f.pick(rfq.branch), date: f.hijri(offer.deliveryAt) })} />
                 <Line label={t('award.payment')} value={f.payment(offer.paymentTerms)} />
                 <Line label={t('award.purchaseOrder')} value={t('award.poNew', { po: ltr(offer.poId) })} />
-                <Line label={t('award.totalWithVat')} value={<bdi>{f.money2(offer.gross)}</bdi>} big />
+                {offer.orderPartial && (
+                  <Line label={t('award.orders_proposed')} value={offer.orderProducts.map((n) => shortName(f.pick(n))).join(f.locale === 'ar' ? '، ' : ', ')} />
+                )}
+                <Line label={t('award.totalWithVat')} value={<bdi>{f.money2(offer.orderGross ?? offer.gross)}</bdi>} big />
               </dl>
-              <div className="flex items-center gap-2">
-                <Checkbox id="award-notify" checked={notifyOthers} onCheckedChange={(v) => setNotify(v === true)} />
-                <Label htmlFor="award-notify" className="type-body-sm text-foreground">{t('award.notifyOthers')}</Label>
-              </div>
+              {offer.orderPartial ? (
+                <Alert variant="info" icon="info-circle">
+                  <AlertDescription>{t('award.partialNote_proposed')}</AlertDescription>
+                </Alert>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Checkbox id="award-notify" checked={notifyOthers} onCheckedChange={(v) => setNotify(v === true)} />
+                  <Label htmlFor="award-notify" className="type-body-sm text-foreground">{t('award.notifyOthers')}</Label>
+                </div>
+              )}
             </ResponsiveDialogBody>
             <ResponsiveDialogFooter>
               <Button variant="outline" onClick={onClose} disabled={pending}>{t('award.cancel')}</Button>

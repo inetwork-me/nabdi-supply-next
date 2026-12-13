@@ -5,7 +5,7 @@ import { allocateDocNoLocked, businessNow } from './procurement'
 import { addDays } from '@/lib/dates'
 import { availableQty } from '@/lib/domain/fefo'
 import {
-  canSupply, daysFrom, eligibleBatches, estimate, filterIncoming, filterMine, incomingGroup, linesNet,
+  canSupply, daysFrom, isIncomingOpen, isRfqOpen, eligibleBatches, estimate, filterIncoming, filterMine, incomingGroup, linesNet,
   validateOffer, validateRfqForm, draftTitle, PAYMENT_VALUES,
 } from '@/lib/domain/rfq'
 import { isFull, netTotal, splitOffers, awardWindows, averageSavingPct } from '@/lib/domain/compare'
@@ -79,7 +79,7 @@ export async function getMyRfqsView({ q = '', branch = 'all', period, status = '
   const mine = ctx.rfqs.filter((r) => r.direction === 'mine')
   const rows = filterMine(mine, { q, branch, period, status, today, productsById: ctx.productsById }).map((r) => mineRow(r, ctx))
 
-  const open = mine.filter((r) => (r.status === 'sent' || r.status === 'offers-in') && r.closesAt && r.closesAt >= today)
+  const open = mine.filter((r) => isRfqOpen(r, today))
   const closingWeek = open.filter((r) => r.closesAt <= addDays(today, 7)).length
   const mineIds = new Set(mine.map((r) => r.id))
   const received = ctx.offers.filter((o) => mineIds.has(o.rfqId) && o.providerId !== 'org' && o.receivedAt)
@@ -119,7 +119,7 @@ function offerSheetData(r, ctx, batches) {
     buyer: ctx.providersById[r.buyerProviderId]?.name ?? null,
     closesAt: r.closesAt,
     paymentTerms: r.paymentTerms ?? null,
-    readOnly: incomingGroup(r) !== 'awaiting',
+    readOnly: incomingGroup(r, ctx.today) !== 'awaiting',
     lines: (r.lines ?? []).map((l) => {
       const eligible = eligibleBatches(batches, l, { today: ctx.today })
       return {
@@ -151,8 +151,8 @@ export async function getIncomingView({ q = '', branch = 'all', period, status =
       id: r.id,
       buyer: ctx.providersById[r.buyerProviderId]?.name ?? null,
       productsCount: (r.lines ?? []).length,
-      group: incomingGroup(r),
-      myStatus: r.myStatus ?? 'awaiting',
+      group: incomingGroup(r, today),
+      myStatus: incomingGroup(r, today) === 'ended' && (r.myStatus ?? 'awaiting') === 'awaiting' ? 'ended' : r.myStatus ?? 'awaiting',
       closesAt: r.closesAt,
       daysLeft: daysFrom(today, r.closesAt),
       estimate: estimate(r.lines),
@@ -166,9 +166,9 @@ export async function getIncomingView({ q = '', branch = 'all', period, status =
     }
   })
 
-  const open = incoming.filter((r) => r.status === 'open')
+  const open = incoming.filter((r) => r.status === 'open' && (!r.closesAt || r.closesAt >= today))
   const matching = open.filter((r) => r.supply.have > 0)
-  const awaiting = incoming.filter((r) => r.status === 'open' && r.myStatus === 'awaiting')
+  const awaiting = incoming.filter((r) => isIncomingOpen(r, today))
   const orgOffers = ctx.offers.filter((o) => o.providerId === 'org' && o.receivedAt)
   const thisMonth = orgOffers.filter((o) => o.receivedAt.slice(0, 10) > addDays(today, -30)).length
   const lastMonth = orgOffers.filter((o) => o.receivedAt.slice(0, 10) <= addDays(today, -30) && o.receivedAt.slice(0, 10) > addDays(today, -60)).length
@@ -331,6 +331,12 @@ function cleanForm(form = {}) {
   }
 }
 
+/** Keep a draft's title only while its product set is unchanged; otherwise build it like a new RFQ's. */
+function keepTitle(prev, lines, productsById) {
+  const ids = (ls) => [...new Set((ls ?? []).map((l) => l.productId).filter(Boolean))].sort().join('|')
+  return prev?.title && ids(prev.lines) === ids(lines) ? prev.title : draftTitle(lines, productsById)
+}
+
 function firstError(v) {
   const e = Object.values(v.errors)[0] ?? Object.values(Object.values(v.lines)[0] ?? {})[0]
   return new ActionError(e ?? 'invalidBody')
@@ -371,7 +377,7 @@ export function saveDraft({ draftId = null, form, userId }) {
     const row = {
       ...(prev ?? {}),
       id, direction: 'mine',
-      title: prev?.title ?? draftTitle(lines, productsById),
+      title: keepTitle(prev, lines, productsById),
       lines, status: 'draft', branchId: f.branchId, paymentTerms: f.paymentTerms, pricesBeforeVat: true, scope: f.scope,
       invitedProviderIds: f.invitedProviderIds, awardedOfferId: null, poId: null,
       note: f.note ? { ar: f.note, en: f.note } : null,
@@ -396,7 +402,7 @@ export function sendRfq({ draftId = null, form, userId }) {
     const row = {
       ...(prev ?? {}),
       id, direction: 'mine',
-      title: prev?.title ?? draftTitle(f.lines, productsById),
+      title: keepTitle(prev, f.lines, productsById),
       lines: f.lines, status: 'sent', branchId: f.branchId, paymentTerms: f.paymentTerms, pricesBeforeVat: true,
       scope: f.scope, invitedProviderIds: f.invitedProviderIds, awardedOfferId: null, poId: null,
       note: f.note ? { ar: f.note, en: f.note } : null,
@@ -443,6 +449,14 @@ export function submitOffer({ rfqId, offer, userId }) {
       validUntil: offer?.validUntil ?? null,
     }
     const batchesById = byId(batches)
+    // Only batches of the products asked for, held in a selling branch (sell !== false); anything else is a bad body.
+    const org = await readCollection('org')
+    const selling = new Set((org.branches ?? []).filter((b) => b.sell !== false).map((b) => b.id))
+    const asked = new Set((r.lines ?? []).map((l) => l.productId))
+    for (const l of clean.lines) {
+      const b = batchesById[l.batchId]
+      if (!asked.has(l.productId) || (b && (b.productId !== l.productId || !selling.has(b.branchId)))) throw new ActionError('invalidBody', 400)
+    }
     const v = validateOffer(r, clean, { today, batchesById })
     if (!v.ok) throw firstError(v)
     const id = await allocateDocNoLocked('rfqOffers', 'OFR', { today })

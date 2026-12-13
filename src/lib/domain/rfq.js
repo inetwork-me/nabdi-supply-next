@@ -106,10 +106,23 @@ export function filterMine(rows, { q = '', branch = 'all', period = DEFAULT_PERI
     })
 }
 
-/** Incoming status group for the filter / badge: awaiting · submitted · ended (won / lost / closed). */
-export function incomingGroup(r) {
+/** One rule for "open" (My RFQs KPI, Dashboard): sent or offers-in and the offer window not past. */
+export const isRfqOpen = (r, today) =>
+  (r?.status === 'sent' || r?.status === 'offers-in') && !!r.closesAt && (!today || String(r.closesAt).slice(0, 10) >= today)
+
+/** One rule for "awaiting my offer" (Incoming, sidebar badge): open, awaiting me and the deadline not past. */
+export const isIncomingOpen = (r, today) =>
+  r?.direction !== 'mine' && r?.status === 'open' && (r.myStatus ?? 'awaiting') === 'awaiting' &&
+  (!today || !r.closesAt || String(r.closesAt).slice(0, 10) >= today)
+
+/**
+ * Incoming status group for the filter / badge: awaiting · submitted · ended (won / lost / closed, or the deadline
+ * passed without my offer).
+ */
+export function incomingGroup(r, today) {
   if (r.status === 'closed' || r.myStatus === 'won' || r.myStatus === 'lost') return 'ended'
-  return r.myStatus === 'submitted' ? 'submitted' : 'awaiting'
+  if (r.myStatus === 'submitted') return 'submitted'
+  return today && !isIncomingOpen(r, today) ? 'ended' : 'awaiting'
 }
 
 export function filterIncoming(rows, { q = '', branch = 'all', period = DEFAULT_PERIOD, status = 'all', today, productsById = {}, buyersById = {} } = {}) {
@@ -118,14 +131,14 @@ export function filterIncoming(rows, { q = '', branch = 'all', period = DEFAULT_
   return rows
     .filter((r) => r.direction === 'incoming')
     .filter((r) => branch === 'all' || (r.coverBranches ?? []).includes(branch))
-    .filter((r) => status === 'all' || incomingGroup(r) === status)
+    .filter((r) => status === 'all' || incomingGroup(r, today) === status)
     .filter((r) => !from || !rfqDate(r) || rfqDate(r) >= from)
     .filter((r) => matches(q, [...searchTexts(r, productsById), ...Object.values(buyersById[r.buyerProviderId]?.name ?? {})]))
     .sort((a, b) => {
-      const g = rank[incomingGroup(a)] - rank[incomingGroup(b)]
+      const g = rank[incomingGroup(a, today)] - rank[incomingGroup(b, today)]
       if (g) return g
       const c = String(a.closesAt).localeCompare(String(b.closesAt))
-      return incomingGroup(a) === 'ended' ? -c : c
+      return incomingGroup(a, today) === 'ended' ? -c : c
     })
 }
 

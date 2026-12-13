@@ -44,7 +44,11 @@ export function OfferCard({ card, productsCount, primary, awarded, isWinner, onA
             {card.ordersFulfilled != null && <span className="type-caption text-muted-foreground">{t('detail.ordersFulfilled', { count: f.n(card.ordersFulfilled) })}</span>}
           </div>
         </div>
-        {tagText && <Badge variant={TAG_TONE[tag.kind]} tone="soft" className="shrink-0">{tagText}</Badge>}
+        {card.expired ? (
+          <Badge variant="destructive" tone="soft" className="shrink-0">{t('detail.tagExpired_proposed')}</Badge>
+        ) : (
+          tagText && <Badge variant={TAG_TONE[tag.kind]} tone="soft" className="shrink-0">{tagText}</Badge>
+        )}
       </div>
 
       <div className="flex flex-col gap-2">
@@ -92,7 +96,7 @@ export function OfferCard({ card, productsCount, primary, awarded, isWinner, onA
             {t('actions.openPo')}
           </Button>
         ) : (
-          <Button className="w-full" variant={primary && !awarded ? 'default' : 'outline'} disabled={awarded} onClick={onAward} aria-label={`${t('actions.awardThis')} · ${f.pick(card.provider)}`}>
+          <Button className="w-full" variant={primary && card.canAward ? 'default' : 'outline'} disabled={!card.canAward} onClick={onAward} aria-label={`${t('actions.awardThis')} · ${f.pick(card.provider)}`}>
             <Icon name="tick-circle" size={16} />
             {t('actions.awardThis')}
           </Button>

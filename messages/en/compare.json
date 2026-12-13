@@ -98,7 +98,8 @@
   "status": {
     "ready": "Ready to compare",
     "deadlinePassed": "Deadline passed",
-    "partial": "Partial offer"
+    "partial": "Partial offer",
+    "ordered_proposed": "Ordered"
   },
   "detail": {
     "title": "Compare offers · {id}",
@@ -137,7 +138,10 @@
       "shelf": "and the longest shelf life (to {expiry})"
     },
     "notFound_proposed": "We couldn’t find this RFQ",
-    "noExpiry_proposed": "No expiry date"
+    "noExpiry_proposed": "No expiry date",
+    "tagExpired_proposed": "Offer expired",
+    "ordersTitle_proposed": "Some products are already ordered",
+    "orderLine_proposed": "{items} from {provider} · purchase order"
   },
   "paymentTerms": {
     "net-30": "Net 30 days",
@@ -160,19 +164,23 @@
     "notifyOthers": "Tell the other providers their offers weren’t chosen",
     "cancel": "Cancel",
     "confirm": "Award and create PO",
-    "close": "Close"
+    "close": "Close",
+    "orders_proposed": "Products to order",
+    "partialNote_proposed": "Only these products are ordered; the RFQ stays open for the rest. Other providers aren’t notified yet."
   },
   "toast": {
     "awardedTitle": "RFQ awarded to {provider}",
     "awardedDesc": "Purchase order {po}",
     "open": "Open",
-    "pendingTitle_proposed": "RFQ awarded to {provider}; the PO is waiting for approval"
+    "pendingTitle_proposed": "RFQ awarded to {provider}; the PO is waiting for approval",
+    "partialTitle_proposed": "Ordered {items} from {provider}"
   },
   "errors": {
     "rfqNotOpen_proposed": "This RFQ is no longer open for award.",
     "offerNotFound_proposed": "We couldn’t find this offer. Refresh the page and try again.",
     "alreadyAwarded_proposed": "You already awarded this RFQ.",
-    "notFound_proposed": "We couldn’t find this RFQ"
+    "notFound_proposed": "We couldn’t find this RFQ",
+    "offerExpired_proposed": "This offer has expired, so it can’t be awarded."
   },
   "states": {
     "emptyTitle": "No offers to compare yet",

@@ -2,7 +2,7 @@
 // Dashboard URL redirects, then the writes (desktop only, serial): award the pick on RFQ-057 (flow 3) → toast, PO opens at
 // /purchase-orders/<id>; two parallel awards on RFQ-063 make one PO. Data is reset before and after the writes.
 import { test, expect } from '@playwright/test'
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { DIR, SWITCH_TO, trackErrors } from './helpers.mjs'
 
 const M = {
@@ -109,5 +109,59 @@ test.describe('writes', () => {
     ])
     expect([a.status(), b.status()].sort()).toEqual([200, 409])
     expect(await list(request, '/api/purchaseOrders?rfqId=RFQ-1448-063')).toHaveLength(1)
+  })
+  test('partial award orders only its lines and keeps the RFQ open; a full award then completes it', async ({ page, request }) => {
+    const t = M.en
+    const errors = trackErrors(page)
+    await page.goto('/en/compare/RFQ-1448-058?award=OFR-1448-0584')
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await expect(dialog.getByText(t.award.orders_proposed)).toBeVisible()
+    await dialog.getByRole('button', { name: t.award.confirm }).click()
+    await expect(page.getByText(/^Ordered .+ from Al Shifa Medical Complex$/)).toBeVisible()
+    let [r] = await list(request, '/api/rfqs?id=RFQ-1448-058')
+    expect(r.status).toBe('offers-in')
+    expect(r.partialAwards).toHaveLength(1)
+    expect(r.partialAwards[0]).toMatchObject({ offerId: 'OFR-1448-0584' })
+    expect(r.partialAwards[0].productIds).toHaveLength(5)
+    let offers = await list(request, '/api/rfqOffers?rfqId=RFQ-1448-058')
+    expect(offers.filter((o) => o.status === 'awarded').map((o) => o.id)).toEqual(['OFR-1448-0584'])
+    expect(offers.filter((o) => o.status === 'declined')).toHaveLength(0)
+    const poId = r.partialAwards[0].poId
+    const [po] = await list(request, `/api/purchaseOrders?id=${poId}`)
+    expect(po).toMatchObject({ rfqId: 'RFQ-1448-058', offerId: 'OFR-1448-0584', source: 'rfq' })
+    expect(po.lines).toHaveLength(5)
+    // The comparison shows what is ordered and links its PO.
+    await expect(page.getByText(t.detail.ordersTitle_proposed)).toBeVisible()
+    await expect(page.getByRole('link', { name: poId })).toBeVisible()
+    // "Request quotes for the missing items" still opens a pre-filled New RFQ.
+    await page.goto('/en/rfq/new?from=RFQ-1448-058&missing=prd-tape')
+    await expect(page.getByRole('button', { name: 'Send RFQ' })).toBeVisible()
+    // A full award now orders only the remaining line and completes the RFQ.
+    const res = await request.post('/api/actions/compare/award', { data: { rfqId: 'RFQ-1448-058', offerId: 'OFR-1448-0581', notifyOthers: true } })
+    expect(res.status()).toBe(200)
+    const body = await res.json()
+    const [po2] = await list(request, `/api/purchaseOrders?id=${body.poId}`)
+    expect(po2.lines.map((l) => l.productId)).toEqual(['prd-tape'])
+    ;[r] = await list(request, '/api/rfqs?id=RFQ-1448-058')
+    expect(r).toMatchObject({ status: 'awarded', awardedOfferId: 'OFR-1448-0581', poId: body.poId })
+    offers = await list(request, '/api/rfqOffers?rfqId=RFQ-1448-058')
+    const by = Object.fromEntries(offers.map((o) => [o.id, o.status]))
+    expect(by).toMatchObject({ 'OFR-1448-0581': 'awarded', 'OFR-1448-0584': 'awarded', 'OFR-1448-0582': 'declined', 'OFR-1448-0583': 'declined', 'OFR-1448-0585': 'declined' })
+    expect(errors).toEqual([])
+  })
+
+  test('an expired offer is shown as expired and cannot be awarded', async ({ page, request }) => {
+    const t = M.en
+    const all = await list(request, '/api/rfqOffers')
+    const file = new URL('../../data/db/rfqOffers.json', import.meta.url)
+    writeFileSync(file, JSON.stringify(all.map((o) => (o.id === 'OFR-1448-0501' ? { ...o, validUntil: '2026-12-01' } : o)), null, 2))
+    await page.goto('/en/compare/RFQ-1448-050')
+    const card = page.getByRole('heading', { level: 3, name: 'Nova Medical Co.' }).locator('xpath=ancestor::*[@data-slot="card"][1]')
+    await expect(card.getByText(t.detail.tagExpired_proposed)).toBeVisible()
+    await expect(card.getByRole('button', { name: new RegExp(t.actions.awardThis) })).toBeDisabled()
+    const res = await request.post('/api/actions/compare/award', { data: { rfqId: 'RFQ-1448-050', offerId: 'OFR-1448-0501' } })
+    expect(res.status()).toBe(409)
+    expect((await res.json()).error).toBe('offerExpired')
   })
 })

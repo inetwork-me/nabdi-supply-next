@@ -7,9 +7,10 @@ import { nextDocNo } from '@/lib/domain/ids'
 import { matches } from '@/lib/domain/stock-views'
 import { daysFrom, searchTexts } from '@/lib/domain/rfq'
 import {
-  averageSavingPct, awardDate, awardWindows, cheapestPerProduct, grossTotal, isAwarded, netTotal, orderFull,
-  partialInfo, pick, pickReasons, saving, splitOffers, tagFor, timeToAwardDays,
+  averageSavingPct, awardDate, awardPlan, awardWindows, cheapestPerProduct, grossTotal, isAwardable, isAwarded,
+  isOfferExpired, netTotal, orderFull, partialInfo, pick, pickReasons, saving, splitOffers, tagFor, timeToAwardDays,
 } from '@/lib/domain/compare'
+import { withVat } from '@/lib/money'
 
 /**
  * Compare prices reads + the award write (WAVE3_SCREEN_MAP §3). Data beats Figma numbers.
@@ -70,7 +71,7 @@ export async function getAwaitingView({ q = '', branch = 'all', period = '90d', 
   const rowOf = (r) => {
     const offers = ctx.offersByRfq[r.id] ?? []
     const { full } = splitOffers(r, offers)
-    const p = pick(r, offers, ratingOf(ctx))
+    const p = pick(r, offers, ratingOf(ctx), { today })
     return {
       id: r.id, title: r.title, productsCount: (r.lines ?? []).length, branchId: r.branchId,
       offersCount: offers.length,
@@ -172,11 +173,25 @@ export async function getComparison(rfqId) {
   if (!r) return null
   const offers = ctx.offersByRfq[r.id] ?? []
   const { full, partial } = splitOffers(r, offers)
-  const chosen = pick(r, offers, ratingOf(ctx))
+  const chosen = pick(r, offers, ratingOf(ctx), { today: ctx.today })
+  const live = offers.filter((o) => isAwardable(o, ctx.today))
   const cheapest = cheapestPerProduct(r, full)
   const awarded = isAwarded(r)
   const nextPo = nextDocNo(ctx.pos.map((p) => p.id), 'PO', toHijri(ctx.today).year)
   const branch = (ctx.org.branches ?? []).find((b) => b.id === r.branchId)
+  const awardFields = (o) => {
+    const plan = awardPlan(r, o)
+    const expired = isOfferExpired(o, ctx.today)
+    return {
+      status: o.status ?? 'received',
+      expired,
+      validUntil: o.validUntil ?? null,
+      canAward: !awarded && isAwardable(o, ctx.today) && plan.lines.length > 0,
+      orderProducts: plan.lines.map((l) => ctx.productsById[l.productId]?.name ?? null),
+      orderGross: withVat(plan.lines.reduce((t, l) => t + l.qty * l.priceHalalas, 0)),
+      orderPartial: plan.partial && !plan.completes,
+    }
+  }
   const card = (o) => {
     const prov = ctx.providersById[o.providerId]
     const net = netTotal(o)
@@ -187,7 +202,7 @@ export async function getComparison(rfqId) {
       provider: prov?.name ?? null,
       rating: prov?.rating ?? null,
       ordersFulfilled: prov?.ordersFulfilled ?? null,
-      status: o.status,
+      ...awardFields(o),
       prices: (r.lines ?? []).map((l) => {
         const x = o.lines.find((y) => y.productId === l.productId)
         return { productId: l.productId, name: ctx.productsById[l.productId]?.name ?? null, priceHalalas: x?.priceHalalas ?? null, cheapest: cheapest[l.productId] === o.id }
@@ -201,8 +216,8 @@ export async function getComparison(rfqId) {
       net,
       gross: grossTotal(o),
       tag: tagFor(o, { pickId: chosen?.id, cheapest, awardedOfferId: awarded ? r.awardedOfferId : null }),
-      poId: existing?.id ?? nextPo,
-      poExists: !!existing,
+      poId: (!r.partialAwards?.length && existing?.id) || nextPo,
+      poExists: !r.partialAwards?.length && !!existing,
     }
   }
   const awardedOffer = awarded ? ctx.offersById[r.awardedOfferId] : null
@@ -215,6 +230,11 @@ export async function getComparison(rfqId) {
       notifyOthers: r.awardNotifyOthers !== false,
     },
     offersCount: offers.length,
+    // Lines already ordered through partial awards (map §3.3), each with its PO.
+    orders: (r.partialAwards ?? []).map((a) => ({
+      offerId: a.offerId, provider: ctx.providersById[ctx.offersById[a.offerId]?.providerId]?.name ?? null, poId: a.poId,
+      poStatus: ctx.posById[a.poId]?.status ?? null, products: (a.productIds ?? []).map((id) => ctx.productsById[id]?.name ?? null),
+    })),
     cards: orderFull(full, chosen?.id).map(card),
     partial: partial.map((o) => {
       const info = partialInfo(r, o, full)
@@ -226,11 +246,12 @@ export async function getComparison(rfqId) {
         beats: info.beats ? { name: ctx.productsById[info.beats.productId]?.name ?? null, priceHalalas: info.beats.priceHalalas } : null,
         near: info.near, deliveryDays: o.deliveryDays ?? null, expiry: o.expiry ?? null, gross: grossTotal(o), net: netTotal(o),
         deliveryAt: o.deliveryAt ?? (o.deliveryDays ? addDays(ctx.today, o.deliveryDays) : null), paymentTerms: o.paymentTerms ?? null,
-        poId: poForOffer(ctx, r, o)?.id ?? nextPo,
+        poId: (!r.partialAwards?.length && poForOffer(ctx, r, o)?.id) || nextPo,
+        ...awardFields(o),
       }
     }),
     pick: chosen
-      ? { id: chosen.id, provider: ctx.providersById[chosen.providerId]?.name ?? null, gross: grossTotal(chosen), expiry: chosen.expiry ?? null, deliveryDays: chosen.deliveryDays ?? null, reasons: pickReasons(r, offers, chosen) }
+      ? { id: chosen.id, provider: ctx.providersById[chosen.providerId]?.name ?? null, gross: grossTotal(chosen), expiry: chosen.expiry ?? null, deliveryDays: chosen.deliveryDays ?? null, reasons: pickReasons(r, live, chosen) }
       : null,
     award: awardedOffer
       ? { offerId: awardedOffer.id, provider: ctx.providersById[awardedOffer.providerId]?.name ?? null, poId: r.poId, poStatus: po?.status ?? null, total: po?.totalHalalas ?? grossTotal(awardedOffer) }
@@ -241,13 +262,16 @@ export async function getComparison(rfqId) {
 /* Award (one store lock) -------------------------------------------------------------------------------------------- */
 
 /**
- * Award an offer (map §3.4 flow): validate, adopt the existing PO for (rfqId, providerId) (decision 6.13) or create one
- * with createPurchaseOrderLocked (source 'rfq', auto-approve rule), mark the offer awarded and the others declined,
- * set the RFQ awarded. Returns { poId, status, created }.
+ * Award an offer (map §3.3 / §3.4) in one store lock. Orders only the lines not already ordered by an earlier partial
+ * award. A plain full award adopts the RFQ's existing PO for that provider (decision 6.13) or creates one with
+ * createPurchaseOrderLocked (source 'rfq'). A partial award (lines left after it) keeps the RFQ open: only this offer
+ * becomes 'awarded', the order goes into rfq.partialAwards, nobody else is declined or notified. Once every line is
+ * ordered the RFQ becomes 'awarded' and the offers still on the table are declined.
+ * Returns { poId, status, created, partial, productIds }.
  */
 export function awardOffer({ rfqId, offerId, notifyOthers = true, userId }) {
   return withStoreLock(async () => {
-    const { at } = await businessNow()
+    const { today, at } = await businessNow()
     const [rfqs, offers, pos] = await Promise.all([readCollection('rfqs'), readCollection('rfqOffers'), readCollection('purchaseOrders')])
     const r = rfqs.find((x) => x.id === rfqId)
     if (!r || r.direction !== 'mine') throw new ActionError('notFound', 404)
@@ -255,25 +279,42 @@ export function awardOffer({ rfqId, offerId, notifyOthers = true, userId }) {
     const mineOffers = offers.filter((o) => o.rfqId === rfqId)
     if (!(r.status === 'offers-in' || (r.status === 'sent' && mineOffers.length))) throw new ActionError('rfqNotOpen', 409)
     const offer = mineOffers.find((o) => o.id === offerId)
-    if (!offer || offer.status !== 'received') throw new ActionError('offerNotFound', 404)
-    let po = pos.find((p) => p.rfqId === rfqId && p.providerId === offer.providerId && p.status !== 'cancelled')
+    if (!offer) throw new ActionError('offerNotFound', 404)
+    if (offer.status === 'awarded') throw new ActionError('alreadyAwarded', 409)
+    if (offer.status !== 'received') throw new ActionError('offerNotFound', 404)
+    if (isOfferExpired(offer, today)) throw new ActionError('offerExpired', 409)
+    const plan = awardPlan(r, offer)
+    if (!plan.lines.length) throw new ActionError('alreadyAwarded', 409)
+
+    let po = plan.partial ? null : pos.find((p) => p.rfqId === rfqId && p.providerId === offer.providerId && p.status !== 'cancelled')
     const created = !po
     if (!po) {
       po = await createPurchaseOrderLocked({
         providerId: offer.providerId, rfqId, offerId, branchId: r.branchId, title: r.title,
-        lines: offer.lines.map((l) => ({ productId: l.productId, qty: l.qty, priceHalalas: l.priceHalalas, batchNo: l.batchNo ?? null, expiry: l.expiry ?? null })),
+        lines: plan.lines.map((l) => ({ productId: l.productId, qty: l.qty, priceHalalas: l.priceHalalas, batchNo: l.batchNo ?? null, expiry: l.expiry ?? null })),
         source: 'rfq', paymentTerms: offer.paymentTerms ?? null, expectedAt: offer.deliveryAt ?? null, userId,
       })
     }
-    await updateCollection('rfqOffers', (rows) => rows.map((o) => (o.rfqId !== rfqId ? o : { ...o, status: o.id === offerId ? 'awarded' : 'declined' })))
-    const declined = mineOffers.filter((o) => o.id !== offerId).map((o) => o.providerId)
+    const entry = { offerId, poId: po.id, productIds: plan.productIds, at, by: userId }
+    const partialAwards = plan.partial ? [...(r.partialAwards ?? []), entry] : r.partialAwards
+
+    if (!plan.completes) {
+      await updateCollection('rfqOffers', (rows) => rows.map((o) => (o.id === offerId ? { ...o, status: 'awarded' } : o)))
+      await updateCollection('rfqs', (rows) => rows.map((x) => (x.id !== rfqId ? x : { ...x, partialAwards })))
+      return { poId: po.id, status: po.status, created, partial: true, productIds: plan.productIds }
+    }
+
+    await updateCollection('rfqOffers', (rows) => rows.map((o) => (o.rfqId !== rfqId ? o
+      : o.id === offerId ? { ...o, status: 'awarded' }
+      : o.status === 'received' ? { ...o, status: 'declined' } : o)))
+    const declined = mineOffers.filter((o) => o.id !== offerId && o.status === 'received').map((o) => o.providerId)
     await updateCollection('rfqs', (rows) => rows.map((x) => (x.id !== rfqId ? x : {
       ...x, status: 'awarded', awardedOfferId: offerId, awardedAt: at, awardedBy: userId, poId: po.id,
+      ...(partialAwards ? { partialAwards } : {}),
       awardNotifyOthers: !!notifyOthers, notifiedProviderIds: notifyOthers ? declined : [],
     })))
     // "Tell the other providers": mocked outbound message (no provider-side app in this build).
     if (notifyOthers && declined.length) console.info('[compare] award notice to', declined.join(', '), 'for', rfqId)
-    return { poId: po.id, status: po.status, created }
+    return { poId: po.id, status: po.status, created, partial: false, productIds: plan.productIds }
   })
 }
-

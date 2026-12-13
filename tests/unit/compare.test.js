@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import {
   netTotal, grossTotal, isFull, splitOffers, saving, pick, pickReasons, cheapestPerProduct, tagFor, orderFull, partialInfo,
-  isAwarded, awardWindows, shortName,
+  isAwarded, awardWindows, shortName, isOfferExpired, isAwardable, awardPlan, orderedProductIds,
 } from '@/lib/domain/compare'
 
 const seed = (name) => JSON.parse(readFileSync(path.resolve(import.meta.dirname, '../../data/seed', `${name}.json`), 'utf8'))
@@ -94,5 +94,34 @@ describe('awarded lists', () => {
   })
   it('shortName drops the trailing pack note', () => {
     expect(shortName('Gloves (box of 100)')).toBe('Gloves')
+  })
+})
+
+describe('expiry and partial awards', () => {
+  const r = { lines: [{ productId: 'a', qty: 1 }, { productId: 'b', qty: 1 }, { productId: 'c', qty: 1 }] }
+  const full = { id: 'F', status: 'received', lines: ['a', 'b', 'c'].map((p) => ({ productId: p, qty: 1, priceHalalas: 100 })) }
+  const part = { id: 'P', status: 'received', lines: ['a', 'b'].map((p) => ({ productId: p, qty: 1, priceHalalas: 50 })) }
+  it('an offer past validUntil is expired and not awardable; no validUntil never expires', () => {
+    expect(isOfferExpired({ validUntil: '2026-12-09' }, '2026-12-10')).toBe(true)
+    expect(isOfferExpired({ validUntil: '2026-12-10' }, '2026-12-10')).toBe(false)
+    expect(isOfferExpired({}, '2026-12-10')).toBe(false)
+    expect(isAwardable({ status: 'declined' }, '2026-12-10')).toBe(false)
+  })
+  it('pick leaves expired offers out', () => {
+    const cheapExpired = { ...full, id: 'X', validUntil: '2026-12-01', lines: full.lines.map((l) => ({ ...l, priceHalalas: 1 })) }
+    expect(pick(r, [cheapExpired, full], () => 0, { today: '2026-12-10' }).id).toBe('F')
+    expect(pick(R58, O58.map((o) => (o.id === 'OFR-1448-0581' ? { ...o, validUntil: '2026-12-01' } : o)), ratingOf, { today: '2026-12-10' }).id).not.toBe('OFR-1448-0581')
+  })
+  it('a plain full award orders everything and completes', () => {
+    expect(awardPlan(r, full)).toMatchObject({ productIds: ['a', 'b', 'c'], completes: true, partial: false })
+  })
+  it('a partial award orders only its lines and leaves the RFQ open', () => {
+    expect(awardPlan(r, part)).toMatchObject({ productIds: ['a', 'b'], completes: false, partial: true })
+  })
+  it('after a partial award, the next award orders only what is left', () => {
+    const r2 = { ...r, partialAwards: [{ offerId: 'P', productIds: ['a', 'b'] }] }
+    expect([...orderedProductIds(r2)]).toEqual(['a', 'b'])
+    expect(awardPlan(r2, full)).toMatchObject({ productIds: ['c'], completes: true, partial: true })
+    expect(awardPlan(r2, part).lines).toHaveLength(0)
   })
 })

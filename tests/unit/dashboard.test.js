@@ -148,10 +148,12 @@ describe('stock', () => {
 
 describe('purchasing', () => {
   const rfqs = [
-    { id: 'R1', direction: 'mine', status: 'offers-in', branchId: 'a' },
-    { id: 'R2', direction: 'mine', status: 'sent', branchId: 'a' },
-    { id: 'R3', direction: 'mine', status: 'closed', branchId: 'a' },
-    { id: 'R4', direction: 'mine', status: 'offers-in', branchId: 'a' },
+    { id: 'R1', direction: 'mine', status: 'offers-in', branchId: 'a', closesAt: '2026-12-12' },
+    { id: 'R2', direction: 'mine', status: 'sent', branchId: 'a', closesAt: '2026-12-10' },
+    { id: 'R3', direction: 'mine', status: 'closed', branchId: 'a', closesAt: '2026-12-12' },
+    { id: 'R4', direction: 'mine', status: 'offers-in', branchId: 'a', closesAt: '2026-12-13' },
+    // Offer window past → not open (same rule as My RFQs: isRfqOpen).
+    { id: 'R5', direction: 'mine', status: 'offers-in', branchId: 'a', closesAt: '2026-12-09' },
   ]
   const offers = [
     { id: 'o1', rfqId: 'R1', status: 'received', receivedAt: '2026-12-10T09:30:00+03:00', lines: [{ qty: 100, priceHalalas: 2280 }] },

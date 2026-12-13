@@ -44,12 +44,34 @@ export function saving(rfq, offer) {
 /** Σ qty × last price over the RFQ lines. */
 export const lastPriceTotal = (rfq) => (rfq?.lines ?? []).reduce((s, l) => s + (l.targetPriceHalalas ? l.qty * l.targetPriceHalalas : 0), 0)
 
+/** The offer's validity has passed (validUntil before today). Offers without validUntil never expire. */
+export const isOfferExpired = (offer, today) => !!offer?.validUntil && !!today && String(offer.validUntil).slice(0, 10) < today
+
+/** Still on the table: received (not awarded / declined) and not expired. */
+export const isAwardable = (offer, today) => (offer?.status ?? 'received') === 'received' && !isOfferExpired(offer, today)
+
+/** Product ids already ordered through partial awards on this RFQ. */
+export const orderedProductIds = (rfq) => new Set((rfq?.partialAwards ?? []).flatMap((a) => a.productIds ?? []))
+
+/**
+ * What awarding `offer` orders (map §3.3): only lines not already ordered by an earlier partial award.
+ * Returns { lines, productIds, completes (every RFQ line is then ordered), partial (anything but a plain full award) }.
+ */
+export function awardPlan(rfq, offer) {
+  const done = orderedProductIds(rfq)
+  const lines = (offer?.lines ?? []).filter((l) => !done.has(l.productId))
+  const productIds = lines.map((l) => l.productId)
+  const after = new Set([...done, ...productIds])
+  const completes = (rfq?.lines ?? []).every((l) => after.has(l.productId))
+  return { lines, productIds, completes, partial: !(completes && done.size === 0) }
+}
+
 /**
  * The assistant pick: the full offer with the lowest gross total; tie → fewer delivery days, later expiry, higher rating.
  * ratingOf(providerId) → number. Returns the offer or null (no full offers).
  */
-export function pick(rfq, offers, ratingOf = () => 0) {
-  const { full } = splitOffers(rfq, offers)
+export function pick(rfq, offers, ratingOf = () => 0, { today } = {}) {
+  const { full } = splitOffers(rfq, offers.filter((o) => isAwardable(o, today)))
   if (!full.length) return null
   return [...full].sort(
     (a, b) =>

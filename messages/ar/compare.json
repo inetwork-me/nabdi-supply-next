@@ -98,7 +98,8 @@
   "status": {
     "ready": "جاهز للمقارنة",
     "deadlinePassed": "انتهت المهلة",
-    "partial": "عرض جزئي"
+    "partial": "عرض جزئي",
+    "ordered_proposed": "طلبناه"
   },
   "detail": {
     "title": "مقارنة عروض {id}",
@@ -137,7 +138,10 @@
       "shelf": "وأطول صلاحية لين {expiry}"
     },
     "notFound_proposed": "ما لقينا طلب التسعير هذا",
-    "noExpiry_proposed": "بدون تاريخ انتهاء"
+    "noExpiry_proposed": "بدون تاريخ انتهاء",
+    "tagExpired_proposed": "انتهت صلاحية العرض",
+    "ordersTitle_proposed": "طلبنا جزء من المنتجات",
+    "orderLine_proposed": "{items} من {provider} · أمر الشراء"
   },
   "paymentTerms": {
     "net-30": "آجل 30 يوم",
@@ -160,19 +164,23 @@
     "notifyOthers": "بلّغ باقي المزوّدين إن الطلب ما رسا عليهم",
     "cancel": "إلغاء",
     "confirm": "رسّي وأنشئ أمر الشراء",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "orders_proposed": "المنتجات اللي بنطلبها",
+    "partialNote_proposed": "بنطلب هالمنتجات بس، ويظل الطلب مفتوح لباقي المنتجات. ما نبلّغ باقي المزوّدين الحين."
   },
   "toast": {
     "awardedTitle": "رسّينا الطلب على {provider}",
     "awardedDesc": "أمر الشراء {po}",
     "open": "افتحه",
-    "pendingTitle_proposed": "رسّينا الطلب على {provider}، وأمر الشراء ينتظر الاعتماد"
+    "pendingTitle_proposed": "رسّينا الطلب على {provider}، وأمر الشراء ينتظر الاعتماد",
+    "partialTitle_proposed": "طلبنا {items} من {provider}"
   },
   "errors": {
     "rfqNotOpen_proposed": "هالطلب ما عاد مفتوح للترسية.",
     "offerNotFound_proposed": "ما لقينا هالعرض، حدّث الصفحة وجرّب مرة ثانية.",
     "alreadyAwarded_proposed": "هالطلب رسّيته من قبل.",
-    "notFound_proposed": "ما لقينا الطلب"
+    "notFound_proposed": "ما لقينا الطلب",
+    "offerExpired_proposed": "انتهت صلاحية هالعرض، ما تقدر ترسّي عليه."
   },
   "states": {
     "emptyTitle": "ما فيه عروض تقارنها للحين",

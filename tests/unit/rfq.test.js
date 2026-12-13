@@ -101,3 +101,21 @@ describe('validateOffer', () => {
     expect(v.errors.validUntil).toBe('validUntilPast')
   })
 })
+
+describe('open rules', () => {
+  it('isRfqOpen: sent / offers-in with the window not past', async () => {
+    const { isRfqOpen } = await import('@/lib/domain/rfq')
+    expect(isRfqOpen({ status: 'sent', closesAt: '2026-12-10' }, TODAY)).toBe(true)
+    expect(isRfqOpen({ status: 'offers-in', closesAt: '2026-12-09' }, TODAY)).toBe(false)
+    expect(isRfqOpen({ status: 'draft', closesAt: '2026-12-20' }, TODAY)).toBe(false)
+    expect(rfqs.filter((r) => r.direction === 'mine' && isRfqOpen(r, TODAY)).length).toBe(5)
+  })
+  it('isIncomingOpen: open, awaiting me, deadline not past; past ones group as ended', async () => {
+    const { isIncomingOpen } = await import('@/lib/domain/rfq')
+    const r = { direction: 'incoming', status: 'open', myStatus: 'awaiting', closesAt: '2026-12-09' }
+    expect(isIncomingOpen(r, TODAY)).toBe(false)
+    expect(incomingGroup(r, TODAY)).toBe('ended')
+    expect(incomingGroup({ ...r, closesAt: '2026-12-11' }, TODAY)).toBe('awaiting')
+    expect(rfqs.filter((x) => x.direction === 'incoming' && isIncomingOpen(x, TODAY)).length).toBe(3)
+  })
+})

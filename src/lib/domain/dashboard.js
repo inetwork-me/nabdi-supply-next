@@ -11,6 +11,7 @@ import { toHijri, addDays } from '@/lib/dates'
 import { daysBetween } from '@/lib/format'
 import { netFromGross } from '@/lib/money'
 import { isLive } from '@/lib/domain/stock'
+import { isRfqOpen } from '@/lib/domain/rfq'
 
 // ── time ─────────────────────────────────────────────────────────────────────
 
@@ -254,7 +255,7 @@ const OPEN_MINE = new Set(['sent', 'offers-in'])
 
 /** My open RFQs (sent / offers-in) with their received offers; `fresh` = offers received on `today`. */
 export function openRfqs({ rfqs = [], offers = [], today, branchIds }) {
-  const mine = rfqs.filter((r) => r.direction === 'mine' && OPEN_MINE.has(r.status) && inScope(branchIds)(r))
+  const mine = rfqs.filter((r) => r.direction === 'mine' && isRfqOpen(r, today) && inScope(branchIds)(r))
   const rows = mine.map((r) => {
     const received = offers.filter((o) => o.rfqId === r.id && o.status === 'received')
     return {
