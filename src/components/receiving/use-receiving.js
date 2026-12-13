@@ -63,10 +63,10 @@ export function useReceivingFormat(branches = []) {
 
 export const AWAITING_TONE = { arrived: 'warning', shipped: 'primary', preparing: 'secondary', accepted: 'secondary' }
 export const RECEIPT_TONE = { matched: 'success', discrepancy: 'warning', draft: 'secondary' }
-export const RETURN_TONE = { 'awaiting-provider': 'warning', 'provider-agreed': 'primary', credited: 'success', rejected: 'destructive', 'replacement-offered': 'info' }
+export const RETURN_TONE = { 'awaiting-provider': 'warning', 'provider-agreed': 'primary', credited: 'success', rejected: 'destructive', 'replacement-offered': 'info', collected: 'primary', cancelled: 'secondary' }
 const RETURN_KEY = {
   'awaiting-provider': 'awaitingProvider', 'provider-agreed': 'providerAgreed', credited: 'credited', rejected: 'rejected',
-  'replacement-offered': 'replacementOffered_proposed',
+  'replacement-offered': 'replacementOffered_proposed', collected: 'collected_proposed', cancelled: 'cancelled_proposed',
 }
 export const returnStatusKey = (s) => `returnStatus.${RETURN_KEY[s] ?? 'awaitingProvider'}`
 export const receiptStatusKey = (s) => (s === 'draft' ? 'receiptStatus.draft_proposed' : `receiptStatus.${s}`)
@@ -81,7 +81,7 @@ export const conditionKey = (k) => `receive.conditions.${COND_KEY[k] ?? 'good'}`
 export function useErrorText() {
   const t = useTranslations('receiving')
   const tc = useTranslations('common')
-  return useCallback((code) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : tc.has(`errors.${code}`) ? tc(`errors.${code}`) : tc('errors.server')), [t, tc])
+  return useCallback((code) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : t.has(`errors.${code}_proposed`) ? t(`errors.${code}_proposed`) : tc.has(`errors.${code}`) ? tc(`errors.${code}`) : tc('errors.server')), [t, tc])
 }
 
 /** Download a CSV string as a file (Export list). */

@@ -204,6 +204,46 @@ test.describe('data and writes (desktop, serial, from the seed)', () => {
     expect(mvs.filter((m) => m.ref?.id === 'RET-1448-015')).toHaveLength(0)
   })
 
+  const RET_BODY = { grnId: 'GRN-1448-091', batchId: 'B-2612-0544', qty: 15, reasonKey: 'damaged', compensation: 'credit' }
+
+  test('cancelling a held return gives the qty back (row ⋯ › Cancel)', async ({ page, request }) => {
+    const before = await (await request.get('/api/batches/B-2612-0544')).json()
+    const sent = await (await request.post('/api/actions/receiving/return', { data: RET_BODY })).json()
+    expect(sent.returnId).toBe('RET-1448-015')
+    await page.goto('/en/receiving/returns?ret=RET-1448-015')
+    const sheet = page.getByRole('dialog', { name: 'Return request RET-1448-015' })
+    await expect(sheet).toContainText('Held until the provider collects: 15')
+    await page.goto('/en/receiving/returns')
+    const row = page.getByRole('table').getByRole('row', { name: /RET-1448-015/ })
+    await clickUntil(row.getByRole('button', { name: /RET-1448-015/ }), page.getByRole('menuitem', { name: 'Cancel the request' }))
+    await page.getByRole('menuitem', { name: 'Cancel the request' }).click()
+    const dialog = page.getByRole('alertdialog')
+    await expect(dialog).toContainText(/Cancel return request .?RET-1448-015/)
+    await dialog.getByRole('button', { name: 'Cancel request' }).click()
+    await expect(page.getByText(/Return request .?RET-1448-015.? cancelled/)).toBeVisible()
+    await expect(row).toContainText('Cancelled')
+
+    const after = await (await request.get('/api/batches/B-2612-0544')).json()
+    expect(after.qtyOnHand).toBe(before.qtyOnHand)
+    expect(after.qtyReserved ?? 0).toBe(before.qtyReserved ?? 0)
+    const again = await request.post('/api/actions/receiving/cancel-return', { data: { returnId: 'RET-1448-015' } })
+    expect(again.status()).toBe(409)
+  })
+
+  test('the provider collecting a held return takes the qty out (dev collect)', async ({ page, request }) => {
+    const before = await (await request.get('/api/batches/B-2612-0544')).json()
+    await request.post('/api/actions/receiving/return', { data: RET_BODY })
+    const res = await request.post('/api/actions/receiving/collect-return', { data: { returnId: 'RET-1448-015' } })
+    expect(await res.json()).toEqual({ ok: true, returnId: 'RET-1448-015', status: 'collected' })
+    const after = await (await request.get('/api/batches/B-2612-0544')).json()
+    expect(after.qtyOnHand).toBe(before.qtyOnHand - 15)
+    expect(after.qtyReserved ?? 0).toBe(before.qtyReserved ?? 0)
+    const mvs = await (await request.get('/api/movements')).json()
+    expect(mvs.filter((m) => m.ref?.id === 'RET-1448-015').map((m) => [m.type, m.qty, m.batchId])).toEqual([['return', -15, 'B-2612-0544']])
+    await page.goto('/en/receiving/returns')
+    await expect(page.getByRole('table').getByRole('row', { name: /RET-1448-015/ })).toContainText('Collected by provider')
+  })
+
   test('two parallel receives of the same PO: one GRN, one 409', async ({ request }) => {
     const post = () => request.post('/api/actions/receiving/confirm', { data: PO125 })
     const res = await Promise.all([post(), post()])

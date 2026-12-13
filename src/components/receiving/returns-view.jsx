@@ -11,7 +11,13 @@ import { PAGE_SIZE } from '@/lib/domain/receiving'
 import { ReceivingPageTop, ReceivingProvider, useReceivingActions } from './receiving-frame'
 import { ReceivingEmpty } from './states'
 import { KpiRow, NoResults, ReceivingFilters, RowMenu, TableCard, TableFooter, ToneBadge, signed } from './parts'
-import { RETURN_TONE, downloadCsv, returnStatusKey, useReceivingFormat, useReceivingQuery } from './use-receiving'
+import { RETURN_TONE, downloadCsv, returnStatusKey, useErrorText, useReceivingFormat, useReceivingQuery } from './use-receiving'
+import { postAction } from '@/lib/client/api'
+import { notify } from '@/components/nabdi/notify'
+import {
+  AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog'
+import { Button } from '@/components/ui/button'
 
 const DEFAULTS = {}
 
@@ -35,6 +41,7 @@ function ReturnsInner({ data }) {
   const pageParam = query.sp.get('page') ?? (idx >= 0 ? String(Math.floor(idx / PAGE_SIZE) + 1) : '1')
   const pg = paginate(data.rows, pageParam, PAGE_SIZE)
   const k = data.kpis
+  const [cancelling, setCancelling] = React.useState(null)
 
   React.useEffect(() => {
     if (!highlight) return
@@ -59,7 +66,7 @@ function ReturnsInner({ data }) {
   const menu = (r) => [
     r.grnId && { key: 'grn', label: t('rowMenu_proposed.viewReceipt'), icon: 'document-text', onSelect: () => router.push(`/receiving/receipts?grn=${encodeURIComponent(r.grnId)}`) },
     { key: 'c', label: t('rowMenu_proposed.contactProvider'), icon: 'message', onSelect: actions.comingSoon },
-    r.status === 'awaiting-provider' && { key: 'x', label: t('rowMenu_proposed.cancelReturn'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: actions.comingSoon },
+    r.cancellable && { key: 'x', label: t('rowMenu_proposed.cancelReturn'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: () => setCancelling(r) },
   ].filter(Boolean)
 
   const columns = [
@@ -103,6 +110,52 @@ function ReturnsInner({ data }) {
           </>
         )}
       </TableCard>
+      <CancelReturnDialog ret={cancelling} onOpenChange={(o) => !o && setCancelling(null)} f={f} />
     </>
+  )
+}
+
+/** Row ⋯ › Cancel (not designed; DS Alert Dialog, destructive): releases the held qty (POST receiving/cancel-return). */
+function CancelReturnDialog({ ret, onOpenChange, f }) {
+  const { t } = f
+  const router = useRouter()
+  const errText = useErrorText()
+  const [pending, setPending] = React.useState(false)
+  const onConfirm = async () => {
+    setPending(true)
+    try {
+      await postAction('/api/actions/receiving/cancel-return', { returnId: ret.id })
+      notify.success(t('cancelReturn_proposed.toast', { id: ret.id }))
+      onOpenChange(false)
+      router.refresh()
+    } catch (err) {
+      notify.error(errText(err.code))
+      if (err.code === 'returnNotCancellable') {
+        onOpenChange(false)
+        router.refresh()
+      }
+    } finally {
+      setPending(false)
+    }
+  }
+  return (
+    <AlertDialog open={!!ret} onOpenChange={(o) => !pending && onOpenChange(o)}>
+      {ret && (
+        <AlertDialogContent tone="destructive">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('cancelReturn_proposed.title', { id: ret.id })}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('cancelReturn_proposed.description', { qty: `${f.n(ret.qtyHeld)} ${f.unit(ret.product?.unit, ret.qtyHeld)}` })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={pending}>{t('cancelReturn_proposed.keep')}</AlertDialogCancel>
+            <Button type="button" variant="destructive" onClick={onConfirm} loading={pending} disabled={pending}>
+              {t('cancelReturn_proposed.confirm')}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      )}
+    </AlertDialog>
   )
 }

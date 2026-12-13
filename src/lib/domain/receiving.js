@@ -16,7 +16,9 @@ export const REFUSED = new Set(['damaged', 'wrong'])
 export const RETURN_REASONS = ['damaged', 'wrong-item', 'near-expiry', 'other']
 export const COMPENSATIONS = ['credit', 'refund', 'replacement']
 export const OPEN_RETURN = ['awaiting-provider', 'provider-agreed', 'replacement-offered']
-export const RETURN_STATUSES = ['awaiting-provider', 'provider-agreed', 'replacement-offered', 'credited', 'rejected']
+export const RETURN_STATUSES = ['awaiting-provider', 'provider-agreed', 'replacement-offered', 'collected', 'credited', 'rejected', 'cancelled']
+/** Returns that gave nothing back to the provider (their qty can be returned again). */
+export const VOID_RETURN = ['rejected', 'cancelled']
 export const AWAITING_STATUSES = ['arrived', 'shipped', 'preparing', 'accepted']
 export const RECEIPT_STATUSES = ['matched', 'discrepancy']
 export const PERIODS = ['30', '90', 'year', 'all']
@@ -253,11 +255,11 @@ export function returnsKpis(returns, today, valueOf) {
 
 /**
  * Units of a receipt line that can still be returned: received − already returned from that GRN batch (returns that
- * were not rejected and did not come from the receive itself), capped by what can leave the batch now (`free`).
+ * were not rejected/cancelled and did not come from the receive itself), capped by what can leave the batch now (`free`).
  */
 export function returnableQty({ grnId, batchId, qtyReceived, returns = [], free = Infinity }) {
   const done = returns
-    .filter((r) => r.grnId === grnId && r.status !== 'rejected' && !r.fromReceipt)
+    .filter((r) => r.grnId === grnId && !VOID_RETURN.includes(r.status) && !r.fromReceipt)
     .flatMap((r) => r.lines)
     .filter((l) => l.batchId === batchId)
     .reduce((s, l) => s + l.qty, 0)

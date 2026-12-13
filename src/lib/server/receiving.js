@@ -1,7 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
-import { receiveIntoBatchLocked, holdForReturnLocked } from './stock-actions'
+import { receiveIntoBatchLocked, holdForReturnLocked, releaseReturnHoldLocked, collectReturnLocked } from './stock-actions'
 import { advancePoLocked, allocateDocNoLocked, businessNow } from './procurement'
 import { matches } from '@/lib/domain/stock-views'
 import { listedByBatch } from '@/lib/domain/assistant'
@@ -12,7 +12,7 @@ import {
   RECEIVABLE, CONDITIONS, RETURN_REASONS, COMPENSATIONS, RETURN_STATUSES, OPEN_RETURN, AWAITING_STATUSES,
   awaitingStatus, arrivalCaption, sortAwaiting, linesSummary, awaitingKpis, receivingTimeKpi, discrepancies30,
   receiptValue, receiptsKpis, returnValue, returnsKpis, returnableQty, periodFrom, lineOutcome, receiveTotals,
-  validateReceive, returnLinesFromReceive, newBatchPrice, durationMinutes,
+  validateReceive, returnLinesFromReceive, newBatchPrice, durationMinutes, shortName,
 } from '@/lib/domain/receiving'
 import ar from '../../../messages/ar/receiving.json'
 import en from '../../../messages/en/receiving.json'
@@ -169,6 +169,7 @@ function returnRow(s, r) {
   return {
     id: r.id, providerName: providerName(s, r.providerId), grnId: r.grnId ?? null, poId: r.poId ?? null,
     product: p, qty: l?.qty ?? 0, reason: l?.reason ?? null, lineCount: r.lines.length, createdAt: r.createdAt, status: r.status,
+    cancellable: r.status === 'awaiting-provider' && !r.fromReceipt, qtyHeld: r.lines.reduce((n, x) => n + (x.qtyHeld ?? 0), 0),
     branchId: s.posById[r.poId]?.branchId ?? null,
     valueHalalas: returnValue(r, s.posById[r.poId], s.batchesById),
   }
@@ -179,7 +180,8 @@ function returnDetail(s, id) {
   if (!r) return null
   return {
     ...returnRow(s, r), compensation: r.compensation ?? null, details: r.details ?? null, resolvedAt: r.resolvedAt ?? null, offer: r.offer ?? null,
-    lines: r.lines.map((l) => ({ productId: l.productId, product: leanProduct(s.productsById[l.productId]), batchId: l.batchId, qty: l.qty, reason: l.reason ?? null })),
+    lines: r.lines.map((l) => ({ productId: l.productId, product: leanProduct(s.productsById[l.productId]), batchId: l.batchId, qty: l.qty, qtyHeld: l.qtyHeld ?? 0, reason: l.reason ?? null })),
+    cancellable: r.status === 'awaiting-provider' && !r.fromReceipt,
   }
 }
 
@@ -204,6 +206,16 @@ export async function getReturnsTab({ branch = 'all', q = '', status = 'all', pe
   }
 }
 
+/** Users who may receive this PO (the receive page's «المستلم» list; confirmReceipt accepts only these). */
+function receiversFor(po, users, roles) {
+  return users.filter((u) => {
+    const role = roles.find((r) => r.id === u.roleId)
+    const ok = ['role-admin', 'role-stock'].includes(u.roleId) || role?.modules === '*'
+    const branchOk = u.branchIds === 'all' || (Array.isArray(u.branchIds) && u.branchIds.includes(po.branchId))
+    return ok && branchOk && u.status === 'active'
+  })
+}
+
 // ── Receive page ─────────────────────────────────────────────────────────────────────────────────────────────
 
 /** null = unknown PO; { redirect } when the PO is not waiting on a receipt; else the form data. */
@@ -217,14 +229,7 @@ export async function getReceivePage(poId) {
     const bs = s.batches.filter((b) => b.productId === productId)
     return bs.length > 0 && bs.every((b) => b.expiry == null)
   }
-  const roles = await readCollection('roles')
-  const canReceive = (u) => {
-    const role = roles.find((r) => r.id === u.roleId)
-    const ok = ['role-admin', 'role-stock'].includes(u.roleId) || role?.modules === '*'
-    const branchOk = u.branchIds === 'all' || (Array.isArray(u.branchIds) && u.branchIds.includes(po.branchId))
-    return ok && branchOk && u.status === 'active'
-  }
-  const users = Object.values(s.usersById).filter(canReceive).map((u) => ({ id: u.id, name: u.name }))
+  const users = receiversFor(po, Object.values(s.usersById), await readCollection('roles')).map((u) => ({ id: u.id, name: u.name }))
   const year = toHijri(s.today).year
   const draftLine = (productId) => draft?.lines.find((l) => l.productId === productId)
   return {
@@ -270,6 +275,9 @@ const SHEET_REASON = {
   other: { ar: ar.returnSheet.reasons.other_proposed, en: en.returnSheet.reasons.other_proposed },
 }
 
+/** «{qty} {unit} {product} تالفة» → filled and single-spaced (messages read at write time, like Stock write-off). */
+const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? '')).replace(/\s+/g, ' ').trim()
+
 const isIso = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x)
 const text = (v, max = 1000) => (typeof v === 'string' ? v.trim().slice(0, max) : '')
 
@@ -304,8 +312,9 @@ function formLines(po, bodyLines, productsById, batches) {
 export function confirmReceipt(body, userId) {
   return withStoreLock(async () => {
     const { today, at } = await businessNow()
-    const [pos, products, users, batches, settings] = await Promise.all([
+    const [pos, products, users, batches, settings, roles] = await Promise.all([
       readCollection('purchaseOrders'), readCollection('products'), readCollection('users'), readCollection('batches'), readCollection('settings'),
+      readCollection('roles'),
     ])
     const po = pos.find((p) => p.id === body.poId)
     if (!po) throw new ActionError('poNotFound', 404)
@@ -316,16 +325,16 @@ export function confirmReceipt(body, userId) {
     if (!isIso(receivedOn)) throw new ActionError('invalidBody')
     const errs = validateReceive({ lines, receivedOn, today })
     if (errs.length) throw new ActionError(errs[0].code)
-    const by = users.find((u) => u.id === (body.byUserId ?? userId))
-    if (!by || by.status !== 'active') throw new ActionError('invalidBody')
+    const by = receiversFor(po, users, roles).find((u) => u.id === (body.byUserId ?? userId))
+    if (!by) throw new ActionError('invalidBody')
 
     // Batch clashes before any write (the shared helper would throw half-way).
     for (const l of lines) {
       if (l.received <= 0) continue
       const b = batches.find((x) => x.id === l.batchId)
-      if (b && !(b.productId === l.productId && b.branchId === po.branchId && (b.expiry ?? null) === (l.expiry ?? null) && b.costHalalas === l.priceHalalas)) {
-        throw new ActionError('batchOtherProduct', 409)
-      }
+      if (!b) continue
+      if (b.productId !== l.productId || b.branchId !== po.branchId) throw new ActionError('batchOtherProduct', 409)
+      if ((b.expiry ?? null) !== (l.expiry ?? null) || b.costHalalas !== l.priceHalalas) throw new ActionError('batchMismatch', 409)
     }
 
     const grnId = await allocateDocNoLocked('receipts', 'GRN', { today })
@@ -335,7 +344,7 @@ export function confirmReceipt(body, userId) {
     const retLines = body.openReturn === false ? [] : returnLinesFromReceive(lines)
     const returnId = retLines.length ? await allocateDocNoLocked('returns', 'RET', { today }) : null
 
-    await advancePoLocked(po.id, 'deliver', { userId, patch: { receiptIds: [...(po.receiptIds ?? []), grnId] } })
+    await advancePoLocked(po.id, 'deliver', { userId, patch: { receiptIds: [...(po.receiptIds ?? []), grnId], deliveredAt: receivedAt } })
 
     const latestPrice = {}
     for (const b of [...batches].sort((a, z) => String(a.receivedAt ?? '').localeCompare(String(z.receivedAt ?? '')))) {
@@ -352,10 +361,11 @@ export function confirmReceipt(body, userId) {
       if (!batchIds.includes(stored.id)) batchIds.push(stored.id)
     }
 
-    const issueOf = (o, unit) => {
-      if (o.damaged > 0) return { ar: `${o.damaged} ${unit?.ar ?? ''} وصلت تالفة`.replace(/\s+/g, ' '), en: `${o.damaged} damaged on arrival` }
-      if (o.short > 0) return { ar: `${o.short} ${unit?.ar ?? ''} ناقصة`.replace(/\s+/g, ' '), en: `${o.short} short` }
-      return null
+    const issueOf = (o, product) => {
+      const kind = o.damaged > 0 ? 'damaged' : o.short > 0 ? 'short' : null
+      if (!kind) return null
+      const vars = (loc) => ({ qty: kind === 'damaged' ? o.damaged : o.short, unit: product?.unit?.[loc] ?? '', product: shortName(product?.name?.[loc] ?? '') })
+      return { ar: fill(ar.issue_proposed[kind], vars('ar')), en: fill(en.issue_proposed[kind], vars('en')) }
     }
     const receipt = {
       id: grnId, poId: po.id, providerId: po.providerId, branchId: po.branchId, receivedAt, byUserId: by.id,
@@ -364,7 +374,7 @@ export function confirmReceipt(body, userId) {
         return {
           productId: l.productId, qtyOrdered: o.ordered, qtyReceived: o.good, qtyDamaged: o.damaged, qtyShort: o.short,
           batchId: l.batchId || null, expiry: l.expiry ?? null, condition: o.damaged > 0 ? l.condition : o.short > 0 ? 'short' : 'good',
-          issue: issueOf(o, productsById[l.productId]?.unit),
+          issue: issueOf(o, productsById[l.productId]),
         }
       }),
       status: totals.status,
@@ -440,6 +450,44 @@ export function createReturn(body, userId) {
     }
     await updateCollection('returns', (rows) => [...rows, row])
     return { returnId: id }
+  })
+}
+
+/**
+ * Cancel a return request the user sent from a receipt (awaiting-provider, not opened by the receive itself):
+ * every line's held qty goes back to free stock, status → cancelled. No movement (nothing left the stock).
+ */
+export function cancelReturn(body, userId) {
+  return withStoreLock(async () => {
+    const { at } = await businessNow()
+    const returns = await readCollection('returns')
+    const r = returns.find((x) => x.id === body?.returnId)
+    if (!r) throw new ActionError('returnNotFound', 404)
+    if (r.status !== 'awaiting-provider' || r.fromReceipt) throw new ActionError('returnNotCancellable', 409)
+    for (const l of r.lines) if ((l.qtyHeld ?? 0) > 0) await releaseReturnHoldLocked({ batchId: l.batchId, qty: l.qtyHeld })
+    const row = { ...r, status: 'cancelled', resolvedAt: at, cancelledBy: userId ?? null, lines: r.lines.map((l) => ({ ...l, qtyHeld: 0 })) }
+    await updateCollection('returns', (rows) => rows.map((x) => (x.id === r.id ? row : x)))
+    return { returnId: r.id, status: row.status }
+  })
+}
+
+/**
+ * Dev-only stand-in for the provider collecting a held return (no provider side yet): per line collectReturnLocked
+ * (release the hold + negative `return` movement), status → collected.
+ */
+export function collectReturn(body, userId) {
+  return withStoreLock(async () => {
+    const { at } = await businessNow()
+    const returns = await readCollection('returns')
+    const r = returns.find((x) => x.id === body?.returnId)
+    if (!r) throw new ActionError('returnNotFound', 404)
+    if (!OPEN_RETURN.includes(r.status) || r.fromReceipt || !r.lines.some((l) => (l.qtyHeld ?? 0) > 0)) throw new ActionError('returnNotCollectable', 409)
+    for (const l of r.lines) {
+      if ((l.qtyHeld ?? 0) > 0) await collectReturnLocked({ batchId: l.batchId, qty: l.qtyHeld, returnId: r.id, providerId: r.providerId, userId })
+    }
+    const row = { ...r, status: 'collected', collectedAt: at, lines: r.lines.map((l) => ({ ...l, qtyHeld: 0 })) }
+    await updateCollection('returns', (rows) => rows.map((x) => (x.id === r.id ? row : x)))
+    return { returnId: r.id, status: row.status }
   })
 }
 

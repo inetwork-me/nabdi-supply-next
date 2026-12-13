@@ -125,7 +125,9 @@
     "providerAgreed": "Provider agreed",
     "credited": "Credited",
     "rejected": "Rejected",
-    "replacementOffered_proposed": "Replacement offered"
+    "replacementOffered_proposed": "Replacement offered",
+    "collected_proposed": "Collected by provider",
+    "cancelled_proposed": "Cancelled"
   },
   "rowMenu_proposed": {
     "receive": "Receive shipment",
@@ -269,7 +271,11 @@
     "batchOtherProduct": "This batch number belongs to another product or expiry date.",
     "receiptNotFound": "We couldn’t find the receipt.",
     "returnQtyTooHigh": "The quantity is more than what the receipt received.",
-    "receivedOnFuture": "The received date can’t be after today."
+    "receivedOnFuture": "The received date can’t be after today.",
+    "batchMismatch_proposed": "This batch number already exists for this product with another expiry date or cost. Enter a different batch number.",
+    "returnNotCancellable_proposed": "This return request can’t be cancelled now.",
+    "returnNotCollectable_proposed": "This return request isn’t waiting for the provider to collect it.",
+    "returnNotFound_proposed": "We couldn’t find the return request."
   },
   "detail": {
     "grnTitle_proposed": "Receipt {id}",
@@ -294,6 +300,18 @@
     "value_proposed": "Value with VAT",
     "returnQty_proposed": "{qty} {unit} from {batch}",
     "newReturn": "Return request",
-    "viewPo": "View purchase order"
+    "viewPo": "View purchase order",
+    "held_proposed": "Held until the provider collects: {qty}"
+  },
+  "cancelReturn_proposed": {
+    "title": "Cancel return request {id}?",
+    "description": "The held quantity ({qty}) goes back to your free stock and the provider collects nothing.",
+    "confirm": "Cancel request",
+    "keep": "Keep it",
+    "toast": "Return request {id} cancelled; the quantity is back in your stock"
+  },
+  "issue_proposed": {
+    "damaged": "{product}: {qty} damaged",
+    "short": "{product}: {qty} short"
   }
 }

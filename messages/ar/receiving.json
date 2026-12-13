@@ -125,7 +125,9 @@
     "providerAgreed": "وافق المزوّد",
     "credited": "رجع كرصيد",
     "rejected": "رفضه المزوّد",
-    "replacementOffered_proposed": "عرض يبدّلها"
+    "replacementOffered_proposed": "عرض يبدّلها",
+    "collected_proposed": "استلمها المزوّد",
+    "cancelled_proposed": "ملغي"
   },
   "rowMenu_proposed": {
     "receive": "استلم الشحنة",
@@ -269,7 +271,11 @@
     "batchOtherProduct": "رقم التشغيلة مسجّل لمنتج ثاني أو بتاريخ انتهاء ثاني.",
     "receiptNotFound": "ما لقينا سند الاستلام.",
     "returnQtyTooHigh": "الكمية أكثر من المستلم في السند.",
-    "receivedOnFuture": "تاريخ الاستلام ما يصير بعد اليوم."
+    "receivedOnFuture": "تاريخ الاستلام ما يصير بعد اليوم.",
+    "batchMismatch_proposed": "رقم التشغيلة هذا موجود لنفس المنتج بتاريخ انتهاء أو تكلفة ثانية. اكتب رقم تشغيلة ثاني.",
+    "returnNotCancellable_proposed": "ما تقدر تلغي هذا الطلب الحين.",
+    "returnNotCollectable_proposed": "هذا الطلب ما ينتظر استلام المزوّد.",
+    "returnNotFound_proposed": "ما لقينا طلب الإرجاع."
   },
   "detail": {
     "grnTitle_proposed": "سند الاستلام {id}",
@@ -294,6 +300,18 @@
     "value_proposed": "القيمة مع الضريبة",
     "returnQty_proposed": "{qty} {unit} من {batch}",
     "newReturn": "طلب إرجاع",
-    "viewPo": "شوف أمر الشراء"
+    "viewPo": "شوف أمر الشراء",
+    "held_proposed": "محجوزة لين يستلمها المزوّد: {qty}"
+  },
+  "cancelReturn_proposed": {
+    "title": "تلغي طلب الإرجاع {id}؟",
+    "description": "الكمية المحجوزة ({qty}) ترجع لمخزونك المتاح، والمزوّد ما يستلم شي.",
+    "confirm": "إلغاء الطلب",
+    "keep": "خلّه",
+    "toast": "ألغينا طلب الإرجاع {id} ورجعت الكمية لمخزونك"
+  },
+  "issue_proposed": {
+    "damaged": "{qty} {unit} {product} تالفة",
+    "short": "{qty} {unit} {product} ناقصة"
   }
 }

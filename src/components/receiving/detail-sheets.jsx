@@ -141,6 +141,9 @@ export function ReturnDetailSheet({ open, onOpenChange, detail, branches }) {
                     {t('detail.returnQty_proposed', { qty: f.n(l.qty), unit: f.unit(l.product?.unit, l.qty), batch: l.batchId ?? '—' })}
                   </span>
                   {l.reason && <span className="type-caption text-muted-foreground">{f.pick(l.reason)}</span>}
+                  {l.qtyHeld > 0 && (
+                    <span className="type-caption text-warning">{t('detail.held_proposed', { qty: `${f.n(l.qtyHeld)} ${f.unit(l.product?.unit, l.qtyHeld)}` })}</span>
+                  )}
                 </div>
               ))}
             </Lines>
