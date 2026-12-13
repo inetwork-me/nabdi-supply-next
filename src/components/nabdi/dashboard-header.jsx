@@ -20,7 +20,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { SearchInput } from '@/components/nabdi/search-input'
 import { LanguageSwitch } from '@/components/nabdi/language-switch'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
-import { DEMO_USER, NAV_GROUPS, findNavItem } from '@/components/supply/nav-config'
+import { DEMO_USER, NAV_GROUPS, findNavItem, SUB_CRUMBS } from '@/components/supply/nav-config'
 
 const T = {
   home: { ar: 'الرئيسية', en: 'Home' },
@@ -42,6 +42,8 @@ function useDefaultCrumbs(locale) {
   const pathname = usePathname()
   const item = findNavItem(pathname)
   if (!item) return [{ label: T.home[locale] }]
+  const sub = SUB_CRUMBS[pathname]
+  if (sub) return [{ label: T.home[locale], href: '/dashboard' }, { label: item.label[locale], href: item.href }, { label: sub[locale] }]
   return [{ label: T.home[locale], href: '/dashboard' }, { label: item.label[locale] }]
 }
 

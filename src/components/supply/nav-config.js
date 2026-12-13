@@ -91,3 +91,17 @@ export function findNavItem(pathname) {
   for (const g of NAV_GROUPS) for (const i of g.items) if (isActive(pathname, i.href)) return i
   return null
 }
+
+/**
+ * Sub-route crumbs (a tab that is its own route adds one level: «الرئيسية › المخزون › التشغيلات»).
+ * Detail pages with a record name set their own crumbs with <PageCrumbs> (src/components/supply/page-crumbs.jsx).
+ */
+export const SUB_CRUMBS = {
+  '/dashboard/purchasing': { ar: 'المشتريات', en: 'Purchasing' },
+  '/dashboard/sales': { ar: 'المبيعات', en: 'Sales' },
+  '/stock/batches': { ar: 'التشغيلات', en: 'Batches' },
+  '/stock/near-expiry': { ar: 'قرب الانتهاء', en: 'Near expiry' },
+  '/stock/movements': { ar: 'الحركات', en: 'Movements' },
+  '/assistant/analysis': { ar: 'تحليل المنتجات', en: 'Product analysis' },
+  '/assistant/history': { ar: 'السجل', en: 'History' },
+}

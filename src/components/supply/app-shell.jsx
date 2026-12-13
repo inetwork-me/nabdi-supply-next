@@ -14,6 +14,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/
 import { DashboardHeader } from '@/components/nabdi/dashboard-header'
 import { SupplySidebar, SHELL_T } from '@/components/supply/supply-sidebar'
 import { SupplyRail } from '@/components/supply/supply-rail'
+import { CrumbsContext } from '@/components/supply/page-crumbs'
 
 export function AppShell({
   children,
@@ -40,6 +41,7 @@ export function AppShell({
     setLastPath(pathname)
     setDrawer(false)
   }
+  const [pageCrumbs, setPageCrumbs] = React.useState(null)
   const shared = { hiddenModules, providerLogo, onSignOut, activeHref, ...(user ? { user } : {}) }
 
   return (
@@ -72,12 +74,12 @@ export function AppShell({
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <DashboardHeader crumbs={crumbs} unread={unread} onSignOut={onSignOut} {...(user ? { user } : {})} />
+        <DashboardHeader crumbs={crumbs ?? pageCrumbs ?? undefined} unread={unread} onSignOut={onSignOut} {...(user ? { user } : {})} />
         <main
           id="main"
           className={cn('flex min-w-0 flex-1 flex-col gap-4 p-4 md:gap-4 md:p-6 lg:gap-6 lg:p-8', contentClassName)}
         >
-          {children}
+          <CrumbsContext.Provider value={setPageCrumbs}>{children}</CrumbsContext.Provider>
         </main>
       </div>
     </div>
