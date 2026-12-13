@@ -92,7 +92,7 @@ export function SupplySidebar({
     <aside
       data-slot="supply-sidebar"
       data-collapsed={collapsed}
-      className={cn('flex h-full w-64 shrink-0 flex-col gap-4 overflow-y-auto border-e border-sidebar-border bg-sidebar p-3 text-sidebar-foreground', className)}
+      className={cn('flex h-full w-64 shrink-0 flex-col gap-4 overflow-hidden border-e border-sidebar-border bg-sidebar p-3 text-sidebar-foreground', className)}
     >
       <div className="flex items-center gap-2 p-2">
         <NabdiTile />
@@ -115,7 +115,7 @@ export function SupplySidebar({
         </SimpleTooltip>
       </div>
 
-      <nav aria-label={SHELL_T.nav[locale]} className="flex flex-col gap-4">
+      <nav aria-label={SHELL_T.nav[locale]} className="-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3">
         {groups.map((g) => (
           <div key={g.key} role="group" aria-labelledby={`nav-${g.key}`} className="flex flex-col gap-0.5">
             <div id={`nav-${g.key}`} className="flex h-7 items-center px-3 py-1.5 type-caption text-muted-foreground">
@@ -136,7 +136,6 @@ export function SupplySidebar({
         ))}
       </nav>
 
-      <div className="flex-1" />
 
       <div className="flex min-h-[54px] items-center gap-2.5 rounded-md border border-sidebar-border p-2">
         <Avatar size="sm">

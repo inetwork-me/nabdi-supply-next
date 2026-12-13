@@ -30,7 +30,7 @@ export function SupplyRail({ hiddenModules = [], onExpand, canExpand = true, use
   return (
     <aside
       data-slot="supply-rail"
-      className={cn('flex h-full w-16 shrink-0 flex-col items-center gap-4 overflow-y-auto border-e border-sidebar-border bg-sidebar p-3', className)}
+      className={cn('flex h-full w-16 shrink-0 flex-col items-center gap-4 overflow-hidden border-e border-sidebar-border bg-sidebar p-3', className)}
     >
       <div className="flex flex-col items-center gap-2 py-2">
         <NabdiTile compact />
@@ -44,7 +44,7 @@ export function SupplyRail({ hiddenModules = [], onExpand, canExpand = true, use
         )}
       </div>
 
-      <nav aria-label={SHELL_T.nav[locale]} className="flex flex-col items-center gap-4">
+      <nav aria-label={SHELL_T.nav[locale]} className="-mx-3 flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto px-3">
         {groups.map((g) => (
           <div key={g.key} role="group" aria-label={g.label[locale]} className="flex flex-col items-center gap-0.5">
             {g.items.map((i) => (
@@ -54,7 +54,6 @@ export function SupplyRail({ hiddenModules = [], onExpand, canExpand = true, use
         ))}
       </nav>
 
-      <div className="flex-1" />
 
       <div className="py-2">
         <ResponsiveMenu
