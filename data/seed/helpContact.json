@@ -1,0 +1,10 @@
+{
+  "whatsapp": "053 000 0210",
+  "repliesWithinMin": 10,
+  "phone": "920 000 000",
+  "email": "support@nabdi-supply.example",
+  "hours": {
+    "ar": "من الأحد للخميس، من 8 الصبح لين 10 الليل",
+    "en": "Sunday to Thursday, 8 AM to 10 PM"
+  }
+}

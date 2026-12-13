@@ -1,0 +1,1110 @@
+[
+  {
+    "id": "prd-gloves-m",
+    "code": "NS-GLV-M100",
+    "aliases": [
+      "NG-M-100"
+    ],
+    "name": {
+      "ar": "قفازات نيتريل مقاس M (100 قطعة)",
+      "en": "Nitrile gloves size M (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 42,
+    "avgDaily90": 39,
+    "trendPct": 12.4,
+    "leadTimeDays": 14,
+    "reorderPoint": 900
+  },
+  {
+    "id": "prd-gauze",
+    "code": "NS-GZE-1010",
+    "aliases": [
+      "GZ-10-100"
+    ],
+    "name": {
+      "ar": "شاش معقم 10×10 سم (100)",
+      "en": "Sterile gauze 10×10 cm (100)"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 6,
+    "avgDaily90": 6.2,
+    "trendPct": -3.2,
+    "marketMedianHalalas": 2300
+  },
+  {
+    "id": "prd-syringes-5",
+    "code": "NS-SYR-05",
+    "aliases": [],
+    "name": {
+      "ar": "سرنجات 5 مل (100 حبة)",
+      "en": "Syringes 5 ml (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 4,
+    "avgDaily90": 3.8,
+    "trendPct": 5.3,
+    "leadTimeDays": 14,
+    "reorderPoint": 120,
+    "statusHint": "reorder"
+  },
+  {
+    "id": "prd-masks",
+    "code": "NS-MSK-3P50",
+    "aliases": [
+      "MS-3P-50"
+    ],
+    "name": {
+      "ar": "كمامات جراحية 3 طبقات (50)",
+      "en": "Surgical masks 3-ply (50)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 20,
+    "avgDaily30": 5,
+    "avgDaily90": 4.6,
+    "trendPct": 8.7,
+    "leadTimeDays": 14,
+    "reorderPoint": 200,
+    "statusHint": "reorder"
+  },
+  {
+    "id": "prd-cannula-22g",
+    "code": "NS-CAN-22G",
+    "aliases": [
+      "CN-22G",
+      "CN-22"
+    ],
+    "name": {
+      "ar": "كانيولا وريدية 22G (50)",
+      "en": "IV cannula 22G (50)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 10,
+    "avgDaily30": 3,
+    "avgDaily90": 2.8,
+    "trendPct": 7.1
+  },
+  {
+    "id": "prd-saline-500",
+    "code": "NS-SAL-500",
+    "aliases": [
+      "SL-500"
+    ],
+    "name": {
+      "ar": "محلول ملحي 0.9% 500 مل",
+      "en": "Saline 0.9% 500 ml"
+    },
+    "category": {
+      "ar": "محاليل",
+      "en": "Solutions"
+    },
+    "unit": {
+      "ar": "عبوة",
+      "en": "bag"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 5,
+    "avgDaily90": 4.4,
+    "trendPct": 13.6,
+    "reorderPoint": 300
+  },
+  {
+    "id": "prd-swabs",
+    "code": "NS-ALC-200",
+    "aliases": [
+      "AS-100"
+    ],
+    "name": {
+      "ar": "مسحات كحولية (200 قطعة)",
+      "en": "Alcohol swabs (200 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 200,
+    "cartonSize": 20,
+    "avgDaily30": 6,
+    "avgDaily90": 5.4,
+    "trendPct": 11,
+    "minMarginPct": 15,
+    "marketMedianHalalas": 1820
+  },
+  {
+    "id": "prd-tape",
+    "code": "NS-TAP-25",
+    "aliases": [],
+    "name": {
+      "ar": "لاصق طبي 2.5 سم (12 لفة)",
+      "en": "Medical tape 2.5 cm (12 rolls)"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 12,
+    "cartonSize": 10,
+    "avgDaily30": 8,
+    "avgDaily90": 7.5,
+    "trendPct": 6.7
+  },
+  {
+    "id": "prd-bp-monitor",
+    "code": "NS-BPM-01",
+    "aliases": [
+      "BP-DG-01"
+    ],
+    "name": {
+      "ar": "جهاز ضغط رقمي للعضد",
+      "en": "Digital upper-arm BP monitor"
+    },
+    "category": {
+      "ar": "أجهزة",
+      "en": "Devices"
+    },
+    "unit": {
+      "ar": "جهاز",
+      "en": "unit"
+    },
+    "packSize": 1,
+    "cartonSize": 5,
+    "avgDaily30": 1,
+    "avgDaily90": 0.8,
+    "trendPct": 25,
+    "statusHint": "partly-reserved"
+  },
+  {
+    "id": "prd-thermometer",
+    "code": "NS-THM-02",
+    "aliases": [
+      "TH-DGT"
+    ],
+    "name": {
+      "ar": "ميزان حرارة رقمي",
+      "en": "Digital thermometer"
+    },
+    "category": {
+      "ar": "أجهزة",
+      "en": "Devices"
+    },
+    "unit": {
+      "ar": "جهاز",
+      "en": "unit"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 1,
+    "avgDaily90": 1.3,
+    "trendPct": -23.1
+  },
+  {
+    "id": "prd-gloves-l",
+    "code": "NS-GLV-L100",
+    "aliases": [
+      "NG-L-100"
+    ],
+    "name": {
+      "ar": "قفازات نيتريل مقاس L (100 قطعة)",
+      "en": "Nitrile gloves size L (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 9,
+    "avgDaily90": 8.4,
+    "trendPct": 7.1
+  },
+  {
+    "id": "prd-caps",
+    "code": "NS-CAP-100",
+    "aliases": [
+      "CP-SRG-100"
+    ],
+    "name": {
+      "ar": "أغطية رأس طبية (100 قطعة)",
+      "en": "Surgical caps (100 pcs)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 20,
+    "avgDaily30": 4,
+    "avgDaily90": 4.2,
+    "trendPct": -4.8
+  },
+  {
+    "id": "prd-bandages",
+    "code": "NS-BND-100",
+    "aliases": [
+      "BD-100",
+      "AB-100"
+    ],
+    "name": {
+      "ar": "لاصق جروح (100 قطعة)",
+      "en": "Adhesive bandages (100 pcs)"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 20,
+    "avgDaily30": 3,
+    "avgDaily90": 3.1,
+    "trendPct": -3.2,
+    "marketMedianHalalas": 1850
+  },
+  {
+    "id": "prd-gauze-roll",
+    "code": "NS-GRL-1012",
+    "aliases": [
+      "GR-10-12"
+    ],
+    "name": {
+      "ar": "رباط شاش ملفوف 10 سم (12 حبة)",
+      "en": "Gauze roll bandage 10 cm (12)"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 12,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 1.2,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-alcohol-70",
+    "code": "NS-ALC70-500",
+    "aliases": [],
+    "name": {
+      "ar": "كحول طبي 70% 500 مل",
+      "en": "Medical alcohol 70% 500 ml"
+    },
+    "category": {
+      "ar": "مطهرات",
+      "en": "Antiseptics"
+    },
+    "unit": {
+      "ar": "عبوة",
+      "en": "bottle"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 2.1,
+    "trendPct": -4.8
+  },
+  {
+    "id": "prd-tongue-depressors",
+    "code": "NS-TDP-100",
+    "aliases": [],
+    "name": {
+      "ar": "خافض لسان خشبي (100)",
+      "en": "Wooden tongue depressors (100)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 20,
+    "avgDaily30": 1,
+    "avgDaily90": 1.1,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-latex-s",
+    "code": "NS-LTX-S100",
+    "aliases": [
+      "LG-S-100"
+    ],
+    "name": {
+      "ar": "قفازات لاتكس مقاس S (100 قطعة)",
+      "en": "Latex gloves size S (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 2,
+    "avgDaily90": 2.4,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-latex-m",
+    "code": "NS-LTX-M100",
+    "aliases": [
+      "LG-M-100"
+    ],
+    "name": {
+      "ar": "قفازات لاتكس مقاس M (100 قطعة)",
+      "en": "Latex gloves size M (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 3,
+    "avgDaily90": 3.2,
+    "trendPct": -6.3
+  },
+  {
+    "id": "prd-glucose-strips",
+    "code": "NS-GLS-50",
+    "aliases": [
+      "GL-STR-50"
+    ],
+    "name": {
+      "ar": "شرائط فحص السكر (50)",
+      "en": "Glucose test strips (50)"
+    },
+    "category": {
+      "ar": "أجهزة",
+      "en": "Devices"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 2.2,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-tourniquet",
+    "code": "NS-TQ-RBR",
+    "aliases": [
+      "TQ-RBR"
+    ],
+    "name": {
+      "ar": "ضاغط رباط مطاطي",
+      "en": "Rubber tourniquet"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "حبة",
+      "en": "piece"
+    },
+    "packSize": 1,
+    "cartonSize": 50,
+    "avgDaily30": 0.5,
+    "avgDaily90": 0.4,
+    "trendPct": 25
+  },
+  {
+    "id": "prd-surgical-gloves-75",
+    "code": "NS-SGL-75",
+    "aliases": [
+      "SG-75"
+    ],
+    "name": {
+      "ar": "قفازات جراحية معقمة مقاس 7.5 (50 زوج)",
+      "en": "Sterile surgical gloves size 7.5 (50 pairs)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 10,
+    "avgDaily30": 0.5,
+    "avgDaily90": 0.6,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-steri-bags",
+    "code": "NS-STB-200",
+    "aliases": [
+      "ST-BAG-200"
+    ],
+    "name": {
+      "ar": "أكياس تعقيم (200)",
+      "en": "Sterilisation bags (200)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 200,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 1.1,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-syringes-3",
+    "code": "NS-SYR-03",
+    "aliases": [],
+    "name": {
+      "ar": "سرنجات 3 مل (100 حبة)",
+      "en": "Syringes 3 ml (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 3,
+    "avgDaily90": 2.9,
+    "trendPct": 3.4
+  },
+  {
+    "id": "prd-syringes-10",
+    "code": "NS-SYR-10",
+    "aliases": [],
+    "name": {
+      "ar": "سرنجات 10 مل (100 حبة)",
+      "en": "Syringes 10 ml (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 3,
+    "avgDaily90": 2.7,
+    "trendPct": 11.1
+  },
+  {
+    "id": "prd-insulin-syringes",
+    "code": "NS-INS-1",
+    "aliases": [],
+    "name": {
+      "ar": "سرنجات إنسولين 1 مل (100 حبة)",
+      "en": "Insulin syringes 1 ml (100 pcs)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 10,
+    "avgDaily30": 4,
+    "avgDaily90": 3.6,
+    "trendPct": 11.1
+  },
+  {
+    "id": "prd-iv-set",
+    "code": "NS-IVS-25",
+    "aliases": [],
+    "name": {
+      "ar": "جهاز تسريب وريدي (25)",
+      "en": "IV giving set (25)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 25,
+    "cartonSize": 10,
+    "avgDaily30": 3,
+    "avgDaily90": 3.3,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-ringer-500",
+    "code": "NS-RNG-500",
+    "aliases": [],
+    "name": {
+      "ar": "محلول رينجر لاكتات 500 مل",
+      "en": "Ringer's lactate 500 ml"
+    },
+    "category": {
+      "ar": "محاليل",
+      "en": "Solutions"
+    },
+    "unit": {
+      "ar": "عبوة",
+      "en": "bag"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 4,
+    "avgDaily90": 3.7,
+    "trendPct": 8.1
+  },
+  {
+    "id": "prd-urine-bag",
+    "code": "NS-URB-2L",
+    "aliases": [],
+    "name": {
+      "ar": "كيس بول 2 لتر (10)",
+      "en": "Urine bag 2 L (10)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 2.2,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-foley-16",
+    "code": "NS-FOL-16",
+    "aliases": [],
+    "name": {
+      "ar": "قسطرة فولي 16Fr (10)",
+      "en": "Foley catheter 16Fr (10)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 1.2,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-oxygen-mask",
+    "code": "NS-OXM-AD",
+    "aliases": [],
+    "name": {
+      "ar": "قناع أكسجين للكبار (10)",
+      "en": "Oxygen mask, adult (10)"
+    },
+    "category": {
+      "ar": "تنفّس",
+      "en": "Respiratory"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 1.1,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-nasal-cannula",
+    "code": "NS-NSC-AD",
+    "aliases": [],
+    "name": {
+      "ar": "قنية أكسجين أنفية (10)",
+      "en": "Nasal oxygen cannula (10)"
+    },
+    "category": {
+      "ar": "تنفّس",
+      "en": "Respiratory"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 1.3,
+    "trendPct": -23.1
+  },
+  {
+    "id": "prd-nebulizer-mask",
+    "code": "NS-NEB-01",
+    "aliases": [],
+    "name": {
+      "ar": "طقم قناع بخار (10)",
+      "en": "Nebulizer mask kit (10)"
+    },
+    "category": {
+      "ar": "تنفّس",
+      "en": "Respiratory"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 0.9,
+    "trendPct": 11.1
+  },
+  {
+    "id": "prd-elastic-bandage",
+    "code": "NS-ELB-10",
+    "aliases": [],
+    "name": {
+      "ar": "رباط ضاغط 10 سم (12)",
+      "en": "Elastic bandage 10 cm (12)"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 12,
+    "cartonSize": 10,
+    "avgDaily30": 2,
+    "avgDaily90": 1.8,
+    "trendPct": 11.1
+  },
+  {
+    "id": "prd-cotton-roll",
+    "code": "NS-CTN-500",
+    "aliases": [],
+    "name": {
+      "ar": "لفة قطن طبي 500 جم",
+      "en": "Cotton wool roll 500 g"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "لفة",
+      "en": "roll"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 3,
+    "avgDaily90": 3.1,
+    "trendPct": -3.2
+  },
+  {
+    "id": "prd-povidone",
+    "code": "NS-PVI-500",
+    "aliases": [],
+    "name": {
+      "ar": "بوفيدون يود 10% 500 مل",
+      "en": "Povidone-iodine 10% 500 ml"
+    },
+    "category": {
+      "ar": "مطهرات",
+      "en": "Antiseptics"
+    },
+    "unit": {
+      "ar": "عبوة",
+      "en": "bottle"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 2.3,
+    "trendPct": -13
+  },
+  {
+    "id": "prd-sanitizer",
+    "code": "NS-HSN-500",
+    "aliases": [],
+    "name": {
+      "ar": "جل معقم لليدين 500 مل",
+      "en": "Hand sanitizer gel 500 ml"
+    },
+    "category": {
+      "ar": "مطهرات",
+      "en": "Antiseptics"
+    },
+    "unit": {
+      "ar": "عبوة",
+      "en": "bottle"
+    },
+    "packSize": 1,
+    "cartonSize": 24,
+    "avgDaily30": 6,
+    "avgDaily90": 5.5,
+    "trendPct": 9.1
+  },
+  {
+    "id": "prd-chlorhexidine",
+    "code": "NS-CHX-500",
+    "aliases": [],
+    "name": {
+      "ar": "غسول كلورهيكسيدين 4% 500 مل",
+      "en": "Chlorhexidine 4% wash 500 ml"
+    },
+    "category": {
+      "ar": "مطهرات",
+      "en": "Antiseptics"
+    },
+    "unit": {
+      "ar": "عبوة",
+      "en": "bottle"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 1.9,
+    "trendPct": 5.3
+  },
+  {
+    "id": "prd-isolation-gown",
+    "code": "NS-GWN-10",
+    "aliases": [],
+    "name": {
+      "ar": "أرواب عزل (10)",
+      "en": "Isolation gowns (10)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 10,
+    "avgDaily30": 2,
+    "avgDaily90": 2.4,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-shoe-covers",
+    "code": "NS-SHC-100",
+    "aliases": [],
+    "name": {
+      "ar": "أغطية أحذية (100)",
+      "en": "Shoe covers (100)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 2.1,
+    "trendPct": -4.8
+  },
+  {
+    "id": "prd-face-shield",
+    "code": "NS-FSH-10",
+    "aliases": [],
+    "name": {
+      "ar": "واقيات وجه (10)",
+      "en": "Face shields (10)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 10,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 0.8,
+    "trendPct": 25
+  },
+  {
+    "id": "prd-n95",
+    "code": "NS-N95-20",
+    "aliases": [],
+    "name": {
+      "ar": "كمامات N95 (20)",
+      "en": "N95 respirators (20)"
+    },
+    "category": {
+      "ar": "وقاية",
+      "en": "Protection"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 20,
+    "cartonSize": 10,
+    "avgDaily30": 2,
+    "avgDaily90": 2.2,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-ecg-electrodes",
+    "code": "NS-ECG-50",
+    "aliases": [],
+    "name": {
+      "ar": "أقطاب تخطيط القلب (50)",
+      "en": "ECG electrodes (50)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 20,
+    "avgDaily30": 3,
+    "avgDaily90": 2.6,
+    "trendPct": 15.4
+  },
+  {
+    "id": "prd-lancets",
+    "code": "NS-LNC-100",
+    "aliases": [],
+    "name": {
+      "ar": "إبر وخز (100)",
+      "en": "Lancets (100)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 100,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 2.1,
+    "trendPct": -4.8
+  },
+  {
+    "id": "prd-pulse-oximeter",
+    "code": "NS-POX-01",
+    "aliases": [],
+    "name": {
+      "ar": "جهاز قياس الأكسجين للإصبع",
+      "en": "Fingertip pulse oximeter"
+    },
+    "category": {
+      "ar": "أجهزة",
+      "en": "Devices"
+    },
+    "unit": {
+      "ar": "جهاز",
+      "en": "unit"
+    },
+    "packSize": 1,
+    "cartonSize": 10,
+    "avgDaily30": 0.5,
+    "avgDaily90": 0.6,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-sharps-5l",
+    "code": "NS-SHP-5L",
+    "aliases": [],
+    "name": {
+      "ar": "حاوية أدوات حادة 5 لتر",
+      "en": "Sharps container 5 L"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "حبة",
+      "en": "piece"
+    },
+    "packSize": 1,
+    "cartonSize": 20,
+    "avgDaily30": 2,
+    "avgDaily90": 1.7,
+    "trendPct": 17.6
+  },
+  {
+    "id": "prd-bed-paper",
+    "code": "NS-BDP-50",
+    "aliases": [],
+    "name": {
+      "ar": "لفة ورق سرير الفحص 50 سم",
+      "en": "Exam table paper roll 50 cm"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "لفة",
+      "en": "roll"
+    },
+    "packSize": 1,
+    "cartonSize": 12,
+    "avgDaily30": 2,
+    "avgDaily90": 2.2,
+    "trendPct": -9.1
+  },
+  {
+    "id": "prd-dressing-pads",
+    "code": "NS-DRP-1010",
+    "aliases": [],
+    "name": {
+      "ar": "ضمادات معقمة 10×10 سم (50)",
+      "en": "Sterile dressing pads 10×10 cm (50)"
+    },
+    "category": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 10,
+    "avgDaily30": 2,
+    "avgDaily90": 2.4,
+    "trendPct": -16.7
+  },
+  {
+    "id": "prd-suction-catheter",
+    "code": "NS-SCT-14",
+    "aliases": [],
+    "name": {
+      "ar": "قسطرة شفط 14Fr (50)",
+      "en": "Suction catheter 14Fr (50)"
+    },
+    "category": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "unit": {
+      "ar": "علبة",
+      "en": "box"
+    },
+    "packSize": 50,
+    "cartonSize": 10,
+    "avgDaily30": 1,
+    "avgDaily90": 1.1,
+    "trendPct": -9.1
+  }
+]

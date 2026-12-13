@@ -1,3 +1,285 @@
 [
-  { "id": "u-reem", "name": { "ar": "ريم العتيبي", "en": "Reem Al Otaibi" }, "initials": { "ar": "رع", "en": "RO" }, "title": { "ar": "مديرة المشتريات", "en": "Procurement manager" }, "roleId": "role-admin", "branchId": "br-nakheel" }
+  {
+    "id": "u-reem",
+    "name": {
+      "ar": "ريم العتيبي",
+      "en": "Reem Al Otaibi"
+    },
+    "initials": {
+      "ar": "رع",
+      "en": "RO"
+    },
+    "title": {
+      "ar": "مديرة المشتريات",
+      "en": "Purchasing lead"
+    },
+    "roleId": "role-admin",
+    "branchId": "br-nakheel",
+    "branchIds": "all",
+    "status": "active",
+    "mobile": "055 000 0101",
+    "email": "reem@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-10T09:12:00+03:00"
+  },
+  {
+    "id": "u-saad",
+    "name": {
+      "ar": "سعد الدوسري",
+      "en": "Saad Al Dosari"
+    },
+    "initials": {
+      "ar": "سد",
+      "en": "SD"
+    },
+    "title": {
+      "ar": "أمين المستودع",
+      "en": "Storekeeper"
+    },
+    "roleId": "role-stock",
+    "branchId": "br-nakheel",
+    "branchIds": [
+      "br-nakheel",
+      "br-malaz"
+    ],
+    "status": "active",
+    "mobile": "055 000 0102",
+    "email": "saad@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-10T08:40:00+03:00"
+  },
+  {
+    "id": "u-nouf",
+    "name": {
+      "ar": "نوف القحطاني",
+      "en": "Nouf Al Qahtani"
+    },
+    "initials": {
+      "ar": "نق",
+      "en": "NQ"
+    },
+    "title": {
+      "ar": "محاسبة",
+      "en": "Accountant"
+    },
+    "roleId": "role-accountant",
+    "branchId": "br-nakheel",
+    "branchIds": "all",
+    "status": "active",
+    "mobile": "055 000 0103",
+    "email": "nouf@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-09T16:15:00+03:00"
+  },
+  {
+    "id": "u-majed",
+    "name": {
+      "ar": "ماجد الحربي",
+      "en": "Majed Al Harbi"
+    },
+    "initials": {
+      "ar": "مح",
+      "en": "MH"
+    },
+    "title": {
+      "ar": "صيدلي",
+      "en": "Pharmacist"
+    },
+    "roleId": "role-sales",
+    "branchId": "br-olaya",
+    "branchIds": [
+      "br-olaya"
+    ],
+    "status": "invited",
+    "mobile": "055 000 0104",
+    "email": "majed@alrayhan-pharma.example",
+    "lastSignInAt": null
+  },
+  {
+    "id": "u-fahad-q",
+    "name": {
+      "ar": "فهد القحطاني",
+      "en": "Fahad Al Qahtani"
+    },
+    "initials": {
+      "ar": "فق",
+      "en": "FQ"
+    },
+    "title": {
+      "ar": "مدير المالية",
+      "en": "Finance manager"
+    },
+    "roleId": "role-accountant",
+    "branchId": "br-nakheel",
+    "branchIds": "all",
+    "status": "active",
+    "mobile": "055 000 0105",
+    "email": "fahad.q@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-09T13:02:00+03:00"
+  },
+  {
+    "id": "u-fahad-d",
+    "name": {
+      "ar": "فهد الدوسري",
+      "en": "Fahad Al Dosari"
+    },
+    "initials": {
+      "ar": "فد",
+      "en": "FD"
+    },
+    "title": {
+      "ar": "مسؤول مشتريات",
+      "en": "Purchasing officer"
+    },
+    "roleId": "role-purchasing",
+    "branchId": "br-nakheel",
+    "branchIds": [
+      "br-nakheel"
+    ],
+    "status": "active",
+    "mobile": "055 000 0106",
+    "email": "fahad.d@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-10T08:05:00+03:00"
+  },
+  {
+    "id": "u-noura",
+    "name": {
+      "ar": "نورة الحربي",
+      "en": "Noura Al Harbi"
+    },
+    "initials": {
+      "ar": "نح",
+      "en": "NH"
+    },
+    "title": {
+      "ar": "مسؤولة مخزون",
+      "en": "Stock officer"
+    },
+    "roleId": "role-stock",
+    "branchId": "br-nakheel",
+    "branchIds": [
+      "br-nakheel"
+    ],
+    "status": "active",
+    "mobile": "055 000 0107",
+    "email": "noura@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-09T17:48:00+03:00"
+  },
+  {
+    "id": "u-turki",
+    "name": {
+      "ar": "تركي المطيري",
+      "en": "Turki Al Mutairi"
+    },
+    "initials": {
+      "ar": "تم",
+      "en": "TM"
+    },
+    "title": {
+      "ar": "مسؤول مشتريات",
+      "en": "Purchasing officer"
+    },
+    "roleId": "role-purchasing",
+    "branchId": "br-olaya",
+    "branchIds": [
+      "br-olaya"
+    ],
+    "status": "active",
+    "mobile": "055 000 0108",
+    "email": "turki@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-10T07:55:00+03:00"
+  },
+  {
+    "id": "u-abdullah",
+    "name": {
+      "ar": "عبدالله الغامدي",
+      "en": "Abdullah Al Ghamdi"
+    },
+    "initials": {
+      "ar": "عغ",
+      "en": "AG"
+    },
+    "title": {
+      "ar": "مسؤول مشتريات",
+      "en": "Purchasing officer"
+    },
+    "roleId": "role-purchasing",
+    "branchId": "br-malaz",
+    "branchIds": [
+      "br-malaz"
+    ],
+    "status": "active",
+    "mobile": "055 000 0109",
+    "email": "abdullah@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-08T10:30:00+03:00"
+  },
+  {
+    "id": "u-hessa",
+    "name": {
+      "ar": "حصة الزهراني",
+      "en": "Hessa Al Zahrani"
+    },
+    "initials": {
+      "ar": "حز",
+      "en": "HZ"
+    },
+    "title": {
+      "ar": "مسؤولة مخزون",
+      "en": "Stock officer"
+    },
+    "roleId": "role-stock",
+    "branchId": "br-olaya",
+    "branchIds": [
+      "br-olaya"
+    ],
+    "status": "active",
+    "mobile": "055 000 0110",
+    "email": "hessa@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-10T08:20:00+03:00"
+  },
+  {
+    "id": "u-khalid",
+    "name": {
+      "ar": "خالد السبيعي",
+      "en": "Khalid Al Subaie"
+    },
+    "initials": {
+      "ar": "خس",
+      "en": "KS"
+    },
+    "title": {
+      "ar": "مسؤول مخزون",
+      "en": "Stock officer"
+    },
+    "roleId": "role-stock",
+    "branchId": "br-olaya",
+    "branchIds": [
+      "br-olaya"
+    ],
+    "status": "active",
+    "mobile": "055 000 0111",
+    "email": "khalid@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-09T15:10:00+03:00"
+  },
+  {
+    "id": "u-sara",
+    "name": {
+      "ar": "سارة الراشد",
+      "en": "Sara Al Rashid"
+    },
+    "initials": {
+      "ar": "سر",
+      "en": "SR"
+    },
+    "title": {
+      "ar": "مسؤولة مبيعات",
+      "en": "Sales officer"
+    },
+    "roleId": "role-sales",
+    "branchId": "br-nakheel",
+    "branchIds": [
+      "br-nakheel"
+    ],
+    "status": "active",
+    "mobile": "055 000 0112",
+    "email": "sara@alrayhan-pharma.example",
+    "lastSignInAt": "2026-12-10T09:30:00+03:00"
+  }
 ]

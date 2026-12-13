@@ -1,3 +1,101 @@
 [
-  { "id": "role-admin", "name": { "ar": "مدير النظام", "en": "Admin" }, "modules": "*" }
+  {
+    "id": "role-admin",
+    "name": {
+      "ar": "مدير النظام",
+      "en": "Admin"
+    },
+    "permissions": {
+      "ar": "كل الصلاحيات، ومعها الفروع والمستخدمين",
+      "en": "Everything, incl. branches and users"
+    },
+    "modules": "*"
+  },
+  {
+    "id": "role-purchasing",
+    "name": {
+      "ar": "مسؤول مشتريات",
+      "en": "Purchasing officer"
+    },
+    "permissions": {
+      "ar": "طلبات التسعير وأوامر الشراء لحد 20,000 ر.س",
+      "en": "RFQs and purchase orders up to SAR 20,000"
+    },
+    "modules": [
+      "dashboard",
+      "assistant",
+      "marketplace",
+      "rfq",
+      "compare",
+      "purchase-orders",
+      "receiving",
+      "stock",
+      "providers",
+      "notifications",
+      "help"
+    ],
+    "poLimitHalalas": 2000000
+  },
+  {
+    "id": "role-stock",
+    "name": {
+      "ar": "مسؤول مخزون",
+      "en": "Stock officer"
+    },
+    "permissions": {
+      "ar": "الاستلام والمرتجعات والتشغيلات",
+      "en": "Receiving, returns and batches"
+    },
+    "modules": [
+      "dashboard",
+      "assistant",
+      "receiving",
+      "stock",
+      "purchase-orders",
+      "notifications",
+      "help"
+    ]
+  },
+  {
+    "id": "role-sales",
+    "name": {
+      "ar": "مسؤول مبيعات",
+      "en": "Sales officer"
+    },
+    "permissions": {
+      "ar": "العروض وطلبات البيع",
+      "en": "Listings and sales orders"
+    },
+    "modules": [
+      "dashboard",
+      "assistant",
+      "listings",
+      "sales-orders",
+      "stock",
+      "providers",
+      "notifications",
+      "help"
+    ]
+  },
+  {
+    "id": "role-accountant",
+    "name": {
+      "ar": "محاسب",
+      "en": "Accountant"
+    },
+    "permissions": {
+      "ar": "الفواتير والمدفوعات والتقارير",
+      "en": "Invoices, payments and reports"
+    },
+    "modules": [
+      "dashboard",
+      "invoices",
+      "reports",
+      "providers",
+      "purchase-orders",
+      "sales-orders",
+      "notifications",
+      "help"
+    ]
+  }
 ]

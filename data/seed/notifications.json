@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ntf-009",
+    "at": "2026-12-10T10:20:00+03:00",
+    "type": "orders",
+    "kind": "po-shipped",
+    "ref": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-125"
+    },
+    "params": {
+      "providerId": "prv-al-waha",
+      "branchId": "br-nakheel",
+      "lineCount": 3,
+      "expectedAt": "2026-12-10"
+    },
+    "read": false
+  },
+  {
+    "id": "ntf-008",
+    "at": "2026-12-10T09:40:00+03:00",
+    "type": "orders",
+    "kind": "so-new",
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-074"
+    },
+    "params": {
+      "buyerProviderId": "prv-al-shifa",
+      "lineCount": 2,
+      "qty": 90,
+      "totalHalalas": 184230
+    },
+    "read": false
+  },
+  {
+    "id": "ntf-007",
+    "at": "2026-12-10T07:40:00+03:00",
+    "type": "stock",
+    "kind": "batch-expiring",
+    "ref": {
+      "type": "batch",
+      "id": "B-2609-0233"
+    },
+    "params": {
+      "productId": "prd-gauze",
+      "branchId": "br-nakheel",
+      "days": 15,
+      "qty": 180
+    },
+    "read": false
+  },
+  {
+    "id": "ntf-006",
+    "at": "2026-12-10T05:40:00+03:00",
+    "type": "payments",
+    "kind": "payment-received",
+    "ref": {
+      "type": "payment",
+      "id": "PAY-1448-0141"
+    },
+    "params": {
+      "invoiceId": "INV-1448-0312",
+      "providerId": "prv-al-nukhba",
+      "amountHalalas": 63480
+    },
+    "read": false
+  },
+  {
+    "id": "ntf-005",
+    "at": "2026-12-09T18:40:00+03:00",
+    "type": "stock",
+    "kind": "reorder",
+    "ref": {
+      "type": "recommendation",
+      "id": "rec-066"
+    },
+    "params": {
+      "productId": "prd-syringes-5",
+      "branchId": "br-nakheel",
+      "coverDays": 9.5,
+      "qty": 160
+    },
+    "read": false
+  },
+  {
+    "id": "ntf-004",
+    "at": "2026-12-09T14:15:00+03:00",
+    "type": "orders",
+    "kind": "rfq-offer",
+    "ref": {
+      "type": "rfqOffer",
+      "id": "OFR-1448-0311"
+    },
+    "params": {
+      "rfqId": "RFQ-1448-031",
+      "providerId": "prv-al-manar",
+      "productId": "prd-gloves-l",
+      "priceHalalas": 2280,
+      "underMarketPct": 6
+    },
+    "read": true
+  },
+  {
+    "id": "ntf-003",
+    "at": "2026-12-09T09:05:00+03:00",
+    "type": "payments",
+    "kind": "invoice-overdue",
+    "ref": {
+      "type": "invoice",
+      "id": "INV-1448-0297"
+    },
+    "params": {
+      "providerId": "prv-al-riaya-dispensary",
+      "days": 10,
+      "amountHalalas": 51800
+    },
+    "read": true
+  },
+  {
+    "id": "ntf-002",
+    "at": "2026-12-06T11:30:00+03:00",
+    "type": "stock",
+    "kind": "low-stock",
+    "ref": {
+      "type": "product",
+      "id": "prd-gauze"
+    },
+    "params": {
+      "branchId": "br-olaya",
+      "qty": 14,
+      "coverDays": 2.3
+    },
+    "read": true
+  },
+  {
+    "id": "ntf-001",
+    "at": "2026-12-05T16:00:00+03:00",
+    "type": "payments",
+    "kind": "provider-invoice-due",
+    "ref": {
+      "type": "invoice",
+      "id": "WH-INV-20931"
+    },
+    "params": {
+      "providerId": "prv-al-waha",
+      "amountHalalas": 845250,
+      "dueAt": "2027-01-09"
+    },
+    "read": true
+  }
+]

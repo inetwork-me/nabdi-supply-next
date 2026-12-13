@@ -1,0 +1,290 @@
+[
+  {
+    "productId": "prd-swabs",
+    "sold30d": 900,
+    "available": 300,
+    "medianHalalas": 1820
+  },
+  {
+    "productId": "prd-gloves-m",
+    "sold30d": 12400,
+    "available": 3200,
+    "medianHalalas": 2310
+  },
+  {
+    "productId": "prd-gauze",
+    "sold30d": 2100,
+    "available": 1850,
+    "medianHalalas": 2300
+  },
+  {
+    "productId": "prd-bandages",
+    "sold30d": 640,
+    "available": 520,
+    "medianHalalas": 1850
+  },
+  {
+    "productId": "prd-thermometer",
+    "sold30d": 120,
+    "available": 80,
+    "medianHalalas": 4700
+  },
+  {
+    "productId": "prd-gloves-l",
+    "sold30d": 2600,
+    "available": 1900,
+    "medianHalalas": 2425
+  },
+  {
+    "productId": "prd-caps",
+    "sold30d": 3000,
+    "available": 1650,
+    "medianHalalas": 2185,
+    "generated": true
+  },
+  {
+    "productId": "prd-gauze-roll",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 2495,
+    "generated": true
+  },
+  {
+    "productId": "prd-alcohol-70",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 1770,
+    "generated": true
+  },
+  {
+    "productId": "prd-tongue-depressors",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 1300,
+    "generated": true
+  },
+  {
+    "productId": "prd-latex-s",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 1455,
+    "generated": true
+  },
+  {
+    "productId": "prd-latex-m",
+    "sold30d": 2250,
+    "available": 1238,
+    "medianHalalas": 1820,
+    "generated": true
+  },
+  {
+    "productId": "prd-glucose-strips",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 4785,
+    "generated": true
+  },
+  {
+    "productId": "prd-tourniquet",
+    "sold30d": 375,
+    "available": 206,
+    "medianHalalas": 1300,
+    "generated": true
+  },
+  {
+    "productId": "prd-surgical-gloves-75",
+    "sold30d": 375,
+    "available": 206,
+    "medianHalalas": 6865,
+    "generated": true
+  },
+  {
+    "productId": "prd-steri-bags",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 3015,
+    "generated": true
+  },
+  {
+    "productId": "prd-syringes-3",
+    "sold30d": 2250,
+    "available": 1238,
+    "medianHalalas": 2030,
+    "generated": true
+  },
+  {
+    "productId": "prd-syringes-10",
+    "sold30d": 2250,
+    "available": 1238,
+    "medianHalalas": 6450,
+    "generated": true
+  },
+  {
+    "productId": "prd-insulin-syringes",
+    "sold30d": 3000,
+    "available": 1650,
+    "medianHalalas": 5615,
+    "generated": true
+  },
+  {
+    "productId": "prd-iv-set",
+    "sold30d": 2250,
+    "available": 1238,
+    "medianHalalas": 7070,
+    "generated": true
+  },
+  {
+    "productId": "prd-ringer-500",
+    "sold30d": 3000,
+    "available": 1650,
+    "medianHalalas": 1300,
+    "generated": true
+  },
+  {
+    "productId": "prd-urine-bag",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 1455,
+    "generated": true
+  },
+  {
+    "productId": "prd-foley-16",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 8735,
+    "generated": true
+  },
+  {
+    "productId": "prd-oxygen-mask",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 5410,
+    "generated": true
+  },
+  {
+    "productId": "prd-nasal-cannula",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 3745,
+    "generated": true
+  },
+  {
+    "productId": "prd-nebulizer-mask",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 6030,
+    "generated": true
+  },
+  {
+    "productId": "prd-elastic-bandage",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 3950,
+    "generated": true
+  },
+  {
+    "productId": "prd-cotton-roll",
+    "sold30d": 2250,
+    "available": 1238,
+    "medianHalalas": 1975,
+    "generated": true
+  },
+  {
+    "productId": "prd-povidone",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 3015,
+    "generated": true
+  },
+  {
+    "productId": "prd-sanitizer",
+    "sold30d": 4500,
+    "available": 2475,
+    "medianHalalas": 1770,
+    "generated": true
+  },
+  {
+    "productId": "prd-chlorhexidine",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 3535,
+    "generated": true
+  },
+  {
+    "productId": "prd-isolation-gown",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 6030,
+    "generated": true
+  },
+  {
+    "productId": "prd-shoe-covers",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 2290,
+    "generated": true
+  },
+  {
+    "productId": "prd-face-shield",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 4680,
+    "generated": true
+  },
+  {
+    "productId": "prd-n95",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 4785,
+    "generated": true
+  },
+  {
+    "productId": "prd-ecg-electrodes",
+    "sold30d": 2250,
+    "available": 1238,
+    "medianHalalas": 830,
+    "generated": true
+  },
+  {
+    "productId": "prd-lancets",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 2810,
+    "generated": true
+  },
+  {
+    "productId": "prd-pulse-oximeter",
+    "sold30d": 375,
+    "available": 206,
+    "medianHalalas": 17160,
+    "generated": true
+  },
+  {
+    "productId": "prd-sharps-5l",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 1560,
+    "generated": true
+  },
+  {
+    "productId": "prd-bed-paper",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 2495,
+    "generated": true
+  },
+  {
+    "productId": "prd-dressing-pads",
+    "sold30d": 1500,
+    "available": 825,
+    "medianHalalas": 3640,
+    "generated": true
+  },
+  {
+    "productId": "prd-suction-catheter",
+    "sold30d": 750,
+    "available": 413,
+    "medianHalalas": 6240,
+    "generated": true
+  }
+]

@@ -1,0 +1,3298 @@
+[
+  {
+    "id": "rec-001",
+    "title": {
+      "ar": "اطلب 250 علبة قفازات لاتكس مقاس S (100 قطعة)",
+      "en": "Reorder 250 boxes of Latex gloves size S (100 pcs)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-latex-s",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "accepted",
+    "decidedAt": "2026-11-11T08:25:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 250
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-09T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-002",
+    "title": {
+      "ar": "اطلب 70 علبة كيس بول 2 لتر (10)",
+      "en": "Reorder 70 boxes of Urine bag 2 L (10)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-urine-bag",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-11T09:05:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 70
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-10T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-003",
+    "title": {
+      "ar": "بِع التشغيلة B-2611-0644 أول",
+      "en": "Sell batch B-2611-0644 first"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0644",
+    "productId": "prd-cannula-22g",
+    "type": "sell-first",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-11T10:51:00+03:00",
+    "outcome": {
+      "profitHalalas": 60000
+    },
+    "action": {
+      "qty": 50
+    },
+    "effect": {
+      "profitHalalas": 60000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-09T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-004",
+    "title": {
+      "ar": "اعرض 64 علبة كمامات جراحية 3 طبقات (50)",
+      "en": "List 64 boxes of Surgical masks 3-ply (50)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2612-0198",
+    "productId": "prd-masks",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-11T12:04:00+03:00",
+    "outcome": {
+      "profitHalalas": 25600
+    },
+    "action": {
+      "qty": 64
+    },
+    "effect": {
+      "profitHalalas": 25600
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-10T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-005",
+    "title": {
+      "ar": "اعرض 60 علبة أقطاب تخطيط القلب (50)",
+      "en": "List 60 boxes of ECG electrodes (50)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-9857",
+    "productId": "prd-ecg-electrodes",
+    "type": "list",
+    "decidedBy": "u-sara",
+    "status": "dismissed",
+    "decidedAt": "2026-11-12T12:33:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 15600
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-12T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-006",
+    "title": {
+      "ar": "أتلف التشغيلة B-2608-9668",
+      "en": "Write off batch B-2608-9668"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2608-9668",
+    "productId": "prd-nasal-cannula",
+    "type": "write-off",
+    "decidedBy": "u-saad",
+    "status": "accepted",
+    "decidedAt": "2026-11-13T08:23:00+03:00",
+    "outcome": {
+      "profitHalalas": -61600
+    },
+    "action": {
+      "qty": 22
+    },
+    "effect": {
+      "profitHalalas": -61600
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-12T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-007",
+    "title": {
+      "ar": "اطلب 50 عبوة غسول كلورهيكسيدين 4% 500 مل",
+      "en": "Reorder 50 bottles of Chlorhexidine 4% wash 500 ml"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-chlorhexidine",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-15T11:43:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 50
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-14T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-008",
+    "title": {
+      "ar": "أتلف التشغيلة B-2612-0544",
+      "en": "Write off batch B-2612-0544"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2612-0544",
+    "productId": "prd-gauze",
+    "type": "write-off",
+    "decidedBy": "u-saad",
+    "status": "accepted",
+    "decidedAt": "2026-11-15T16:25:00+03:00",
+    "outcome": {
+      "profitHalalas": -182000
+    },
+    "action": {
+      "qty": 100
+    },
+    "effect": {
+      "profitHalalas": -182000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-15T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-009",
+    "title": {
+      "ar": "أتلف التشغيلة B-2611-0644",
+      "en": "Write off batch B-2611-0644"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0644",
+    "productId": "prd-cannula-22g",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "accepted",
+    "decidedAt": "2026-11-16T08:00:00+03:00",
+    "outcome": {
+      "profitHalalas": -300000
+    },
+    "action": {
+      "qty": 50
+    },
+    "effect": {
+      "profitHalalas": -300000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-14T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-010",
+    "title": {
+      "ar": "اطلب 50 علبة شاش معقم 10×10 سم (100)",
+      "en": "Reorder 50 boxes of Sterile gauze 10×10 cm (100)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-gauze",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "accepted",
+    "decidedAt": "2026-11-16T09:20:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 50
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-14T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-011",
+    "title": {
+      "ar": "بِع التشغيلة B-2606-9857 أول",
+      "en": "Sell batch B-2606-9857 first"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-9857",
+    "productId": "prd-ecg-electrodes",
+    "type": "sell-first",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-11-16T12:03:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 20
+    },
+    "effect": {
+      "profitHalalas": 5200
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-16T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-012",
+    "title": {
+      "ar": "نزّل سعر مسحات كحولية (200 قطعة) 15%",
+      "en": "Drop Alcohol swabs (200 pcs) price by 15%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0290",
+    "productId": "prd-swabs",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-16T17:15:00+03:00",
+    "outcome": {
+      "profitHalalas": -36750
+    },
+    "action": {
+      "qty": 140,
+      "discountPct": 15
+    },
+    "effect": {
+      "profitHalalas": -36750
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-15T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-013",
+    "title": {
+      "ar": "اطلب 80 علبة شاش معقم 10×10 سم (100)",
+      "en": "Reorder 80 boxes of Sterile gauze 10×10 cm (100)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-gauze",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "edited",
+    "decidedAt": "2026-11-17T10:30:00+03:00",
+    "outcome": {
+      "profitHalalas": 0,
+      "editedQty": 64
+    },
+    "action": {
+      "qty": 80
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-15T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-014",
+    "title": {
+      "ar": "أتلف التشغيلة B-2606-5111",
+      "en": "Write off batch B-2606-5111"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-5111",
+    "productId": "prd-chlorhexidine",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "accepted",
+    "decidedAt": "2026-11-17T14:42:00+03:00",
+    "outcome": {
+      "profitHalalas": -182000
+    },
+    "action": {
+      "qty": 70
+    },
+    "effect": {
+      "profitHalalas": -182000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-15T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-015",
+    "title": {
+      "ar": "اطلب 300 علبة قفازات نيتريل مقاس M (100 قطعة)",
+      "en": "Reorder 300 boxes of Nitrile gloves size M (100 pcs)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-gloves-m",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-17T15:10:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 300
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-15T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-016",
+    "title": {
+      "ar": "نزّل سعر شاش معقم 10×10 سم (100) 15%",
+      "en": "Drop Sterile gauze 10×10 cm (100) price by 15%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2609-0251",
+    "productId": "prd-gauze",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-17T15:58:00+03:00",
+    "outcome": {
+      "profitHalalas": -20700
+    },
+    "action": {
+      "qty": 60,
+      "discountPct": 15
+    },
+    "effect": {
+      "profitHalalas": -20700
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-17T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-017",
+    "title": {
+      "ar": "أتلف التشغيلة B-2606-9570",
+      "en": "Write off batch B-2606-9570"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-9570",
+    "productId": "prd-shoe-covers",
+    "type": "write-off",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-11-19T10:23:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 30
+    },
+    "effect": {
+      "profitHalalas": -48000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-18T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-018",
+    "title": {
+      "ar": "نزّل سعر مسحات كحولية (200 قطعة) 10%",
+      "en": "Drop Alcohol swabs (200 pcs) price by 10%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0290",
+    "productId": "prd-swabs",
+    "type": "drop-price",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-11-19T15:53:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 70,
+      "discountPct": 10
+    },
+    "effect": {
+      "profitHalalas": -12250
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-18T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-019",
+    "title": {
+      "ar": "نزّل سعر أقطاب تخطيط القلب (50) 20%",
+      "en": "Drop ECG electrodes (50) price by 20%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2612-0291",
+    "productId": "prd-ecg-electrodes",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "edited",
+    "decidedAt": "2026-11-21T13:04:00+03:00",
+    "outcome": {
+      "profitHalalas": -4400,
+      "editedQty": 16
+    },
+    "action": {
+      "qty": 20,
+      "discountPct": 20
+    },
+    "effect": {
+      "profitHalalas": -4400
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-20T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-020",
+    "title": {
+      "ar": "اطلب 270 عبوة جل معقم لليدين 500 مل",
+      "en": "Reorder 270 bottles of Hand sanitizer gel 500 ml"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-sanitizer",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-21T17:19:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 270
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-20T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-021",
+    "title": {
+      "ar": "اطلب 300 علبة قسطرة فولي 16Fr (10)",
+      "en": "Reorder 300 boxes of Foley catheter 16Fr (10)"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-foley-16",
+    "type": "reorder",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-11-21T17:57:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 300
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-19T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-022",
+    "title": {
+      "ar": "أتلف التشغيلة B-2606-6895",
+      "en": "Write off batch B-2606-6895"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-6895",
+    "productId": "prd-dressing-pads",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "dismissed",
+    "decidedAt": "2026-11-22T10:15:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 170
+    },
+    "effect": {
+      "profitHalalas": -459000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-20T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-023",
+    "title": {
+      "ar": "اعرض 20 علبة مسحات كحولية (200 قطعة)",
+      "en": "List 20 boxes of Alcohol swabs (200 pcs)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0390",
+    "productId": "prd-swabs",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-22T17:08:00+03:00",
+    "outcome": {
+      "profitHalalas": 8000
+    },
+    "action": {
+      "qty": 20
+    },
+    "effect": {
+      "profitHalalas": 8000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-21T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-024",
+    "title": {
+      "ar": "أتلف التشغيلة B-2608-5021",
+      "en": "Write off batch B-2608-5021"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2608-5021",
+    "productId": "prd-isolation-gown",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "accepted",
+    "decidedAt": "2026-11-23T14:07:00+03:00",
+    "outcome": {
+      "profitHalalas": -810000
+    },
+    "action": {
+      "qty": 180
+    },
+    "effect": {
+      "profitHalalas": -810000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-22T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-025",
+    "title": {
+      "ar": "اطلب 50 علبة سرنجات 3 مل (100 حبة)",
+      "en": "Reorder 50 boxes of Syringes 3 ml (100 pcs)"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-syringes-3",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "edited",
+    "decidedAt": "2026-11-23T17:06:00+03:00",
+    "outcome": {
+      "profitHalalas": 0,
+      "editedQty": 40
+    },
+    "action": {
+      "qty": 50
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-23T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-026",
+    "title": {
+      "ar": "أتلف التشغيلة B-2604-0530",
+      "en": "Write off batch B-2604-0530"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2604-0530",
+    "productId": "prd-gauze",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "accepted",
+    "decidedAt": "2026-11-24T08:13:00+03:00",
+    "outcome": {
+      "profitHalalas": -47660
+    },
+    "action": {
+      "qty": 20
+    },
+    "effect": {
+      "profitHalalas": -47660
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-23T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-027",
+    "title": {
+      "ar": "اعرض 90 علبة طقم قناع بخار (10)",
+      "en": "List 90 boxes of Nebulizer mask kit (10)"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2605-5512",
+    "productId": "prd-nebulizer-mask",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "dismissed",
+    "decidedAt": "2026-11-24T08:15:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 90
+    },
+    "effect": {
+      "profitHalalas": 108000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-22T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-028",
+    "title": {
+      "ar": "اعرض 160 علبة أرواب عزل (10)",
+      "en": "List 160 boxes of Isolation gowns (10)"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2608-5021",
+    "productId": "prd-isolation-gown",
+    "type": "list",
+    "decidedBy": "u-sara",
+    "status": "accepted",
+    "decidedAt": "2026-11-24T16:09:00+03:00",
+    "outcome": {
+      "profitHalalas": 208000
+    },
+    "action": {
+      "qty": 160
+    },
+    "effect": {
+      "profitHalalas": 208000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-23T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-029",
+    "title": {
+      "ar": "نزّل سعر اللاصق الطبي 10%",
+      "en": "Drop medical tape price by 10%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2610-0377",
+    "productId": "prd-tape",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "dismissed",
+    "decidedAt": "2026-11-25T12:05:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 10
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-25T06:00:00+03:00"
+  },
+  {
+    "id": "rec-030",
+    "title": {
+      "ar": "اطلب 270 علبة خافض لسان خشبي (100)",
+      "en": "Reorder 270 boxes of Wooden tongue depressors (100)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-tongue-depressors",
+    "type": "reorder",
+    "decidedBy": "u-turki",
+    "status": "accepted",
+    "decidedAt": "2026-11-25T12:37:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 270
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-25T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-031",
+    "title": {
+      "ar": "نزّل سعر أكياس تعقيم (200) 15%",
+      "en": "Drop Sterilisation bags (200) price by 15%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2512-0130",
+    "productId": "prd-steri-bags",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-25T17:54:00+03:00",
+    "outcome": {
+      "profitHalalas": -8700
+    },
+    "action": {
+      "qty": 20,
+      "discountPct": 15
+    },
+    "effect": {
+      "profitHalalas": -8700
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-25T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-032",
+    "title": {
+      "ar": "نزّل سعر قسطرة شفط 14Fr (50) 15%",
+      "en": "Drop Suction catheter 14Fr (50) price by 15%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-1774",
+    "productId": "prd-suction-catheter",
+    "type": "drop-price",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-11-26T17:41:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 14,
+      "discountPct": 15
+    },
+    "effect": {
+      "profitHalalas": -12600
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-24T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-033",
+    "title": {
+      "ar": "اعرض 14 علبة قسطرة شفط 14Fr (50)",
+      "en": "List 14 boxes of Suction catheter 14Fr (50)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2606-1774",
+    "productId": "prd-suction-catheter",
+    "type": "list",
+    "decidedBy": "u-sara",
+    "status": "dismissed",
+    "decidedAt": "2026-11-27T08:05:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 14
+    },
+    "effect": {
+      "profitHalalas": 16800
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-26T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-034",
+    "title": {
+      "ar": "نزّل سعر سرنجات 10 مل (100 حبة) 15%",
+      "en": "Drop Syringes 10 ml (100 pcs) price by 15%"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2607-5211",
+    "productId": "prd-syringes-10",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "dismissed",
+    "decidedAt": "2026-11-27T08:12:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 110,
+      "discountPct": 15
+    },
+    "effect": {
+      "profitHalalas": -102300
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-27T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-035",
+    "title": {
+      "ar": "اعرض 27 لفة لفة قطن طبي 500 جم",
+      "en": "List 27 rolls of Cotton wool roll 500 g"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2608-1237",
+    "productId": "prd-cotton-roll",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-27T17:58:00+03:00",
+    "outcome": {
+      "profitHalalas": 13500
+    },
+    "action": {
+      "qty": 27
+    },
+    "effect": {
+      "profitHalalas": 13500
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-26T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-036",
+    "title": {
+      "ar": "اطلب 60 علبة شاش معقم 10×10 سم (100)",
+      "en": "Reorder 60 boxes of Sterile gauze 10×10 cm (100)"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-gauze",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-28T10:26:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-28T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-037",
+    "title": {
+      "ar": "اطلب 220 علبة كيس بول 2 لتر (10)",
+      "en": "Reorder 220 boxes of Urine bag 2 L (10)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-urine-bag",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-11-28T12:19:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 220
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-26T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-038",
+    "title": {
+      "ar": "اعرض 60 عبوة محلول ملحي",
+      "en": "List 60 bags of saline"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2610-0402",
+    "productId": "prd-saline-500",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "edited",
+    "decidedAt": "2026-11-28T13:50:00+03:00",
+    "outcome": {
+      "profitHalalas": 21000,
+      "editedQty": 40
+    },
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 21000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-28T06:00:00+03:00"
+  },
+  {
+    "id": "rec-039",
+    "title": {
+      "ar": "بِع التشغيلة B-2609-0310 أول",
+      "en": "Sell batch B-2609-0310 first"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2609-0310",
+    "productId": "prd-bandages",
+    "type": "sell-first",
+    "decidedBy": "u-sara",
+    "status": "accepted",
+    "decidedAt": "2026-11-29T08:58:00+03:00",
+    "outcome": {
+      "profitHalalas": 30000
+    },
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 30000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-28T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-040",
+    "title": {
+      "ar": "اطلب 120 جهاز جهاز قياس الأكسجين للإصبع",
+      "en": "Reorder 120 units of Fingertip pulse oximeter"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-pulse-oximeter",
+    "type": "reorder",
+    "decidedBy": "u-turki",
+    "status": "accepted",
+    "decidedAt": "2026-11-29T16:34:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 120
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-29T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-041",
+    "title": {
+      "ar": "اطلب 500 علبة قفازات نيتريل M",
+      "en": "Reorder 500 boxes of nitrile gloves M"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-gloves-m",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "accepted",
+    "decidedAt": "2026-11-30T08:30:00+03:00",
+    "outcome": {
+      "rfqId": "RFQ-1448-047"
+    },
+    "action": {
+      "qty": 500
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-30T06:00:00+03:00"
+  },
+  {
+    "id": "rec-042",
+    "title": {
+      "ar": "اعرض 150 علبة سرنجات إنسولين 1 مل (100 حبة)",
+      "en": "List 150 boxes of Insulin syringes 1 ml (100 pcs)"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2606-6264",
+    "productId": "prd-insulin-syringes",
+    "type": "list",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-11-30T11:45:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 150
+    },
+    "effect": {
+      "profitHalalas": 150000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-28T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-043",
+    "title": {
+      "ar": "أتلف التشغيلة B-2605-0112",
+      "en": "Write off batch B-2605-0112"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2605-0112",
+    "productId": "prd-latex-s",
+    "type": "write-off",
+    "decidedBy": "u-saad",
+    "status": "accepted",
+    "decidedAt": "2026-11-30T14:59:00+03:00",
+    "outcome": {
+      "profitHalalas": -22000
+    },
+    "action": {
+      "qty": 20
+    },
+    "effect": {
+      "profitHalalas": -22000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-28T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-044",
+    "title": {
+      "ar": "بِع التشغيلة B-2611-0644 أول",
+      "en": "Sell batch B-2611-0644 first"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0644",
+    "productId": "prd-cannula-22g",
+    "type": "sell-first",
+    "decidedBy": "u-sara",
+    "status": "edited",
+    "decidedAt": "2026-12-01T14:27:00+03:00",
+    "outcome": {
+      "profitHalalas": 60000,
+      "editedQty": 40
+    },
+    "action": {
+      "qty": 50
+    },
+    "effect": {
+      "profitHalalas": 60000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-30T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-045",
+    "title": {
+      "ar": "اطلب 90 عبوة بوفيدون يود 10% 500 مل",
+      "en": "Reorder 90 bottles of Povidone-iodine 10% 500 ml"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-povidone",
+    "type": "reorder",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-01T16:47:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 90
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-11-30T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-046",
+    "title": {
+      "ar": "بِع التشغيلة B-2608-9388 أول",
+      "en": "Sell batch B-2608-9388 first"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2608-9388",
+    "productId": "prd-urine-bag",
+    "type": "sell-first",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-01T17:10:00+03:00",
+    "outcome": {
+      "profitHalalas": 25200
+    },
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 25200
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-01T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-047",
+    "title": {
+      "ar": "اعرض 60 علبة مسحات كحولية (200 قطعة)",
+      "en": "List 60 boxes of Alcohol swabs (200 pcs)"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2612-0061",
+    "productId": "prd-swabs",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-02T10:07:00+03:00",
+    "outcome": {
+      "profitHalalas": 33000
+    },
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 33000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-01T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-048",
+    "title": {
+      "ar": "اعرض 120 ميزان حرارة",
+      "en": "List 120 thermometers"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2611-0533",
+    "productId": "prd-thermometer",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-02T10:15:00+03:00",
+    "outcome": {
+      "profitHalalas": 78000
+    },
+    "action": {
+      "qty": 120
+    },
+    "effect": {
+      "profitHalalas": 78000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-02T06:00:00+03:00"
+  },
+  {
+    "id": "rec-049",
+    "title": {
+      "ar": "اطلب 90 علبة سرنجات 10 مل (100 حبة)",
+      "en": "Reorder 90 boxes of Syringes 10 ml (100 pcs)"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-syringes-10",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "accepted",
+    "decidedAt": "2026-12-02T10:17:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 90
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-02T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-050",
+    "title": {
+      "ar": "اعرض 190 علبة كيس بول 2 لتر (10)",
+      "en": "List 190 boxes of Urine bag 2 L (10)"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2608-9821",
+    "productId": "prd-urine-bag",
+    "type": "list",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-12-03T16:32:00+03:00",
+    "outcome": null,
+    "action": {
+      "qty": 190
+    },
+    "effect": {
+      "profitHalalas": 79800
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-02T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-051",
+    "title": {
+      "ar": "بِع التشغيلة B-2608-2863 أول",
+      "en": "Sell batch B-2608-2863 first"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2608-2863",
+    "productId": "prd-sharps-5l",
+    "type": "sell-first",
+    "decidedBy": "u-sara",
+    "status": "accepted",
+    "decidedAt": "2026-12-03T16:57:00+03:00",
+    "outcome": {
+      "profitHalalas": 32000
+    },
+    "action": {
+      "qty": 80
+    },
+    "effect": {
+      "profitHalalas": 32000
+    },
+    "confidence": "low",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-02T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-052",
+    "title": {
+      "ar": "بِع التشغيلة B-2605-0117 أول",
+      "en": "Sell batch B-2605-0117 first"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2605-0117",
+    "productId": "prd-gauze",
+    "type": "sell-first",
+    "decidedBy": null,
+    "status": "expired",
+    "decidedAt": "2026-12-05T06:00:00+03:00",
+    "outcome": {
+      "profitHalalas": -76000
+    },
+    "action": {
+      "qty": 2605
+    },
+    "effect": {
+      "profitHalalas": -76000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-05T06:00:00+03:00"
+  },
+  {
+    "id": "rec-053",
+    "title": {
+      "ar": "اطلب 160 علبة واقيات وجه (10)",
+      "en": "Reorder 160 boxes of Face shields (10)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-face-shield",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "accepted",
+    "decidedAt": "2026-12-05T16:20:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 160
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-03T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-054",
+    "title": {
+      "ar": "أتلف التشغيلة B-2603-0510",
+      "en": "Write off batch B-2603-0510"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2603-0510",
+    "productId": "prd-gauze",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "accepted",
+    "decidedAt": "2026-12-05T16:30:00+03:00",
+    "outcome": {
+      "profitHalalas": -50000
+    },
+    "action": {
+      "qty": 20
+    },
+    "effect": {
+      "profitHalalas": -50000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-05T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-055",
+    "title": {
+      "ar": "بِع التشغيلة B-2606-2465 أول",
+      "en": "Sell batch B-2606-2465 first"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2606-2465",
+    "productId": "prd-ecg-electrodes",
+    "type": "sell-first",
+    "decidedBy": "u-sara",
+    "status": "accepted",
+    "decidedAt": "2026-12-06T10:48:00+03:00",
+    "outcome": {
+      "profitHalalas": 39000
+    },
+    "action": {
+      "qty": 150
+    },
+    "effect": {
+      "profitHalalas": 39000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-06T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-056",
+    "title": {
+      "ar": "اطلب 290 عبوة كحول طبي 70% 500 مل",
+      "en": "Reorder 290 bottles of Medical alcohol 70% 500 ml"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-alcohol-70",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "accepted",
+    "decidedAt": "2026-12-07T10:17:00+03:00",
+    "outcome": {
+      "profitHalalas": 0
+    },
+    "action": {
+      "qty": 290
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-07T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-057",
+    "title": {
+      "ar": "نزّل الكحول الطبي 70% بنسبة 10%",
+      "en": "Drop medical alcohol 70% by 10%"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2606-0044",
+    "productId": "prd-alcohol-70",
+    "type": "drop-price",
+    "decidedBy": "u-reem",
+    "status": "dismissed",
+    "decidedAt": "2026-12-07T14:40:00+03:00",
+    "outcome": null,
+    "dismissReason": {
+      "ar": "عندي خطة ثانية لهالمخزون",
+      "en": "I have another plan for this stock"
+    },
+    "action": {
+      "qty": 70
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-07T06:00:00+03:00"
+  },
+  {
+    "id": "rec-058",
+    "title": {
+      "ar": "اعرض 60 علبة طقم قناع بخار (10)",
+      "en": "List 60 boxes of Nebulizer mask kit (10)"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2605-5512",
+    "productId": "prd-nebulizer-mask",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-07T15:24:00+03:00",
+    "outcome": {
+      "profitHalalas": 72000
+    },
+    "action": {
+      "qty": 60
+    },
+    "effect": {
+      "profitHalalas": 72000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-05T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-059",
+    "title": {
+      "ar": "اطلب 300 علبة شاش معقم",
+      "en": "Reorder 300 boxes of sterile gauze"
+    },
+    "branchId": "br-nakheel",
+    "batchId": null,
+    "productId": "prd-gauze",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "edited",
+    "decidedAt": "2026-12-08T09:05:00+03:00",
+    "outcome": {
+      "rfqId": "RFQ-1448-052",
+      "editedQty": 250
+    },
+    "action": {
+      "qty": 300
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-08T06:00:00+03:00"
+  },
+  {
+    "id": "rec-060",
+    "title": {
+      "ar": "أتلف التشغيلة B-2605-6701",
+      "en": "Write off batch B-2605-6701"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2605-6701",
+    "productId": "prd-n95",
+    "type": "write-off",
+    "decidedBy": "u-hessa",
+    "status": "accepted",
+    "decidedAt": "2026-12-08T09:06:00+03:00",
+    "outcome": {
+      "profitHalalas": -144000
+    },
+    "action": {
+      "qty": 40
+    },
+    "effect": {
+      "profitHalalas": -144000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-06T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-061",
+    "title": {
+      "ar": "اطلب 130 علبة واقيات وجه (10)",
+      "en": "Reorder 130 boxes of Face shields (10)"
+    },
+    "branchId": "br-olaya",
+    "batchId": null,
+    "productId": "prd-face-shield",
+    "type": "reorder",
+    "decidedBy": "u-fahad-d",
+    "status": "edited",
+    "decidedAt": "2026-12-08T09:28:00+03:00",
+    "outcome": {
+      "profitHalalas": 0,
+      "editedQty": 104
+    },
+    "action": {
+      "qty": 130
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-07T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-062",
+    "title": {
+      "ar": "اعرض 188 علبة لاصق جروح (100 قطعة)",
+      "en": "List 188 boxes of Adhesive bandages (100 pcs)"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2603-0219",
+    "productId": "prd-bandages",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-08T14:11:00+03:00",
+    "outcome": {
+      "profitHalalas": 94000
+    },
+    "action": {
+      "qty": 188
+    },
+    "effect": {
+      "profitHalalas": 94000
+    },
+    "confidence": "medium",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-06T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-063",
+    "title": {
+      "ar": "اعرض 120 عبوة بوفيدون يود 10% 500 مل",
+      "en": "List 120 bottles of Povidone-iodine 10% 500 ml"
+    },
+    "branchId": "br-nakheel",
+    "batchId": "B-2609-6557",
+    "productId": "prd-povidone",
+    "type": "list",
+    "decidedBy": "u-sara",
+    "status": "accepted",
+    "decidedAt": "2026-12-09T11:07:00+03:00",
+    "outcome": {
+      "profitHalalas": 84000
+    },
+    "action": {
+      "qty": 120
+    },
+    "effect": {
+      "profitHalalas": 84000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-09T06:00:00+03:00",
+    "generated": true
+  },
+  {
+    "id": "rec-064",
+    "title": {
+      "ar": "اعرض 200 علبة قفازات نيتريل M",
+      "en": "List 200 boxes of nitrile gloves M"
+    },
+    "branchId": "br-olaya",
+    "batchId": "B-2612-0077",
+    "productId": "prd-gloves-m",
+    "type": "list",
+    "decidedBy": "u-reem",
+    "status": "accepted",
+    "decidedAt": "2026-12-09T11:20:00+03:00",
+    "outcome": {
+      "profitHalalas": 110000
+    },
+    "action": {
+      "qty": 200
+    },
+    "effect": {
+      "profitHalalas": 110000
+    },
+    "confidence": "high",
+    "why": [],
+    "inputs": {},
+    "createdAt": "2026-12-09T06:00:00+03:00"
+  },
+  {
+    "id": "rec-065",
+    "type": "list",
+    "productId": "prd-swabs",
+    "batchId": "B-2611-0290",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 380,
+      "priceHalalas": 1750,
+      "costHalalas": 1200
+    },
+    "effect": {
+      "profitHalalas": 209000
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverAboveTarget",
+        "params": {
+          "stock": 610,
+          "coverDays": 101.7,
+          "targetCoverDays": 30
+        }
+      },
+      {
+        "key": "surplusFormula",
+        "params": {
+          "stock": 610,
+          "targetQty": 180,
+          "safetyQty": 42,
+          "surplus": 388
+        }
+      },
+      {
+        "key": "marketDemand",
+        "params": {
+          "sold": 900,
+          "available": 300,
+          "demand": 600
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 380,
+          "cartonSize": 20
+        }
+      },
+      {
+        "key": "fefoFirst",
+        "params": {
+          "batchId": "B-2611-0290",
+          "expiry": "2027-04-29"
+        }
+      },
+      {
+        "key": "priceBand",
+        "params": {
+          "floorHalalas": 1380,
+          "ceilingHalalas": 1820,
+          "priceHalalas": 1750,
+          "minMarginPct": 15
+        }
+      },
+      {
+        "key": "trend",
+        "params": {
+          "trendPct": 11
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-swabs",
+      "stock": 610,
+      "avgDaily30": 6,
+      "avgDaily90": 5.4,
+      "trendPct": 11,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 180,
+      "safetyQty": 42,
+      "coverDays": 101.7,
+      "surplus": 388,
+      "marketSold": 900,
+      "marketAvailable": 300,
+      "marketDemand": 600,
+      "marketMedianHalalas": 1820,
+      "qty": 380,
+      "picks": [
+        {
+          "batchId": "B-2611-0290",
+          "qty": 250,
+          "costHalalas": 1200,
+          "expiry": "2027-04-29",
+          "branchId": "br-nakheel",
+          "profitHalalas": 137500
+        },
+        {
+          "batchId": "B-2611-0457",
+          "qty": 130,
+          "costHalalas": 1200,
+          "expiry": "2027-08-17",
+          "branchId": "br-nakheel",
+          "profitHalalas": 71500
+        }
+      ],
+      "batchCostHalalas": 1200,
+      "minMarginPct": 15,
+      "floorHalalas": 1380,
+      "ceilingHalalas": 1820,
+      "listUndercutPct": 4,
+      "priceHalalas": 1750,
+      "marginPerUnitHalalas": 550,
+      "profitHalalas": 209000
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00",
+    "title": {
+      "ar": "اعرض 380 علبة مسحات كحولية",
+      "en": "List 380 boxes of alcohol swabs"
+    }
+  },
+  {
+    "id": "rec-066",
+    "type": "reorder",
+    "productId": "prd-syringes-5",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 160,
+      "priceHalalas": 1800,
+      "costHalalas": 288000
+    },
+    "effect": {
+      "profitHalalas": 55440
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverBelowLead",
+        "params": {
+          "stock": 38,
+          "avgDaily": 4,
+          "coverDays": 9.5,
+          "leadTimeDays": 14,
+          "safetyStockDays": 7
+        }
+      },
+      {
+        "key": "reorderFormula",
+        "params": {
+          "targetCoverDays": 30,
+          "leadTimeDays": 14,
+          "safetyStockDays": 7,
+          "avgDaily": 4,
+          "stock": 38,
+          "onOrder": 100,
+          "need": 66
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 70,
+          "cartonSize": 10
+        }
+      },
+      {
+        "key": "lastBuyPrice",
+        "params": {
+          "priceHalalas": 1720,
+          "costHalalas": 120400
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-syringes-5",
+      "stock": 38,
+      "avgDaily30": 4,
+      "avgDaily90": 3.8,
+      "trendPct": 5.3,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 14,
+      "cartonSize": 10,
+      "targetQty": 120,
+      "safetyQty": 28,
+      "coverDays": 9.5,
+      "onOrder": 100,
+      "needQty": 66,
+      "qty": 160,
+      "lastBuyPriceHalalas": 1800,
+      "sellPriceHalalas": 4800,
+      "gapDays": 4.5,
+      "gapUnits": 18,
+      "protectedProfitHalalas": 55440
+    },
+    "status": "open",
+    "createdAt": "2026-12-09T18:40:00+03:00",
+    "title": {
+      "ar": "اطلب 160 علبة سرنجات 5 مل",
+      "en": "Reorder 160 boxes of 5 ml syringes"
+    }
+  },
+  {
+    "id": "rec-067",
+    "type": "sell-first",
+    "productId": "prd-cannula-22g",
+    "batchId": "B-2607-0381",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 36,
+      "priceHalalas": 7200
+    },
+    "effect": {
+      "profitHalalas": 43200
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "expiresIn",
+        "params": {
+          "batchId": "B-2607-0381",
+          "days": 38,
+          "expiry": "2027-01-17"
+        }
+      },
+      {
+        "key": "paceBeforeExpiry",
+        "params": {
+          "avgDaily": 3,
+          "days": 38,
+          "sellable": 36,
+          "leftover": 0
+        }
+      },
+      {
+        "key": "newerBatch",
+        "params": {
+          "batchId": "B-2611-0644",
+          "days": 140
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-cannula-22g",
+      "stock": 86,
+      "avgDaily30": 3,
+      "avgDaily90": 2.8,
+      "trendPct": 7.1,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 90,
+      "safetyQty": 21,
+      "coverDays": 28.7,
+      "batchId": "B-2607-0381",
+      "qty": 36,
+      "expiry": "2027-01-17",
+      "daysToExpiry": 38,
+      "aheadQty": 0,
+      "sellableBeforeExpiry": 36,
+      "leftover": 0,
+      "batchCostHalalas": 6000,
+      "batchPriceHalalas": 7200,
+      "nearExpiryWindowDays": 90,
+      "laterBatchId": "B-2611-0644",
+      "profitHalalas": 43200
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00",
+    "title": {
+      "ar": "بِع التشغيلة B-2607-0381 أول",
+      "en": "Sell batch B-2607-0381 first"
+    }
+  },
+  {
+    "id": "rec-068",
+    "type": "drop-price",
+    "productId": "prd-gauze",
+    "batchId": "B-2609-0233",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 180,
+      "priceHalalas": 1840,
+      "discountPct": 20
+    },
+    "effect": {
+      "profitHalalas": -10800,
+      "lossIfUnsoldHalalas": 342000
+    },
+    "confidence": "medium",
+    "why": [
+      {
+        "key": "expiresIn",
+        "params": {
+          "batchId": "B-2609-0233",
+          "days": 15,
+          "expiry": "2026-12-25"
+        }
+      },
+      {
+        "key": "paceBeforeExpiry",
+        "params": {
+          "avgDaily": 6,
+          "days": 15,
+          "sellable": 90,
+          "leftover": 90
+        }
+      },
+      {
+        "key": "discount",
+        "params": {
+          "discountPct": 20,
+          "maxDiscountPct": 25,
+          "fromHalalas": 2300,
+          "toHalalas": 1840
+        }
+      },
+      {
+        "key": "underCost",
+        "params": {
+          "byHalalas": 60,
+          "costHalalas": 1900
+        }
+      },
+      {
+        "key": "ifSoldVsNot",
+        "params": {
+          "ifSoldHalalas": -10800,
+          "ifNotSoldHalalas": -342000
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-gauze",
+      "stock": 380,
+      "avgDaily30": 6,
+      "avgDaily90": 6.2,
+      "trendPct": -3.2,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 180,
+      "safetyQty": 42,
+      "coverDays": 63.3,
+      "batchId": "B-2609-0233",
+      "qty": 180,
+      "expiry": "2026-12-25",
+      "daysToExpiry": 15,
+      "aheadQty": 0,
+      "sellableBeforeExpiry": 90,
+      "leftover": 90,
+      "batchCostHalalas": 1900,
+      "batchPriceHalalas": 2300,
+      "nearExpiryWindowDays": 90,
+      "maxNearExpiryDiscountPct": 25,
+      "discountPct": 20,
+      "newPriceHalalas": 1840,
+      "ifSoldHalalas": -10800,
+      "lossIfUnsoldHalalas": 342000
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00",
+    "title": {
+      "ar": "نزّل سعر الشاش 20%",
+      "en": "Drop gauze price by 20%"
+    }
+  },
+  {
+    "id": "rec-069",
+    "type": "list",
+    "productId": "prd-thermometer",
+    "batchId": "B-2611-0533",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 40,
+      "priceHalalas": 4500,
+      "costHalalas": 3200
+    },
+    "effect": {
+      "profitHalalas": 52000
+    },
+    "confidence": "medium",
+    "why": [
+      {
+        "key": "coverAboveTarget",
+        "params": {
+          "stock": 108,
+          "coverDays": 108,
+          "targetCoverDays": 30
+        }
+      },
+      {
+        "key": "surplusFormula",
+        "params": {
+          "stock": 108,
+          "targetQty": 30,
+          "safetyQty": 7,
+          "surplus": 71
+        }
+      },
+      {
+        "key": "marketDemand",
+        "params": {
+          "sold": 120,
+          "available": 80,
+          "demand": 40
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 40,
+          "cartonSize": 20
+        }
+      },
+      {
+        "key": "fefoFirst",
+        "params": {
+          "batchId": "B-2611-0533",
+          "expiry": null
+        }
+      },
+      {
+        "key": "priceBand",
+        "params": {
+          "floorHalalas": 3456,
+          "ceilingHalalas": 4700,
+          "priceHalalas": 4500,
+          "minMarginPct": 8
+        }
+      },
+      {
+        "key": "trend",
+        "params": {
+          "trendPct": -23.1
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-thermometer",
+      "stock": 108,
+      "avgDaily30": 1,
+      "avgDaily90": 1.3,
+      "trendPct": -23.1,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 30,
+      "safetyQty": 7,
+      "coverDays": 108,
+      "surplus": 71,
+      "marketSold": 120,
+      "marketAvailable": 80,
+      "marketDemand": 40,
+      "marketMedianHalalas": 4700,
+      "qty": 40,
+      "picks": [
+        {
+          "batchId": "B-2611-0533",
+          "qty": 40,
+          "costHalalas": 3200,
+          "expiry": null,
+          "branchId": "br-nakheel",
+          "profitHalalas": 52000
+        }
+      ],
+      "batchCostHalalas": 3200,
+      "minMarginPct": 8,
+      "floorHalalas": 3456,
+      "ceilingHalalas": 4700,
+      "listUndercutPct": 4,
+      "priceHalalas": 4500,
+      "marginPerUnitHalalas": 1300,
+      "profitHalalas": 52000
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00",
+    "title": {
+      "ar": "اعرض 40 ميزان حرارة رقمي",
+      "en": "List 40 digital thermometers"
+    }
+  },
+  {
+    "id": "rec-070",
+    "title": {
+      "ar": "اطلب 150 علبة كمامات جراحية",
+      "en": "Reorder 150 boxes of surgical masks"
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00",
+    "type": "reorder",
+    "productId": "prd-masks",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 150,
+      "priceHalalas": 390,
+      "costHalalas": 58500
+    },
+    "effect": {
+      "profitHalalas": 0
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverBelowLead",
+        "params": {
+          "stock": 64,
+          "avgDaily": 5,
+          "coverDays": 12.8,
+          "leadTimeDays": 14,
+          "safetyStockDays": 7
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 150,
+          "cartonSize": 50
+        }
+      },
+      {
+        "key": "lastBuyPrice",
+        "params": {
+          "priceHalalas": 390,
+          "costHalalas": 58500
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-masks",
+      "stock": 64,
+      "avgDaily30": 5,
+      "avgDaily90": 4.6,
+      "coverDays": 12.8,
+      "leadTimeDays": 14,
+      "safetyStockDays": 7,
+      "targetCoverDays": 30,
+      "cartonSize": 50,
+      "onOrder": 0,
+      "qty": 150,
+      "lastBuyPriceHalalas": 390
+    }
+  },
+  {
+    "id": "rec-071",
+    "type": "drop-price",
+    "productId": "prd-bandages",
+    "batchId": "B-2609-0310",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 75,
+      "priceHalalas": 1700,
+      "discountPct": 15
+    },
+    "effect": {
+      "profitHalalas": 15000,
+      "lossIfUnsoldHalalas": 112500
+    },
+    "confidence": "medium",
+    "why": [
+      {
+        "key": "expiresIn",
+        "params": {
+          "batchId": "B-2609-0310",
+          "days": 22,
+          "expiry": "2027-01-01"
+        }
+      },
+      {
+        "key": "paceBeforeExpiry",
+        "params": {
+          "avgDaily": 3,
+          "days": 22,
+          "sellable": 66,
+          "leftover": 9
+        }
+      },
+      {
+        "key": "discount",
+        "params": {
+          "discountPct": 10,
+          "maxDiscountPct": 25,
+          "fromHalalas": 2000,
+          "toHalalas": 1800
+        }
+      },
+      {
+        "key": "aboveCost",
+        "params": {
+          "byHalalas": 300,
+          "costHalalas": 1500
+        }
+      },
+      {
+        "key": "ifSoldVsNot",
+        "params": {
+          "ifSoldHalalas": 22500,
+          "ifNotSoldHalalas": -112500
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-bandages",
+      "stock": 75,
+      "avgDaily30": 3,
+      "avgDaily90": 3.1,
+      "trendPct": -3.2,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 90,
+      "safetyQty": 21,
+      "coverDays": 25,
+      "batchId": "B-2609-0310",
+      "qty": 75,
+      "expiry": "2027-01-01",
+      "daysToExpiry": 22,
+      "aheadQty": 0,
+      "sellableBeforeExpiry": 66,
+      "leftover": 9,
+      "batchCostHalalas": 1500,
+      "batchPriceHalalas": 2000,
+      "nearExpiryWindowDays": 90,
+      "maxNearExpiryDiscountPct": 25,
+      "discountPct": 15,
+      "newPriceHalalas": 1700,
+      "ifSoldHalalas": 15000,
+      "lossIfUnsoldHalalas": 112500,
+      "marketMedianHalalas": 1850
+    },
+    "status": "open",
+    "createdAt": "2026-12-08T06:00:00+03:00",
+    "title": {
+      "ar": "نزّل سعر لاصق الجروح 15%",
+      "en": "Drop adhesive bandage price by 15%"
+    }
+  },
+  {
+    "id": "rec-072",
+    "type": "sell-first",
+    "productId": "prd-gauze-roll",
+    "batchId": "B-2608-0129",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 90,
+      "priceHalalas": 2400
+    },
+    "effect": {
+      "profitHalalas": 81000,
+      "lossIfUnsoldHalalas": 57000
+    },
+    "confidence": "low",
+    "why": [
+      {
+        "key": "expiresIn",
+        "params": {
+          "batchId": "B-2608-0129",
+          "days": 52,
+          "expiry": "2027-01-31"
+        }
+      },
+      {
+        "key": "paceBeforeExpiry",
+        "params": {
+          "avgDaily": 1,
+          "days": 52,
+          "sellable": 52,
+          "leftover": 38
+        }
+      },
+      {
+        "key": "slowSales",
+        "params": {
+          "avgDaily": 1
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-gauze-roll",
+      "stock": 90,
+      "avgDaily30": 1,
+      "avgDaily90": 1.2,
+      "trendPct": -16.7,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 30,
+      "safetyQty": 7,
+      "coverDays": 90,
+      "batchId": "B-2608-0129",
+      "qty": 90,
+      "expiry": "2027-01-31",
+      "daysToExpiry": 52,
+      "aheadQty": 0,
+      "sellableBeforeExpiry": 52,
+      "leftover": 38,
+      "batchCostHalalas": 1500,
+      "batchPriceHalalas": 2400,
+      "nearExpiryWindowDays": 90,
+      "laterBatchId": null,
+      "profitHalalas": 81000
+    },
+    "status": "open",
+    "createdAt": "2026-12-07T06:00:00+03:00",
+    "title": {
+      "ar": "بِع التشغيلة B-2608-0129 أول",
+      "en": "Sell batch B-2608-0129 first"
+    }
+  },
+  {
+    "id": "rec-073",
+    "type": "write-off",
+    "productId": "prd-gauze",
+    "batchId": "B-2605-0117",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 40,
+      "costHalalas": 76000
+    },
+    "effect": {
+      "profitHalalas": -76000
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "expired",
+        "params": {
+          "batchId": "B-2605-0117",
+          "expiry": "2026-12-09",
+          "daysAgo": 1
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-gauze",
+      "stock": 380,
+      "avgDaily30": 6,
+      "avgDaily90": 6.2,
+      "trendPct": -3.2,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 180,
+      "safetyQty": 42,
+      "coverDays": 63.3,
+      "batchId": "B-2605-0117",
+      "qty": 40,
+      "expiry": "2026-12-09",
+      "batchCostHalalas": 1900,
+      "lossHalalas": 76000
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00",
+    "title": {
+      "ar": "أتلف التشغيلة B-2605-0117",
+      "en": "Write off batch B-2605-0117"
+    }
+  },
+  {
+    "id": "rec-074",
+    "type": "write-off",
+    "productId": "prd-alcohol-70",
+    "batchId": "B-2606-0044",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 12,
+      "costHalalas": 15600
+    },
+    "effect": {
+      "profitHalalas": -15600
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "expired",
+        "params": {
+          "batchId": "B-2606-0044",
+          "expiry": "2026-12-05",
+          "daysAgo": 5
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-alcohol-70",
+      "stock": 0,
+      "avgDaily30": 2,
+      "avgDaily90": 2.1,
+      "trendPct": -4.8,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 60,
+      "safetyQty": 14,
+      "coverDays": 0,
+      "batchId": "B-2606-0044",
+      "qty": 12,
+      "expiry": "2026-12-05",
+      "batchCostHalalas": 1300,
+      "lossHalalas": 15600
+    },
+    "status": "open",
+    "createdAt": "2026-12-06T06:00:00+03:00",
+    "title": {
+      "ar": "أتلف التشغيلة B-2606-0044",
+      "en": "Write off batch B-2606-0044"
+    }
+  },
+  {
+    "id": "rec-075",
+    "type": "write-off",
+    "productId": "prd-tongue-depressors",
+    "batchId": "B-2604-0251",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 9,
+      "costHalalas": 8100
+    },
+    "effect": {
+      "profitHalalas": -8100
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "expired",
+        "params": {
+          "batchId": "B-2604-0251",
+          "expiry": "2026-12-02",
+          "daysAgo": 8
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-tongue-depressors",
+      "stock": 70,
+      "avgDaily30": 1,
+      "avgDaily90": 1.1,
+      "trendPct": -9.1,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 30,
+      "safetyQty": 7,
+      "coverDays": 70,
+      "batchId": "B-2604-0251",
+      "qty": 9,
+      "expiry": "2026-12-02",
+      "batchCostHalalas": 900,
+      "lossHalalas": 8100
+    },
+    "status": "open",
+    "createdAt": "2026-12-03T06:00:00+03:00",
+    "title": {
+      "ar": "أتلف التشغيلة B-2604-0251",
+      "en": "Write off batch B-2604-0251"
+    }
+  },
+  {
+    "id": "rec-076",
+    "type": "sell-first",
+    "productId": "prd-gauze",
+    "batchId": "B-2609-0251",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 60,
+      "priceHalalas": 2300
+    },
+    "effect": {
+      "profitHalalas": 24000
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "expiresIn",
+        "params": {
+          "batchId": "B-2609-0251",
+          "days": 51,
+          "expiry": "2027-01-30"
+        }
+      },
+      {
+        "key": "paceBeforeExpiry",
+        "params": {
+          "avgDaily": 6,
+          "days": 51,
+          "sellable": 60,
+          "leftover": 0
+        }
+      },
+      {
+        "key": "newerBatch",
+        "params": {
+          "batchId": "B-2603-0510",
+          "days": 79
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-gauze",
+      "stock": 380,
+      "avgDaily30": 6,
+      "avgDaily90": 6.2,
+      "trendPct": -3.2,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 180,
+      "safetyQty": 42,
+      "coverDays": 63.3,
+      "batchId": "B-2609-0251",
+      "qty": 60,
+      "expiry": "2027-01-30",
+      "daysToExpiry": 51,
+      "aheadQty": 180,
+      "sellableBeforeExpiry": 60,
+      "leftover": 0,
+      "batchCostHalalas": 1900,
+      "batchPriceHalalas": 2300,
+      "nearExpiryWindowDays": 90,
+      "laterBatchId": "B-2603-0510",
+      "profitHalalas": 24000
+    },
+    "status": "open",
+    "createdAt": "2026-12-08T06:00:00+03:00",
+    "title": {
+      "ar": "بِع التشغيلة B-2609-0251 أول",
+      "en": "Sell batch B-2609-0251 first"
+    }
+  },
+  {
+    "id": "rec-077",
+    "type": "reorder",
+    "productId": "prd-caps",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 40,
+      "priceHalalas": 400,
+      "costHalalas": 16000
+    },
+    "effect": {
+      "profitHalalas": 20400
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverBelowLead",
+        "params": {
+          "stock": 0,
+          "avgDaily": 4,
+          "coverDays": 0,
+          "leadTimeDays": 3,
+          "safetyStockDays": 7
+        }
+      },
+      {
+        "key": "reorderFormula",
+        "params": {
+          "targetCoverDays": 30,
+          "leadTimeDays": 3,
+          "safetyStockDays": 7,
+          "avgDaily": 4,
+          "stock": 0,
+          "onOrder": 120,
+          "need": 40
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 40,
+          "cartonSize": 20
+        }
+      },
+      {
+        "key": "lastBuyPrice",
+        "params": {
+          "priceHalalas": 400,
+          "costHalalas": 16000
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-caps",
+      "stock": 0,
+      "avgDaily30": 4,
+      "avgDaily90": 4.2,
+      "trendPct": -4.8,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 120,
+      "safetyQty": 28,
+      "coverDays": 0,
+      "onOrder": 120,
+      "needQty": 40,
+      "qty": 40,
+      "lastBuyPriceHalalas": 400,
+      "sellPriceHalalas": 2100,
+      "gapDays": 3,
+      "gapUnits": 12,
+      "protectedProfitHalalas": 20400
+    },
+    "status": "open",
+    "createdAt": "2026-12-09T06:00:00+03:00",
+    "title": {
+      "ar": "اطلب 40 علبة أغطية رأس طبية",
+      "en": "Reorder 40 boxes of surgical caps"
+    }
+  },
+  {
+    "id": "rec-078",
+    "type": "reorder",
+    "productId": "prd-gauze",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 150,
+      "priceHalalas": 1780,
+      "costHalalas": 267000
+    },
+    "effect": {
+      "profitHalalas": 2080
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverBelowLead",
+        "params": {
+          "stock": 14,
+          "avgDaily": 6,
+          "coverDays": 2.3,
+          "leadTimeDays": 3,
+          "safetyStockDays": 7
+        }
+      },
+      {
+        "key": "reorderFormula",
+        "params": {
+          "targetCoverDays": 30,
+          "leadTimeDays": 3,
+          "safetyStockDays": 7,
+          "avgDaily": 6,
+          "stock": 14,
+          "onOrder": 80,
+          "need": 146
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 150,
+          "cartonSize": 10
+        }
+      },
+      {
+        "key": "lastBuyPrice",
+        "params": {
+          "priceHalalas": 1780,
+          "costHalalas": 267000
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-gauze",
+      "stock": 14,
+      "avgDaily30": 6,
+      "avgDaily90": 6.2,
+      "trendPct": -3.2,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 180,
+      "safetyQty": 42,
+      "coverDays": 2.3,
+      "onOrder": 80,
+      "needQty": 146,
+      "qty": 150,
+      "lastBuyPriceHalalas": 1780,
+      "sellPriceHalalas": 2300,
+      "gapDays": 0.7,
+      "gapUnits": 4,
+      "protectedProfitHalalas": 2080
+    },
+    "status": "open",
+    "createdAt": "2026-12-06T11:30:00+03:00",
+    "title": {
+      "ar": "اطلب 150 علبة شاش معقم لفرع العليا",
+      "en": "Reorder 150 boxes of sterile gauze for Al Olaya"
+    }
+  },
+  {
+    "id": "rec-079",
+    "title": {
+      "ar": "اعرض 280 علبة قفازات نيتريل M",
+      "en": "List 280 boxes of nitrile gloves M"
+    },
+    "status": "open",
+    "createdAt": "2026-12-09T06:00:00+03:00",
+    "type": "list",
+    "productId": "prd-gloves-m",
+    "batchId": "B-2610-0156",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 280,
+      "priceHalalas": 2750,
+      "costHalalas": 2410
+    },
+    "effect": {
+      "profitHalalas": 95200
+    },
+    "confidence": "medium",
+    "why": [
+      {
+        "key": "coverAboveTarget",
+        "params": {
+          "stock": 2400,
+          "coverDays": 57.1,
+          "targetCoverDays": 30
+        }
+      },
+      {
+        "key": "surplusFormula",
+        "params": {
+          "stock": 2400,
+          "targetQty": 1260,
+          "safetyQty": 294,
+          "surplus": 846
+        }
+      },
+      {
+        "key": "fefoFirst",
+        "params": {
+          "batchId": "B-2610-0156",
+          "expiry": null
+        }
+      },
+      {
+        "key": "trend",
+        "params": {
+          "trendPct": 12.4
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-gloves-m",
+      "stock": 2400,
+      "avgDaily30": 42,
+      "avgDaily90": 39,
+      "trendPct": 12.4,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "targetQty": 1260,
+      "safetyQty": 294,
+      "surplus": 846,
+      "cartonSize": 10,
+      "qty": 280,
+      "batchCostHalalas": 2410,
+      "priceHalalas": 2750,
+      "marginPerUnitHalalas": 340,
+      "profitHalalas": 95200
+    }
+  },
+  {
+    "id": "rec-080",
+    "type": "list",
+    "productId": "prd-ringer-500",
+    "batchId": "B-2608-6928",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 60,
+      "priceHalalas": 1250,
+      "costHalalas": 960
+    },
+    "effect": {
+      "profitHalalas": 17400
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverAboveTarget",
+        "params": {
+          "stock": 217,
+          "coverDays": 54.3,
+          "targetCoverDays": 30
+        }
+      },
+      {
+        "key": "surplusFormula",
+        "params": {
+          "stock": 217,
+          "targetQty": 120,
+          "safetyQty": 28,
+          "surplus": 69
+        }
+      },
+      {
+        "key": "marketDemand",
+        "params": {
+          "sold": 3000,
+          "available": 1650,
+          "demand": 1350
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 60,
+          "cartonSize": 20
+        }
+      },
+      {
+        "key": "fefoFirst",
+        "params": {
+          "batchId": "B-2608-6928",
+          "expiry": "2028-05-26"
+        }
+      },
+      {
+        "key": "priceBand",
+        "params": {
+          "floorHalalas": 1037,
+          "ceilingHalalas": 1300,
+          "priceHalalas": 1250,
+          "minMarginPct": 8
+        }
+      },
+      {
+        "key": "trend",
+        "params": {
+          "trendPct": 8.1
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-ringer-500",
+      "stock": 217,
+      "avgDaily30": 4,
+      "avgDaily90": 3.7,
+      "trendPct": 8.1,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 120,
+      "safetyQty": 28,
+      "coverDays": 54.3,
+      "surplus": 69,
+      "marketSold": 3000,
+      "marketAvailable": 1650,
+      "marketDemand": 1350,
+      "marketMedianHalalas": 1300,
+      "qty": 60,
+      "picks": [
+        {
+          "batchId": "B-2608-6928",
+          "qty": 60,
+          "costHalalas": 960,
+          "expiry": "2028-05-26",
+          "branchId": "br-olaya",
+          "profitHalalas": 17400
+        }
+      ],
+      "batchCostHalalas": 960,
+      "minMarginPct": 8,
+      "floorHalalas": 1037,
+      "ceilingHalalas": 1300,
+      "listUndercutPct": 4,
+      "priceHalalas": 1250,
+      "marginPerUnitHalalas": 290,
+      "profitHalalas": 17400
+    },
+    "status": "open",
+    "createdAt": "2026-12-08T06:00:00+03:00",
+    "title": {
+      "ar": "اعرض 60 عبوة محلول رينجر لاكتات 500 مل",
+      "en": "List 60 bags of Ringer's lactate 500 ml"
+    }
+  },
+  {
+    "id": "rec-081",
+    "type": "list",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2607-3287",
+    "branchId": "br-olaya",
+    "action": {
+      "qty": 120,
+      "priceHalalas": 3400,
+      "costHalalas": 2600
+    },
+    "effect": {
+      "profitHalalas": 96000
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverAboveTarget",
+        "params": {
+          "stock": 211,
+          "coverDays": 105.5,
+          "targetCoverDays": 30
+        }
+      },
+      {
+        "key": "surplusFormula",
+        "params": {
+          "stock": 211,
+          "targetQty": 60,
+          "safetyQty": 14,
+          "surplus": 137
+        }
+      },
+      {
+        "key": "marketDemand",
+        "params": {
+          "sold": 1500,
+          "available": 825,
+          "demand": 675
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 120,
+          "cartonSize": 20
+        }
+      },
+      {
+        "key": "fefoFirst",
+        "params": {
+          "batchId": "B-2607-3287",
+          "expiry": "2028-08-30"
+        }
+      },
+      {
+        "key": "priceBand",
+        "params": {
+          "floorHalalas": 2808,
+          "ceilingHalalas": 3535,
+          "priceHalalas": 3400,
+          "minMarginPct": 8
+        }
+      },
+      {
+        "key": "trend",
+        "params": {
+          "trendPct": 5.3
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-chlorhexidine",
+      "stock": 211,
+      "avgDaily30": 2,
+      "avgDaily90": 1.9,
+      "trendPct": 5.3,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 20,
+      "targetQty": 60,
+      "safetyQty": 14,
+      "coverDays": 105.5,
+      "surplus": 137,
+      "marketSold": 1500,
+      "marketAvailable": 825,
+      "marketDemand": 675,
+      "marketMedianHalalas": 3535,
+      "qty": 120,
+      "picks": [
+        {
+          "batchId": "B-2607-3287",
+          "qty": 120,
+          "costHalalas": 2600,
+          "expiry": "2028-08-30",
+          "branchId": "br-olaya",
+          "profitHalalas": 96000
+        }
+      ],
+      "batchCostHalalas": 2600,
+      "minMarginPct": 8,
+      "floorHalalas": 2808,
+      "ceilingHalalas": 3535,
+      "listUndercutPct": 4,
+      "priceHalalas": 3400,
+      "marginPerUnitHalalas": 800,
+      "profitHalalas": 96000
+    },
+    "status": "open",
+    "createdAt": "2026-12-07T06:00:00+03:00",
+    "title": {
+      "ar": "اعرض 120 عبوة غسول كلورهيكسيدين 4% 500 مل",
+      "en": "List 120 bottles of Chlorhexidine 4% wash 500 ml"
+    }
+  },
+  {
+    "id": "rec-082",
+    "type": "list",
+    "productId": "prd-latex-m",
+    "batchId": "B-2606-4416",
+    "branchId": "br-nakheel",
+    "action": {
+      "qty": 160,
+      "priceHalalas": 1750,
+      "costHalalas": 1400
+    },
+    "effect": {
+      "profitHalalas": 56000
+    },
+    "confidence": "high",
+    "why": [
+      {
+        "key": "coverAboveTarget",
+        "params": {
+          "stock": 272,
+          "coverDays": 90.7,
+          "targetCoverDays": 30
+        }
+      },
+      {
+        "key": "surplusFormula",
+        "params": {
+          "stock": 272,
+          "targetQty": 90,
+          "safetyQty": 21,
+          "surplus": 161
+        }
+      },
+      {
+        "key": "marketDemand",
+        "params": {
+          "sold": 2250,
+          "available": 1238,
+          "demand": 1012
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 160,
+          "cartonSize": 10
+        }
+      },
+      {
+        "key": "fefoFirst",
+        "params": {
+          "batchId": "B-2606-4416",
+          "expiry": "2028-09-06"
+        }
+      },
+      {
+        "key": "priceBand",
+        "params": {
+          "floorHalalas": 1512,
+          "ceilingHalalas": 1820,
+          "priceHalalas": 1750,
+          "minMarginPct": 8
+        }
+      },
+      {
+        "key": "trend",
+        "params": {
+          "trendPct": -6.3
+        }
+      }
+    ],
+    "inputs": {
+      "productId": "prd-latex-m",
+      "stock": 272,
+      "avgDaily30": 3,
+      "avgDaily90": 3.2,
+      "trendPct": -6.3,
+      "targetCoverDays": 30,
+      "safetyStockDays": 7,
+      "leadTimeDays": 3,
+      "cartonSize": 10,
+      "targetQty": 90,
+      "safetyQty": 21,
+      "coverDays": 90.7,
+      "surplus": 161,
+      "marketSold": 2250,
+      "marketAvailable": 1238,
+      "marketDemand": 1012,
+      "marketMedianHalalas": 1820,
+      "qty": 160,
+      "picks": [
+        {
+          "batchId": "B-2606-4416",
+          "qty": 160,
+          "costHalalas": 1400,
+          "expiry": "2028-09-06",
+          "branchId": "br-nakheel",
+          "profitHalalas": 56000
+        }
+      ],
+      "batchCostHalalas": 1400,
+      "minMarginPct": 8,
+      "floorHalalas": 1512,
+      "ceilingHalalas": 1820,
+      "listUndercutPct": 4,
+      "priceHalalas": 1750,
+      "marginPerUnitHalalas": 350,
+      "profitHalalas": 56000
+    },
+    "status": "open",
+    "createdAt": "2026-12-06T06:00:00+03:00",
+    "title": {
+      "ar": "اعرض 160 علبة قفازات لاتكس مقاس M (100 قطعة)",
+      "en": "List 160 boxes of Latex gloves size M (100 pcs)"
+    }
+  }
+]

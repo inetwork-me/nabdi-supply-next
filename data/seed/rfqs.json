@@ -1,0 +1,1341 @@
+[
+  {
+    "id": "RFQ-1448-058",
+    "direction": "mine",
+    "title": {
+      "ar": "مستهلكات شهر رجب",
+      "en": "Rajab consumables"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "targetPriceHalalas": 2400,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 150,
+        "targetPriceHalalas": 1900,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qty": 100,
+        "targetPriceHalalas": 1800,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 200,
+        "targetPriceHalalas": 1200,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "targetPriceHalalas": 1450,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "targetPriceHalalas": 980,
+        "minShelfLifeMonths": 9
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": {
+      "ar": "نفضّل التوصيل على دفعتين إذا كانت الكمية كبيرة.",
+      "en": "We prefer two deliveries if the quantity is large."
+    },
+    "sentAt": "2026-12-08T10:00:00+03:00",
+    "closesAt": "2026-12-12",
+    "deliverBy": "2026-12-19",
+    "viewedBy": 14
+  },
+  {
+    "id": "RFQ-1448-057",
+    "direction": "mine",
+    "title": {
+      "ar": "محاليل وريدية",
+      "en": "IV fluids"
+    },
+    "lines": [
+      {
+        "productId": "prd-ringer-500",
+        "qty": 200,
+        "targetPriceHalalas": 950,
+        "minShelfLifeMonths": 9
+      },
+      {
+        "productId": "prd-saline-500",
+        "qty": 100,
+        "targetPriceHalalas": 980,
+        "minShelfLifeMonths": 9
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-12-09T09:15:00+03:00",
+    "closesAt": "2026-12-13",
+    "deliverBy": "2026-12-19",
+    "viewedBy": 9
+  },
+  {
+    "id": "RFQ-1448-062",
+    "direction": "mine",
+    "title": {
+      "ar": "سرنجات 5 مل",
+      "en": "Syringes 5 ml"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-5",
+        "qty": 160,
+        "targetPriceHalalas": 1800,
+        "minShelfLifeMonths": 12
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "source": "assistant",
+    "sentAt": "2026-12-09T19:05:00+03:00",
+    "closesAt": "2026-12-13",
+    "deliverBy": "2026-12-19",
+    "viewedBy": 11
+  },
+  {
+    "id": "RFQ-1448-056",
+    "direction": "mine",
+    "title": {
+      "ar": "كمامات جراحية",
+      "en": "Surgical masks"
+    },
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qty": 150,
+        "targetPriceHalalas": 1300,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "sent",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "selected",
+    "invitedProviderIds": [
+      "prv-al-waha",
+      "prv-gulf",
+      "prv-al-manar"
+    ],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-12-10T08:30:00+03:00",
+    "closesAt": "2026-12-14",
+    "deliverBy": "2026-12-21",
+    "viewedBy": 3
+  },
+  {
+    "id": "RFQ-1448-055",
+    "direction": "mine",
+    "title": {
+      "ar": "أجهزة ضغط",
+      "en": "BP monitors"
+    },
+    "lines": [
+      {
+        "productId": "prd-bp-monitor",
+        "qty": 40,
+        "targetPriceHalalas": 14500,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 20,
+        "targetPriceHalalas": 3000,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "draft",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": null,
+    "closesAt": null,
+    "deliverBy": "2026-12-24",
+    "editedAt": "2026-12-09T17:20:00+03:00",
+    "viewedBy": 0
+  },
+  {
+    "id": "RFQ-1448-052",
+    "direction": "mine",
+    "title": {
+      "ar": "مستلزمات العيادات",
+      "en": "Clinic supplies"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 250,
+        "targetPriceHalalas": 1900,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 100,
+        "targetPriceHalalas": 5580,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 200,
+        "targetPriceHalalas": 2700,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 150,
+        "targetPriceHalalas": 1500,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 160,
+        "targetPriceHalalas": 1125,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "awarded",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": "OFR-1448-0521",
+    "poId": "PO-1448-121",
+    "note": null,
+    "sentAt": "2026-12-02T11:00:00+03:00",
+    "closesAt": "2026-12-07",
+    "deliverBy": "2026-12-11",
+    "awardedAt": "2026-12-08T10:30:00+03:00",
+    "viewedBy": 12
+  },
+  {
+    "id": "RFQ-1448-051",
+    "direction": "mine",
+    "title": {
+      "ar": "شاش معقم",
+      "en": "Sterile gauze"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 220,
+        "targetPriceHalalas": 1900,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "awarded",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": "OFR-1448-0511",
+    "poId": "PO-1448-121",
+    "note": null,
+    "sentAt": "2026-12-01T09:40:00+03:00",
+    "closesAt": "2026-12-08",
+    "deliverBy": "2026-12-11",
+    "awardedAt": "2026-12-08T10:20:00+03:00",
+    "viewedBy": 10
+  },
+  {
+    "id": "RFQ-1448-050",
+    "direction": "mine",
+    "title": {
+      "ar": "مستلزمات التعقيم",
+      "en": "Sterilisation supplies"
+    },
+    "lines": [
+      {
+        "productId": "prd-steri-bags",
+        "qty": 150,
+        "targetPriceHalalas": 2300,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 100,
+        "targetPriceHalalas": 2600,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-povidone",
+        "qty": 100,
+        "targetPriceHalalas": 2200,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 200,
+        "targetPriceHalalas": 1075,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-11-30T10:00:00+03:00",
+    "closesAt": "2026-12-07",
+    "deliverBy": "2026-12-14",
+    "viewedBy": 8
+  },
+  {
+    "id": "RFQ-1448-063",
+    "direction": "mine",
+    "title": {
+      "ar": "محاليل وريدية",
+      "en": "IV fluids"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 400,
+        "targetPriceHalalas": 980,
+        "minShelfLifeMonths": 9
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 400,
+        "targetPriceHalalas": 950,
+        "minShelfLifeMonths": 9
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 50,
+        "targetPriceHalalas": 5360,
+        "minShelfLifeMonths": 12
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "selected",
+    "invitedProviderIds": [
+      "prv-gulf",
+      "prv-al-waha",
+      "prv-al-manar"
+    ],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-11-30T12:30:00+03:00",
+    "closesAt": "2026-12-07",
+    "deliverBy": "2026-12-14",
+    "viewedBy": 3
+  },
+  {
+    "id": "RFQ-1448-048",
+    "direction": "mine",
+    "title": {
+      "ar": "مستلزمات الضغط والسكري",
+      "en": "Blood pressure & diabetes meds"
+    },
+    "lines": [
+      {
+        "productId": "prd-bp-monitor",
+        "qty": 100,
+        "targetPriceHalalas": 15000,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-glucose-strips",
+        "qty": 150,
+        "targetPriceHalalas": 4000,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-lancets",
+        "qty": 125,
+        "targetPriceHalalas": 1720,
+        "minShelfLifeMonths": 12
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-11-29T09:00:00+03:00",
+    "closesAt": "2026-12-06",
+    "deliverBy": "2026-12-15",
+    "viewedBy": 13
+  },
+  {
+    "id": "RFQ-1448-047",
+    "direction": "mine",
+    "title": {
+      "ar": "قفازات وكمامات",
+      "en": "Gloves & masks"
+    },
+    "lines": [
+      {
+        "productId": "prd-latex-m",
+        "qty": 300,
+        "targetPriceHalalas": 1480,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 200,
+        "targetPriceHalalas": 3740,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-surgical-gloves-75",
+        "qty": 150,
+        "targetPriceHalalas": 5700,
+        "minShelfLifeMonths": 12
+      }
+    ],
+    "status": "awarded",
+    "branchId": "br-malaz",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": "OFR-1448-0471",
+    "poId": "PO-1448-114",
+    "note": null,
+    "sentAt": "2026-11-24T10:00:00+03:00",
+    "closesAt": "2026-11-29",
+    "deliverBy": "2026-12-03",
+    "awardedAt": "2026-11-30T09:10:00+03:00",
+    "viewedBy": 15
+  },
+  {
+    "id": "RFQ-1448-046",
+    "direction": "mine",
+    "title": {
+      "ar": "قفازات نيتريل M",
+      "en": "Nitrile gloves M"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 500,
+        "targetPriceHalalas": 2250,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-olaya",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": "OFR-1448-0461",
+    "poId": "PO-1448-114",
+    "note": null,
+    "source": "assistant",
+    "sentAt": "2026-11-23T08:40:00+03:00",
+    "closesAt": "2026-11-30",
+    "deliverBy": "2026-12-05",
+    "awardedAt": "2026-11-30T08:30:00+03:00",
+    "viewedBy": 18
+  },
+  {
+    "id": "RFQ-1448-044",
+    "direction": "mine",
+    "title": {
+      "ar": "محاليل وريدية",
+      "en": "IV fluids"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 200,
+        "targetPriceHalalas": 980,
+        "minShelfLifeMonths": 9
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 150,
+        "targetPriceHalalas": 1340,
+        "minShelfLifeMonths": 9
+      }
+    ],
+    "status": "awarded",
+    "branchId": "br-malaz",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": "OFR-1448-0441",
+    "poId": "PO-1448-107",
+    "note": null,
+    "sentAt": "2026-11-19T10:00:00+03:00",
+    "closesAt": "2026-11-23",
+    "deliverBy": "2026-11-27",
+    "awardedAt": "2026-11-24T11:00:00+03:00",
+    "viewedBy": 9
+  },
+  {
+    "id": "RFQ-1448-043",
+    "direction": "mine",
+    "title": {
+      "ar": "لاصق وضمادات",
+      "en": "Tape & dressings"
+    },
+    "lines": [
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "targetPriceHalalas": 1450,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 30,
+        "targetPriceHalalas": 2700,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 20,
+        "targetPriceHalalas": 3000,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 22,
+        "targetPriceHalalas": 2000,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-11-18T10:00:00+03:00",
+    "closesAt": "2026-11-25",
+    "deliverBy": "2026-11-30",
+    "viewedBy": 6
+  },
+  {
+    "id": "RFQ-1448-039",
+    "direction": "mine",
+    "title": {
+      "ar": "شاش وضمادات",
+      "en": "Gauze & dressings"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze-roll",
+        "qty": 150,
+        "targetPriceHalalas": 1800,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 200,
+        "targetPriceHalalas": 2100,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 120,
+        "targetPriceHalalas": 2000,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "targetPriceHalalas": 1850,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "awarded",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": "OFR-1448-0391",
+    "poId": "PO-1448-102",
+    "note": null,
+    "sentAt": "2026-11-11T10:00:00+03:00",
+    "closesAt": "2026-11-15",
+    "deliverBy": "2026-11-18",
+    "awardedAt": "2026-11-16T09:30:00+03:00",
+    "viewedBy": 11
+  },
+  {
+    "id": "RFQ-1448-031",
+    "direction": "mine",
+    "title": {
+      "ar": "قفازات نيتريل L",
+      "en": "Nitrile gloves L"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-l",
+        "qty": 100,
+        "targetPriceHalalas": 2350,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "offers-in",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-12-07T13:00:00+03:00",
+    "closesAt": "2026-12-11",
+    "deliverBy": "2026-12-15",
+    "viewedBy": 16
+  },
+  {
+    "id": "RFQ-1448-021",
+    "direction": "mine",
+    "title": {
+      "ar": "شاش ومسحات",
+      "en": "Gauze and swabs"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 120,
+        "targetPriceHalalas": 1900,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 100,
+        "targetPriceHalalas": 1200,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-09-14T10:00:00+03:00",
+    "closesAt": "2026-09-18",
+    "deliverBy": "2026-09-22",
+    "viewedBy": 5
+  },
+  {
+    "id": "RFQ-1448-022",
+    "direction": "mine",
+    "title": {
+      "ar": "معقم يدين",
+      "en": "Hand sanitizer"
+    },
+    "lines": [
+      {
+        "productId": "prd-sanitizer",
+        "qty": 240,
+        "targetPriceHalalas": 1200,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-09-21T10:00:00+03:00",
+    "closesAt": "2026-09-25",
+    "deliverBy": "2026-09-29",
+    "viewedBy": 6
+  },
+  {
+    "id": "RFQ-1448-023",
+    "direction": "mine",
+    "title": {
+      "ar": "سرنجات 3 مل",
+      "en": "Syringes 3 ml"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 150,
+        "targetPriceHalalas": 1540,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-09-28T10:00:00+03:00",
+    "closesAt": "2026-10-02",
+    "deliverBy": "2026-10-06",
+    "viewedBy": 7
+  },
+  {
+    "id": "RFQ-1448-024",
+    "direction": "mine",
+    "title": {
+      "ar": "أكياس بول",
+      "en": "Urine bags"
+    },
+    "lines": [
+      {
+        "productId": "prd-urine-bag",
+        "qty": 200,
+        "targetPriceHalalas": 980,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-10-05T10:00:00+03:00",
+    "closesAt": "2026-10-09",
+    "deliverBy": "2026-10-13",
+    "viewedBy": 8
+  },
+  {
+    "id": "RFQ-1448-025",
+    "direction": "mine",
+    "title": {
+      "ar": "واقيات وجه وأرواب",
+      "en": "Face shields and gowns"
+    },
+    "lines": [
+      {
+        "productId": "prd-face-shield",
+        "qty": 60,
+        "targetPriceHalalas": 3500,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 50,
+        "targetPriceHalalas": 4500,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-10-12T10:00:00+03:00",
+    "closesAt": "2026-10-16",
+    "deliverBy": "2026-10-20",
+    "viewedBy": 9
+  },
+  {
+    "id": "RFQ-1448-026",
+    "direction": "mine",
+    "title": {
+      "ar": "أقنعة أكسجين",
+      "en": "Oxygen masks"
+    },
+    "lines": [
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 40,
+        "targetPriceHalalas": 4200,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-10-19T10:00:00+03:00",
+    "closesAt": "2026-10-23",
+    "deliverBy": "2026-10-27",
+    "viewedBy": 10
+  },
+  {
+    "id": "RFQ-1448-027",
+    "direction": "mine",
+    "title": {
+      "ar": "أقطاب تخطيط القلب",
+      "en": "ECG electrodes"
+    },
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 300,
+        "targetPriceHalalas": 540,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-10-26T10:00:00+03:00",
+    "closesAt": "2026-10-30",
+    "deliverBy": "2026-11-03",
+    "viewedBy": 11
+  },
+  {
+    "id": "RFQ-1448-028",
+    "direction": "mine",
+    "title": {
+      "ar": "موازين حرارة",
+      "en": "Thermometers"
+    },
+    "lines": [
+      {
+        "productId": "prd-thermometer",
+        "qty": 60,
+        "targetPriceHalalas": 3000,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "branchId": "br-nakheel",
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "note": null,
+    "sentAt": "2026-11-02T10:00:00+03:00",
+    "closesAt": "2026-11-06",
+    "deliverBy": "2026-11-10",
+    "viewedBy": 12
+  },
+  {
+    "id": "RFQ-1448-061",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-wurud",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "targetPriceHalalas": 2100,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 150,
+        "targetPriceHalalas": 1600,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qty": 100,
+        "targetPriceHalalas": 1600,
+        "minShelfLifeMonths": 12
+      }
+    ],
+    "status": "open",
+    "myStatus": "awaiting",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-09T11:00:00+03:00",
+    "closesAt": "2026-12-13",
+    "deliverBy": "2026-12-17"
+  },
+  {
+    "id": "RFQ-1448-060",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-nada-clinics",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 100,
+        "targetPriceHalalas": 1800,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-masks",
+        "qty": 200,
+        "targetPriceHalalas": 420,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "targetPriceHalalas": 1800,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 100,
+        "targetPriceHalalas": 1200,
+        "minShelfLifeMonths": 24
+      }
+    ],
+    "status": "open",
+    "myStatus": "awaiting",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-09T09:30:00+03:00",
+    "closesAt": "2026-12-12",
+    "deliverBy": "2026-12-16"
+  },
+  {
+    "id": "RFQ-1448-059",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-faisaliah",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 100,
+        "targetPriceHalalas": 2500,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-saline-500",
+        "qty": 100,
+        "targetPriceHalalas": 1400,
+        "minShelfLifeMonths": 9
+      }
+    ],
+    "status": "open",
+    "myStatus": "awaiting",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-08T14:10:00+03:00",
+    "closesAt": "2026-12-11",
+    "deliverBy": "2026-12-14"
+  },
+  {
+    "id": "RFQ-1448-054",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-amal-hospital",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "targetPriceHalalas": 2500,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 150,
+        "targetPriceHalalas": 2000,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qty": 50,
+        "targetPriceHalalas": 1800,
+        "minShelfLifeMonths": 12
+      },
+      {
+        "productId": "prd-masks",
+        "qty": 500,
+        "targetPriceHalalas": 440,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 40,
+        "targetPriceHalalas": 5000,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "open",
+    "myStatus": "submitted",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-06T10:00:00+03:00",
+    "closesAt": "2026-12-14",
+    "deliverBy": "2026-12-19",
+    "offersCount": 6,
+    "myRank": 2,
+    "myOfferId": "OFR-1448-0540"
+  },
+  {
+    "id": "RFQ-1448-053",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-dar-al-afiya",
+    "lines": [
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "targetPriceHalalas": 2000,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 80,
+        "targetPriceHalalas": 2000,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-gauze-roll",
+        "qty": 40,
+        "targetPriceHalalas": 2500,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "open",
+    "myStatus": "submitted",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-05T12:00:00+03:00",
+    "closesAt": "2026-12-15",
+    "deliverBy": "2026-12-19",
+    "offersCount": 3,
+    "myRank": 1,
+    "myOfferId": "OFR-1448-0530"
+  },
+  {
+    "id": "RFQ-1448-049",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-nukhba-complex",
+    "lines": [
+      {
+        "productId": "prd-n95",
+        "qty": 100,
+        "targetPriceHalalas": 4500,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 40,
+        "targetPriceHalalas": 5500,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 20,
+        "targetPriceHalalas": 4000,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "qty": 40,
+        "targetPriceHalalas": 2000,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "open",
+    "myStatus": "submitted",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-02T09:00:00+03:00",
+    "closesAt": "2026-12-16",
+    "deliverBy": "2026-12-21",
+    "offersCount": 4,
+    "myRank": 3,
+    "myOfferId": "OFR-1448-0490"
+  },
+  {
+    "id": "RFQ-1448-045",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-salama",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 50,
+        "targetPriceHalalas": 2100,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-lancets",
+        "qty": 50,
+        "targetPriceHalalas": 2200,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "myStatus": "lost",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-11-30T10:00:00+03:00",
+    "closesAt": "2026-12-07",
+    "deliverBy": "2026-12-10",
+    "offersCount": 4,
+    "myOfferId": null
+  },
+  {
+    "id": "RFQ-1448-041",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-first-care",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 100,
+        "targetPriceHalalas": 2700,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 50,
+        "targetPriceHalalas": 2200,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 60,
+        "targetPriceHalalas": 1750,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 60,
+        "targetPriceHalalas": 2100,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 30,
+        "targetPriceHalalas": 4500,
+        "minShelfLifeMonths": null
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 50,
+        "targetPriceHalalas": 4600,
+        "minShelfLifeMonths": null
+      }
+    ],
+    "status": "closed",
+    "myStatus": "won",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-11-26T10:00:00+03:00",
+    "closesAt": "2026-12-04",
+    "deliverBy": "2026-12-12",
+    "offersCount": 5,
+    "myRank": 1,
+    "myOfferId": "OFR-1448-0410",
+    "soId": "SO-1448-063"
+  },
+  {
+    "id": "RFQ-1448-035",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-amal-dispensary",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 60,
+        "targetPriceHalalas": 2100,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "open",
+    "myStatus": "submitted",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-08T16:00:00+03:00",
+    "closesAt": "2026-12-12",
+    "deliverBy": "2026-12-15",
+    "offersCount": 2,
+    "myRank": 1,
+    "myOfferId": "OFR-1448-0350"
+  },
+  {
+    "id": "RFQ-1448-034",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qty": 40,
+        "targetPriceHalalas": 450,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "open",
+    "myStatus": "submitted",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-09T10:30:00+03:00",
+    "closesAt": "2026-12-11",
+    "deliverBy": "2026-12-13",
+    "offersCount": 3,
+    "myRank": 2,
+    "myOfferId": "OFR-1448-0340"
+  },
+  {
+    "id": "RFQ-1448-033",
+    "direction": "incoming",
+    "title": null,
+    "buyerProviderId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "targetPriceHalalas": 2600,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 20,
+        "targetPriceHalalas": 2200,
+        "minShelfLifeMonths": 6
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 20,
+        "targetPriceHalalas": 1700,
+        "minShelfLifeMonths": 6
+      }
+    ],
+    "status": "open",
+    "myStatus": "submitted",
+    "branchId": null,
+    "paymentTerms": "net-30",
+    "pricesBeforeVat": true,
+    "scope": "market",
+    "invitedProviderIds": [],
+    "awardedOfferId": null,
+    "poId": null,
+    "sentAt": "2026-12-09T08:00:00+03:00",
+    "closesAt": "2026-12-10",
+    "closesAtTime": "2026-12-10T16:40:00+03:00",
+    "deliverBy": "2026-12-13",
+    "offersCount": 4,
+    "myRank": 1,
+    "myOfferId": "OFR-1448-0330"
+  }
+]

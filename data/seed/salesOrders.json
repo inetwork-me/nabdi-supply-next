@@ -1,0 +1,1847 @@
+[
+  {
+    "id": "SO-1448-074",
+    "buyerProviderId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-swabs",
+        "qty": 60,
+        "priceHalalas": 1750,
+        "batchId": "B-2611-0457"
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 30,
+        "priceHalalas": 1840,
+        "batchId": "B-2609-0233"
+      }
+    ],
+    "status": "new",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": null,
+    "readyAt": null,
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": {
+      "ar": "فرع الملز",
+      "en": "Al Malaz branch"
+    },
+    "createdAt": "2026-12-10T09:40:00+03:00",
+    "replyBy": "2026-12-10T13:40:00+03:00",
+    "dueAt": "2026-12-13"
+  },
+  {
+    "id": "SO-1448-072",
+    "buyerProviderId": "prv-al-nukhba",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-bandages",
+        "qty": 40,
+        "priceHalalas": 1700,
+        "batchId": "B-2609-0310"
+      }
+    ],
+    "status": "new",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": null,
+    "readyAt": null,
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-09T16:30:00+03:00",
+    "replyBy": "2026-12-10T12:40:00+03:00",
+    "dueAt": "2026-12-13"
+  },
+  {
+    "id": "SO-1448-070",
+    "buyerProviderId": "prv-al-yasmeen",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze-roll",
+        "qty": 24,
+        "priceHalalas": 2400,
+        "batchId": "B-2608-0129"
+      }
+    ],
+    "status": "preparing",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": "2026-12-09T11:20:00+03:00",
+    "readyAt": "2026-12-10T08:30:00+03:00",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-09T10:05:00+03:00",
+    "dueAt": "2026-12-11"
+  },
+  {
+    "id": "SO-1448-069",
+    "buyerProviderId": "prv-al-riaya-dispensary",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-cannula-22g",
+        "qty": 8,
+        "priceHalalas": 7200,
+        "batchId": "B-2607-0381"
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 8,
+        "priceHalalas": 4500,
+        "batchId": "B-2610-0520"
+      }
+    ],
+    "status": "preparing",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": "2026-12-09T14:40:00+03:00",
+    "readyAt": null,
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-09T14:05:00+03:00",
+    "dueAt": "2026-12-12"
+  },
+  {
+    "id": "SO-1448-068",
+    "buyerProviderId": "prv-al-shifa",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-bandages",
+        "qty": 30,
+        "priceHalalas": 1700,
+        "batchId": "B-2609-0310"
+      }
+    ],
+    "status": "shipped",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": "2026-12-07T10:10:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-08T09:30:00+03:00",
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": "SHP-88190",
+      "cartons": 1,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-07T09:00:00+03:00",
+    "dueAt": "2026-12-10"
+  },
+  {
+    "id": "SO-1448-067",
+    "buyerProviderId": "prv-al-basma",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze-roll",
+        "qty": 40,
+        "priceHalalas": 2400,
+        "batchId": "B-2608-0129"
+      }
+    ],
+    "status": "shipped",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": "2026-12-07T12:00:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-08T11:00:00+03:00",
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": "SHP-88195",
+      "cartons": 2,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-07T11:30:00+03:00",
+    "dueAt": "2026-12-10"
+  },
+  {
+    "id": "SO-1448-063",
+    "buyerProviderId": "prv-first-care",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 100,
+        "priceHalalas": 2700,
+        "batchId": "B-2610-0156"
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 50,
+        "priceHalalas": 2200,
+        "batchId": "B-2612-0544"
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 60,
+        "priceHalalas": 1750,
+        "batchId": "B-2611-0457"
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 60,
+        "priceHalalas": 2100,
+        "batchId": "B-2610-0377"
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 30,
+        "priceHalalas": 4500,
+        "batchId": "B-2611-0533"
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 50,
+        "priceHalalas": 4600,
+        "batchId": "B-2611-0712"
+      }
+    ],
+    "status": "accepted",
+    "paymentTerms": "net-30",
+    "rfqId": "RFQ-1448-041",
+    "invoiceId": null,
+    "acceptedAt": "2026-12-09T16:20:00+03:00",
+    "readyAt": null,
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-04T12:00:00+03:00",
+    "dueAt": "2026-12-12"
+  },
+  {
+    "id": "SO-1448-071",
+    "buyerProviderId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 40,
+        "priceHalalas": 1840,
+        "batchId": "B-2609-0233"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0318",
+    "acceptedAt": "2026-12-08T09:50:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-09T08:30:00+03:00",
+    "deliveredAt": "2026-12-09T12:10:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-08T09:15:00+03:00",
+    "dueAt": "2026-12-09"
+  },
+  {
+    "id": "SO-1448-066",
+    "buyerProviderId": "prv-al-nukhba",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 30,
+        "priceHalalas": 1840,
+        "batchId": "B-2609-0233"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0312",
+    "acceptedAt": "2026-12-04T10:30:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-05T08:00:00+03:00",
+    "deliveredAt": "2026-12-05T09:40:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-04T10:00:00+03:00",
+    "dueAt": "2026-12-05"
+  },
+  {
+    "id": "SO-1448-062",
+    "buyerProviderId": "prv-al-basma",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 20,
+        "priceHalalas": 1840,
+        "batchId": "B-2609-0233"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0305",
+    "acceptedAt": "2026-12-01T10:20:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-02T08:30:00+03:00",
+    "deliveredAt": "2026-12-02T11:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-01T10:00:00+03:00",
+    "dueAt": "2026-12-02"
+  },
+  {
+    "id": "SO-1448-058",
+    "buyerProviderId": "prv-al-riaya-dispensary",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 10,
+        "priceHalalas": 960,
+        "batchId": "B-2610-0112"
+      }
+    ],
+    "status": "declined",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": null,
+    "readyAt": null,
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": "2026-11-28T10:15:00+03:00",
+    "declineReason": {
+      "ar": "الكمية ما تكفي",
+      "en": "Not enough stock"
+    },
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-11-28T09:00:00+03:00",
+    "dueAt": "2026-11-30"
+  },
+  {
+    "id": "SO-1448-065",
+    "buyerProviderId": "prv-al-yasmeen",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 120,
+        "priceHalalas": 2750,
+        "batchId": "B-2610-0156"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "acceptedAt": "2026-12-08T09:00:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-09T13:05:00+03:00",
+    "deliveredAt": "2026-12-10T09:10:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": "SHP-88201",
+      "cartons": 12,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-07T15:00:00+03:00",
+    "dueAt": "2026-12-10"
+  },
+  {
+    "id": "SO-1448-064",
+    "buyerProviderId": "prv-riyadh-smile",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-cannula-22g",
+        "qty": 14,
+        "priceHalalas": 7200,
+        "batchId": "B-2607-0381"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0315",
+    "acceptedAt": "2026-12-06T11:30:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-12-07T15:10:00+03:00",
+    "deliveredAt": "2026-12-08T10:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-12-06T11:00:00+03:00",
+    "dueAt": "2026-12-08"
+  },
+  {
+    "id": "SO-1448-060",
+    "buyerProviderId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 40,
+        "priceHalalas": 1840,
+        "batchId": "B-2611-0640"
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 14,
+        "priceHalalas": 1700,
+        "batchId": "B-2603-0219"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0288",
+    "acceptedAt": "2026-11-22T10:30:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-11-23T09:00:00+03:00",
+    "deliveredAt": "2026-11-24T11:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "createdAt": "2026-11-22T10:00:00+03:00",
+    "dueAt": "2026-11-24"
+  },
+  {
+    "id": "SO-1448-055",
+    "buyerProviderId": "prv-al-riaya-dispensary",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qty": 40,
+        "priceHalalas": 1295,
+        "batchId": "B-2604-0733"
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0297",
+    "acceptedAt": "2026-10-28T11:00:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-29T09:00:00+03:00",
+    "deliveredAt": "2026-10-30T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "shipping": {
+      "method": "own-driver",
+      "driver": null,
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "pricesIncludeVat": true,
+    "createdAt": "2026-10-28T10:00:00+03:00",
+    "dueAt": "2026-10-30"
+  },
+  {
+    "id": "SO-1448-021",
+    "buyerProviderId": "prv-al-nukhba-complex",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "batchId": "B-2606-5111",
+        "qty": 30,
+        "priceHalalas": 3400
+      },
+      {
+        "productId": "prd-bp-monitor",
+        "batchId": "B-2512-0044",
+        "qty": 10,
+        "priceHalalas": 21500
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0250",
+    "createdAt": "2026-06-28T09:30:00+03:00",
+    "acceptedAt": "2026-06-28T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-06-29T09:00:00+03:00",
+    "deliveredAt": "2026-06-29T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-06-30",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-022",
+    "buyerProviderId": "prv-al-amal-dispensary",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-cotton-roll",
+        "batchId": "B-2605-4232",
+        "qty": 30,
+        "priceHalalas": 1900
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0251",
+    "createdAt": "2026-07-09T09:30:00+03:00",
+    "acceptedAt": "2026-07-09T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-07-10T09:00:00+03:00",
+    "deliveredAt": "2026-07-10T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-07-11",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-023",
+    "buyerProviderId": "prv-al-nukhba-complex",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-iv-set",
+        "batchId": "B-2606-5515",
+        "qty": 20,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "batchId": "B-2605-4232",
+        "qty": 20,
+        "priceHalalas": 1900
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0252",
+    "createdAt": "2026-07-09T09:30:00+03:00",
+    "acceptedAt": "2026-07-09T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-07-10T09:00:00+03:00",
+    "deliveredAt": "2026-07-10T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-07-11",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-024",
+    "buyerProviderId": "prv-riyadh-smile",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-povidone",
+        "batchId": "B-2605-6336",
+        "qty": 20,
+        "priceHalalas": 2900
+      },
+      {
+        "productId": "prd-n95",
+        "batchId": "B-2605-4858",
+        "qty": 25,
+        "priceHalalas": 4600
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0253",
+    "createdAt": "2026-07-10T09:30:00+03:00",
+    "acceptedAt": "2026-07-10T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-07-11T09:00:00+03:00",
+    "deliveredAt": "2026-07-11T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-07-12",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-025",
+    "buyerProviderId": "prv-al-basma",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2602-0071",
+        "qty": 5,
+        "priceHalalas": 2210
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "batchId": "B-2606-9570",
+        "qty": 10,
+        "priceHalalas": 2200
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "batchId": "B-2606-6895",
+        "qty": 5,
+        "priceHalalas": 3500
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0254",
+    "createdAt": "2026-07-11T09:30:00+03:00",
+    "acceptedAt": "2026-07-11T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-07-12T09:00:00+03:00",
+    "deliveredAt": "2026-07-12T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-07-13",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-026",
+    "buyerProviderId": "prv-al-faisaliah",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-povidone",
+        "batchId": "B-2605-6336",
+        "qty": 30,
+        "priceHalalas": 2900
+      },
+      {
+        "productId": "prd-iv-set",
+        "batchId": "B-2606-5515",
+        "qty": 5,
+        "priceHalalas": 6800
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0255",
+    "createdAt": "2026-07-22T09:30:00+03:00",
+    "acceptedAt": "2026-07-22T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-07-23T09:00:00+03:00",
+    "deliveredAt": "2026-07-23T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-07-24",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-027",
+    "buyerProviderId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "batchId": "B-2607-5990",
+        "qty": 25,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-ringer-500",
+        "batchId": "B-2607-9456",
+        "qty": 15,
+        "priceHalalas": 1250
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "batchId": "B-2607-2808",
+        "qty": 30,
+        "priceHalalas": 5200
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0256",
+    "createdAt": "2026-07-25T09:30:00+03:00",
+    "acceptedAt": "2026-07-25T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-07-26T09:00:00+03:00",
+    "deliveredAt": "2026-07-26T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-07-27",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-028",
+    "buyerProviderId": "prv-al-amal-dispensary",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "batchId": "B-2606-5111",
+        "qty": 30,
+        "priceHalalas": 3400
+      }
+    ],
+    "status": "declined",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": null,
+    "createdAt": "2026-07-29T09:30:00+03:00",
+    "acceptedAt": null,
+    "readyAt": null,
+    "shippedAt": null,
+    "deliveredAt": null,
+    "declinedAt": "2026-07-29T10:15:00+03:00",
+    "declineReason": {
+      "ar": "الكمية ما تكفي",
+      "en": "Not enough stock"
+    },
+    "dueAt": "2026-07-31",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-029",
+    "buyerProviderId": "prv-al-rawdah-center",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "batchId": "B-2607-5990",
+        "qty": 5,
+        "priceHalalas": 5400
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0257",
+    "createdAt": "2026-08-02T09:30:00+03:00",
+    "acceptedAt": "2026-08-02T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-03T09:00:00+03:00",
+    "deliveredAt": "2026-08-03T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-04",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-030",
+    "buyerProviderId": "prv-al-salama",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "batchId": "B-2607-3165",
+        "qty": 25,
+        "priceHalalas": 2400
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0258",
+    "createdAt": "2026-08-03T09:30:00+03:00",
+    "acceptedAt": "2026-08-03T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-04T09:00:00+03:00",
+    "deliveredAt": "2026-08-04T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-05",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-031",
+    "buyerProviderId": "prv-al-nada-clinics",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "batchId": "B-2607-3287",
+        "qty": 25,
+        "priceHalalas": 3400
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "batchId": "B-2605-4232",
+        "qty": 5,
+        "priceHalalas": 1900
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0259",
+    "createdAt": "2026-08-04T09:30:00+03:00",
+    "acceptedAt": "2026-08-04T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-05T09:00:00+03:00",
+    "deliveredAt": "2026-08-05T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-06",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-032",
+    "buyerProviderId": "prv-al-salama",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-sanitizer",
+        "batchId": "B-2606-7381",
+        "qty": 15,
+        "priceHalalas": 1700
+      },
+      {
+        "productId": "prd-insulin-syringes",
+        "batchId": "B-2607-5990",
+        "qty": 30,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-steri-bags",
+        "batchId": "B-2605-5051",
+        "qty": 25,
+        "priceHalalas": 2900
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0260",
+    "createdAt": "2026-08-07T09:30:00+03:00",
+    "acceptedAt": "2026-08-07T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-08T09:00:00+03:00",
+    "deliveredAt": "2026-08-08T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-09",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-033",
+    "buyerProviderId": "prv-al-rawdah-center",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-oxygen-mask",
+        "batchId": "B-2607-1726",
+        "qty": 10,
+        "priceHalalas": 5200
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0261",
+    "createdAt": "2026-08-10T09:30:00+03:00",
+    "acceptedAt": "2026-08-10T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-11T09:00:00+03:00",
+    "deliveredAt": "2026-08-11T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-12",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-034",
+    "buyerProviderId": "prv-al-amal-dispensary",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2602-0071",
+        "qty": 5,
+        "priceHalalas": 2210
+      },
+      {
+        "productId": "prd-insulin-syringes",
+        "batchId": "B-2607-5990",
+        "qty": 10,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "batchId": "B-2606-6895",
+        "qty": 10,
+        "priceHalalas": 3500
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0262",
+    "createdAt": "2026-08-15T09:30:00+03:00",
+    "acceptedAt": "2026-08-15T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-16T09:00:00+03:00",
+    "deliveredAt": "2026-08-16T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-17",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-035",
+    "buyerProviderId": "prv-al-basma",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "batchId": "B-2607-3102",
+        "qty": 15,
+        "priceHalalas": 3800
+      },
+      {
+        "productId": "prd-sanitizer",
+        "batchId": "B-2606-7381",
+        "qty": 20,
+        "priceHalalas": 1700
+      },
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2604-0112",
+        "qty": 5,
+        "priceHalalas": 2300
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0263",
+    "createdAt": "2026-08-18T09:30:00+03:00",
+    "acceptedAt": "2026-08-18T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-19T09:00:00+03:00",
+    "deliveredAt": "2026-08-19T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-20",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-036",
+    "buyerProviderId": "prv-al-nukhba-complex",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-povidone",
+        "batchId": "B-2605-6336",
+        "qty": 25,
+        "priceHalalas": 2900
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0264",
+    "createdAt": "2026-08-20T09:30:00+03:00",
+    "acceptedAt": "2026-08-20T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-21T09:00:00+03:00",
+    "deliveredAt": "2026-08-21T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-22",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-037",
+    "buyerProviderId": "prv-al-majd-pharmacy",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "batchId": "B-2606-4095",
+        "qty": 25,
+        "priceHalalas": 2400
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "batchId": "B-2608-6532",
+        "qty": 25,
+        "priceHalalas": 3500
+      },
+      {
+        "productId": "prd-sanitizer",
+        "batchId": "B-2607-4911",
+        "qty": 5,
+        "priceHalalas": 1700
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0265",
+    "createdAt": "2026-08-20T09:30:00+03:00",
+    "acceptedAt": "2026-08-20T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-21T09:00:00+03:00",
+    "deliveredAt": "2026-08-21T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-22",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-038",
+    "buyerProviderId": "prv-al-rawdah-center",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-lancets",
+        "batchId": "B-2606-7972",
+        "qty": 5,
+        "priceHalalas": 2700
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0266",
+    "createdAt": "2026-08-21T09:30:00+03:00",
+    "acceptedAt": "2026-08-21T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-22T09:00:00+03:00",
+    "deliveredAt": "2026-08-22T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-23",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-039",
+    "buyerProviderId": "prv-al-faisaliah",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-nebulizer-mask",
+        "batchId": "B-2605-5512",
+        "qty": 10,
+        "priceHalalas": 5800
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0267",
+    "createdAt": "2026-08-22T09:30:00+03:00",
+    "acceptedAt": "2026-08-22T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-23T09:00:00+03:00",
+    "deliveredAt": "2026-08-23T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-24",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-040",
+    "buyerProviderId": "prv-al-rawdah-center",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-oxygen-mask",
+        "batchId": "B-2607-1726",
+        "qty": 20,
+        "priceHalalas": 5200
+      },
+      {
+        "productId": "prd-alcohol-70",
+        "batchId": "B-2606-0044",
+        "qty": 5,
+        "priceHalalas": 1700
+      },
+      {
+        "productId": "prd-bed-paper",
+        "batchId": "B-2606-4095",
+        "qty": 30,
+        "priceHalalas": 2400
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0268",
+    "createdAt": "2026-08-24T09:30:00+03:00",
+    "acceptedAt": "2026-08-24T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-08-25T09:00:00+03:00",
+    "deliveredAt": "2026-08-25T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-08-26",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-041",
+    "buyerProviderId": "prv-riyadh-smile",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-nasal-cannula",
+        "batchId": "B-2608-9668",
+        "qty": 20,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-ecg-electrodes",
+        "batchId": "B-2606-9857",
+        "qty": 10,
+        "priceHalalas": 800
+      },
+      {
+        "productId": "prd-syringes-3",
+        "batchId": "B-2607-5776",
+        "qty": 10,
+        "priceHalalas": 1950
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0269",
+    "createdAt": "2026-09-02T09:30:00+03:00",
+    "acceptedAt": "2026-09-02T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-09-03T09:00:00+03:00",
+    "deliveredAt": "2026-09-03T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-09-04",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-042",
+    "buyerProviderId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-bandages",
+        "batchId": "B-2603-0219",
+        "qty": 10,
+        "priceHalalas": 2000
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0270",
+    "createdAt": "2026-09-08T09:30:00+03:00",
+    "acceptedAt": "2026-09-08T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-09-09T09:00:00+03:00",
+    "deliveredAt": "2026-09-09T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-09-10",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-043",
+    "buyerProviderId": "prv-riyadh-smile",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-nasal-cannula",
+        "batchId": "B-2608-9668",
+        "qty": 25,
+        "priceHalalas": 3600
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0271",
+    "createdAt": "2026-09-13T09:30:00+03:00",
+    "acceptedAt": "2026-09-13T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-09-14T09:00:00+03:00",
+    "deliveredAt": "2026-09-14T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-09-15",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-044",
+    "buyerProviderId": "prv-al-amal-dispensary",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "batchId": "B-2606-9857",
+        "qty": 25,
+        "priceHalalas": 800
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0272",
+    "createdAt": "2026-09-25T09:30:00+03:00",
+    "acceptedAt": "2026-09-25T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-09-26T09:00:00+03:00",
+    "deliveredAt": "2026-09-26T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-09-27",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-045",
+    "buyerProviderId": "prv-riyadh-smile",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-pulse-oximeter",
+        "batchId": "B-2607-3838",
+        "qty": 20,
+        "priceHalalas": 16500
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0273",
+    "createdAt": "2026-09-25T09:30:00+03:00",
+    "acceptedAt": "2026-09-25T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-09-26T09:00:00+03:00",
+    "deliveredAt": "2026-09-26T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-09-27",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-046",
+    "buyerProviderId": "prv-al-rawdah-center",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-face-shield",
+        "batchId": "B-2608-3176",
+        "qty": 25,
+        "priceHalalas": 4500
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "batchId": "B-2607-9309",
+        "qty": 10,
+        "priceHalalas": 2200
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0274",
+    "createdAt": "2026-09-30T09:30:00+03:00",
+    "acceptedAt": "2026-09-30T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-01T09:00:00+03:00",
+    "deliveredAt": "2026-10-01T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-02",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-047",
+    "buyerProviderId": "prv-al-yasmeen",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "batchId": "B-2606-6264",
+        "qty": 25,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-syringes-10",
+        "batchId": "B-2607-2399",
+        "qty": 5,
+        "priceHalalas": 6200
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0275",
+    "createdAt": "2026-10-02T09:30:00+03:00",
+    "acceptedAt": "2026-10-02T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-03T09:00:00+03:00",
+    "deliveredAt": "2026-10-03T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-04",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-048",
+    "buyerProviderId": "prv-al-wurud",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "batchId": "B-2606-5111",
+        "qty": 20,
+        "priceHalalas": 3400
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "batchId": "B-2609-8502",
+        "qty": 30,
+        "priceHalalas": 1500
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0276",
+    "createdAt": "2026-10-06T09:30:00+03:00",
+    "acceptedAt": "2026-10-06T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-07T09:00:00+03:00",
+    "deliveredAt": "2026-10-07T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-08",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-049",
+    "buyerProviderId": "prv-al-nukhba",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-iv-set",
+        "batchId": "B-2608-6319",
+        "qty": 5,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-surgical-gloves-75",
+        "batchId": "B-2601-0215",
+        "qty": 30,
+        "priceHalalas": 6600
+      },
+      {
+        "productId": "prd-tongue-depressors",
+        "batchId": "B-2604-0251",
+        "qty": 5,
+        "priceHalalas": 1250
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0277",
+    "createdAt": "2026-10-14T09:30:00+03:00",
+    "acceptedAt": "2026-10-14T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-15T09:00:00+03:00",
+    "deliveredAt": "2026-10-15T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-16",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-050",
+    "buyerProviderId": "prv-al-rawdah-center",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-cotton-roll",
+        "batchId": "B-2605-4232",
+        "qty": 5,
+        "priceHalalas": 1900
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0278",
+    "createdAt": "2026-10-15T09:30:00+03:00",
+    "acceptedAt": "2026-10-15T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-16T09:00:00+03:00",
+    "deliveredAt": "2026-10-16T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-17",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-051",
+    "buyerProviderId": "prv-riyadh-smile",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-n95",
+        "batchId": "B-2605-4858",
+        "qty": 25,
+        "priceHalalas": 4600
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0279",
+    "createdAt": "2026-10-17T09:30:00+03:00",
+    "acceptedAt": "2026-10-17T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-18T09:00:00+03:00",
+    "deliveredAt": "2026-10-18T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-19",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-052",
+    "buyerProviderId": "prv-al-faisaliah",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-suction-catheter",
+        "batchId": "B-2606-1774",
+        "qty": 30,
+        "priceHalalas": 6000
+      },
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2605-0117",
+        "qty": 10,
+        "priceHalalas": 2300
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0280",
+    "createdAt": "2026-10-17T09:30:00+03:00",
+    "acceptedAt": "2026-10-17T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-18T09:00:00+03:00",
+    "deliveredAt": "2026-10-18T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-19",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  },
+  {
+    "id": "SO-1448-053",
+    "buyerProviderId": "prv-al-basma",
+    "branchId": "br-olaya",
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "batchId": "B-2607-1458",
+        "qty": 5,
+        "priceHalalas": 3800
+      },
+      {
+        "productId": "prd-face-shield",
+        "batchId": "B-2608-3176",
+        "qty": 5,
+        "priceHalalas": 4500
+      }
+    ],
+    "status": "delivered",
+    "paymentTerms": "net-30",
+    "rfqId": null,
+    "invoiceId": "INV-1448-0281",
+    "createdAt": "2026-10-21T09:30:00+03:00",
+    "acceptedAt": "2026-10-21T10:15:00+03:00",
+    "readyAt": null,
+    "shippedAt": "2026-10-22T09:00:00+03:00",
+    "deliveredAt": "2026-10-22T12:00:00+03:00",
+    "declinedAt": null,
+    "declineReason": null,
+    "dueAt": "2026-10-23",
+    "shipping": {
+      "method": "own-driver",
+      "driver": "Fahad Al Anazi",
+      "trackingNo": null,
+      "cartons": null,
+      "note": null
+    },
+    "deliverTo": null,
+    "generated": true
+  }
+]

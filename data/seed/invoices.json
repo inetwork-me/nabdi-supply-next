@@ -1,0 +1,2328 @@
+[
+  {
+    "id": "INV-1448-0318",
+    "number": "INV-1448-0318",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-071"
+    },
+    "issuedAt": "2026-12-09T16:10:00+03:00",
+    "dueAt": "2027-01-07",
+    "status": "sent",
+    "supplyDate": "2026-12-09",
+    "zatcaReportedAt": "2026-12-09T16:12:00+03:00",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-12-09T16:15:00+03:00"
+      },
+      "email": {
+        "at": "2026-12-09T16:15:00+03:00",
+        "openedAt": "2026-12-10T08:20:00+03:00"
+      },
+      "sms": null,
+      "printed": false
+    },
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 40,
+        "priceHalalas": 1840
+      }
+    ],
+    "subtotal": 73600,
+    "vat": 11040,
+    "total": 84640
+  },
+  {
+    "id": "INV-1448-0315",
+    "number": "INV-1448-0315",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-064"
+    },
+    "issuedAt": "2026-12-08T10:30:00+03:00",
+    "dueAt": "2027-01-06",
+    "status": "sent",
+    "supplyDate": "2026-12-08",
+    "zatcaReportedAt": "2026-12-08T10:31:00+03:00",
+    "counterpartyId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-cannula-22g",
+        "qty": 14,
+        "priceHalalas": 7200
+      }
+    ],
+    "subtotal": 100800,
+    "vat": 15120,
+    "total": 115920
+  },
+  {
+    "id": "INV-1448-0312",
+    "number": "INV-1448-0312",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-066"
+    },
+    "issuedAt": "2026-12-05T09:50:00+03:00",
+    "dueAt": "2027-01-03",
+    "status": "paid",
+    "supplyDate": "2026-12-05",
+    "zatcaReportedAt": "2026-12-05T09:51:00+03:00",
+    "counterpartyId": "prv-al-nukhba",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 30,
+        "priceHalalas": 1840
+      }
+    ],
+    "subtotal": 55200,
+    "vat": 8280,
+    "total": 63480
+  },
+  {
+    "id": "INV-1448-0305",
+    "number": "INV-1448-0305",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-062"
+    },
+    "issuedAt": "2026-12-02T11:10:00+03:00",
+    "dueAt": "2026-12-31",
+    "status": "paid",
+    "supplyDate": "2026-12-02",
+    "zatcaReportedAt": "2026-12-02T11:11:00+03:00",
+    "counterpartyId": "prv-al-basma",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 20,
+        "priceHalalas": 1840
+      }
+    ],
+    "subtotal": 36800,
+    "vat": 5520,
+    "total": 42320
+  },
+  {
+    "id": "INV-1448-0297",
+    "number": "INV-1448-0297",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-055"
+    },
+    "issuedAt": "2026-10-31T10:00:00+03:00",
+    "dueAt": "2026-11-30",
+    "status": "overdue",
+    "supplyDate": "2026-10-30",
+    "zatcaReportedAt": "2026-10-31T10:01:00+03:00",
+    "pricesIncludeVat": true,
+    "counterpartyId": "prv-al-riaya-dispensary",
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qty": 40,
+        "priceHalalas": 1295
+      }
+    ],
+    "subtotal": 45043,
+    "vat": 6757,
+    "total": 51800
+  },
+  {
+    "id": "INV-1448-0288",
+    "number": "INV-1448-0288",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-060"
+    },
+    "issuedAt": "2026-11-24T11:10:00+03:00",
+    "dueAt": "2026-12-23",
+    "status": "paid",
+    "supplyDate": "2026-11-24",
+    "zatcaReportedAt": "2026-11-24T11:11:00+03:00",
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 40,
+        "priceHalalas": 1840
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 14,
+        "priceHalalas": 1700
+      }
+    ],
+    "subtotal": 97400,
+    "vat": 14610,
+    "total": 112010
+  },
+  {
+    "id": "WH-INV-20931",
+    "number": "WH-INV-20931",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-125"
+    },
+    "issuedAt": "2026-12-10T10:25:00+03:00",
+    "dueAt": "2027-01-09",
+    "status": "awaiting-payment",
+    "counterpartyId": "prv-al-waha",
+    "lines": [
+      {
+        "productId": "prd-gloves-l",
+        "qty": 250,
+        "priceHalalas": 2280
+      },
+      {
+        "productId": "prd-masks",
+        "qty": 300,
+        "priceHalalas": 390
+      },
+      {
+        "productId": "prd-caps",
+        "qty": 120,
+        "priceHalalas": 400
+      }
+    ],
+    "subtotal": 735000,
+    "vat": 110250,
+    "total": 845250
+  },
+  {
+    "id": "NV-77804",
+    "number": "NV-77804",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-101"
+    },
+    "issuedAt": "2026-11-14T13:00:00+03:00",
+    "dueAt": "2026-12-13",
+    "status": "awaiting-payment",
+    "counterpartyId": "prv-nova",
+    "lines": [
+      {
+        "productId": "prd-swabs",
+        "qty": 100,
+        "priceHalalas": 1900
+      }
+    ],
+    "subtotal": 190000,
+    "vat": 28500,
+    "total": 218500
+  },
+  {
+    "id": "RM-3318",
+    "number": "RM-3318",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-100"
+    },
+    "issuedAt": "2026-10-31T12:00:00+03:00",
+    "dueAt": "2026-11-30",
+    "status": "paid",
+    "counterpartyId": "prv-al-riaya-trading",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 120,
+        "priceHalalas": 2500
+      }
+    ],
+    "subtotal": 300000,
+    "vat": 45000,
+    "total": 345000
+  },
+  {
+    "id": "WH-INV-20544",
+    "number": "WH-INV-20544",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-109"
+    },
+    "issuedAt": "2026-10-23T12:00:00+03:00",
+    "dueAt": "2026-11-22",
+    "status": "paid",
+    "counterpartyId": "prv-al-waha",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "priceHalalas": 2200
+      }
+    ],
+    "subtotal": 440000,
+    "vat": 66000,
+    "total": 506000
+  },
+  {
+    "id": "WH-INV-20217",
+    "number": "WH-INV-20217",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-097"
+    },
+    "issuedAt": "2026-10-02T12:00:00+03:00",
+    "dueAt": "2026-11-01",
+    "status": "paid",
+    "counterpartyId": "prv-al-waha",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 60,
+        "priceHalalas": 2383
+      }
+    ],
+    "subtotal": 142980,
+    "vat": 21447,
+    "total": 164427
+  },
+  {
+    "id": "WH-INV-19980",
+    "number": "WH-INV-19980",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-088"
+    },
+    "issuedAt": "2026-09-14T12:00:00+03:00",
+    "dueAt": "2026-10-14",
+    "status": "paid",
+    "counterpartyId": "prv-al-waha",
+    "lines": [
+      {
+        "productId": "prd-n95",
+        "qty": 80,
+        "priceHalalas": 3239
+      }
+    ],
+    "subtotal": 259120,
+    "vat": 38868,
+    "total": 297988
+  },
+  {
+    "id": "WH-INV-20702",
+    "number": "WH-INV-20702",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-114"
+    },
+    "issuedAt": "2026-12-02T12:00:00+03:00",
+    "dueAt": "2026-12-31",
+    "status": "paid",
+    "counterpartyId": "prv-al-waha",
+    "lines": [
+      {
+        "productId": "prd-latex-m",
+        "qty": 300,
+        "priceHalalas": 1400
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 200,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-surgical-gloves-75",
+        "qty": 150,
+        "priceHalalas": 5300
+      }
+    ],
+    "subtotal": 1935000,
+    "vat": 290250,
+    "total": 2225250
+  },
+  {
+    "id": "ASH-INV-5521",
+    "number": "ASH-INV-5521",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-112"
+    },
+    "issuedAt": "2026-11-28T12:00:00+03:00",
+    "dueAt": "2026-12-27",
+    "status": "paid",
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qty": 100,
+        "priceHalalas": 1620
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 20,
+        "priceHalalas": 12671
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 50,
+        "priceHalalas": 3015
+      }
+    ],
+    "subtotal": 801370,
+    "vat": 120206,
+    "total": 921576
+  },
+  {
+    "id": "NKB-INV-2290",
+    "number": "NKB-INV-2290",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-108"
+    },
+    "issuedAt": "2026-11-22T12:00:00+03:00",
+    "dueAt": "2026-12-21",
+    "status": "paid",
+    "counterpartyId": "prv-al-nukhba",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 100,
+        "priceHalalas": 1900
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 120,
+        "priceHalalas": 1500
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qty": 80,
+        "priceHalalas": 2027
+      }
+    ],
+    "subtotal": 532160,
+    "vat": 79824,
+    "total": 611984
+  },
+  {
+    "id": "GMD-INV-48610",
+    "number": "GMD-INV-48610",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-107"
+    },
+    "issuedAt": "2026-11-27T12:00:00+03:00",
+    "dueAt": "2026-12-26",
+    "status": "paid",
+    "counterpartyId": "prv-gulf",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 200,
+        "priceHalalas": 960
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 150,
+        "priceHalalas": 960
+      }
+    ],
+    "subtotal": 336000,
+    "vat": 50400,
+    "total": 386400
+  },
+  {
+    "id": "GMD-INV-48577",
+    "number": "GMD-INV-48577",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-106"
+    },
+    "issuedAt": "2026-11-18T12:00:00+03:00",
+    "dueAt": "2026-12-17",
+    "status": "paid",
+    "counterpartyId": "prv-gulf",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 600,
+        "priceHalalas": 2460
+      }
+    ],
+    "subtotal": 1476000,
+    "vat": 221400,
+    "total": 1697400
+  },
+  {
+    "id": "YSM-INV-1187",
+    "number": "YSM-INV-1187",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-104"
+    },
+    "issuedAt": "2026-11-20T14:00:00+03:00",
+    "dueAt": "2026-12-19",
+    "status": "paid",
+    "counterpartyId": "prv-al-yasmeen",
+    "lines": [
+      {
+        "productId": "prd-glucose-strips",
+        "qty": 60,
+        "priceHalalas": 3850
+      }
+    ],
+    "subtotal": 231000,
+    "vat": 34650,
+    "total": 265650
+  },
+  {
+    "id": "GMD-INV-48542",
+    "number": "GMD-INV-48542",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-103"
+    },
+    "issuedAt": "2026-11-16T12:00:00+03:00",
+    "dueAt": "2026-12-15",
+    "status": "paid",
+    "counterpartyId": "prv-gulf",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "priceHalalas": 980
+      }
+    ],
+    "subtotal": 235200,
+    "vat": 35280,
+    "total": 270480
+  },
+  {
+    "id": "ASH-INV-5490",
+    "number": "ASH-INV-5490",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-102"
+    },
+    "issuedAt": "2026-11-18T12:00:00+03:00",
+    "dueAt": "2026-12-17",
+    "status": "paid",
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-gauze-roll",
+        "qty": 150,
+        "priceHalalas": 1500
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 200,
+        "priceHalalas": 1800
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 120,
+        "priceHalalas": 1550
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "priceHalalas": 1400
+      }
+    ],
+    "subtotal": 911000,
+    "vat": 136650,
+    "total": 1047650
+  },
+  {
+    "id": "ASH-INV-5466",
+    "number": "ASH-INV-5466",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-099"
+    },
+    "issuedAt": "2026-11-11T12:00:00+03:00",
+    "dueAt": "2026-12-10",
+    "status": "paid",
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-syringes-5",
+        "qty": 120,
+        "priceHalalas": 1800
+      }
+    ],
+    "subtotal": 216000,
+    "vat": 32400,
+    "total": 248400
+  },
+  {
+    "id": "NRC-INV-4100",
+    "number": "NRC-INV-4100",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-040"
+    },
+    "issuedAt": "2026-06-19T12:00:00+03:00",
+    "dueAt": "2026-07-19",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-noor-central",
+    "lines": [
+      {
+        "productId": "prd-lancets",
+        "qty": 636,
+        "priceHalalas": 2000
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 832,
+        "priceHalalas": 5500
+      },
+      {
+        "productId": "prd-bed-paper",
+        "qty": 628,
+        "priceHalalas": 1800
+      }
+    ],
+    "subtotal": 6978400,
+    "vat": 1046760,
+    "total": 8025160
+  },
+  {
+    "id": "RIF-INV-4107",
+    "number": "RIF-INV-4107",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-041"
+    },
+    "issuedAt": "2026-06-22T12:00:00+03:00",
+    "dueAt": "2026-07-22",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-reef",
+    "lines": [
+      {
+        "productId": "prd-sanitizer",
+        "qty": 670,
+        "priceHalalas": 1200
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 657,
+        "priceHalalas": 2600
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 671,
+        "priceHalalas": 12671
+      }
+    ],
+    "subtotal": 11014441,
+    "vat": 1652166,
+    "total": 12666607
+  },
+  {
+    "id": "MNR-INV-4114",
+    "number": "MNR-INV-4114",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-042"
+    },
+    "issuedAt": "2026-06-23T12:00:00+03:00",
+    "dueAt": "2026-07-23",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-manar",
+    "lines": [
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 410,
+        "priceHalalas": 4500
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 163,
+        "priceHalalas": 12671
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 210,
+        "priceHalalas": 1200
+      }
+    ],
+    "subtotal": 4162373,
+    "vat": 624356,
+    "total": 4786729
+  },
+  {
+    "id": "RWB-INV-4121",
+    "number": "RWB-INV-4121",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-043"
+    },
+    "issuedAt": "2026-07-01T12:00:00+03:00",
+    "dueAt": "2026-07-31",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawabi",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 270,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 271,
+        "priceHalalas": 960
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 491,
+        "priceHalalas": 5500
+      }
+    ],
+    "subtotal": 3376460,
+    "vat": 506469,
+    "total": 3882929
+  },
+  {
+    "id": "RWB-INV-4128",
+    "number": "RWB-INV-4128",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-044"
+    },
+    "issuedAt": "2026-07-02T12:00:00+03:00",
+    "dueAt": "2026-08-01",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawabi",
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 626,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 20,
+        "priceHalalas": 4800
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 44,
+        "priceHalalas": 960
+      }
+    ],
+    "subtotal": 1828440,
+    "vat": 274266,
+    "total": 2102706
+  },
+  {
+    "id": "MNR-INV-4135",
+    "number": "MNR-INV-4135",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-045"
+    },
+    "issuedAt": "2026-07-04T12:00:00+03:00",
+    "dueAt": "2026-08-03",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-manar",
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 450,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qty": 451,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 332,
+        "priceHalalas": 1100
+      }
+    ],
+    "subtotal": 2022180,
+    "vat": 303327,
+    "total": 2325507
+  },
+  {
+    "id": "RWB-INV-4142",
+    "number": "RWB-INV-4142",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-046"
+    },
+    "issuedAt": "2026-07-10T12:00:00+03:00",
+    "dueAt": "2026-08-09",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawabi",
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 502,
+        "priceHalalas": 540
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 606,
+        "priceHalalas": 1200
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 380,
+        "priceHalalas": 2800
+      }
+    ],
+    "subtotal": 2062280,
+    "vat": 309342,
+    "total": 2371622
+  },
+  {
+    "id": "MNR-INV-4149",
+    "number": "MNR-INV-4149",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-047"
+    },
+    "issuedAt": "2026-07-15T12:00:00+03:00",
+    "dueAt": "2026-08-14",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-manar",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 331,
+        "priceHalalas": 2600
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 924,
+        "priceHalalas": 12671
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 751,
+        "priceHalalas": 4200
+      }
+    ],
+    "subtotal": 15722804,
+    "vat": 2358421,
+    "total": 18081225
+  },
+  {
+    "id": "MNR-INV-4156",
+    "number": "MNR-INV-4156",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-048"
+    },
+    "issuedAt": "2026-07-18T12:00:00+03:00",
+    "dueAt": "2026-08-17",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-manar",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 995,
+        "priceHalalas": 4400
+      },
+      {
+        "productId": "prd-lancets",
+        "qty": 917,
+        "priceHalalas": 2000
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 875,
+        "priceHalalas": 4200
+      }
+    ],
+    "subtotal": 9887000,
+    "vat": 1483050,
+    "total": 11370050
+  },
+  {
+    "id": "MNR-INV-4163",
+    "number": "MNR-INV-4163",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-049"
+    },
+    "issuedAt": "2026-07-25T12:00:00+03:00",
+    "dueAt": "2026-08-24",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-manar",
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "qty": 831,
+        "priceHalalas": 1800
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 464,
+        "priceHalalas": 3000
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 741,
+        "priceHalalas": 4500
+      }
+    ],
+    "subtotal": 6222300,
+    "vat": 933345,
+    "total": 7155645
+  },
+  {
+    "id": "RIF-INV-4170",
+    "number": "RIF-INV-4170",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-050"
+    },
+    "issuedAt": "2026-07-29T12:00:00+03:00",
+    "dueAt": "2026-08-28",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-reef",
+    "lines": [
+      {
+        "productId": "prd-syringes-10",
+        "qty": 355,
+        "priceHalalas": 5200
+      },
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 440,
+        "priceHalalas": 4800
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 147,
+        "priceHalalas": 2600
+      }
+    ],
+    "subtotal": 4340200,
+    "vat": 651030,
+    "total": 4991230
+  },
+  {
+    "id": "RWB-INV-4177",
+    "number": "RWB-INV-4177",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-051"
+    },
+    "issuedAt": "2026-07-30T12:00:00+03:00",
+    "dueAt": "2026-08-29",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawabi",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 23,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 578,
+        "priceHalalas": 3500
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qty": 4209,
+        "priceHalalas": 5200
+      }
+    ],
+    "subtotal": 23945220,
+    "vat": 3591783,
+    "total": 27537003
+  },
+  {
+    "id": "RIF-INV-4184",
+    "number": "RIF-INV-4184",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-052"
+    },
+    "issuedAt": "2026-07-31T12:00:00+03:00",
+    "dueAt": "2026-08-30",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-reef",
+    "lines": [
+      {
+        "productId": "prd-syringes-10",
+        "qty": 572,
+        "priceHalalas": 5200
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "qty": 886,
+        "priceHalalas": 1600
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 733,
+        "priceHalalas": 3000
+      }
+    ],
+    "subtotal": 6591000,
+    "vat": 988650,
+    "total": 7579650
+  },
+  {
+    "id": "RIF-INV-4191",
+    "number": "RIF-INV-4191",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-053"
+    },
+    "issuedAt": "2026-08-03T12:00:00+03:00",
+    "dueAt": "2026-09-02",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-reef",
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 427,
+        "priceHalalas": 3000
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 453,
+        "priceHalalas": 4200
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 552,
+        "priceHalalas": 3500
+      }
+    ],
+    "subtotal": 5115600,
+    "vat": 767340,
+    "total": 5882940
+  },
+  {
+    "id": "SFW-INV-4198",
+    "number": "SFW-INV-4198",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-054"
+    },
+    "issuedAt": "2026-08-10T12:00:00+03:00",
+    "dueAt": "2026-09-09",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-safwa",
+    "lines": [
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 892,
+        "priceHalalas": 4800
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 644,
+        "priceHalalas": 1100
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 760,
+        "priceHalalas": 3500
+      }
+    ],
+    "subtotal": 7650000,
+    "vat": 1147500,
+    "total": 8797500
+  },
+  {
+    "id": "NRC-INV-4205",
+    "number": "NRC-INV-4205",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-055"
+    },
+    "issuedAt": "2026-08-17T12:00:00+03:00",
+    "dueAt": "2026-09-16",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-noor-central",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 374,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 34,
+        "priceHalalas": 2800
+      },
+      {
+        "productId": "prd-foley-16",
+        "qty": 47,
+        "priceHalalas": 6800
+      }
+    ],
+    "subtotal": 990760,
+    "vat": 148614,
+    "total": 1139374
+  },
+  {
+    "id": "SFW-INV-4212",
+    "number": "SFW-INV-4212",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-056"
+    },
+    "issuedAt": "2026-08-18T12:00:00+03:00",
+    "dueAt": "2026-09-17",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-safwa",
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 445,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 883,
+        "priceHalalas": 4500
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qty": 551,
+        "priceHalalas": 980
+      }
+    ],
+    "subtotal": 5714980,
+    "vat": 857247,
+    "total": 6572227
+  },
+  {
+    "id": "SFW-INV-4219",
+    "number": "SFW-INV-4219",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-057"
+    },
+    "issuedAt": "2026-08-25T12:00:00+03:00",
+    "dueAt": "2026-09-24",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-safwa",
+    "lines": [
+      {
+        "productId": "prd-foley-16",
+        "qty": 624,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 595,
+        "priceHalalas": 5500
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qty": 577,
+        "priceHalalas": 5200
+      }
+    ],
+    "subtotal": 10516100,
+    "vat": 1577415,
+    "total": 12093515
+  },
+  {
+    "id": "RWB-INV-4226",
+    "number": "RWB-INV-4226",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-058"
+    },
+    "issuedAt": "2026-08-26T12:00:00+03:00",
+    "dueAt": "2026-09-25",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawabi",
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 237,
+        "priceHalalas": 540
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 424,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-nebulizer-mask",
+        "qty": 204,
+        "priceHalalas": 4600
+      }
+    ],
+    "subtotal": 2592780,
+    "vat": 388917,
+    "total": 2981697
+  },
+  {
+    "id": "RIF-INV-4233",
+    "number": "RIF-INV-4233",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-059"
+    },
+    "issuedAt": "2026-08-29T12:00:00+03:00",
+    "dueAt": "2026-09-28",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-reef",
+    "lines": [
+      {
+        "productId": "prd-steri-bags",
+        "qty": 452,
+        "priceHalalas": 2300
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 245,
+        "priceHalalas": 960
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qty": 616,
+        "priceHalalas": 1540
+      }
+    ],
+    "subtotal": 2223440,
+    "vat": 333516,
+    "total": 2556956
+  },
+  {
+    "id": "RIF-INV-4240",
+    "number": "RIF-INV-4240",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-060"
+    },
+    "issuedAt": "2026-08-30T12:00:00+03:00",
+    "dueAt": "2026-09-29",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-reef",
+    "lines": [
+      {
+        "productId": "prd-foley-16",
+        "qty": 338,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 289,
+        "priceHalalas": 2800
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 269,
+        "priceHalalas": 1400
+      }
+    ],
+    "subtotal": 3484200,
+    "vat": 522630,
+    "total": 4006830
+  },
+  {
+    "id": "SFW-INV-4247",
+    "number": "SFW-INV-4247",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-061"
+    },
+    "issuedAt": "2026-09-01T12:00:00+03:00",
+    "dueAt": "2026-10-01",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-safwa",
+    "lines": [
+      {
+        "productId": "prd-urine-bag",
+        "qty": 561,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 32,
+        "priceHalalas": 1400
+      },
+      {
+        "productId": "prd-povidone",
+        "qty": 779,
+        "priceHalalas": 2200
+      }
+    ],
+    "subtotal": 2308380,
+    "vat": 346257,
+    "total": 2654637
+  },
+  {
+    "id": "SFW-INV-4254",
+    "number": "SFW-INV-4254",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-062"
+    },
+    "issuedAt": "2026-09-04T12:00:00+03:00",
+    "dueAt": "2026-10-04",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-safwa",
+    "lines": [
+      {
+        "productId": "prd-nebulizer-mask",
+        "qty": 46,
+        "priceHalalas": 4600
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 419,
+        "priceHalalas": 1100
+      }
+    ],
+    "subtotal": 672500,
+    "vat": 100875,
+    "total": 773375
+  },
+  {
+    "id": "INV-1448-0250",
+    "number": "INV-1448-0250",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-021"
+    },
+    "issuedAt": "2026-06-29T13:00:00+03:00",
+    "dueAt": "2026-07-29",
+    "supplyDate": "2026-06-29",
+    "zatcaReportedAt": "2026-06-29T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-nukhba-complex",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 30,
+        "priceHalalas": 3400
+      },
+      {
+        "productId": "prd-bp-monitor",
+        "qty": 10,
+        "priceHalalas": 21500
+      }
+    ],
+    "subtotal": 317000,
+    "vat": 47550,
+    "total": 364550
+  },
+  {
+    "id": "INV-1448-0251",
+    "number": "INV-1448-0251",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-022"
+    },
+    "issuedAt": "2026-07-10T13:00:00+03:00",
+    "dueAt": "2026-08-09",
+    "supplyDate": "2026-07-10",
+    "zatcaReportedAt": "2026-07-10T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-amal-dispensary",
+    "lines": [
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 30,
+        "priceHalalas": 1900
+      }
+    ],
+    "subtotal": 57000,
+    "vat": 8550,
+    "total": 65550
+  },
+  {
+    "id": "INV-1448-0252",
+    "number": "INV-1448-0252",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-023"
+    },
+    "issuedAt": "2026-07-10T13:00:00+03:00",
+    "dueAt": "2026-08-09",
+    "supplyDate": "2026-07-10",
+    "zatcaReportedAt": "2026-07-10T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-nukhba-complex",
+    "lines": [
+      {
+        "productId": "prd-iv-set",
+        "qty": 20,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 20,
+        "priceHalalas": 1900
+      }
+    ],
+    "subtotal": 174000,
+    "vat": 26100,
+    "total": 200100
+  },
+  {
+    "id": "INV-1448-0253",
+    "number": "INV-1448-0253",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-024"
+    },
+    "issuedAt": "2026-07-11T13:00:00+03:00",
+    "dueAt": "2026-08-10",
+    "supplyDate": "2026-07-11",
+    "zatcaReportedAt": "2026-07-11T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-povidone",
+        "qty": 20,
+        "priceHalalas": 2900
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 25,
+        "priceHalalas": 4600
+      }
+    ],
+    "subtotal": 173000,
+    "vat": 25950,
+    "total": 198950
+  },
+  {
+    "id": "INV-1448-0254",
+    "number": "INV-1448-0254",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-025"
+    },
+    "issuedAt": "2026-07-12T13:00:00+03:00",
+    "dueAt": "2026-08-11",
+    "supplyDate": "2026-07-12",
+    "zatcaReportedAt": "2026-07-12T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-basma",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 5,
+        "priceHalalas": 2210
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "qty": 10,
+        "priceHalalas": 2200
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 5,
+        "priceHalalas": 3500
+      }
+    ],
+    "subtotal": 50550,
+    "vat": 7583,
+    "total": 58133
+  },
+  {
+    "id": "INV-1448-0255",
+    "number": "INV-1448-0255",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-026"
+    },
+    "issuedAt": "2026-07-23T13:00:00+03:00",
+    "dueAt": "2026-08-22",
+    "supplyDate": "2026-07-23",
+    "zatcaReportedAt": "2026-07-23T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-faisaliah",
+    "lines": [
+      {
+        "productId": "prd-povidone",
+        "qty": 30,
+        "priceHalalas": 2900
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 5,
+        "priceHalalas": 6800
+      }
+    ],
+    "subtotal": 121000,
+    "vat": 18150,
+    "total": 139150
+  },
+  {
+    "id": "INV-1448-0256",
+    "number": "INV-1448-0256",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-027"
+    },
+    "issuedAt": "2026-07-26T13:00:00+03:00",
+    "dueAt": "2026-08-25",
+    "supplyDate": "2026-07-26",
+    "zatcaReportedAt": "2026-07-26T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 25,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 15,
+        "priceHalalas": 1250
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 30,
+        "priceHalalas": 5200
+      }
+    ],
+    "subtotal": 309750,
+    "vat": 46463,
+    "total": 356213
+  },
+  {
+    "id": "INV-1448-0257",
+    "number": "INV-1448-0257",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-029"
+    },
+    "issuedAt": "2026-08-03T13:00:00+03:00",
+    "dueAt": "2026-09-02",
+    "supplyDate": "2026-08-03",
+    "zatcaReportedAt": "2026-08-03T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawdah-center",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 5,
+        "priceHalalas": 5400
+      }
+    ],
+    "subtotal": 27000,
+    "vat": 4050,
+    "total": 31050
+  },
+  {
+    "id": "INV-1448-0258",
+    "number": "INV-1448-0258",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-030"
+    },
+    "issuedAt": "2026-08-04T13:00:00+03:00",
+    "dueAt": "2026-09-03",
+    "supplyDate": "2026-08-04",
+    "zatcaReportedAt": "2026-08-04T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-salama",
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "qty": 25,
+        "priceHalalas": 2400
+      }
+    ],
+    "subtotal": 60000,
+    "vat": 9000,
+    "total": 69000
+  },
+  {
+    "id": "INV-1448-0259",
+    "number": "INV-1448-0259",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-031"
+    },
+    "issuedAt": "2026-08-05T13:00:00+03:00",
+    "dueAt": "2026-09-04",
+    "supplyDate": "2026-08-05",
+    "zatcaReportedAt": "2026-08-05T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-nada-clinics",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 25,
+        "priceHalalas": 3400
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 5,
+        "priceHalalas": 1900
+      }
+    ],
+    "subtotal": 94500,
+    "vat": 14175,
+    "total": 108675
+  },
+  {
+    "id": "INV-1448-0260",
+    "number": "INV-1448-0260",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-032"
+    },
+    "issuedAt": "2026-08-08T13:00:00+03:00",
+    "dueAt": "2026-09-07",
+    "supplyDate": "2026-08-08",
+    "zatcaReportedAt": "2026-08-08T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-salama",
+    "lines": [
+      {
+        "productId": "prd-sanitizer",
+        "qty": 15,
+        "priceHalalas": 1700
+      },
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 30,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-steri-bags",
+        "qty": 25,
+        "priceHalalas": 2900
+      }
+    ],
+    "subtotal": 260000,
+    "vat": 39000,
+    "total": 299000
+  },
+  {
+    "id": "INV-1448-0261",
+    "number": "INV-1448-0261",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-033"
+    },
+    "issuedAt": "2026-08-11T13:00:00+03:00",
+    "dueAt": "2026-09-10",
+    "supplyDate": "2026-08-11",
+    "zatcaReportedAt": "2026-08-11T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawdah-center",
+    "lines": [
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 10,
+        "priceHalalas": 5200
+      }
+    ],
+    "subtotal": 52000,
+    "vat": 7800,
+    "total": 59800
+  },
+  {
+    "id": "INV-1448-0262",
+    "number": "INV-1448-0262",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-034"
+    },
+    "issuedAt": "2026-08-16T13:00:00+03:00",
+    "dueAt": "2026-09-15",
+    "supplyDate": "2026-08-16",
+    "zatcaReportedAt": "2026-08-16T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-amal-dispensary",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 5,
+        "priceHalalas": 2210
+      },
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 10,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 10,
+        "priceHalalas": 3500
+      }
+    ],
+    "subtotal": 100050,
+    "vat": 15008,
+    "total": 115058
+  },
+  {
+    "id": "INV-1448-0263",
+    "number": "INV-1448-0263",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-035"
+    },
+    "issuedAt": "2026-08-19T13:00:00+03:00",
+    "dueAt": "2026-09-18",
+    "supplyDate": "2026-08-19",
+    "zatcaReportedAt": "2026-08-19T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-basma",
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 15,
+        "priceHalalas": 3800
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 20,
+        "priceHalalas": 1700
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 5,
+        "priceHalalas": 2300
+      }
+    ],
+    "subtotal": 102500,
+    "vat": 15375,
+    "total": 117875
+  },
+  {
+    "id": "INV-1448-0264",
+    "number": "INV-1448-0264",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-036"
+    },
+    "issuedAt": "2026-08-21T13:00:00+03:00",
+    "dueAt": "2026-09-20",
+    "supplyDate": "2026-08-21",
+    "zatcaReportedAt": "2026-08-21T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-nukhba-complex",
+    "lines": [
+      {
+        "productId": "prd-povidone",
+        "qty": 25,
+        "priceHalalas": 2900
+      }
+    ],
+    "subtotal": 72500,
+    "vat": 10875,
+    "total": 83375
+  },
+  {
+    "id": "INV-1448-0265",
+    "number": "INV-1448-0265",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-037"
+    },
+    "issuedAt": "2026-08-21T13:00:00+03:00",
+    "dueAt": "2026-09-20",
+    "supplyDate": "2026-08-21",
+    "zatcaReportedAt": "2026-08-21T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-majd-pharmacy",
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "qty": 25,
+        "priceHalalas": 2400
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 25,
+        "priceHalalas": 3500
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 5,
+        "priceHalalas": 1700
+      }
+    ],
+    "subtotal": 156000,
+    "vat": 23400,
+    "total": 179400
+  },
+  {
+    "id": "INV-1448-0266",
+    "number": "INV-1448-0266",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-038"
+    },
+    "issuedAt": "2026-08-22T13:00:00+03:00",
+    "dueAt": "2026-09-21",
+    "supplyDate": "2026-08-22",
+    "zatcaReportedAt": "2026-08-22T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawdah-center",
+    "lines": [
+      {
+        "productId": "prd-lancets",
+        "qty": 5,
+        "priceHalalas": 2700
+      }
+    ],
+    "subtotal": 13500,
+    "vat": 2025,
+    "total": 15525
+  },
+  {
+    "id": "INV-1448-0267",
+    "number": "INV-1448-0267",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-039"
+    },
+    "issuedAt": "2026-08-23T13:00:00+03:00",
+    "dueAt": "2026-09-22",
+    "supplyDate": "2026-08-23",
+    "zatcaReportedAt": "2026-08-23T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-faisaliah",
+    "lines": [
+      {
+        "productId": "prd-nebulizer-mask",
+        "qty": 10,
+        "priceHalalas": 5800
+      }
+    ],
+    "subtotal": 58000,
+    "vat": 8700,
+    "total": 66700
+  },
+  {
+    "id": "INV-1448-0268",
+    "number": "INV-1448-0268",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-040"
+    },
+    "issuedAt": "2026-08-25T13:00:00+03:00",
+    "dueAt": "2026-09-24",
+    "supplyDate": "2026-08-25",
+    "zatcaReportedAt": "2026-08-25T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawdah-center",
+    "lines": [
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 20,
+        "priceHalalas": 5200
+      },
+      {
+        "productId": "prd-alcohol-70",
+        "qty": 5,
+        "priceHalalas": 1700
+      },
+      {
+        "productId": "prd-bed-paper",
+        "qty": 30,
+        "priceHalalas": 2400
+      }
+    ],
+    "subtotal": 184500,
+    "vat": 27675,
+    "total": 212175
+  },
+  {
+    "id": "INV-1448-0269",
+    "number": "INV-1448-0269",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-041"
+    },
+    "issuedAt": "2026-09-03T13:00:00+03:00",
+    "dueAt": "2026-10-03",
+    "supplyDate": "2026-09-03",
+    "zatcaReportedAt": "2026-09-03T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 20,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 10,
+        "priceHalalas": 800
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qty": 10,
+        "priceHalalas": 1950
+      }
+    ],
+    "subtotal": 99500,
+    "vat": 14925,
+    "total": 114425
+  },
+  {
+    "id": "INV-1448-0270",
+    "number": "INV-1448-0270",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-042"
+    },
+    "issuedAt": "2026-09-09T13:00:00+03:00",
+    "dueAt": "2026-10-09",
+    "supplyDate": "2026-09-09",
+    "zatcaReportedAt": "2026-09-09T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-shifa",
+    "lines": [
+      {
+        "productId": "prd-bandages",
+        "qty": 10,
+        "priceHalalas": 2000
+      }
+    ],
+    "subtotal": 20000,
+    "vat": 3000,
+    "total": 23000
+  },
+  {
+    "id": "INV-1448-0271",
+    "number": "INV-1448-0271",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-043"
+    },
+    "issuedAt": "2026-09-14T13:00:00+03:00",
+    "dueAt": "2026-10-14",
+    "supplyDate": "2026-09-14",
+    "zatcaReportedAt": "2026-09-14T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 25,
+        "priceHalalas": 3600
+      }
+    ],
+    "subtotal": 90000,
+    "vat": 13500,
+    "total": 103500
+  },
+  {
+    "id": "INV-1448-0272",
+    "number": "INV-1448-0272",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-044"
+    },
+    "issuedAt": "2026-09-26T13:00:00+03:00",
+    "dueAt": "2026-10-26",
+    "supplyDate": "2026-09-26",
+    "zatcaReportedAt": "2026-09-26T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-amal-dispensary",
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 25,
+        "priceHalalas": 800
+      }
+    ],
+    "subtotal": 20000,
+    "vat": 3000,
+    "total": 23000
+  },
+  {
+    "id": "INV-1448-0273",
+    "number": "INV-1448-0273",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-045"
+    },
+    "issuedAt": "2026-09-26T13:00:00+03:00",
+    "dueAt": "2026-10-26",
+    "supplyDate": "2026-09-26",
+    "zatcaReportedAt": "2026-09-26T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 20,
+        "priceHalalas": 16500
+      }
+    ],
+    "subtotal": 330000,
+    "vat": 49500,
+    "total": 379500
+  },
+  {
+    "id": "INV-1448-0274",
+    "number": "INV-1448-0274",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-046"
+    },
+    "issuedAt": "2026-10-01T13:00:00+03:00",
+    "dueAt": "2026-10-31",
+    "supplyDate": "2026-10-01",
+    "zatcaReportedAt": "2026-10-01T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawdah-center",
+    "lines": [
+      {
+        "productId": "prd-face-shield",
+        "qty": 25,
+        "priceHalalas": 4500
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "qty": 10,
+        "priceHalalas": 2200
+      }
+    ],
+    "subtotal": 134500,
+    "vat": 20175,
+    "total": 154675
+  },
+  {
+    "id": "INV-1448-0275",
+    "number": "INV-1448-0275",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-047"
+    },
+    "issuedAt": "2026-10-03T13:00:00+03:00",
+    "dueAt": "2026-11-02",
+    "supplyDate": "2026-10-03",
+    "zatcaReportedAt": "2026-10-03T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-yasmeen",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 25,
+        "priceHalalas": 5400
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qty": 5,
+        "priceHalalas": 6200
+      }
+    ],
+    "subtotal": 166000,
+    "vat": 24900,
+    "total": 190900
+  },
+  {
+    "id": "INV-1448-0276",
+    "number": "INV-1448-0276",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-048"
+    },
+    "issuedAt": "2026-10-07T13:00:00+03:00",
+    "dueAt": "2026-11-06",
+    "supplyDate": "2026-10-07",
+    "zatcaReportedAt": "2026-10-07T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-wurud",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 20,
+        "priceHalalas": 3400
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 30,
+        "priceHalalas": 1500
+      }
+    ],
+    "subtotal": 113000,
+    "vat": 16950,
+    "total": 129950
+  },
+  {
+    "id": "INV-1448-0277",
+    "number": "INV-1448-0277",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-049"
+    },
+    "issuedAt": "2026-10-15T13:00:00+03:00",
+    "dueAt": "2026-11-14",
+    "supplyDate": "2026-10-15",
+    "zatcaReportedAt": "2026-10-15T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-nukhba",
+    "lines": [
+      {
+        "productId": "prd-iv-set",
+        "qty": 5,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-surgical-gloves-75",
+        "qty": 30,
+        "priceHalalas": 6600
+      },
+      {
+        "productId": "prd-tongue-depressors",
+        "qty": 5,
+        "priceHalalas": 1250
+      }
+    ],
+    "subtotal": 238250,
+    "vat": 35738,
+    "total": 273988
+  },
+  {
+    "id": "INV-1448-0278",
+    "number": "INV-1448-0278",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-050"
+    },
+    "issuedAt": "2026-10-16T13:00:00+03:00",
+    "dueAt": "2026-11-15",
+    "supplyDate": "2026-10-16",
+    "zatcaReportedAt": "2026-10-16T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-rawdah-center",
+    "lines": [
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 5,
+        "priceHalalas": 1900
+      }
+    ],
+    "subtotal": 9500,
+    "vat": 1425,
+    "total": 10925
+  },
+  {
+    "id": "INV-1448-0279",
+    "number": "INV-1448-0279",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-051"
+    },
+    "issuedAt": "2026-10-18T13:00:00+03:00",
+    "dueAt": "2026-11-17",
+    "supplyDate": "2026-10-18",
+    "zatcaReportedAt": "2026-10-18T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-riyadh-smile",
+    "lines": [
+      {
+        "productId": "prd-n95",
+        "qty": 25,
+        "priceHalalas": 4600
+      }
+    ],
+    "subtotal": 115000,
+    "vat": 17250,
+    "total": 132250
+  },
+  {
+    "id": "INV-1448-0280",
+    "number": "INV-1448-0280",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-052"
+    },
+    "issuedAt": "2026-10-18T13:00:00+03:00",
+    "dueAt": "2026-11-17",
+    "supplyDate": "2026-10-18",
+    "zatcaReportedAt": "2026-10-18T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-faisaliah",
+    "lines": [
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 30,
+        "priceHalalas": 6000
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 10,
+        "priceHalalas": 2300
+      }
+    ],
+    "subtotal": 203000,
+    "vat": 30450,
+    "total": 233450
+  },
+  {
+    "id": "INV-1448-0281",
+    "number": "INV-1448-0281",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-053"
+    },
+    "issuedAt": "2026-10-22T13:00:00+03:00",
+    "dueAt": "2026-11-21",
+    "supplyDate": "2026-10-22",
+    "zatcaReportedAt": "2026-10-22T13:01:00+03:00",
+    "status": "paid",
+    "generated": true,
+    "counterpartyId": "prv-al-basma",
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 5,
+        "priceHalalas": 3800
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 5,
+        "priceHalalas": 4500
+      }
+    ],
+    "subtotal": 41500,
+    "vat": 6225,
+    "total": 47725
+  }
+]

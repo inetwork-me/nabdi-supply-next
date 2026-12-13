@@ -125,3 +125,51 @@ The JSON store (`src/lib/server/store.js`) keeps one file per collection: seed d
 - Generated filler covers only what tables count beyond page 1: products, batches, users, history, periodStats, directory providers.
 
 `npm run seed` rebuilds the JSON; `POST /api/dev/reset` copies seed → db. `tests/unit/seed.test.js` checks that references resolve, ids are unique, branch stock values hit their targets, the counts in §4 hold, and PO / invoice totals agree.
+
+## 6. Builder A decisions
+Seed-build choices made while writing `scripts/seed/**`. Code comments cite them as "decision 6.N".
+
+1. Month-only expiries (Figma shows "Rajab 1449") are stored on the 15th of that Hijri month.
+2. INV-1448-0297 is stored VAT-inclusive (40 × 12.95, `pricesIncludeVat: true`, VAT = total × 15/115); SO-1448-055 carries the same flag.
+3. WO-1448-012 writes off its own gauze batch B-2605-0109; B-2605-0117 stays `expired` (yesterday) for the Stock banner.
+4. Card 3's newer cannula batch is B-2611-0644.
+5. The masks listing sells from B-2611-0907; the gloves L draft uses B-2612-0318 (both arrive on PO-1448-125).
+6. Dashboard "incoming RFQs" are RFQ-1448-033…035, with our offers submitted.
+7. The 600 gloves receipt comes from PO-1448-106 / GRN-1448-083; its movement date follows the GRN (8 Jumada II), not 1 Rajab.
+8. RFQ-1448-044's award is PO-1448-107 (Al Malaz); PO-1448-109 stays with Al Waha.
+9. SO-1448-065 (Al Yasmeen Al Oula, 120 gloves) is delivered today instead of shipped, so in-progress stays 5. It has no invoice yet.
+10. "Ready to ship" = status `preparing` + `readyAt` set.
+11. Card 6 (masks) costs at the last PO price 3.90 (585 SAR).
+12. `periodStats` are authoritative for the closed months Muharram–Jumada II 1448 and include the seeded documents of those months; `feesHalalas` is 0.
+13. PO-1448-126 is seeded while RFQ-1448-058 stays "offers in" (option C); same for PO-1448-124 / RFQ-1448-048. Awarding in the app should adopt the existing PO instead of creating one.
+14. My-RFQs rows moved to free numbers: 052 → 051, 057 → 062, 050 → 063, 047 → 046, 044 → 043. RFQ-1448-031 is a real RFQ with 4 offers. Effect: derived "awaiting award" = 7 (Figma 4).
+15. Extra suppliers and buyers were added so Providers counts reach 12 suppliers / 18 buyers.
+16. Re-pointed POs: PO-1448-101 → Nova (NV-77804), PO-1448-100 → Al Riaya (RM-3318), PO-1448-099, PO-1448-103; PO-1448-088 is N95 ("medical masks").
+17. Al Waha PO-097 / PO-088 totals are derived from their lines (the frame's 1,644 and 2,980 are impossible with 15% VAT). PO-1448-112 = 9,215.76 (Figma 9,215.75); GRN-1448-085 = 5,245.84 (Figma 5,246); INV-1448-0288 = 1,120.10 (Figma 1,120.00).
+18. New batch status `sold-out` for qty-0 batches that are not written off.
+19. B-2612-0044 is an Olaya syringes batch (the syringes draft listing needs stock); syringes total becomes 88 (Figma 38), masks 124 (Figma 64).
+20. Listing `soldQty` is stored, not derived.
+21. The swabs listing is seeded with batches B-2611-0457 + B-2611-0290; recommendation #1 stays open.
+22. Card 2 / card 7 Figma numbers override the engine's output.
+23. "126 batches" = live batches (qty > 0, not written off); 151 batch records in total.
+24. New collections: `stockDocs`, `marketStats` (one row per product, keyed by `productId`, no `id`), `helpContact`. `boughtBefore` / `lastPrice` are derived, not stored.
+25. Movements: the reservation is re-pointed to SO-1448-063 on B-2611-0457 qty 60; the cannula sale → SO-1448-064 (INV-1448-0315 unpaid); the thermometer receipt → GRN-1448-091.
+26. RET-1448-009 is seeded (Al Riaya, replacement offered).
+27. The help article example uses syringes instead of Omeprazole; the support phone is the placeholder 920 000 000.
+28. Notifications are re-pointed per §3.11; stored as `type` / `kind` / `ref` / `params` / `at` / `read`.
+29. Card 5's surplus is the engine's 71 (Al Nakheel), not Figma's 83.
+30. 30 Jumada II 1448 does not exist (the month has 29 days); Figma dates on that day are seeded on 29 Jumada II.
+
+### Known gaps (data does not tie to every Figma number)
+- Owed by buyers: 3 unpaid sales invoices in data vs the Figma KPI.
+- Invoice / payment / receipt list counts are whatever the seed holds (76 / 71 / 39), not the Figma "of N" footers.
+- Movements: 188 rows vs Figma's 312.
+- Near-expiry banner value is derived from 14 live near-expiry batches and will not match the frame exactly.
+
+### Rename mapping (DATA_MODEL §3.17: no real-company names)
+| Old (EN / AR) | New (EN / AR) | New id |
+|---|---|---|
+| Al Dawaa Al Awal Pharmacy / صيدلية الدواء الأول | Al Yasmeen Al Oula Pharmacy / صيدلية الياسمين الأولى | `prv-al-yasmeen` |
+| Hayat Pharma Distribution Co. / شركة حياة لتوزيع الأدوية | Al Murjan Pharma Distribution Co. / شركة المرجان لتوزيع الأدوية | `prv-al-murjan` |
+| Dar Al Shifa Clinics / عيادات دار الشفاء | Dar Al Afiya Clinics / عيادات دار العافية | `prv-dar-al-afiya` |
+| Al Rayyan Specialist Hospital / مستشفى الريان التخصصي | Al Wurud Specialist Hospital / مستشفى الورود التخصصي | `prv-al-wurud` |

@@ -1,0 +1,2829 @@
+[
+  {
+    "id": "mv-0001",
+    "at": "2026-06-19T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-bed-paper",
+    "batchId": "B-2606-4095",
+    "branchId": "br-olaya",
+    "qty": 628,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-020"
+    },
+    "partyId": "prv-al-noor-central",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0002",
+    "at": "2026-06-19T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-iv-set",
+    "batchId": "B-2606-5515",
+    "branchId": "br-olaya",
+    "qty": 832,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-020"
+    },
+    "partyId": "prv-al-noor-central",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0003",
+    "at": "2026-06-19T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-lancets",
+    "batchId": "B-2606-7972",
+    "branchId": "br-olaya",
+    "qty": 636,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-020"
+    },
+    "partyId": "prv-al-noor-central",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0004",
+    "at": "2026-06-22T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-pulse-oximeter",
+    "batchId": "B-2606-4159",
+    "branchId": "br-nakheel",
+    "qty": 671,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-021"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0005",
+    "at": "2026-06-22T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2606-5111",
+    "branchId": "br-nakheel",
+    "qty": 657,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-021"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0006",
+    "at": "2026-06-22T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-sanitizer",
+    "batchId": "B-2606-7381",
+    "branchId": "br-nakheel",
+    "qty": 670,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-021"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0007",
+    "at": "2026-06-23T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-sanitizer",
+    "batchId": "B-2606-1410",
+    "branchId": "br-malaz",
+    "qty": 210,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-022"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0008",
+    "at": "2026-06-23T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-isolation-gown",
+    "batchId": "B-2606-1531",
+    "branchId": "br-malaz",
+    "qty": 410,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-022"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0009",
+    "at": "2026-06-23T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-pulse-oximeter",
+    "batchId": "B-2606-3661",
+    "branchId": "br-malaz",
+    "qty": 163,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-022"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0010",
+    "at": "2026-06-29T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-bp-monitor",
+    "batchId": "B-2512-0044",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-021"
+    },
+    "partyId": "prv-al-nukhba-complex",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0011",
+    "at": "2026-06-29T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2606-5111",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-021"
+    },
+    "partyId": "prv-al-nukhba-complex",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0012",
+    "at": "2026-07-01T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-3",
+    "batchId": "B-2606-1129",
+    "branchId": "br-malaz",
+    "qty": 270,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-023"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0013",
+    "at": "2026-07-01T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-ringer-500",
+    "batchId": "B-2606-8297",
+    "branchId": "br-malaz",
+    "qty": 271,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-023"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0014",
+    "at": "2026-07-01T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-iv-set",
+    "batchId": "B-2607-5684",
+    "branchId": "br-malaz",
+    "qty": 491,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-023"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0015",
+    "at": "2026-07-02T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-suction-catheter",
+    "batchId": "B-2606-1774",
+    "branchId": "br-nakheel",
+    "qty": 20,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-024"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0016",
+    "at": "2026-07-02T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-dressing-pads",
+    "batchId": "B-2606-6895",
+    "branchId": "br-nakheel",
+    "qty": 626,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-024"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0017",
+    "at": "2026-07-02T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-ringer-500",
+    "batchId": "B-2607-9456",
+    "branchId": "br-nakheel",
+    "qty": 44,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-024"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0018",
+    "at": "2026-07-04T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-dressing-pads",
+    "batchId": "B-2607-3303",
+    "branchId": "br-malaz",
+    "qty": 450,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-025"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0019",
+    "at": "2026-07-04T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-sharps-5l",
+    "batchId": "B-2607-3899",
+    "branchId": "br-malaz",
+    "qty": 332,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-025"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0020",
+    "at": "2026-07-04T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-urine-bag",
+    "batchId": "B-2607-5011",
+    "branchId": "br-malaz",
+    "qty": 451,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-025"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0021",
+    "at": "2026-07-10T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-cotton-roll",
+    "batchId": "B-2605-4232",
+    "branchId": "br-olaya",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-022"
+    },
+    "partyId": "prv-al-amal-dispensary",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0022",
+    "at": "2026-07-10T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-cotton-roll",
+    "batchId": "B-2605-4232",
+    "branchId": "br-olaya",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-023"
+    },
+    "partyId": "prv-al-nukhba-complex",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0023",
+    "at": "2026-07-10T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-iv-set",
+    "batchId": "B-2606-5515",
+    "branchId": "br-olaya",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-023"
+    },
+    "partyId": "prv-al-nukhba-complex",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0024",
+    "at": "2026-07-10T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-ecg-electrodes",
+    "batchId": "B-2606-2465",
+    "branchId": "br-olaya",
+    "qty": 502,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-026"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0025",
+    "at": "2026-07-10T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-nasal-cannula",
+    "batchId": "B-2607-1938",
+    "branchId": "br-olaya",
+    "qty": 380,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-026"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0026",
+    "at": "2026-07-10T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-sanitizer",
+    "batchId": "B-2607-4911",
+    "branchId": "br-olaya",
+    "qty": 606,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-026"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0027",
+    "at": "2026-07-11T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-n95",
+    "batchId": "B-2605-4858",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-024"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0028",
+    "at": "2026-07-11T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-povidone",
+    "batchId": "B-2605-6336",
+    "branchId": "br-olaya",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-024"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0029",
+    "at": "2026-07-12T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2602-0071",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-025"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0030",
+    "at": "2026-07-12T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-dressing-pads",
+    "batchId": "B-2606-6895",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-025"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0031",
+    "at": "2026-07-12T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-shoe-covers",
+    "batchId": "B-2606-9570",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-025"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0032",
+    "at": "2026-07-15T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-oxygen-mask",
+    "batchId": "B-2607-1726",
+    "branchId": "br-olaya",
+    "qty": 751,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-027"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0033",
+    "at": "2026-07-15T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2607-3287",
+    "branchId": "br-olaya",
+    "qty": 331,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-027"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0034",
+    "at": "2026-07-15T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-pulse-oximeter",
+    "batchId": "B-2607-3838",
+    "branchId": "br-olaya",
+    "qty": 924,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-027"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0035",
+    "at": "2026-07-18T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-oxygen-mask",
+    "batchId": "B-2607-2808",
+    "branchId": "br-nakheel",
+    "qty": 875,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-028"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0036",
+    "at": "2026-07-18T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-insulin-syringes",
+    "batchId": "B-2607-5990",
+    "branchId": "br-nakheel",
+    "qty": 995,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-028"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0037",
+    "at": "2026-07-18T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-lancets",
+    "batchId": "B-2607-7897",
+    "branchId": "br-nakheel",
+    "qty": 917,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-028"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0038",
+    "at": "2026-07-23T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-povidone",
+    "batchId": "B-2605-6336",
+    "branchId": "br-olaya",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-026"
+    },
+    "partyId": "prv-al-faisaliah",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0039",
+    "at": "2026-07-23T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-iv-set",
+    "batchId": "B-2606-5515",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-026"
+    },
+    "partyId": "prv-al-faisaliah",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0040",
+    "at": "2026-07-25T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-isolation-gown",
+    "batchId": "B-2607-2169",
+    "branchId": "br-nakheel",
+    "qty": 741,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-029"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0041",
+    "at": "2026-07-25T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-elastic-bandage",
+    "batchId": "B-2607-3102",
+    "branchId": "br-nakheel",
+    "qty": 464,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-029"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0042",
+    "at": "2026-07-25T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-bed-paper",
+    "batchId": "B-2607-3165",
+    "branchId": "br-nakheel",
+    "qty": 831,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-029"
+    },
+    "partyId": "prv-al-manar",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0043",
+    "at": "2026-07-26T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-oxygen-mask",
+    "batchId": "B-2607-2808",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-027"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0044",
+    "at": "2026-07-26T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-insulin-syringes",
+    "batchId": "B-2607-5990",
+    "branchId": "br-nakheel",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-027"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0045",
+    "at": "2026-07-26T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-ringer-500",
+    "batchId": "B-2607-9456",
+    "branchId": "br-nakheel",
+    "qty": -15,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-027"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0046",
+    "at": "2026-07-28T09:00:00+03:00",
+    "type": "write-off",
+    "productId": "prd-latex-m",
+    "batchId": "B-2510-0412",
+    "branchId": "br-olaya",
+    "qty": -30,
+    "ref": {
+      "type": "stockDoc",
+      "id": "WO-1448-003"
+    },
+    "partyId": null,
+    "fromBranchId": null,
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0047",
+    "at": "2026-07-29T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2607-6580",
+    "branchId": "br-malaz",
+    "qty": 147,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-030"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0048",
+    "at": "2026-07-29T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-10",
+    "batchId": "B-2607-7945",
+    "branchId": "br-malaz",
+    "qty": 355,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-030"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0049",
+    "at": "2026-07-29T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-suction-catheter",
+    "batchId": "B-2607-7975",
+    "branchId": "br-malaz",
+    "qty": 440,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-030"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0050",
+    "at": "2026-07-30T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-face-shield",
+    "batchId": "B-2607-5064",
+    "branchId": "br-nakheel",
+    "qty": 578,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-031"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0051",
+    "at": "2026-07-30T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-10",
+    "batchId": "B-2607-5211",
+    "branchId": "br-nakheel",
+    "qty": 4209,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-031"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0052",
+    "at": "2026-07-30T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-3",
+    "batchId": "B-2607-5776",
+    "branchId": "br-nakheel",
+    "qty": 23,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-031"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0053",
+    "at": "2026-07-31T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-elastic-bandage",
+    "batchId": "B-2607-1458",
+    "branchId": "br-olaya",
+    "qty": 733,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-032"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0054",
+    "at": "2026-07-31T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-10",
+    "batchId": "B-2607-2399",
+    "branchId": "br-olaya",
+    "qty": 572,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-032"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0055",
+    "at": "2026-07-31T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-shoe-covers",
+    "batchId": "B-2607-9309",
+    "branchId": "br-olaya",
+    "qty": 886,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-032"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0056",
+    "at": "2026-08-03T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-insulin-syringes",
+    "batchId": "B-2607-5990",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-029"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0057",
+    "at": "2026-08-03T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-elastic-bandage",
+    "batchId": "B-2607-5302",
+    "branchId": "br-malaz",
+    "qty": 427,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-033"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0058",
+    "at": "2026-08-03T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-oxygen-mask",
+    "batchId": "B-2608-2174",
+    "branchId": "br-malaz",
+    "qty": 453,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-033"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0059",
+    "at": "2026-08-03T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-face-shield",
+    "batchId": "B-2608-6954",
+    "branchId": "br-malaz",
+    "qty": 552,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-033"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0060",
+    "at": "2026-08-04T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-bed-paper",
+    "batchId": "B-2607-3165",
+    "branchId": "br-nakheel",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-030"
+    },
+    "partyId": "prv-al-salama",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0061",
+    "at": "2026-08-05T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-cotton-roll",
+    "batchId": "B-2605-4232",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-031"
+    },
+    "partyId": "prv-al-nada-clinics",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0062",
+    "at": "2026-08-05T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2607-3287",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-031"
+    },
+    "partyId": "prv-al-nada-clinics",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0063",
+    "at": "2026-08-08T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-steri-bags",
+    "batchId": "B-2605-5051",
+    "branchId": "br-nakheel",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-032"
+    },
+    "partyId": "prv-al-salama",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0064",
+    "at": "2026-08-08T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-sanitizer",
+    "batchId": "B-2606-7381",
+    "branchId": "br-nakheel",
+    "qty": -15,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-032"
+    },
+    "partyId": "prv-al-salama",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0065",
+    "at": "2026-08-08T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-insulin-syringes",
+    "batchId": "B-2607-5990",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-032"
+    },
+    "partyId": "prv-al-salama",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0066",
+    "at": "2026-08-10T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-sharps-5l",
+    "batchId": "B-2608-2863",
+    "branchId": "br-olaya",
+    "qty": 644,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-034"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0067",
+    "at": "2026-08-10T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-face-shield",
+    "batchId": "B-2608-3176",
+    "branchId": "br-olaya",
+    "qty": 760,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-034"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0068",
+    "at": "2026-08-10T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-suction-catheter",
+    "batchId": "B-2608-4477",
+    "branchId": "br-olaya",
+    "qty": 892,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-034"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0069",
+    "at": "2026-08-11T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-oxygen-mask",
+    "batchId": "B-2607-1726",
+    "branchId": "br-olaya",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-033"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0070",
+    "at": "2026-08-16T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2602-0071",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-034"
+    },
+    "partyId": "prv-al-amal-dispensary",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0071",
+    "at": "2026-08-16T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-dressing-pads",
+    "batchId": "B-2606-6895",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-034"
+    },
+    "partyId": "prv-al-amal-dispensary",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0072",
+    "at": "2026-08-16T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-insulin-syringes",
+    "batchId": "B-2607-5990",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-034"
+    },
+    "partyId": "prv-al-amal-dispensary",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0073",
+    "at": "2026-08-17T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-foley-16",
+    "batchId": "B-2608-2889",
+    "branchId": "br-nakheel",
+    "qty": 47,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-035"
+    },
+    "partyId": "prv-al-noor-central",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0074",
+    "at": "2026-08-17T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-3",
+    "batchId": "B-2608-8634",
+    "branchId": "br-nakheel",
+    "qty": 374,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-035"
+    },
+    "partyId": "prv-al-noor-central",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0075",
+    "at": "2026-08-17T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-nasal-cannula",
+    "batchId": "B-2608-9668",
+    "branchId": "br-nakheel",
+    "qty": 34,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-035"
+    },
+    "partyId": "prv-al-noor-central",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0076",
+    "at": "2026-08-18T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-isolation-gown",
+    "batchId": "B-2608-5021",
+    "branchId": "br-olaya",
+    "qty": 883,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-036"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0077",
+    "at": "2026-08-18T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-dressing-pads",
+    "batchId": "B-2608-6532",
+    "branchId": "br-olaya",
+    "qty": 445,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-036"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0078",
+    "at": "2026-08-18T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-urine-bag",
+    "batchId": "B-2608-9821",
+    "branchId": "br-olaya",
+    "qty": 551,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-036"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0079",
+    "at": "2026-08-19T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2604-0112",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-035"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0080",
+    "at": "2026-08-19T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-sanitizer",
+    "batchId": "B-2606-7381",
+    "branchId": "br-nakheel",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-035"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0081",
+    "at": "2026-08-19T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-elastic-bandage",
+    "batchId": "B-2607-3102",
+    "branchId": "br-nakheel",
+    "qty": -15,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-035"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0082",
+    "at": "2026-08-21T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-povidone",
+    "batchId": "B-2605-6336",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-036"
+    },
+    "partyId": "prv-al-nukhba-complex",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0083",
+    "at": "2026-08-21T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-bed-paper",
+    "batchId": "B-2606-4095",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-037"
+    },
+    "partyId": "prv-al-majd-pharmacy",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0084",
+    "at": "2026-08-21T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-sanitizer",
+    "batchId": "B-2607-4911",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-037"
+    },
+    "partyId": "prv-al-majd-pharmacy",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0085",
+    "at": "2026-08-21T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-dressing-pads",
+    "batchId": "B-2608-6532",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-037"
+    },
+    "partyId": "prv-al-majd-pharmacy",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0086",
+    "at": "2026-08-22T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-lancets",
+    "batchId": "B-2606-7972",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-038"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0087",
+    "at": "2026-08-23T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-nebulizer-mask",
+    "batchId": "B-2605-5512",
+    "branchId": "br-olaya",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-039"
+    },
+    "partyId": "prv-al-faisaliah",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0088",
+    "at": "2026-08-25T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-alcohol-70",
+    "batchId": "B-2606-0044",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-040"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0089",
+    "at": "2026-08-25T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-bed-paper",
+    "batchId": "B-2606-4095",
+    "branchId": "br-olaya",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-040"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0090",
+    "at": "2026-08-25T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-oxygen-mask",
+    "batchId": "B-2607-1726",
+    "branchId": "br-olaya",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-040"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0091",
+    "at": "2026-08-25T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-10",
+    "batchId": "B-2608-3331",
+    "branchId": "br-nakheel",
+    "qty": 577,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-037"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0092",
+    "at": "2026-08-25T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-iv-set",
+    "batchId": "B-2608-6319",
+    "branchId": "br-nakheel",
+    "qty": 595,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-037"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0093",
+    "at": "2026-08-25T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-foley-16",
+    "batchId": "B-2608-8586",
+    "branchId": "br-nakheel",
+    "qty": 624,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-037"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0094",
+    "at": "2026-08-26T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-nebulizer-mask",
+    "batchId": "B-2608-1434",
+    "branchId": "br-malaz",
+    "qty": 204,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-038"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0095",
+    "at": "2026-08-26T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-ecg-electrodes",
+    "batchId": "B-2608-4364",
+    "branchId": "br-malaz",
+    "qty": 237,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-038"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0096",
+    "at": "2026-08-26T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-n95",
+    "batchId": "B-2608-4738",
+    "branchId": "br-malaz",
+    "qty": 424,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-038"
+    },
+    "partyId": "prv-al-rawabi",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0097",
+    "at": "2026-08-29T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-3",
+    "batchId": "B-2608-4261",
+    "branchId": "br-olaya",
+    "qty": 616,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-039"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0098",
+    "at": "2026-08-29T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-steri-bags",
+    "batchId": "B-2608-4320",
+    "branchId": "br-olaya",
+    "qty": 452,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-039"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0099",
+    "at": "2026-08-29T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-ringer-500",
+    "batchId": "B-2608-6928",
+    "branchId": "br-olaya",
+    "qty": 245,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-039"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0100",
+    "at": "2026-08-30T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-nasal-cannula",
+    "batchId": "B-2608-4083",
+    "branchId": "br-malaz",
+    "qty": 289,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-040"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0101",
+    "at": "2026-08-30T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-foley-16",
+    "batchId": "B-2608-5660",
+    "branchId": "br-malaz",
+    "qty": 338,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-040"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0102",
+    "at": "2026-08-30T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-cotton-roll",
+    "batchId": "B-2608-7123",
+    "branchId": "br-malaz",
+    "qty": 269,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-040"
+    },
+    "partyId": "prv-al-reef",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0103",
+    "at": "2026-09-01T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-cotton-roll",
+    "batchId": "B-2608-1237",
+    "branchId": "br-nakheel",
+    "qty": 32,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-041"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0104",
+    "at": "2026-09-01T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-urine-bag",
+    "batchId": "B-2608-9388",
+    "branchId": "br-nakheel",
+    "qty": 561,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-041"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0105",
+    "at": "2026-09-01T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-povidone",
+    "batchId": "B-2609-6557",
+    "branchId": "br-nakheel",
+    "qty": 779,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-041"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0106",
+    "at": "2026-09-03T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-ecg-electrodes",
+    "batchId": "B-2606-9857",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-041"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0107",
+    "at": "2026-09-03T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-syringes-3",
+    "batchId": "B-2607-5776",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-041"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0108",
+    "at": "2026-09-03T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-nasal-cannula",
+    "batchId": "B-2608-9668",
+    "branchId": "br-nakheel",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-041"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0109",
+    "at": "2026-09-04T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-nebulizer-mask",
+    "batchId": "B-2609-1767",
+    "branchId": "br-nakheel",
+    "qty": 46,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-042"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0110",
+    "at": "2026-09-04T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-sharps-5l",
+    "batchId": "B-2609-8502",
+    "branchId": "br-nakheel",
+    "qty": 419,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-042"
+    },
+    "partyId": "prv-al-safwa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0111",
+    "at": "2026-09-09T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-bandages",
+    "batchId": "B-2603-0219",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-042"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0112",
+    "at": "2026-09-14T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-nasal-cannula",
+    "batchId": "B-2608-9668",
+    "branchId": "br-nakheel",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-043"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0113",
+    "at": "2026-09-14T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-n95",
+    "batchId": "B-2603-0880",
+    "branchId": "br-nakheel",
+    "qty": 80,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-057"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0114",
+    "at": "2026-09-26T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-ecg-electrodes",
+    "batchId": "B-2606-9857",
+    "branchId": "br-nakheel",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-044"
+    },
+    "partyId": "prv-al-amal-dispensary",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0115",
+    "at": "2026-09-26T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-pulse-oximeter",
+    "batchId": "B-2607-3838",
+    "branchId": "br-olaya",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-045"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0116",
+    "at": "2026-10-01T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-shoe-covers",
+    "batchId": "B-2607-9309",
+    "branchId": "br-olaya",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-046"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0117",
+    "at": "2026-10-01T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-face-shield",
+    "batchId": "B-2608-3176",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-046"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0118",
+    "at": "2026-10-02T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-gauze",
+    "batchId": "B-2604-0530",
+    "branchId": "br-nakheel",
+    "qty": 60,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-062"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0119",
+    "at": "2026-10-03T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-insulin-syringes",
+    "batchId": "B-2606-6264",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-047"
+    },
+    "partyId": "prv-al-yasmeen",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0120",
+    "at": "2026-10-03T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-syringes-10",
+    "batchId": "B-2607-2399",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-047"
+    },
+    "partyId": "prv-al-yasmeen",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0121",
+    "at": "2026-10-07T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-chlorhexidine",
+    "batchId": "B-2606-5111",
+    "branchId": "br-nakheel",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-048"
+    },
+    "partyId": "prv-al-wurud",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0122",
+    "at": "2026-10-07T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-sharps-5l",
+    "batchId": "B-2609-8502",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-048"
+    },
+    "partyId": "prv-al-wurud",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0123",
+    "at": "2026-10-09T09:00:00+03:00",
+    "type": "write-off",
+    "productId": "prd-saline-500",
+    "batchId": "B-2511-0090",
+    "branchId": "br-nakheel",
+    "qty": -40,
+    "ref": {
+      "type": "stockDoc",
+      "id": "WO-1448-006"
+    },
+    "partyId": null,
+    "fromBranchId": null,
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0124",
+    "at": "2026-10-15T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-surgical-gloves-75",
+    "batchId": "B-2601-0215",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-049"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0125",
+    "at": "2026-10-15T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-tongue-depressors",
+    "batchId": "B-2604-0251",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-049"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0126",
+    "at": "2026-10-15T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-iv-set",
+    "batchId": "B-2608-6319",
+    "branchId": "br-nakheel",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-049"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0127",
+    "at": "2026-10-16T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-cotton-roll",
+    "batchId": "B-2605-4232",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-050"
+    },
+    "partyId": "prv-al-rawdah-center",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0128",
+    "at": "2026-10-18T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2605-0117",
+    "branchId": "br-nakheel",
+    "qty": -10,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-052"
+    },
+    "partyId": "prv-al-faisaliah",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0129",
+    "at": "2026-10-18T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-n95",
+    "batchId": "B-2605-4858",
+    "branchId": "br-olaya",
+    "qty": -25,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-051"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0130",
+    "at": "2026-10-18T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-suction-catheter",
+    "batchId": "B-2606-1774",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-052"
+    },
+    "partyId": "prv-al-faisaliah",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0131",
+    "at": "2026-10-20T09:00:00+03:00",
+    "type": "write-off",
+    "productId": "prd-steri-bags",
+    "batchId": "B-2512-0130",
+    "branchId": "br-nakheel",
+    "qty": -20,
+    "ref": {
+      "type": "stockDoc",
+      "id": "WO-1448-008"
+    },
+    "partyId": null,
+    "fromBranchId": null,
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0132",
+    "at": "2026-10-22T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-elastic-bandage",
+    "batchId": "B-2607-1458",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-053"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0133",
+    "at": "2026-10-22T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-face-shield",
+    "batchId": "B-2608-3176",
+    "branchId": "br-olaya",
+    "qty": -5,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-053"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0134",
+    "at": "2026-10-23T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-gloves-m",
+    "batchId": "B-2604-0870",
+    "branchId": "br-nakheel",
+    "qty": 200,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-068"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0135",
+    "at": "2026-10-29T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-masks",
+    "batchId": "B-2604-0733",
+    "branchId": "br-nakheel",
+    "qty": -40,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-055"
+    },
+    "partyId": "prv-al-riaya-dispensary",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0136",
+    "at": "2026-10-31T10:00:00+03:00",
+    "type": "receive",
+    "productId": "prd-gauze",
+    "batchId": "B-2603-0510",
+    "branchId": "br-nakheel",
+    "qty": 120,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-071"
+    },
+    "partyId": "prv-al-riaya-trading",
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0137",
+    "at": "2026-11-11T10:10:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-5",
+    "batchId": "B-2606-0420",
+    "branchId": "br-nakheel",
+    "qty": 120,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-078"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0138",
+    "at": "2026-11-14T12:30:00+03:00",
+    "type": "receive",
+    "productId": "prd-swabs",
+    "batchId": "B-2611-0390",
+    "branchId": "br-nakheel",
+    "qty": 100,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-080"
+    },
+    "partyId": "prv-nova",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0139",
+    "at": "2026-11-16T09:40:00+03:00",
+    "type": "receive",
+    "productId": "prd-saline-500",
+    "batchId": "B-2606-0611",
+    "branchId": "br-nakheel",
+    "qty": 240,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-081"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0140",
+    "at": "2026-11-18T09:10:00+03:00",
+    "type": "receive",
+    "productId": "prd-gauze-roll",
+    "batchId": "B-2608-0129",
+    "branchId": "br-nakheel",
+    "qty": 150,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-082"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0141",
+    "at": "2026-11-18T09:10:00+03:00",
+    "type": "receive",
+    "productId": "prd-bandages",
+    "batchId": "B-2610-0650",
+    "branchId": "br-nakheel",
+    "qty": 120,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-082"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0142",
+    "at": "2026-11-18T09:10:00+03:00",
+    "type": "receive",
+    "productId": "prd-tape",
+    "batchId": "B-2610-0660",
+    "branchId": "br-nakheel",
+    "qty": 100,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-082"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0143",
+    "at": "2026-11-18T09:10:00+03:00",
+    "type": "receive",
+    "productId": "prd-gauze",
+    "batchId": "B-2611-0640",
+    "branchId": "br-nakheel",
+    "qty": 200,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-082"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0144",
+    "at": "2026-11-18T10:00:00+03:00",
+    "type": "return",
+    "productId": "prd-saline-500",
+    "batchId": "B-2606-0611",
+    "branchId": "br-nakheel",
+    "qty": -120,
+    "ref": {
+      "type": "return",
+      "id": "RET-1448-012"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0145",
+    "at": "2026-11-18T10:40:00+03:00",
+    "type": "receive",
+    "productId": "prd-gloves-m",
+    "batchId": "B-2612-0077",
+    "branchId": "br-olaya",
+    "qty": 600,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-083"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0146",
+    "at": "2026-11-20T13:15:00+03:00",
+    "type": "receive",
+    "productId": "prd-glucose-strips",
+    "batchId": "B-2607-0021",
+    "branchId": "br-nakheel",
+    "qty": 60,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-084"
+    },
+    "partyId": "prv-al-yasmeen",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0147",
+    "at": "2026-11-22T11:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-bandages",
+    "batchId": "B-2609-0310",
+    "branchId": "br-olaya",
+    "qty": 120,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-085"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0148",
+    "at": "2026-11-22T11:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-gauze",
+    "batchId": "B-2609-1102",
+    "branchId": "br-olaya",
+    "qty": 60,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-085"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0149",
+    "at": "2026-11-22T11:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-3",
+    "batchId": "B-2609-1130",
+    "branchId": "br-olaya",
+    "qty": 80,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-085"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0150",
+    "at": "2026-11-23T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-bandages",
+    "batchId": "B-2603-0219",
+    "branchId": "br-nakheel",
+    "qty": -14,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-060"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0151",
+    "at": "2026-11-23T09:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2611-0640",
+    "branchId": "br-nakheel",
+    "qty": -40,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-060"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0152",
+    "at": "2026-11-27T10:30:00+03:00",
+    "type": "receive",
+    "productId": "prd-saline-500",
+    "batchId": "B-2612-0405",
+    "branchId": "br-malaz",
+    "qty": 200,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-086"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0153",
+    "at": "2026-11-27T10:30:00+03:00",
+    "type": "receive",
+    "productId": "prd-ringer-500",
+    "batchId": "B-2612-0406",
+    "branchId": "br-malaz",
+    "qty": 150,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-086"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0154",
+    "at": "2026-11-28T09:00:00+03:00",
+    "type": "write-off",
+    "productId": "prd-latex-s",
+    "batchId": "B-2605-0112",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "stockDoc",
+      "id": "WO-1448-010"
+    },
+    "partyId": null,
+    "fromBranchId": null,
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0155",
+    "at": "2026-11-28T11:40:00+03:00",
+    "type": "receive",
+    "productId": "prd-saline-500",
+    "batchId": "B-2609-0560",
+    "branchId": "br-olaya",
+    "qty": 240,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-087"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0156",
+    "at": "2026-11-28T11:40:00+03:00",
+    "type": "receive",
+    "productId": "prd-syringes-5",
+    "batchId": "B-2609-0577",
+    "branchId": "br-olaya",
+    "qty": 100,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-087"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0157",
+    "at": "2026-11-28T11:40:00+03:00",
+    "type": "receive",
+    "productId": "prd-pulse-oximeter",
+    "batchId": "B-2609-0599",
+    "branchId": "br-olaya",
+    "qty": 20,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-087"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0158",
+    "at": "2026-11-28T11:40:00+03:00",
+    "type": "receive",
+    "productId": "prd-thermometer",
+    "batchId": "B-2610-0520",
+    "branchId": "br-olaya",
+    "qty": 50,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-087"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-noura"
+  },
+  {
+    "id": "mv-0159",
+    "at": "2026-12-02T08:30:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2609-0233",
+    "branchId": "br-nakheel",
+    "qty": -20,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-062"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0160",
+    "at": "2026-12-02T11:15:00+03:00",
+    "type": "receive",
+    "productId": "prd-latex-m",
+    "batchId": "B-2612-0422",
+    "branchId": "br-malaz",
+    "qty": 300,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-088"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0161",
+    "at": "2026-12-02T11:15:00+03:00",
+    "type": "receive",
+    "productId": "prd-n95",
+    "batchId": "B-2612-0423",
+    "branchId": "br-malaz",
+    "qty": 200,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-088"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0162",
+    "at": "2026-12-02T11:15:00+03:00",
+    "type": "receive",
+    "productId": "prd-surgical-gloves-75",
+    "batchId": "B-2612-0424",
+    "branchId": "br-malaz",
+    "qty": 150,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-088"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0163",
+    "at": "2026-12-04T11:05:00+03:00",
+    "type": "receive",
+    "productId": "prd-tongue-depressors",
+    "batchId": "B-2611-0255",
+    "branchId": "br-nakheel",
+    "qty": 100,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-089"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0164",
+    "at": "2026-12-04T11:05:00+03:00",
+    "type": "receive",
+    "productId": "prd-masks",
+    "batchId": "B-2611-0907",
+    "branchId": "br-nakheel",
+    "qty": 280,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-089"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0165",
+    "at": "2026-12-04T11:05:00+03:00",
+    "type": "receive",
+    "productId": "prd-gloves-l",
+    "batchId": "B-2612-0318",
+    "branchId": "br-nakheel",
+    "qty": 200,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-089"
+    },
+    "partyId": "prv-al-waha",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0166",
+    "at": "2026-12-05T08:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2609-0233",
+    "branchId": "br-nakheel",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-066"
+    },
+    "partyId": "prv-al-nukhba",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0167",
+    "at": "2026-12-07T12:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-urine-bag",
+    "batchId": "B-2610-0688",
+    "branchId": "br-nakheel",
+    "qty": 230,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-091"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0168",
+    "at": "2026-12-07T12:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-thermometer",
+    "batchId": "B-2611-0533",
+    "branchId": "br-nakheel",
+    "qty": 120,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-091"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0169",
+    "at": "2026-12-07T12:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-n95",
+    "batchId": "B-2611-0712",
+    "branchId": "br-nakheel",
+    "qty": 100,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-091"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0170",
+    "at": "2026-12-07T12:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-ecg-electrodes",
+    "batchId": "B-2612-0291",
+    "branchId": "br-nakheel",
+    "qty": 140,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-091"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0171",
+    "at": "2026-12-07T12:20:00+03:00",
+    "type": "receive",
+    "productId": "prd-gauze",
+    "batchId": "B-2612-0544",
+    "branchId": "br-nakheel",
+    "qty": 150,
+    "ref": {
+      "type": "receipt",
+      "id": "GRN-1448-091"
+    },
+    "partyId": "prv-gulf",
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0172",
+    "at": "2026-12-07T15:10:00+03:00",
+    "type": "sale",
+    "productId": "prd-cannula-22g",
+    "batchId": "B-2607-0381",
+    "branchId": "br-olaya",
+    "qty": -14,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-064"
+    },
+    "partyId": "prv-riyadh-smile",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0173",
+    "at": "2026-12-08T08:45:00+03:00",
+    "type": "adjust",
+    "productId": "prd-syringes-5",
+    "batchId": "B-2612-0115",
+    "branchId": "br-nakheel",
+    "qty": -2,
+    "ref": {
+      "type": "stockDoc",
+      "id": "ADJ-1448-021"
+    },
+    "partyId": null,
+    "fromBranchId": null,
+    "byUserId": "u-saad"
+  },
+  {
+    "id": "mv-0174",
+    "at": "2026-12-08T09:30:00+03:00",
+    "type": "sale",
+    "productId": "prd-bandages",
+    "batchId": "B-2609-0310",
+    "branchId": "br-olaya",
+    "qty": -30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-068"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0175",
+    "at": "2026-12-08T11:00:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze-roll",
+    "batchId": "B-2608-0129",
+    "branchId": "br-nakheel",
+    "qty": -40,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-067"
+    },
+    "partyId": "prv-al-basma",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0176",
+    "at": "2026-12-08T11:30:00+03:00",
+    "type": "transfer",
+    "productId": "prd-saline-500",
+    "batchId": "B-2610-0402",
+    "branchId": "br-olaya",
+    "qty": 60,
+    "ref": {
+      "type": "stockDoc",
+      "id": "TR-1448-006"
+    },
+    "partyId": null,
+    "fromBranchId": "br-nakheel",
+    "byUserId": "u-hessa"
+  },
+  {
+    "id": "mv-0177",
+    "at": "2026-12-09T08:30:00+03:00",
+    "type": "sale",
+    "productId": "prd-gauze",
+    "batchId": "B-2609-0233",
+    "branchId": "br-nakheel",
+    "qty": -40,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-071"
+    },
+    "partyId": "prv-al-shifa",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0178",
+    "at": "2026-12-09T11:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-gauze-roll",
+    "batchId": "B-2608-0129",
+    "branchId": "br-nakheel",
+    "qty": 24,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-070"
+    },
+    "partyId": "prv-al-yasmeen",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0179",
+    "at": "2026-12-09T13:05:00+03:00",
+    "type": "sale",
+    "productId": "prd-gloves-m",
+    "batchId": "B-2610-0156",
+    "branchId": "br-nakheel",
+    "qty": -120,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-065"
+    },
+    "partyId": "prv-al-yasmeen",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0180",
+    "at": "2026-12-09T14:40:00+03:00",
+    "type": "reserve",
+    "productId": "prd-cannula-22g",
+    "batchId": "B-2607-0381",
+    "branchId": "br-olaya",
+    "qty": 8,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-069"
+    },
+    "partyId": "prv-al-riaya-dispensary",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0181",
+    "at": "2026-12-09T14:40:00+03:00",
+    "type": "reserve",
+    "productId": "prd-thermometer",
+    "batchId": "B-2610-0520",
+    "branchId": "br-olaya",
+    "qty": 8,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-069"
+    },
+    "partyId": "prv-al-riaya-dispensary",
+    "byUserId": "u-majed"
+  },
+  {
+    "id": "mv-0182",
+    "at": "2026-12-09T16:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-gloves-m",
+    "batchId": "B-2610-0156",
+    "branchId": "br-nakheel",
+    "qty": 100,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-063"
+    },
+    "partyId": "prv-first-care",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0183",
+    "at": "2026-12-09T16:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-tape",
+    "batchId": "B-2610-0377",
+    "branchId": "br-nakheel",
+    "qty": 60,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-063"
+    },
+    "partyId": "prv-first-care",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0184",
+    "at": "2026-12-09T16:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-swabs",
+    "batchId": "B-2611-0457",
+    "branchId": "br-nakheel",
+    "qty": 60,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-063"
+    },
+    "partyId": "prv-first-care",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0185",
+    "at": "2026-12-09T16:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-thermometer",
+    "batchId": "B-2611-0533",
+    "branchId": "br-nakheel",
+    "qty": 30,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-063"
+    },
+    "partyId": "prv-first-care",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0186",
+    "at": "2026-12-09T16:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-n95",
+    "batchId": "B-2611-0712",
+    "branchId": "br-nakheel",
+    "qty": 50,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-063"
+    },
+    "partyId": "prv-first-care",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0187",
+    "at": "2026-12-09T16:20:00+03:00",
+    "type": "reserve",
+    "productId": "prd-gauze",
+    "batchId": "B-2612-0544",
+    "branchId": "br-nakheel",
+    "qty": 50,
+    "ref": {
+      "type": "salesOrder",
+      "id": "SO-1448-063"
+    },
+    "partyId": "prv-first-care",
+    "byUserId": "u-sara"
+  },
+  {
+    "id": "mv-0188",
+    "at": "2026-12-10T09:15:00+03:00",
+    "type": "write-off",
+    "productId": "prd-gauze",
+    "batchId": "B-2605-0109",
+    "branchId": "br-nakheel",
+    "qty": -40,
+    "ref": {
+      "type": "stockDoc",
+      "id": "WO-1448-012"
+    },
+    "partyId": null,
+    "fromBranchId": null,
+    "byUserId": "u-saad"
+  }
+]

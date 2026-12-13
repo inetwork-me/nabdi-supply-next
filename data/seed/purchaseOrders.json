@@ -1,0 +1,3301 @@
+[
+  {
+    "id": "PO-1448-127",
+    "providerId": "prv-al-waha",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "قفازات نيتريل M",
+      "en": "Nitrile gloves M"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "priceHalalas": 2160
+      }
+    ],
+    "status": "draft",
+    "source": "assistant",
+    "paymentTerms": "net-30",
+    "approvals": [],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-17",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-10T09:30:00+03:00",
+        "byUserId": "u-reem"
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-10T09:30:00+03:00",
+    "deliveryDays": 3
+  },
+  {
+    "id": "PO-1448-126",
+    "providerId": "prv-gulf",
+    "rfqId": "RFQ-1448-058",
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "مستهلكات شهر رجب",
+      "en": "Rajab consumables"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "priceHalalas": 2240
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 150,
+        "priceHalalas": 1780
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qty": 100,
+        "priceHalalas": 1720
+      },
+      {
+        "productId": "prd-swabs",
+        "qty": 200,
+        "priceHalalas": 1140
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "priceHalalas": 1490
+      },
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "priceHalalas": 925
+      }
+    ],
+    "status": "approved",
+    "source": "rfq",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-12-10T09:50:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-12",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-10T09:50:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-10T09:50:00+03:00",
+        "byUserId": "u-reem"
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-10T09:50:00+03:00"
+  },
+  {
+    "id": "PO-1448-125",
+    "providerId": "prv-al-waha",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "قفازات وكمامات وأغطية رأس",
+      "en": "Gloves, masks and caps"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-l",
+        "qty": 250,
+        "priceHalalas": 2280,
+        "batchNo": "B-2612-0318",
+        "expiry": "2028-01-26"
+      },
+      {
+        "productId": "prd-masks",
+        "qty": 300,
+        "priceHalalas": 390,
+        "batchNo": "B-2611-0907",
+        "expiry": "2027-10-15"
+      },
+      {
+        "productId": "prd-caps",
+        "qty": 120,
+        "priceHalalas": 400,
+        "batchNo": "B-2610-0221",
+        "expiry": "2028-07-03"
+      }
+    ],
+    "status": "shipped",
+    "source": "market",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-fahad-q",
+        "at": "2026-12-06T13:20:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-10",
+    "shippedAt": "2026-12-09T15:10:00+03:00",
+    "deliveredAt": null,
+    "invoiceId": "WH-INV-20931",
+    "trackingNo": "SHP-77412",
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-06T12:45:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-06T13:20:00+03:00",
+        "byUserId": "u-fahad-q"
+      },
+      {
+        "status": "accepted",
+        "at": "2026-12-07T11:05:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "preparing",
+        "at": "2026-12-08T09:40:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "shipped",
+        "at": "2026-12-09T15:10:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-06T12:45:00+03:00",
+    "expectedBy": "2026-12-10T16:00:00+03:00",
+    "arrivedAt": "2026-12-10T10:20:00+03:00",
+    "deliverTo": {
+      "ar": "النخيل · المستودع الرئيسي",
+      "en": "Al Nakheel · Main store"
+    },
+    "invoiceAfterReceipt": true,
+    "contactReplies": {
+      "ar": "يرد خلال ساعة",
+      "en": "replies within an hour"
+    }
+  },
+  {
+    "id": "PO-1448-124",
+    "providerId": "prv-gulf",
+    "rfqId": "RFQ-1448-048",
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "الضغط والسكري",
+      "en": "BP & diabetes"
+    },
+    "lines": [
+      {
+        "productId": "prd-bp-monitor",
+        "qty": 100,
+        "priceHalalas": 14500
+      },
+      {
+        "productId": "prd-glucose-strips",
+        "qty": 150,
+        "priceHalalas": 3850
+      },
+      {
+        "productId": "prd-lancets",
+        "qty": 125,
+        "priceHalalas": 2180
+      }
+    ],
+    "status": "pending-approval",
+    "source": "rfq",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-12-09T11:00:00+03:00",
+        "decision": "approved"
+      },
+      {
+        "userId": "u-fahad-q",
+        "at": null,
+        "decision": "pending"
+      }
+    ],
+    "createdBy": "u-fahad-d",
+    "expectedAt": "2026-12-15",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-09T10:20:00+03:00",
+        "byUserId": "u-fahad-d"
+      },
+      {
+        "status": "pending-approval",
+        "at": "2026-12-09T11:00:00+03:00",
+        "byUserId": "u-reem"
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-09T10:20:00+03:00"
+  },
+  {
+    "id": "PO-1448-123",
+    "providerId": "prv-gulf",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "محلول ملحي ورينجر",
+      "en": "Saline and Ringer bags"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "priceHalalas": 970
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 240,
+        "priceHalalas": 970
+      }
+    ],
+    "status": "shipped",
+    "source": "assistant",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-12-06T08:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-10",
+    "shippedAt": "2026-12-09T18:00:00+03:00",
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": "SHP-77398",
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-06T08:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-06T08:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "accepted",
+        "at": "2026-12-06T14:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "preparing",
+        "at": "2026-12-08T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "shipped",
+        "at": "2026-12-09T18:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-06T08:30:00+03:00",
+    "expectedBy": "2026-12-10T16:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-122",
+    "providerId": "prv-al-yasmeen",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "مسحات وشاش",
+      "en": "Swabs & gauze"
+    },
+    "lines": [
+      {
+        "productId": "prd-swabs",
+        "qty": 120,
+        "priceHalalas": 1200
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 80,
+        "priceHalalas": 1800
+      }
+    ],
+    "status": "pending-approval",
+    "source": "market",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": null,
+        "decision": "pending"
+      }
+    ],
+    "createdBy": "u-turki",
+    "expectedAt": "2026-12-13",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-08T15:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "pending-approval",
+        "at": "2026-12-08T15:00:00+03:00",
+        "byUserId": "u-turki"
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-08T15:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-121",
+    "providerId": "prv-gulf",
+    "rfqId": "RFQ-1448-052",
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "مستلزمات العيادات",
+      "en": "Clinic supplies"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 250,
+        "priceHalalas": 1780
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 100,
+        "priceHalalas": 5500
+      },
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 200,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 150,
+        "priceHalalas": 1500
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 160,
+        "priceHalalas": 1125
+      }
+    ],
+    "status": "preparing",
+    "source": "rfq",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-fahad-q",
+        "at": "2026-12-08T11:10:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-11",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-08T10:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-08T11:10:00+03:00",
+        "byUserId": "u-fahad-q"
+      },
+      {
+        "status": "accepted",
+        "at": "2026-12-08T15:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "preparing",
+        "at": "2026-12-09T09:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-08T10:30:00+03:00"
+  },
+  {
+    "id": "PO-1448-119",
+    "providerId": "prv-al-shifa",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "مستلزمات الوقاية",
+      "en": "Protection supplies"
+    },
+    "lines": [
+      {
+        "productId": "prd-shoe-covers",
+        "qty": 200,
+        "priceHalalas": 1600
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 120,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 160,
+        "priceHalalas": 1200
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 40,
+        "priceHalalas": 2400
+      }
+    ],
+    "status": "accepted",
+    "source": "market",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-12-07T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "expectedAt": "2026-12-14",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-07T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-07T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "accepted",
+        "at": "2026-12-08T12:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-07T09:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-118",
+    "providerId": "prv-gulf",
+    "rfqId": "RFQ-1448-051",
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "تعبئة مخزون العيادة",
+      "en": "Clinic restock"
+    },
+    "lines": [
+      {
+        "productId": "prd-thermometer",
+        "qty": 120,
+        "priceHalalas": 3200
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 150,
+        "priceHalalas": 1820
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 100,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qty": 230,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 140,
+        "priceHalalas": 840
+      }
+    ],
+    "status": "delivered",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-12-03T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-07",
+    "shippedAt": null,
+    "deliveredAt": "2026-12-07T12:20:00+03:00",
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-091"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-12-03T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-12-03T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-12-07T12:20:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-12-03T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-116",
+    "providerId": "prv-al-waha",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "كمامات وقفازات L وخافضات لسان",
+      "en": "Masks, gloves L and depressors"
+    },
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qty": 300,
+        "priceHalalas": 390
+      },
+      {
+        "productId": "prd-gloves-l",
+        "qty": 200,
+        "priceHalalas": 2280
+      },
+      {
+        "productId": "prd-tongue-depressors",
+        "qty": 100,
+        "priceHalalas": 1070
+      }
+    ],
+    "status": "delivered",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-30T11:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-12-03",
+    "shippedAt": null,
+    "deliveredAt": "2026-12-04T11:05:00+03:00",
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-089"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-30T11:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-30T11:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-12-04T11:05:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-30T11:00:00+03:00",
+    "lateDays": 1
+  },
+  {
+    "id": "PO-1448-114",
+    "providerId": "prv-al-waha",
+    "rfqId": "RFQ-1448-047",
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "قفازات وكمامات",
+      "en": "Gloves & masks"
+    },
+    "lines": [
+      {
+        "productId": "prd-latex-m",
+        "qty": 300,
+        "priceHalalas": 1400
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 200,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-surgical-gloves-75",
+        "qty": 150,
+        "priceHalalas": 5300
+      }
+    ],
+    "status": "closed",
+    "source": "rfq",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-30T09:10:00+03:00",
+        "decision": "approved"
+      },
+      {
+        "userId": "u-fahad-q",
+        "at": "2026-11-30T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "expectedAt": "2026-12-02",
+    "shippedAt": null,
+    "deliveredAt": "2026-12-02T11:15:00+03:00",
+    "invoiceId": "WH-INV-20702",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-088"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-30T09:10:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-30T09:10:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-12-02T11:15:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-12-08T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-30T09:10:00+03:00",
+    "closedAt": "2026-12-08T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-112",
+    "providerId": "prv-al-shifa",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "محلول ملحي وسرنجات وأجهزة",
+      "en": "Saline, syringes and devices"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qty": 100,
+        "priceHalalas": 1620
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 20,
+        "priceHalalas": 12671
+      },
+      {
+        "productId": "prd-thermometer",
+        "qty": 50,
+        "priceHalalas": 3015
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-24T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-28",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-28T11:40:00+03:00",
+    "invoiceId": "ASH-INV-5521",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-087"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-24T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-24T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-28T11:40:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-12-06T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-24T10:00:00+03:00",
+    "closedAt": "2026-12-06T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-110",
+    "providerId": "prv-al-nukhba",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "سرنجات وأقطاب",
+      "en": "Syringes and electrodes"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 200,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 100,
+        "priceHalalas": 520
+      }
+    ],
+    "status": "cancelled",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-23T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-25",
+    "shippedAt": null,
+    "deliveredAt": null,
+    "invoiceId": null,
+    "trackingNo": null,
+    "receiptIds": [],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-23T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-23T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "cancelled",
+        "at": "2026-11-25T09:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-23T10:00:00+03:00",
+    "cancelledAt": "2026-11-25T09:00:00+03:00",
+    "cancelReason": {
+      "ar": "المزوّد ألغاه: ما عنده مخزون",
+      "en": "Provider cancelled: no stock"
+    }
+  },
+  {
+    "id": "PO-1448-109",
+    "providerId": "prv-al-waha",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "قفازات نيتريل",
+      "en": "Nitrile gloves"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 200,
+        "priceHalalas": 2200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-10-20T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-10-23",
+    "shippedAt": null,
+    "deliveredAt": "2026-10-23T10:00:00+03:00",
+    "invoiceId": "WH-INV-20544",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-068"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-10-20T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-10-20T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-10-23T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-20T12:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-10-20T10:00:00+03:00",
+    "closedAt": "2026-11-20T12:00:00+03:00",
+    "rating": 5
+  },
+  {
+    "id": "PO-1448-108",
+    "providerId": "prv-al-nukhba",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "شاش ولاصق جروح وسرنجات",
+      "en": "Gauze, bandages and syringes"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 100,
+        "priceHalalas": 1900
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 120,
+        "priceHalalas": 1500
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qty": 80,
+        "priceHalalas": 2027
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-18T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-22",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-22T11:20:00+03:00",
+    "invoiceId": "NKB-INV-2290",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-085"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-18T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-18T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-22T11:20:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-12-07T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-18T10:00:00+03:00",
+    "closedAt": "2026-12-07T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-107",
+    "providerId": "prv-gulf",
+    "rfqId": "RFQ-1448-044",
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "محاليل وريدية",
+      "en": "IV fluids"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 200,
+        "priceHalalas": 960
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 150,
+        "priceHalalas": 960
+      }
+    ],
+    "status": "closed",
+    "source": "rfq",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-24T11:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "expectedAt": "2026-11-27",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-27T10:30:00+03:00",
+    "invoiceId": "GMD-INV-48610",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-086"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-24T11:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-24T11:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-27T10:30:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-12-05T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-24T11:00:00+03:00",
+    "closedAt": "2026-12-05T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-106",
+    "providerId": "prv-gulf",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "قفازات نيتريل M",
+      "en": "Nitrile gloves M"
+    },
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 600,
+        "priceHalalas": 2460
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-14T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "expectedAt": "2026-11-18",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-18T10:40:00+03:00",
+    "invoiceId": "GMD-INV-48577",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-083"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-14T10:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-14T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-18T10:40:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-30T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-14T10:00:00+03:00",
+    "closedAt": "2026-11-30T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-104",
+    "providerId": "prv-al-yasmeen",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "شرائط فحص السكر",
+      "en": "Glucose test strips"
+    },
+    "lines": [
+      {
+        "productId": "prd-glucose-strips",
+        "qty": 60,
+        "priceHalalas": 3850
+      }
+    ],
+    "status": "closed",
+    "source": "market",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-17T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-20",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-20T13:15:00+03:00",
+    "invoiceId": "YSM-INV-1187",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-084"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-17T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-17T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-20T13:15:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-28T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-17T10:00:00+03:00",
+    "closedAt": "2026-11-28T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-103",
+    "providerId": "prv-gulf",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "أكياس محلول ملحي",
+      "en": "Saline bags"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qty": 240,
+        "priceHalalas": 980
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-13T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-16",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-16T09:40:00+03:00",
+    "invoiceId": "GMD-INV-48542",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-081"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-13T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-13T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-16T09:40:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-26T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-13T10:00:00+03:00",
+    "closedAt": "2026-11-26T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-102",
+    "providerId": "prv-al-shifa",
+    "rfqId": "RFQ-1448-039",
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "شاش وضمادات",
+      "en": "Gauze & dressings"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze-roll",
+        "qty": 150,
+        "priceHalalas": 1500
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 200,
+        "priceHalalas": 1800
+      },
+      {
+        "productId": "prd-bandages",
+        "qty": 120,
+        "priceHalalas": 1550
+      },
+      {
+        "productId": "prd-tape",
+        "qty": 100,
+        "priceHalalas": 1400
+      }
+    ],
+    "status": "closed",
+    "source": "rfq",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-16T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-18",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-18T09:10:00+03:00",
+    "invoiceId": "ASH-INV-5490",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-082"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-16T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-16T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-18T09:10:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-29T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-16T09:30:00+03:00",
+    "closedAt": "2026-11-29T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-101",
+    "providerId": "prv-nova",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "مسحات كحولية",
+      "en": "Alcohol swabs"
+    },
+    "lines": [
+      {
+        "productId": "prd-swabs",
+        "qty": 100,
+        "priceHalalas": 1900
+      }
+    ],
+    "status": "delivered",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-11T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-14",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-14T12:30:00+03:00",
+    "invoiceId": "NV-77804",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-080"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-11T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-11T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-14T12:30:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-11T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-100",
+    "providerId": "prv-al-riaya-trading",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "شاش معقم",
+      "en": "Sterile gauze"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 120,
+        "priceHalalas": 2500
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-10-27T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-10-31",
+    "shippedAt": null,
+    "deliveredAt": "2026-10-31T10:00:00+03:00",
+    "invoiceId": "RM-3318",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-071"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-10-27T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-10-27T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-10-31T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-30T11:05:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-10-27T10:00:00+03:00",
+    "closedAt": "2026-11-30T11:05:00+03:00"
+  },
+  {
+    "id": "PO-1448-099",
+    "providerId": "prv-al-shifa",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "سرنجات 5 مل",
+      "en": "Syringes 5 ml"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-5",
+        "qty": 120,
+        "priceHalalas": 1800
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-11-08T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-11-11",
+    "shippedAt": null,
+    "deliveredAt": "2026-11-11T10:10:00+03:00",
+    "invoiceId": "ASH-INV-5466",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-078"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-11-08T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-11-08T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-11-11T10:10:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-11-22T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-11-08T10:00:00+03:00",
+    "closedAt": "2026-11-22T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-097",
+    "providerId": "prv-al-waha",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "شاش معقم",
+      "en": "Sterile gauze"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qty": 60,
+        "priceHalalas": 2383
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-09-29T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-10-02",
+    "shippedAt": null,
+    "deliveredAt": "2026-10-02T10:00:00+03:00",
+    "invoiceId": "WH-INV-20217",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-062"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-09-29T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-09-29T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-10-02T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-10-31T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-09-29T10:00:00+03:00",
+    "closedAt": "2026-10-31T10:00:00+03:00",
+    "rating": 4
+  },
+  {
+    "id": "PO-1448-088",
+    "providerId": "prv-al-waha",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "كمامات طبية",
+      "en": "Medical masks"
+    },
+    "lines": [
+      {
+        "productId": "prd-n95",
+        "qty": 80,
+        "priceHalalas": 3239
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-09-10T10:00:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "expectedAt": "2026-09-13",
+    "shippedAt": null,
+    "deliveredAt": "2026-09-14T10:00:00+03:00",
+    "invoiceId": "WH-INV-19980",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-057"
+    ],
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-09-10T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-09-10T10:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-09-14T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-10-13T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "note": null,
+    "createdAt": "2026-09-10T10:00:00+03:00",
+    "lateDays": 1,
+    "closedAt": "2026-10-13T10:00:00+03:00",
+    "rating": 3
+  },
+  {
+    "id": "PO-1448-040",
+    "providerId": "prv-al-noor-central",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "إبر وخز (100) و2 أصناف ثانية",
+      "en": "Lancets (100) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-lancets",
+        "qty": 636,
+        "priceHalalas": 2000
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 832,
+        "priceHalalas": 5500
+      },
+      {
+        "productId": "prd-bed-paper",
+        "qty": 628,
+        "priceHalalas": 1800
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-06-17T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-06-17T09:00:00+03:00",
+    "expectedAt": "2026-06-19",
+    "shippedAt": null,
+    "deliveredAt": "2026-06-19T10:00:00+03:00",
+    "invoiceId": "NRC-INV-4100",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-020"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-06-17T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-06-17T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-06-19T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-07-10T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-07-10T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-041",
+    "providerId": "prv-al-reef",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "جل معقم لليدين 500 مل و2 أصناف ثانية",
+      "en": "Hand sanitizer gel 500 ml and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-sanitizer",
+        "qty": 670,
+        "priceHalalas": 1200
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 657,
+        "priceHalalas": 2600
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 671,
+        "priceHalalas": 12671
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-06-20T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-06-20T09:00:00+03:00",
+    "expectedAt": "2026-06-22",
+    "shippedAt": null,
+    "deliveredAt": "2026-06-22T10:00:00+03:00",
+    "invoiceId": "RIF-INV-4107",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-021"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-06-20T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-06-20T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-06-22T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-07-18T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-07-18T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-042",
+    "providerId": "prv-al-manar",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "أرواب عزل (10) و2 أصناف ثانية",
+      "en": "Isolation gowns (10) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 410,
+        "priceHalalas": 4500
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 163,
+        "priceHalalas": 12671
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 210,
+        "priceHalalas": 1200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-06-18T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-06-18T09:00:00+03:00",
+    "expectedAt": "2026-06-23",
+    "shippedAt": null,
+    "deliveredAt": "2026-06-23T10:00:00+03:00",
+    "invoiceId": "MNR-INV-4114",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-022"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-06-18T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-06-18T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-06-23T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-07-17T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-07-17T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-043",
+    "providerId": "prv-al-rawabi",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "سرنجات 3 مل (100 حبة) و2 أصناف ثانية",
+      "en": "Syringes 3 ml (100 pcs) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 270,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 271,
+        "priceHalalas": 960
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 491,
+        "priceHalalas": 5500
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-06-28T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-06-28T09:00:00+03:00",
+    "expectedAt": "2026-07-01",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-01T10:00:00+03:00",
+    "invoiceId": "RWB-INV-4121",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-023"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-06-28T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-06-28T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-01T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-07-30T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-07-30T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-044",
+    "providerId": "prv-al-rawabi",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "ضمادات معقمة 10×10 سم (50) و2 أصناف ثانية",
+      "en": "Sterile dressing pads 10×10 cm (50) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 626,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 20,
+        "priceHalalas": 4800
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 44,
+        "priceHalalas": 960
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-06-29T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-06-29T09:00:00+03:00",
+    "expectedAt": "2026-07-02",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-02T10:00:00+03:00",
+    "invoiceId": "RWB-INV-4128",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-024"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-06-29T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-06-29T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-02T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-01T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-01T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-045",
+    "providerId": "prv-al-manar",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "ضمادات معقمة 10×10 سم (50) و2 أصناف ثانية",
+      "en": "Sterile dressing pads 10×10 cm (50) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 450,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qty": 451,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 332,
+        "priceHalalas": 1100
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-06-30T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-06-30T09:00:00+03:00",
+    "expectedAt": "2026-07-04",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-04T10:00:00+03:00",
+    "invoiceId": "MNR-INV-4135",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-025"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-06-30T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-06-30T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-04T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-07-29T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-07-29T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-046",
+    "providerId": "prv-al-rawabi",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "أقطاب تخطيط القلب (50) و2 أصناف ثانية",
+      "en": "ECG electrodes (50) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 502,
+        "priceHalalas": 540
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qty": 606,
+        "priceHalalas": 1200
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 380,
+        "priceHalalas": 2800
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-05T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-07-05T09:00:00+03:00",
+    "expectedAt": "2026-07-10",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-10T10:00:00+03:00",
+    "invoiceId": "RWB-INV-4142",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-026"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-05T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-05T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-10T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-09T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-09T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-047",
+    "providerId": "prv-al-manar",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "غسول كلورهيكسيدين 4% 500 مل و2 أصناف ثانية",
+      "en": "Chlorhexidine 4% wash 500 ml and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 331,
+        "priceHalalas": 2600
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qty": 924,
+        "priceHalalas": 12671
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 751,
+        "priceHalalas": 4200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-11T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-07-11T09:00:00+03:00",
+    "expectedAt": "2026-07-15",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-15T10:00:00+03:00",
+    "invoiceId": "MNR-INV-4149",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-027"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-11T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-11T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-15T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-05T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-05T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-048",
+    "providerId": "prv-al-manar",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "سرنجات إنسولين 1 مل (100 حبة) و2 أصناف ثانية",
+      "en": "Insulin syringes 1 ml (100 pcs) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "qty": 995,
+        "priceHalalas": 4400
+      },
+      {
+        "productId": "prd-lancets",
+        "qty": 917,
+        "priceHalalas": 2000
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 875,
+        "priceHalalas": 4200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-16T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-07-16T09:00:00+03:00",
+    "expectedAt": "2026-07-18",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-18T10:00:00+03:00",
+    "invoiceId": "MNR-INV-4156",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-028"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-16T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-16T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-18T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-16T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-16T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-049",
+    "providerId": "prv-al-manar",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "لفة ورق سرير الفحص 50 سم و2 أصناف ثانية",
+      "en": "Exam table paper roll 50 cm and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "qty": 831,
+        "priceHalalas": 1800
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 464,
+        "priceHalalas": 3000
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 741,
+        "priceHalalas": 4500
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-23T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-07-23T09:00:00+03:00",
+    "expectedAt": "2026-07-25",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-25T10:00:00+03:00",
+    "invoiceId": "MNR-INV-4163",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-029"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-23T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-23T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-25T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-22T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-22T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-050",
+    "providerId": "prv-al-reef",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "سرنجات 10 مل (100 حبة) و2 أصناف ثانية",
+      "en": "Syringes 10 ml (100 pcs) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-10",
+        "qty": 355,
+        "priceHalalas": 5200
+      },
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 440,
+        "priceHalalas": 4800
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qty": 147,
+        "priceHalalas": 2600
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-24T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-07-24T09:00:00+03:00",
+    "expectedAt": "2026-07-29",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-29T10:00:00+03:00",
+    "invoiceId": "RIF-INV-4170",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-030"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-24T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-24T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-29T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-20T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-20T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-051",
+    "providerId": "prv-al-rawabi",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "سرنجات 3 مل (100 حبة) و2 أصناف ثانية",
+      "en": "Syringes 3 ml (100 pcs) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 23,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 578,
+        "priceHalalas": 3500
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qty": 4209,
+        "priceHalalas": 5200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-27T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-07-27T09:00:00+03:00",
+    "expectedAt": "2026-07-30",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-30T10:00:00+03:00",
+    "invoiceId": "RWB-INV-4177",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-031"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-27T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-27T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-30T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-29T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-29T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-052",
+    "providerId": "prv-al-reef",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "سرنجات 10 مل (100 حبة) و2 أصناف ثانية",
+      "en": "Syringes 10 ml (100 pcs) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-10",
+        "qty": 572,
+        "priceHalalas": 5200
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "qty": 886,
+        "priceHalalas": 1600
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 733,
+        "priceHalalas": 3000
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-27T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-07-27T09:00:00+03:00",
+    "expectedAt": "2026-07-31",
+    "shippedAt": null,
+    "deliveredAt": "2026-07-31T10:00:00+03:00",
+    "invoiceId": "RIF-INV-4184",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-032"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-27T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-27T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-07-31T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-24T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-24T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-053",
+    "providerId": "prv-al-reef",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "رباط ضاغط 10 سم (12) و2 أصناف ثانية",
+      "en": "Elastic bandage 10 cm (12) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "qty": 427,
+        "priceHalalas": 3000
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qty": 453,
+        "priceHalalas": 4200
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 552,
+        "priceHalalas": 3500
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-07-30T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-07-30T09:00:00+03:00",
+    "expectedAt": "2026-08-03",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-03T10:00:00+03:00",
+    "invoiceId": "RIF-INV-4191",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-033"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-07-30T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-07-30T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-03T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-08-24T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-08-24T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-054",
+    "providerId": "prv-al-safwa",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "قسطرة شفط 14Fr (50) و2 أصناف ثانية",
+      "en": "Suction catheter 14Fr (50) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-suction-catheter",
+        "qty": 892,
+        "priceHalalas": 4800
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 644,
+        "priceHalalas": 1100
+      },
+      {
+        "productId": "prd-face-shield",
+        "qty": 760,
+        "priceHalalas": 3500
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-06T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-08-06T09:00:00+03:00",
+    "expectedAt": "2026-08-10",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-10T10:00:00+03:00",
+    "invoiceId": "SFW-INV-4198",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-034"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-06T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-06T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-10T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-03T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-03T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-055",
+    "providerId": "prv-al-noor-central",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "سرنجات 3 مل (100 حبة) و2 أصناف ثانية",
+      "en": "Syringes 3 ml (100 pcs) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qty": 374,
+        "priceHalalas": 1540
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 34,
+        "priceHalalas": 2800
+      },
+      {
+        "productId": "prd-foley-16",
+        "qty": 47,
+        "priceHalalas": 6800
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-15T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-08-15T09:00:00+03:00",
+    "expectedAt": "2026-08-17",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-17T10:00:00+03:00",
+    "invoiceId": "NRC-INV-4205",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-035"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-15T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-15T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-17T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-15T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-15T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-056",
+    "providerId": "prv-al-safwa",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "ضمادات معقمة 10×10 سم (50) و2 أصناف ثانية",
+      "en": "Sterile dressing pads 10×10 cm (50) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qty": 445,
+        "priceHalalas": 2700
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qty": 883,
+        "priceHalalas": 4500
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qty": 551,
+        "priceHalalas": 980
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-15T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-08-15T09:00:00+03:00",
+    "expectedAt": "2026-08-18",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-18T10:00:00+03:00",
+    "invoiceId": "SFW-INV-4212",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-036"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-15T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-15T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-18T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-07T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-07T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-057",
+    "providerId": "prv-al-safwa",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "قسطرة فولي 16Fr (10) و2 أصناف ثانية",
+      "en": "Foley catheter 16Fr (10) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-foley-16",
+        "qty": 624,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-iv-set",
+        "qty": 595,
+        "priceHalalas": 5500
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qty": 577,
+        "priceHalalas": 5200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-21T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-08-21T09:00:00+03:00",
+    "expectedAt": "2026-08-25",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-25T10:00:00+03:00",
+    "invoiceId": "SFW-INV-4219",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-037"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-21T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-21T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-25T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-24T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-24T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-058",
+    "providerId": "prv-al-rawabi",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "أقطاب تخطيط القلب (50) و2 أصناف ثانية",
+      "en": "ECG electrodes (50) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 237,
+        "priceHalalas": 540
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 424,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-nebulizer-mask",
+        "qty": 204,
+        "priceHalalas": 4600
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-21T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-08-21T09:00:00+03:00",
+    "expectedAt": "2026-08-26",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-26T10:00:00+03:00",
+    "invoiceId": "RWB-INV-4226",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-038"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-21T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-21T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-26T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-22T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-22T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-059",
+    "providerId": "prv-al-reef",
+    "rfqId": null,
+    "branchId": "br-olaya",
+    "title": {
+      "ar": "أكياس تعقيم (200) و2 أصناف ثانية",
+      "en": "Sterilisation bags (200) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-steri-bags",
+        "qty": 452,
+        "priceHalalas": 2300
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qty": 245,
+        "priceHalalas": 960
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qty": 616,
+        "priceHalalas": 1540
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-25T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-turki",
+    "createdAt": "2026-08-25T09:00:00+03:00",
+    "expectedAt": "2026-08-29",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-29T10:00:00+03:00",
+    "invoiceId": "RIF-INV-4233",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-039"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-25T09:00:00+03:00",
+        "byUserId": "u-turki"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-25T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-29T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-24T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-24T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-060",
+    "providerId": "prv-al-reef",
+    "rfqId": null,
+    "branchId": "br-malaz",
+    "title": {
+      "ar": "قسطرة فولي 16Fr (10) و2 أصناف ثانية",
+      "en": "Foley catheter 16Fr (10) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-foley-16",
+        "qty": 338,
+        "priceHalalas": 6800
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qty": 289,
+        "priceHalalas": 2800
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 269,
+        "priceHalalas": 1400
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-26T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-abdullah",
+    "createdAt": "2026-08-26T09:00:00+03:00",
+    "expectedAt": "2026-08-30",
+    "shippedAt": null,
+    "deliveredAt": "2026-08-30T10:00:00+03:00",
+    "invoiceId": "RIF-INV-4240",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-040"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-26T09:00:00+03:00",
+        "byUserId": "u-abdullah"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-26T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-08-30T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-20T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-20T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-061",
+    "providerId": "prv-al-safwa",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "كيس بول 2 لتر (10) و2 أصناف ثانية",
+      "en": "Urine bag 2 L (10) and 2 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-urine-bag",
+        "qty": 561,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qty": 32,
+        "priceHalalas": 1400
+      },
+      {
+        "productId": "prd-povidone",
+        "qty": 779,
+        "priceHalalas": 2200
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-08-30T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-08-30T09:00:00+03:00",
+    "expectedAt": "2026-09-01",
+    "shippedAt": null,
+    "deliveredAt": "2026-09-01T10:00:00+03:00",
+    "invoiceId": "SFW-INV-4247",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-041"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-08-30T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-08-30T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-09-01T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-29T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-29T10:00:00+03:00"
+  },
+  {
+    "id": "PO-1448-062",
+    "providerId": "prv-al-safwa",
+    "rfqId": null,
+    "branchId": "br-nakheel",
+    "title": {
+      "ar": "طقم قناع بخار (10) و1 أصناف ثانية",
+      "en": "Nebulizer mask kit (10) and 1 more"
+    },
+    "lines": [
+      {
+        "productId": "prd-nebulizer-mask",
+        "qty": 46,
+        "priceHalalas": 4600
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qty": 419,
+        "priceHalalas": 1100
+      }
+    ],
+    "status": "closed",
+    "source": "manual",
+    "paymentTerms": "net-30",
+    "approvals": [
+      {
+        "userId": "u-reem",
+        "at": "2026-09-02T09:30:00+03:00",
+        "decision": "approved"
+      }
+    ],
+    "createdBy": "u-reem",
+    "createdAt": "2026-09-02T09:00:00+03:00",
+    "expectedAt": "2026-09-04",
+    "shippedAt": null,
+    "deliveredAt": "2026-09-04T10:00:00+03:00",
+    "invoiceId": "SFW-INV-4254",
+    "trackingNo": null,
+    "receiptIds": [
+      "GRN-1448-042"
+    ],
+    "note": null,
+    "generated": true,
+    "history": [
+      {
+        "status": "draft",
+        "at": "2026-09-02T09:00:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "approved",
+        "at": "2026-09-02T09:30:00+03:00",
+        "byUserId": "u-reem"
+      },
+      {
+        "status": "delivered",
+        "at": "2026-09-04T10:00:00+03:00",
+        "byUserId": null
+      },
+      {
+        "status": "closed",
+        "at": "2026-09-26T10:00:00+03:00",
+        "byUserId": null
+      }
+    ],
+    "closedAt": "2026-09-26T10:00:00+03:00"
+  }
+]

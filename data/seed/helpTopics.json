@@ -1,0 +1,111 @@
+[
+  {
+    "id": "topic-start",
+    "title": {
+      "ar": "البداية",
+      "en": "Getting started"
+    },
+    "icon": "rocket",
+    "articleIds": [
+      "art-001",
+      "art-002",
+      "art-003",
+      "art-004",
+      "art-005",
+      "art-006"
+    ]
+  },
+  {
+    "id": "topic-buying",
+    "title": {
+      "ar": "الشراء وطلبات التسعير",
+      "en": "Buying and RFQs"
+    },
+    "icon": "shopping-cart",
+    "articleIds": [
+      "art-007",
+      "art-008",
+      "art-009",
+      "art-010",
+      "art-011",
+      "art-012",
+      "art-013",
+      "art-014",
+      "art-015"
+    ]
+  },
+  {
+    "id": "topic-receiving",
+    "title": {
+      "ar": "الاستلام والمرتجعات",
+      "en": "Receiving and returns"
+    },
+    "icon": "box-tick",
+    "articleIds": [
+      "art-016",
+      "art-017",
+      "art-018",
+      "art-019",
+      "art-020",
+      "art-021",
+      "art-022"
+    ]
+  },
+  {
+    "id": "topic-selling",
+    "title": {
+      "ar": "البيع والعروض",
+      "en": "Selling and listings"
+    },
+    "icon": "shop",
+    "articleIds": [
+      "art-023",
+      "art-024",
+      "art-025",
+      "art-026",
+      "art-027",
+      "art-028",
+      "art-029",
+      "art-030"
+    ]
+  },
+  {
+    "id": "topic-stock",
+    "title": {
+      "ar": "المخزون والمساعد الذكي",
+      "en": "Stock and the smart assistant"
+    },
+    "icon": "magic-star",
+    "articleIds": [
+      "art-031",
+      "art-032",
+      "art-033",
+      "art-034",
+      "art-035",
+      "art-036",
+      "art-037",
+      "art-038",
+      "art-039",
+      "art-040",
+      "art-041"
+    ]
+  },
+  {
+    "id": "topic-invoices",
+    "title": {
+      "ar": "الفواتير والمدفوعات",
+      "en": "Invoices and payments"
+    },
+    "icon": "receipt",
+    "articleIds": [
+      "art-042",
+      "art-043",
+      "art-044",
+      "art-045",
+      "art-046",
+      "art-047",
+      "art-048",
+      "art-049"
+    ]
+  }
+]

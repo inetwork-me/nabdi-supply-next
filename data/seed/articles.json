@@ -1,0 +1,688 @@
+[
+  {
+    "id": "art-001",
+    "topicId": "topic-start",
+    "title": {
+      "ar": "تجهيز ملف منشأتك",
+      "en": "Setting up your company profile"
+    },
+    "body": {
+      "ar": "أضف السجل التجاري والرقم الضريبي والعنوان الوطني من الإعدادات › المنشأة، وتطلع في كل فاتورة.",
+      "en": "Add your CR, VAT number and national address in Settings › Company. They print on every invoice."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-002",
+    "topicId": "topic-start",
+    "title": {
+      "ar": "إضافة مستخدم",
+      "en": "Adding a user"
+    },
+    "body": {
+      "ar": "من الإعدادات › المستخدمين اضغط «دعوة»، اختر الدور والفرع، ونرسل الدعوة برسالة وإيميل.",
+      "en": "Go to Settings › Users, tap Invite, pick the role and branch, and we send the invite by SMS and email."
+    },
+    "popular": true,
+    "top": false
+  },
+  {
+    "id": "art-003",
+    "topicId": "topic-start",
+    "title": {
+      "ar": "الأدوار والصلاحيات",
+      "en": "Roles and permissions"
+    },
+    "body": {
+      "ar": "كل دور يفتح وحداته بس. مسؤول المشتريات يعتمد أوامر الشراء لحد الحد المسموح له.",
+      "en": "Each role opens only its modules. Purchasing officers can approve POs up to their limit."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-004",
+    "topicId": "topic-start",
+    "title": {
+      "ar": "الشغل مع أكثر من فرع",
+      "en": "Working with several branches"
+    },
+    "body": {
+      "ar": "غيّر الفرع من الشريط العلوي، والمخزون والطلبات والعروض تمشي على الفرع اللي اخترته.",
+      "en": "Switch branch from the top bar. Stock, orders and listings follow the branch you pick."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-005",
+    "topicId": "topic-start",
+    "title": {
+      "ar": "تشغيل الوحدات أو إيقافها لكل فرع",
+      "en": "Turning modules on or off per branch"
+    },
+    "body": {
+      "ar": "من الإعدادات › الفروع تقدر توقف وحدة لفرع واحد، والطلبات المفتوحة تكمل عادي.",
+      "en": "In Settings › Branches you can switch a module off for one branch. Open orders keep working."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-006",
+    "topicId": "topic-start",
+    "title": {
+      "ar": "التاريخ الهجري والميلادي",
+      "en": "Hijri and Gregorian dates"
+    },
+    "body": {
+      "ar": "التواريخ تطلع بالهجري أول وتحتها الميلادي، وتقدر تغيّرها من الإعدادات › المنشأة.",
+      "en": "Dates show Hijri first with the Gregorian date under it. You can change this in Settings › Company."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-007",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "إرسال طلب تسعير",
+      "en": "Sending a request for quotation"
+    },
+    "body": {
+      "ar": "أضف المنتجات والكميات، اختر السوق كامل أو مزوّدين محددين، وحدد تاريخ الإغلاق.",
+      "en": "Add the products and quantities, pick the whole market or selected providers, and set the closing date."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-008",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "مقارنة العروض جنب بعض",
+      "en": "Comparing offers side by side"
+    },
+    "body": {
+      "ar": "صفحة المقارنة تعرض كل عرض بسعر الحبة والانتهاء والتوصيل وشروط الدفع، والمساعد يعلّم على اختياره.",
+      "en": "Compare shows every offer by unit price, expiry, delivery and payment terms. The assistant marks its pick."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-009",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "ترسية طلب التسعير",
+      "en": "Awarding an RFQ"
+    },
+    "body": {
+      "ar": "رسّي العرض اللي يناسبك ونسوي لك أمر الشراء، وتقدر تبلّغ باقي المزوّدين بضغطة.",
+      "en": "Award the offer you want and we create the purchase order. You can tell the other providers in one tap."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-010",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "الشراء من السوق",
+      "en": "Buying from the marketplace"
+    },
+    "body": {
+      "ar": "أضف عروض من أكثر من مزوّد للسلة، وعند الدفع يطلع أمر شراء لكل مزوّد.",
+      "en": "Add offers to the cart from several providers; checkout makes one purchase order per provider."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-011",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "حدود اعتماد أوامر الشراء",
+      "en": "Approval limits for purchase orders"
+    },
+    "body": {
+      "ar": "الطلبات اللي تحت حد الاعتماد التلقائي تروح للمزوّد على طول، والأكبر تحتاج اعتماد ثاني.",
+      "en": "Orders under the auto-approve limit go straight to the provider. Bigger ones need a second approval."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-012",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "متابعة أمر الشراء",
+      "en": "Tracking a purchase order"
+    },
+    "body": {
+      "ar": "صفحة الطلب توريك كل خطوة من الاعتماد لين التوصيل، ورقم الشحنة أول ما تنشحن.",
+      "en": "The order page shows each step from approval to delivery, with the shipment number once it ships."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-013",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "عروض قرب الانتهاء",
+      "en": "Near-expiry deals"
+    },
+    "body": {
+      "ar": "العروض هذي تشغيلات مخفّضة قريبة الانتهاء، تأكد إن تاريخها يناسب سرعة استهلاكك.",
+      "en": "Deals are discounted batches close to expiry. Check the expiry date fits how fast you use the product."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-014",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "الدفع بالآجل 30 يوم",
+      "en": "Paying on 30-day terms"
+    },
+    "body": {
+      "ar": "المشترين الموثوقين يقدرون يدفعون بعد 30 يوم من التوصيل، لحد الرصيد اللي يطلع عند الدفع.",
+      "en": "Trusted buyers can pay 30 days after delivery, up to the credit limit shown at checkout."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-015",
+    "topicId": "topic-buying",
+    "title": {
+      "ar": "تقييم المزوّد",
+      "en": "Rating a provider"
+    },
+    "body": {
+      "ar": "بعد كل توصيل قيّم الالتزام بالوقت وجودة التشغيلة والأسعار وسرعة الرد، وتقييمك يفيد غيرك.",
+      "en": "After each delivery rate on-time, batch quality, prices and response. Ratings help other buyers too."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-016",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "كيف أستلم شحنة وأطابقها مع أمر الشراء؟",
+      "en": "How do I receive a shipment and match it to the PO?"
+    },
+    "body": {
+      "ar": "افتح الاستلام، اختر الطلب اللي عليه **وصل**، وعدّ كل سطر. اكتب رقم التشغيلة وتاريخ الانتهاء من الكرتون، وعلّم على التالف، وبعدها أكّد. الأسطر اللي تختلف عن أمر الشراء تتعلّم عشان تفتح مرتجع.",
+      "en": "Open Receiving, pick the order marked **Arrived**, and count each line. Enter the batch number and expiry from the box, mark damaged items, then confirm. Lines that differ from the PO are flagged so you can raise a return."
+    },
+    "popular": true,
+    "top": true
+  },
+  {
+    "id": "art-017",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "استلام شحنة",
+      "en": "Receiving a shipment"
+    },
+    "body": {
+      "ar": "كل سطر تستلمه يصير تشغيلة في الفرع اللي تختاره، بتاريخ انتهائه وتكلفته.",
+      "en": "Each received line becomes a batch in the branch you pick, with its own expiry and cost."
+    },
+    "popular": true,
+    "top": false
+  },
+  {
+    "id": "art-018",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "تسجيل الأصناف التالفة",
+      "en": "Recording damaged items"
+    },
+    "body": {
+      "ar": "علّم الكمية التالفة على السطر وأضف صورة أو ملاحظة، وما تنضاف للمخزون.",
+      "en": "Mark the damaged quantity on the line and add a photo or a note. It is not added to stock."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-019",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "إرجاع أصناف للمزوّد",
+      "en": "Returning items to a provider"
+    },
+    "body": {
+      "ar": "ابدأ المرتجع من سند الاستلام، اختر رصيد أو تبديل، وتابع رد المزوّد.",
+      "en": "Start a return from the receipt, choose credit or replacement, and follow the provider’s answer."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-020",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "الشحنات الناقصة",
+      "en": "Short shipments"
+    },
+    "body": {
+      "ar": "إذا وصلك أقل، استلم اللي وصل، والباقي يظل مفتوح على أمر الشراء أو تقفله ناقص.",
+      "en": "If fewer items arrive, receive what came. The rest stays open on the PO or you close it short."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-021",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "مطابقة فاتورة المزوّد",
+      "en": "Matching the provider invoice"
+    },
+    "body": {
+      "ar": "فاتورة المزوّد تنطابق مع أمر الشراء واللي استلمته قبل ما تدفعها.",
+      "en": "The provider invoice is checked against the PO and what you received before you pay it."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-022",
+    "topicId": "topic-receiving",
+    "title": {
+      "ar": "الاستلام في فرع ثاني",
+      "en": "Receiving into another branch"
+    },
+    "body": {
+      "ar": "غيّر الفرع في نموذج الاستلام إذا الشحنة وصلت فرع ثاني.",
+      "en": "Change the branch on the receive form if the shipment arrived at a different branch."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-023",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "عرض المخزون في السوق",
+      "en": "Listing stock on the market"
+    },
+    "body": {
+      "ar": "اختر التشغيلة والكمية والسعر، والمشترين يشوفون تاريخ الانتهاء ومدة توصيلك.",
+      "en": "Pick the batch, the quantity and the price. Buyers see the expiry and your delivery time."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-024",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "تحديد سعر مناسب",
+      "en": "Setting a fair price"
+    },
+    "body": {
+      "ar": "نوريك متوسط السوق وأقل سعر مسموح لك (التكلفة مع أقل هامش ربح).",
+      "en": "We show the market median and your lowest allowed price (cost plus your minimum margin)."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-025",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "إيقاف العرض أو إنهاؤه",
+      "en": "Pausing or ending a listing"
+    },
+    "body": {
+      "ar": "تقدر توقف العرض متى ما بغيت، ويوقف لحاله إذا نزل المخزون تحت مخزون الأمان.",
+      "en": "Pause a listing any time. It also pauses itself if stock falls below your safety stock."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-026",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "قبول طلب بيع",
+      "en": "Accepting a sales order"
+    },
+    "body": {
+      "ar": "رد على الطلبات الجديدة خلال 4 ساعات، والقبول يحجز التشغيلات عشان ما تروح لغيرك.",
+      "en": "Reply to new orders within 4 hours. Accepting reserves the batches so nobody else gets them."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-027",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "رفض طلب",
+      "en": "Declining an order"
+    },
+    "body": {
+      "ar": "اختر السبب عشان يعرف المشتري، مثلاً الكمية ما تكفي.",
+      "en": "Pick a reason so the buyer knows, for example not enough quantity."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-028",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "الشحن مع سائقك",
+      "en": "Shipping with your own driver"
+    },
+    "body": {
+      "ar": "أضف السائق وعدد الكراتين ووقت الوصول، والمشتري يوصله رابط التتبع.",
+      "en": "Add the driver, the number of cartons and the time window. The buyer gets the tracking link."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-029",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "عروض قرب الانتهاء من مخزونك",
+      "en": "Near-expiry deals from your stock"
+    },
+    "body": {
+      "ar": "خفّض التشغيلات القريبة من الانتهاء عشان تنباع قبل، والمساعد يقترح نسبة الخصم.",
+      "en": "Discount batches close to expiry so they sell before they expire. The assistant suggests the discount."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-030",
+    "topicId": "topic-selling",
+    "title": {
+      "ar": "الرد على طلبات التسعير الواردة",
+      "en": "Answering incoming RFQs"
+    },
+    "body": {
+      "ar": "نوريك الأسطر اللي تقدر تغطيها من مخزونك، وترسل الأسعار والتشغيلات والتوصيل في عرض واحد.",
+      "en": "We show which lines you can cover from stock. Send prices, batches and delivery in one offer."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-031",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "إضافة تشغيلة",
+      "en": "Adding a batch"
+    },
+    "body": {
+      "ar": "أضف رقم التشغيلة وتاريخ الانتهاء والكمية وتكلفة الحبة، والبيع يمشي على الأقرب انتهاءً أول.",
+      "en": "Add the batch number, expiry, quantity and unit cost. Selling follows the earliest expiry first."
+    },
+    "popular": true,
+    "top": false
+  },
+  {
+    "id": "art-032",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "كيف أضيف تشغيلة جديدة بتاريخ انتهائها؟",
+      "en": "How do I add a new batch with its expiry date?"
+    },
+    "body": {
+      "ar": "افتح المخزون › التشغيلات › إضافة تشغيلة. اختر المنتج والفرع، واكتب رقم التشغيلة وتاريخ الانتهاء (هجري أو ميلادي)، وبعدها الكمية وتكلفة الحبة.",
+      "en": "Open Stock › Batches › Add batch. Pick the product and branch, type the batch number and expiry (Hijri or Gregorian), then the quantity and unit cost."
+    },
+    "popular": false,
+    "top": true
+  },
+  {
+    "id": "art-033",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "ليش المساعد يقترح أقل من طلب السوق؟",
+      "en": "Why does the assistant suggest less than market demand?"
+    },
+    "body": {
+      "ar": "المساعد يعرض الفائض بس: المخزون ناقص اللي تحتاجه لأيام التغطية ومخزون الأمان. طلب السوق بس يحدّ الكمية.",
+      "en": "The assistant lists only your surplus: stock minus what you need for your target cover days and safety stock. Market demand only caps it."
+    },
+    "popular": false,
+    "top": true
+  },
+  {
+    "id": "art-034",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "كيف يحسب المساعد الكمية المقترحة",
+      "en": "How the assistant works out the suggested quantity"
+    },
+    "body": {
+      "ar": "خذ مثلاً سرنجات 5 مل: عندك **900** علبة وتحتاج **740** لثلاثين يوم مع مخزون الأمان، فالفائض 900 − 740 = **160**. السوق طلب 400، فتقدر تعرض الـ160 كلها، مقرّبة لكراتين كاملة.",
+      "en": "Take syringes 5 ml: you have **900** boxes and need **740** for 30 days plus safety stock, so the surplus is 900 − 740 = **160**. The market asked for 400, so all 160 can be listed, rounded to full cartons."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-035",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "التشغيلات ونظام الأقرب انتهاءً",
+      "en": "Batches and FEFO"
+    },
+    "body": {
+      "ar": "الطلبات تسحب من التشغيلة اللي تنتهي أول، وبعدها اللي انستلمت أول.",
+      "en": "Orders take stock from the batch that expires first, then the one received first."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-036",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "إتلاف المخزون المنتهي",
+      "en": "Writing off expired stock"
+    },
+    "body": {
+      "ar": "التشغيلات المنتهية ما تنباع، أتلفها مع السبب، والخسارة تطلع في التقارير.",
+      "en": "Expired batches can’t be sold. Write them off with a reason; the loss shows in Reports."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-037",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "التحويل بين الفروع",
+      "en": "Transfers between branches"
+    },
+    "body": {
+      "ar": "انقل تشغيلة أو جزء منها لفرع ثاني، والفرعين يشوفون الحركة.",
+      "en": "Move a batch or part of it to another branch. Both branches see the movement."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-038",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "الجرد الشهري",
+      "en": "Monthly stock count"
+    },
+    "body": {
+      "ar": "اجرد كل تشغيلة واحفظ الفرق كتعديل مع السبب.",
+      "en": "Count each batch and save the difference as an adjustment with a reason."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-039",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "حد إعادة الطلب",
+      "en": "Reorder points"
+    },
+    "body": {
+      "ar": "حد إعادة الطلب يغطي مدة التوريد ومخزون الأمان، وإذا نزلت تحته المساعد يقترح تعيد الطلب.",
+      "en": "The reorder point covers your lead time plus safety stock. Below it, the assistant suggests a reorder."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-040",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "إعدادات المساعد",
+      "en": "Assistant thresholds"
+    },
+    "body": {
+      "ar": "حدد أيام التغطية ومدة التوريد ومخزون الأمان وفترة قرب الانتهاء وأقل هامش ربح.",
+      "en": "Set target cover days, lead time, safety stock, the near-expiry window and your minimum margin."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-041",
+    "topicId": "topic-stock",
+    "title": {
+      "ar": "قبول الاقتراح أو تعديله أو تجاهله",
+      "en": "Accepting, editing or dismissing a suggestion"
+    },
+    "body": {
+      "ar": "اقبله مثل ما هو، أو عدّل الكمية أو السعر، أو تجاهله مع السبب، وكل شي ينحفظ في السجل.",
+      "en": "Accept as is, edit the quantity or price, or dismiss with a reason. Everything is kept in History."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-042",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "متى توصلني فلوس الطلب اللي بعته؟",
+      "en": "When do I get paid for an order I sold?"
+    },
+    "body": {
+      "ar": "التحويل البنكي يوصل أول ما يدفع المشتري، ومدفوعات البطاقة تنزل خلال يومين عمل. وبالآجل 30 يوم يدفع المشتري قبل تاريخ الاستحقاق اللي في الفاتورة.",
+      "en": "Bank transfers arrive when the buyer pays. Card payments settle in 2 working days. On 30-day terms the buyer pays by the due date on the invoice."
+    },
+    "popular": false,
+    "top": true
+  },
+  {
+    "id": "art-043",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "فاتورة متأخرة",
+      "en": "Overdue invoice"
+    },
+    "body": {
+      "ar": "أرسل تذكير بالواتساب أو الإيميل من صفحة الفاتورة، ونعلّم على المتأخرين في ملفهم.",
+      "en": "Send a reminder by WhatsApp or email from the invoice page. We mark late payers on their profile."
+    },
+    "popular": true,
+    "top": false
+  },
+  {
+    "id": "art-044",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "الفاتورة الإلكترونية ورمز QR",
+      "en": "E-invoices and the QR code"
+    },
+    "body": {
+      "ar": "كل فاتورة بيع تنرفع إلكترونياً وفيها رمز QR.",
+      "en": "Every sales invoice is reported electronically and carries a QR code."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-045",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "تسجيل دفعة",
+      "en": "Recording a payment"
+    },
+    "body": {
+      "ar": "سجّل المبلغ وطريقة الدفع والمرجع، والفاتورة تتقفل إذا انسددت كاملة.",
+      "en": "Record the amount, method and reference. The invoice closes when it is paid in full."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-046",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "دفع فاتورة مزوّد",
+      "en": "Paying a provider invoice"
+    },
+    "body": {
+      "ar": "ادفع بتحويل بنكي أو بطاقة المنشأة من الفاتورة، والحالة توريك إن التحويل قيد التنفيذ.",
+      "en": "Pay by bank transfer or the company card from the invoice. The status shows the transfer in progress."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-047",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "إرسال الفاتورة للمشتري",
+      "en": "Sending an invoice to the buyer"
+    },
+    "body": {
+      "ar": "أرسلها بالواتساب أو الإيميل أو رسالة نصية، أو اطبعها، ونوريك متى انفتحت.",
+      "en": "Send by WhatsApp, email or SMS, or print it. We show when it was opened."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-048",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "إشعارات الدائن للمرتجعات",
+      "en": "Credit notes for returns"
+    },
+    "body": {
+      "ar": "المرتجع المقبول يطلع له إشعار دائن ينقّص المبلغ اللي عليك للمزوّد.",
+      "en": "An accepted return creates a credit note that lowers what you owe the provider."
+    },
+    "popular": false,
+    "top": false
+  },
+  {
+    "id": "art-049",
+    "topicId": "topic-invoices",
+    "title": {
+      "ar": "تغيير الآيبان",
+      "en": "Changing the IBAN"
+    },
+    "body": {
+      "ar": "حدّث الآيبان من الإعدادات › الدفع، وعشان أمانك نأكد التغيير برسالة.",
+      "en": "Update the IBAN in Settings › Payment. For your safety we confirm the change by SMS."
+    },
+    "popular": false,
+    "top": false
+  }
+]

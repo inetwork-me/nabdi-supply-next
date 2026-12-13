@@ -1,0 +1,641 @@
+[
+  {
+    "id": "PAY-1448-0072",
+    "invoiceId": "INV-1448-0250",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-07-03T11:00:00+03:00",
+    "ref": "TRX-50216",
+    "amount": 364550
+  },
+  {
+    "id": "PAY-1448-0073",
+    "invoiceId": "NRC-INV-4100",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-07-10T11:00:00+03:00",
+    "ref": "TRX-50219",
+    "amount": 8025160
+  },
+  {
+    "id": "PAY-1448-0074",
+    "invoiceId": "INV-1448-0252",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-07-16T11:00:00+03:00",
+    "ref": "TRX-50222",
+    "amount": 200100
+  },
+  {
+    "id": "PAY-1448-0075",
+    "invoiceId": "MNR-INV-4114",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-07-17T11:00:00+03:00",
+    "ref": "TRX-50225",
+    "amount": 4786729
+  },
+  {
+    "id": "PAY-1448-0076",
+    "invoiceId": "RIF-INV-4107",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-07-18T11:00:00+03:00",
+    "ref": "TRX-50228",
+    "amount": 12666607
+  },
+  {
+    "id": "PAY-1448-0077",
+    "invoiceId": "INV-1448-0251",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-07-23T11:00:00+03:00",
+    "ref": "TRX-50231",
+    "amount": 65550
+  },
+  {
+    "id": "PAY-1448-0078",
+    "invoiceId": "INV-1448-0253",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-07-25T11:00:00+03:00",
+    "ref": "TRX-50234",
+    "amount": 198950
+  },
+  {
+    "id": "PAY-1448-0079",
+    "invoiceId": "INV-1448-0254",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-07-25T11:00:00+03:00",
+    "ref": "TRX-50237",
+    "amount": 58133
+  },
+  {
+    "id": "PAY-1448-0080",
+    "invoiceId": "MNR-INV-4135",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-07-29T11:00:00+03:00",
+    "ref": "TRX-50240",
+    "amount": 2325507
+  },
+  {
+    "id": "PAY-1448-0081",
+    "invoiceId": "INV-1448-0255",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-07-29T11:00:00+03:00",
+    "ref": "TRX-50243",
+    "amount": 139150
+  },
+  {
+    "id": "PAY-1448-0082",
+    "invoiceId": "INV-1448-0256",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-07-29T11:00:00+03:00",
+    "ref": "TRX-50246",
+    "amount": 356213
+  },
+  {
+    "id": "PAY-1448-0083",
+    "invoiceId": "RWB-INV-4121",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-07-30T11:00:00+03:00",
+    "ref": "TRX-50249",
+    "amount": 3882929
+  },
+  {
+    "id": "PAY-1448-0084",
+    "invoiceId": "RWB-INV-4128",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-01T11:00:00+03:00",
+    "ref": "TRX-50252",
+    "amount": 2102706
+  },
+  {
+    "id": "PAY-1448-0085",
+    "invoiceId": "MNR-INV-4149",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-05T11:00:00+03:00",
+    "ref": "TRX-50255",
+    "amount": 18081225
+  },
+  {
+    "id": "PAY-1448-0086",
+    "invoiceId": "INV-1448-0259",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-08-08T11:00:00+03:00",
+    "ref": "TRX-50258",
+    "amount": 108675
+  },
+  {
+    "id": "PAY-1448-0087",
+    "invoiceId": "RWB-INV-4142",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-09T11:00:00+03:00",
+    "ref": "TRX-50261",
+    "amount": 2371622
+  },
+  {
+    "id": "PAY-1448-0088",
+    "invoiceId": "INV-1448-0257",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-08-13T11:00:00+03:00",
+    "ref": "TRX-50264",
+    "amount": 31050
+  },
+  {
+    "id": "PAY-1448-0089",
+    "invoiceId": "INV-1448-0260",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-08-14T11:00:00+03:00",
+    "ref": "TRX-50267",
+    "amount": 299000
+  },
+  {
+    "id": "PAY-1448-0090",
+    "invoiceId": "INV-1448-0261",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-08-14T11:00:00+03:00",
+    "ref": "TRX-50270",
+    "amount": 59800
+  },
+  {
+    "id": "PAY-1448-0091",
+    "invoiceId": "MNR-INV-4156",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-16T11:00:00+03:00",
+    "ref": "TRX-50273",
+    "amount": 11370050
+  },
+  {
+    "id": "PAY-1448-0092",
+    "invoiceId": "INV-1448-0258",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-08-18T11:00:00+03:00",
+    "ref": "TRX-50276",
+    "amount": 69000
+  },
+  {
+    "id": "PAY-1448-0093",
+    "invoiceId": "RIF-INV-4170",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-20T11:00:00+03:00",
+    "ref": "TRX-50279",
+    "amount": 4991230
+  },
+  {
+    "id": "PAY-1448-0094",
+    "invoiceId": "MNR-INV-4163",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-22T11:00:00+03:00",
+    "ref": "TRX-50282",
+    "amount": 7155645
+  },
+  {
+    "id": "PAY-1448-0095",
+    "invoiceId": "RIF-INV-4184",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-24T11:00:00+03:00",
+    "ref": "TRX-50285",
+    "amount": 7579650
+  },
+  {
+    "id": "PAY-1448-0096",
+    "invoiceId": "RIF-INV-4191",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-24T11:00:00+03:00",
+    "ref": "TRX-50288",
+    "amount": 5882940
+  },
+  {
+    "id": "PAY-1448-0097",
+    "invoiceId": "INV-1448-0262",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-08-24T11:00:00+03:00",
+    "ref": "TRX-50291",
+    "amount": 115058
+  },
+  {
+    "id": "PAY-1448-0098",
+    "invoiceId": "INV-1448-0264",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-08-27T11:00:00+03:00",
+    "ref": "TRX-50294",
+    "amount": 83375
+  },
+  {
+    "id": "PAY-1448-0099",
+    "invoiceId": "INV-1448-0265",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-08-27T11:00:00+03:00",
+    "ref": "TRX-50297",
+    "amount": 179400
+  },
+  {
+    "id": "PAY-1448-0100",
+    "invoiceId": "RWB-INV-4177",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-08-29T11:00:00+03:00",
+    "ref": "TRX-50300",
+    "amount": 27537003
+  },
+  {
+    "id": "PAY-1448-0101",
+    "invoiceId": "INV-1448-0263",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-08-31T11:00:00+03:00",
+    "ref": "TRX-50303",
+    "amount": 117875
+  },
+  {
+    "id": "PAY-1448-0102",
+    "invoiceId": "INV-1448-0266",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-09-02T11:00:00+03:00",
+    "ref": "TRX-50306",
+    "amount": 15525
+  },
+  {
+    "id": "PAY-1448-0103",
+    "invoiceId": "SFW-INV-4198",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-03T11:00:00+03:00",
+    "ref": "TRX-50309",
+    "amount": 8797500
+  },
+  {
+    "id": "PAY-1448-0104",
+    "invoiceId": "INV-1448-0268",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-09-05T11:00:00+03:00",
+    "ref": "TRX-50312",
+    "amount": 212175
+  },
+  {
+    "id": "PAY-1448-0105",
+    "invoiceId": "INV-1448-0267",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-09-06T11:00:00+03:00",
+    "ref": "TRX-50315",
+    "amount": 66700
+  },
+  {
+    "id": "PAY-1448-0106",
+    "invoiceId": "SFW-INV-4212",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-07T11:00:00+03:00",
+    "ref": "TRX-50318",
+    "amount": 6572227
+  },
+  {
+    "id": "PAY-1448-0107",
+    "invoiceId": "INV-1448-0269",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-09-09T11:00:00+03:00",
+    "ref": "TRX-50321",
+    "amount": 114425
+  },
+  {
+    "id": "PAY-1448-0108",
+    "invoiceId": "NRC-INV-4205",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-15T11:00:00+03:00",
+    "ref": "TRX-50324",
+    "amount": 1139374
+  },
+  {
+    "id": "PAY-1448-0109",
+    "invoiceId": "RIF-INV-4240",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-20T11:00:00+03:00",
+    "ref": "TRX-50327",
+    "amount": 4006830
+  },
+  {
+    "id": "PAY-1448-0110",
+    "invoiceId": "INV-1448-0270",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-09-20T11:00:00+03:00",
+    "ref": "TRX-50330",
+    "amount": 23000
+  },
+  {
+    "id": "PAY-1448-0111",
+    "invoiceId": "RWB-INV-4226",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-22T11:00:00+03:00",
+    "ref": "TRX-50333",
+    "amount": 2981697
+  },
+  {
+    "id": "PAY-1448-0112",
+    "invoiceId": "INV-1448-0271",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-09-23T11:00:00+03:00",
+    "ref": "TRX-50336",
+    "amount": 103500
+  },
+  {
+    "id": "PAY-1448-0113",
+    "invoiceId": "SFW-INV-4219",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-24T11:00:00+03:00",
+    "ref": "TRX-50339",
+    "amount": 12093515
+  },
+  {
+    "id": "PAY-1448-0114",
+    "invoiceId": "RIF-INV-4233",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-24T11:00:00+03:00",
+    "ref": "TRX-50342",
+    "amount": 2556956
+  },
+  {
+    "id": "PAY-1448-0115",
+    "invoiceId": "SFW-INV-4254",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-26T11:00:00+03:00",
+    "ref": "TRX-50345",
+    "amount": 773375
+  },
+  {
+    "id": "PAY-1448-0116",
+    "invoiceId": "SFW-INV-4247",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-09-29T11:00:00+03:00",
+    "ref": "TRX-50348",
+    "amount": 2654637
+  },
+  {
+    "id": "PAY-1448-0117",
+    "invoiceId": "INV-1448-0272",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-10-09T11:00:00+03:00",
+    "ref": "TRX-50351",
+    "amount": 23000
+  },
+  {
+    "id": "PAY-1448-0118",
+    "invoiceId": "INV-1448-0275",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-10-09T11:00:00+03:00",
+    "ref": "TRX-50354",
+    "amount": 190900
+  },
+  {
+    "id": "PAY-1448-0119",
+    "invoiceId": "INV-1448-0273",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-10-10T11:00:00+03:00",
+    "ref": "TRX-50357",
+    "amount": 379500
+  },
+  {
+    "id": "PAY-1448-0120",
+    "invoiceId": "INV-1448-0274",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-10-12T11:00:00+03:00",
+    "ref": "TRX-50360",
+    "amount": 154675
+  },
+  {
+    "id": "PAY-1448-0121",
+    "invoiceId": "WH-INV-19980",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-10-13T10:00:00+03:00",
+    "ref": "TRX-50363",
+    "amount": 297988
+  },
+  {
+    "id": "PAY-1448-0122",
+    "invoiceId": "INV-1448-0276",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-10-15T11:00:00+03:00",
+    "ref": "TRX-50366",
+    "amount": 129950
+  },
+  {
+    "id": "PAY-1448-0123",
+    "invoiceId": "INV-1448-0281",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-10-25T11:00:00+03:00",
+    "ref": "TRX-50369",
+    "amount": 47725
+  },
+  {
+    "id": "PAY-1448-0124",
+    "invoiceId": "INV-1448-0277",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-10-26T11:00:00+03:00",
+    "ref": "TRX-50372",
+    "amount": 273988
+  },
+  {
+    "id": "PAY-1448-0125",
+    "invoiceId": "INV-1448-0278",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-10-29T11:00:00+03:00",
+    "ref": "TRX-50375",
+    "amount": 10925
+  },
+  {
+    "id": "PAY-1448-0126",
+    "invoiceId": "INV-1448-0279",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-10-29T11:00:00+03:00",
+    "ref": "TRX-50378",
+    "amount": 132250
+  },
+  {
+    "id": "PAY-1448-0127",
+    "invoiceId": "INV-1448-0280",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-10-29T11:00:00+03:00",
+    "ref": "TRX-50381",
+    "amount": 233450
+  },
+  {
+    "id": "PAY-1448-0128",
+    "invoiceId": "WH-INV-20217",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-10-31T10:00:00+03:00",
+    "ref": "TRX-50384",
+    "amount": 164427
+  },
+  {
+    "id": "PAY-1448-0129",
+    "invoiceId": "WH-INV-20544",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-20T12:00:00+03:00",
+    "ref": "TRX-50387",
+    "amount": 506000
+  },
+  {
+    "id": "PAY-1448-0130",
+    "invoiceId": "ASH-INV-5466",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-22T10:00:00+03:00",
+    "ref": "TRX-50390",
+    "amount": 248400
+  },
+  {
+    "id": "PAY-1448-0131",
+    "invoiceId": "INV-1448-0288",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-11-26T09:30:00+03:00",
+    "ref": "TRX-54902",
+    "amount": 112010
+  },
+  {
+    "id": "PAY-1448-0132",
+    "invoiceId": "GMD-INV-48542",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-26T10:00:00+03:00",
+    "ref": "TRX-50396",
+    "amount": 270480
+  },
+  {
+    "id": "PAY-1448-0133",
+    "invoiceId": "YSM-INV-1187",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-28T10:00:00+03:00",
+    "ref": "TRX-50399",
+    "amount": 265650
+  },
+  {
+    "id": "PAY-1448-0134",
+    "invoiceId": "ASH-INV-5490",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-29T10:00:00+03:00",
+    "ref": "TRX-50402",
+    "amount": 1047650
+  },
+  {
+    "id": "PAY-1448-0135",
+    "invoiceId": "GMD-INV-48577",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-30T10:00:00+03:00",
+    "ref": "TRX-50405",
+    "amount": 1697400
+  },
+  {
+    "id": "PAY-1448-0136",
+    "invoiceId": "RM-3318",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-11-30T11:05:00+03:00",
+    "ref": "TRX-54980",
+    "amount": 345000
+  },
+  {
+    "id": "PAY-1448-0138",
+    "invoiceId": "INV-1448-0305",
+    "direction": "in",
+    "method": "mada",
+    "at": "2026-12-02T13:40:00+03:00",
+    "ref": "MADA-88310",
+    "amount": 42320
+  },
+  {
+    "id": "PAY-1448-0139",
+    "invoiceId": "GMD-INV-48610",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-12-05T10:00:00+03:00",
+    "ref": "TRX-50417",
+    "amount": 386400
+  },
+  {
+    "id": "PAY-1448-0141",
+    "invoiceId": "INV-1448-0312",
+    "direction": "in",
+    "method": "bank-transfer",
+    "at": "2026-12-05T10:15:00+03:00",
+    "ref": "TRX-55017",
+    "amount": 63480
+  },
+  {
+    "id": "PAY-1448-0142",
+    "invoiceId": "ASH-INV-5521",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-12-06T10:00:00+03:00",
+    "ref": "TRX-50426",
+    "amount": 921576
+  },
+  {
+    "id": "PAY-1448-0143",
+    "invoiceId": "NKB-INV-2290",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-12-07T10:00:00+03:00",
+    "ref": "TRX-50429",
+    "amount": 611984
+  },
+  {
+    "id": "PAY-1448-0144",
+    "invoiceId": "WH-INV-20702",
+    "direction": "out",
+    "method": "bank-transfer",
+    "at": "2026-12-08T10:00:00+03:00",
+    "ref": "TRX-50432",
+    "amount": 2225250
+  }
+]

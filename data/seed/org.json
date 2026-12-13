@@ -1,10 +1,128 @@
 {
   "id": "org-rayhan",
-  "name": { "ar": "صيدلية الريحان الطبية", "en": "Al Rayhan Medical Pharmacy" },
-  "shortName": { "ar": "صيدلية الريحان", "en": "Al Rayhan" },
+  "demo": true,
+  "name": {
+    "ar": "صيدلية الريحان الطبية",
+    "en": "Al Rayhan Medical Pharmacy"
+  },
+  "shortName": {
+    "ar": "صيدلية الريحان",
+    "en": "Al Rayhan"
+  },
+  "type": {
+    "ar": "صيدلية",
+    "en": "Pharmacy"
+  },
+  "cr": "1000000001",
+  "vatNo": "300000000000001",
+  "vatRatePct": 15,
+  "city": {
+    "ar": "الرياض",
+    "en": "Riyadh"
+  },
+  "nationalAddress": "RHNA3251",
+  "address": {
+    "ar": "حي النخيل، الرياض 12382",
+    "en": "Al Nakheel, Riyadh 12382"
+  },
+  "mobile": "055 000 7721",
+  "whatsapp": "055 000 7721",
+  "purchasingEmail": "purchasing@alrayhan-pharma.example",
+  "onNabdiSince": 1446,
+  "documents": {
+    "printLogo": true,
+    "hijriFirst": true
+  },
+  "bank": {
+    "iban": "SA00 0000 0000 0000 0000 0001",
+    "holder": {
+      "ar": "صيدلية الريحان الطبية",
+      "en": "Al Rayhan Medical Pharmacy"
+    },
+    "account": "····0001",
+    "payoutLabel": {
+      "ar": "الحساب الجاري ····0001",
+      "en": "Current account ····0001"
+    }
+  },
+  "invoicePrefix": "INV-1448-",
+  "nextInvoiceNo": "0319",
+  "paymentMethods": {
+    "bankTransfer": true,
+    "card": true,
+    "cardSettlementDays": 2,
+    "termsDays": 30,
+    "termsLimitHalalas": 2000000,
+    "pricesIncludeVat": false,
+    "eInvoiceQr": true
+  },
+  "creditAvailableHalalas": 4200000,
   "branches": [
-    { "id": "br-nakheel", "name": { "ar": "فرع النخيل", "en": "Al Nakheel branch" }, "shortName": { "ar": "فرع النخيل", "en": "Al Nakheel" }, "buy": true, "sell": true, "modules": {} },
-    { "id": "br-olaya", "name": { "ar": "فرع العليا", "en": "Al Olaya branch" }, "shortName": { "ar": "فرع العليا", "en": "Al Olaya" }, "buy": true, "sell": true, "modules": {} },
-    { "id": "br-malaz", "name": { "ar": "فرع الملز", "en": "Al Malaz branch" }, "shortName": { "ar": "فرع الملز", "en": "Al Malaz" }, "buy": true, "sell": false, "modules": { "listings": false, "sales-orders": false } }
+    {
+      "id": "br-nakheel",
+      "name": {
+        "ar": "فرع النخيل",
+        "en": "Al Nakheel branch"
+      },
+      "shortName": {
+        "ar": "فرع النخيل",
+        "en": "Al Nakheel"
+      },
+      "area": {
+        "ar": "الرياض · النخيل",
+        "en": "Riyadh · Al Nakheel"
+      },
+      "managerId": "u-reem",
+      "isMain": true,
+      "status": "main",
+      "buy": true,
+      "sell": true,
+      "modules": {}
+    },
+    {
+      "id": "br-olaya",
+      "name": {
+        "ar": "فرع العليا",
+        "en": "Al Olaya branch"
+      },
+      "shortName": {
+        "ar": "فرع العليا",
+        "en": "Al Olaya"
+      },
+      "area": {
+        "ar": "الرياض · العليا",
+        "en": "Riyadh · Al Olaya"
+      },
+      "managerId": "u-majed",
+      "isMain": false,
+      "status": "active",
+      "buy": true,
+      "sell": true,
+      "modules": {}
+    },
+    {
+      "id": "br-malaz",
+      "name": {
+        "ar": "فرع الملز",
+        "en": "Al Malaz branch"
+      },
+      "shortName": {
+        "ar": "فرع الملز",
+        "en": "Al Malaz"
+      },
+      "area": {
+        "ar": "الرياض · الملز",
+        "en": "Riyadh · Al Malaz"
+      },
+      "managerId": "u-saad",
+      "isMain": false,
+      "status": "buying-only",
+      "buy": true,
+      "sell": false,
+      "modules": {
+        "listings": false,
+        "sales-orders": false
+      }
+    }
   ]
 }

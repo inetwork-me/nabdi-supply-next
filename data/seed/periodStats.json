@@ -1,0 +1,200 @@
+[
+  {
+    "id": "1448-01-br-nakheel",
+    "month": "1448-01",
+    "branchId": "br-nakheel",
+    "salesHalalas": 456000,
+    "cogsHalalas": 390969,
+    "purchasesHalalas": 510000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 58733205
+  },
+  {
+    "id": "1448-01-br-olaya",
+    "month": "1448-01",
+    "branchId": "br-olaya",
+    "salesHalalas": 304000,
+    "cogsHalalas": 260646,
+    "purchasesHalalas": 306000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 42034549
+  },
+  {
+    "id": "1448-01-br-malaz",
+    "month": "1448-01",
+    "branchId": "br-malaz",
+    "salesHalalas": 0,
+    "cogsHalalas": 0,
+    "purchasesHalalas": 204000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 22456814
+  },
+  {
+    "id": "1448-02-br-nakheel",
+    "month": "1448-02",
+    "branchId": "br-nakheel",
+    "salesHalalas": 474000,
+    "cogsHalalas": 406402,
+    "purchasesHalalas": 540000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 59210526
+  },
+  {
+    "id": "1448-02-br-olaya",
+    "month": "1448-02",
+    "branchId": "br-olaya",
+    "salesHalalas": 316000,
+    "cogsHalalas": 270935,
+    "purchasesHalalas": 324000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 42000,
+    "stockValueHalalas": 42376161
+  },
+  {
+    "id": "1448-02-br-malaz",
+    "month": "1448-02",
+    "branchId": "br-malaz",
+    "salesHalalas": 0,
+    "cogsHalalas": 0,
+    "purchasesHalalas": 216000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 22639319
+  },
+  {
+    "id": "1448-03-br-nakheel",
+    "month": "1448-03",
+    "branchId": "br-nakheel",
+    "salesHalalas": 498000,
+    "cogsHalalas": 426979,
+    "purchasesHalalas": 565000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 59695669
+  },
+  {
+    "id": "1448-03-br-olaya",
+    "month": "1448-03",
+    "branchId": "br-olaya",
+    "salesHalalas": 332000,
+    "cogsHalalas": 284653,
+    "purchasesHalalas": 339000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 42723371
+  },
+  {
+    "id": "1448-03-br-malaz",
+    "month": "1448-03",
+    "branchId": "br-malaz",
+    "salesHalalas": 0,
+    "cogsHalalas": 0,
+    "purchasesHalalas": 226000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 22824815
+  },
+  {
+    "id": "1448-04-br-nakheel",
+    "month": "1448-04",
+    "branchId": "br-nakheel",
+    "salesHalalas": 534000,
+    "cogsHalalas": 457846,
+    "purchasesHalalas": 595000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 98000,
+    "stockValueHalalas": 60188828
+  },
+  {
+    "id": "1448-04-br-olaya",
+    "month": "1448-04",
+    "branchId": "br-olaya",
+    "salesHalalas": 356000,
+    "cogsHalalas": 305230,
+    "purchasesHalalas": 357000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 43076318
+  },
+  {
+    "id": "1448-04-br-malaz",
+    "month": "1448-04",
+    "branchId": "br-malaz",
+    "salesHalalas": 0,
+    "cogsHalalas": 0,
+    "purchasesHalalas": 238000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 23013375
+  },
+  {
+    "id": "1448-05-br-nakheel",
+    "month": "1448-05",
+    "branchId": "br-nakheel",
+    "salesHalalas": 582000,
+    "cogsHalalas": 499000,
+    "purchasesHalalas": 605000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 46000,
+    "stockValueHalalas": 60690202
+  },
+  {
+    "id": "1448-05-br-olaya",
+    "month": "1448-05",
+    "branchId": "br-olaya",
+    "salesHalalas": 388000,
+    "cogsHalalas": 332667,
+    "purchasesHalalas": 363000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 43435145
+  },
+  {
+    "id": "1448-05-br-malaz",
+    "month": "1448-05",
+    "branchId": "br-malaz",
+    "salesHalalas": 0,
+    "cogsHalalas": 0,
+    "purchasesHalalas": 242000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 23205077
+  },
+  {
+    "id": "1448-06-br-nakheel",
+    "month": "1448-06",
+    "branchId": "br-nakheel",
+    "salesHalalas": 598800,
+    "cogsHalalas": 513404,
+    "purchasesHalalas": 632000,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 61200000
+  },
+  {
+    "id": "1448-06-br-olaya",
+    "month": "1448-06",
+    "branchId": "br-olaya",
+    "salesHalalas": 399200,
+    "cogsHalalas": 342269,
+    "purchasesHalalas": 379200,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 43800000
+  },
+  {
+    "id": "1448-06-br-malaz",
+    "month": "1448-06",
+    "branchId": "br-malaz",
+    "salesHalalas": 0,
+    "cogsHalalas": 0,
+    "purchasesHalalas": 252800,
+    "feesHalalas": 0,
+    "expiryLossHalalas": 0,
+    "stockValueHalalas": 23400000
+  }
+]

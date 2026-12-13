@@ -1,0 +1,129 @@
+[
+  {
+    "id": "WO-1448-012",
+    "type": "write-off",
+    "branchId": "br-nakheel",
+    "at": "2026-12-10T09:15:00+03:00",
+    "byUserId": "u-saad",
+    "reason": {
+      "ar": "منتهية",
+      "en": "Expired"
+    },
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2605-0109",
+        "qty": 40
+      }
+    ]
+  },
+  {
+    "id": "WO-1448-010",
+    "type": "write-off",
+    "branchId": "br-nakheel",
+    "at": "2026-11-28T09:00:00+03:00",
+    "byUserId": "u-saad",
+    "reason": {
+      "ar": "منتهية",
+      "en": "Expired"
+    },
+    "lines": [
+      {
+        "productId": "prd-latex-s",
+        "batchId": "B-2605-0112",
+        "qty": 30
+      }
+    ]
+  },
+  {
+    "id": "WO-1448-008",
+    "type": "write-off",
+    "branchId": "br-nakheel",
+    "at": "2026-10-20T09:00:00+03:00",
+    "byUserId": "u-noura",
+    "reason": {
+      "ar": "منتهية",
+      "en": "Expired"
+    },
+    "lines": [
+      {
+        "productId": "prd-steri-bags",
+        "batchId": "B-2512-0130",
+        "qty": 20
+      }
+    ]
+  },
+  {
+    "id": "WO-1448-006",
+    "type": "write-off",
+    "branchId": "br-nakheel",
+    "at": "2026-10-09T09:00:00+03:00",
+    "byUserId": "u-saad",
+    "reason": {
+      "ar": "منتهية",
+      "en": "Expired"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "batchId": "B-2511-0090",
+        "qty": 40
+      }
+    ]
+  },
+  {
+    "id": "WO-1448-003",
+    "type": "write-off",
+    "branchId": "br-olaya",
+    "at": "2026-07-28T09:00:00+03:00",
+    "byUserId": "u-hessa",
+    "reason": {
+      "ar": "منتهية",
+      "en": "Expired"
+    },
+    "lines": [
+      {
+        "productId": "prd-latex-m",
+        "batchId": "B-2510-0412",
+        "qty": 30
+      }
+    ]
+  },
+  {
+    "id": "TR-1448-006",
+    "type": "transfer",
+    "branchId": "br-olaya",
+    "at": "2026-12-08T11:30:00+03:00",
+    "byUserId": "u-hessa",
+    "reason": {
+      "ar": "تحويل من فرع النخيل",
+      "en": "Transfer from Al Nakheel"
+    },
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "batchId": "B-2610-0402",
+        "qty": 60
+      }
+    ],
+    "fromBranchId": "br-nakheel"
+  },
+  {
+    "id": "ADJ-1448-021",
+    "type": "adjust",
+    "branchId": "br-nakheel",
+    "at": "2026-12-08T08:45:00+03:00",
+    "byUserId": "u-saad",
+    "reason": {
+      "ar": "الجرد الشهري",
+      "en": "Monthly count"
+    },
+    "lines": [
+      {
+        "productId": "prd-syringes-5",
+        "batchId": "B-2612-0115",
+        "qty": -2
+      }
+    ]
+  }
+]

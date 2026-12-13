@@ -1,0 +1,106 @@
+[
+  {
+    "id": "RET-1448-014",
+    "providerId": "prv-al-waha",
+    "poId": "PO-1448-116",
+    "grnId": "GRN-1448-089",
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "batchId": "B-2611-0907",
+        "qty": 20,
+        "reason": {
+          "ar": "وصلت تالفة",
+          "en": "Damaged on arrival"
+        }
+      }
+    ],
+    "status": "awaiting-provider",
+    "createdAt": "2026-12-04T11:30:00+03:00",
+    "resolvedAt": null
+  },
+  {
+    "id": "RET-1448-013",
+    "providerId": "prv-al-nukhba",
+    "poId": "PO-1448-108",
+    "grnId": "GRN-1448-085",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2609-1102",
+        "qty": 40,
+        "reason": {
+          "ar": "تشغيلة تالفة B-2609-1102",
+          "en": "Damaged batch B-2609-1102"
+        }
+      }
+    ],
+    "status": "provider-agreed",
+    "createdAt": "2026-11-22T12:00:00+03:00",
+    "resolvedAt": null
+  },
+  {
+    "id": "RET-1448-012",
+    "providerId": "prv-gulf",
+    "poId": "PO-1448-103",
+    "grnId": "GRN-1448-081",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "batchId": "B-2606-0611",
+        "qty": 120,
+        "reason": {
+          "ar": "قريبة الانتهاء، أقل من 6 شهور",
+          "en": "Near expiry, under 6 months"
+        }
+      }
+    ],
+    "status": "credited",
+    "createdAt": "2026-11-18T10:00:00+03:00",
+    "resolvedAt": "2026-11-21T10:00:00+03:00"
+  },
+  {
+    "id": "RET-1448-010",
+    "providerId": "prv-al-shifa",
+    "poId": "PO-1448-099",
+    "grnId": "GRN-1448-078",
+    "lines": [
+      {
+        "productId": "prd-syringes-5",
+        "batchId": "B-2606-0420",
+        "qty": 30,
+        "reason": {
+          "ar": "صنف غلط، وصلت 3 مل",
+          "en": "Wrong item, 3 ml arrived"
+        }
+      }
+    ],
+    "status": "rejected",
+    "createdAt": "2026-11-12T10:00:00+03:00",
+    "resolvedAt": "2026-11-15T10:00:00+03:00"
+  },
+  {
+    "id": "RET-1448-009",
+    "providerId": "prv-al-riaya-trading",
+    "poId": "PO-1448-100",
+    "grnId": "GRN-1448-071",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "batchId": "B-2603-0510",
+        "qty": 120,
+        "reason": {
+          "ar": "كراتين مضغوطة",
+          "en": "Crushed cartons"
+        }
+      }
+    ],
+    "status": "replacement-offered",
+    "createdAt": "2026-12-06T10:00:00+03:00",
+    "resolvedAt": null,
+    "offer": {
+      "ar": "المزوّد عرض يبدّل 12 كرتون",
+      "en": "The provider offers to replace 12 cartons"
+    }
+  }
+]

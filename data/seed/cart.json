@@ -1,0 +1,23 @@
+{
+  "lines": [
+    {
+      "offerId": "off-gl-m-gulf",
+      "qty": 200
+    },
+    {
+      "offerId": "off-msk-gulf",
+      "qty": 100
+    },
+    {
+      "offerId": "off-gz-waha",
+      "qty": 50
+    }
+  ],
+  "deliveryBranchId": "br-nakheel",
+  "deliverBy": "2026-12-14",
+  "paymentMethod": "terms-30",
+  "note": {
+    "ar": "الاستلام من باب المستودع الخلفي، من 8 الصبح لين 2 الظهر",
+    "en": "Receiving at the back warehouse door, 8 AM to 2 PM"
+  }
+}

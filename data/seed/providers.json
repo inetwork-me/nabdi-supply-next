@@ -1,0 +1,1937 @@
+[
+  {
+    "id": "prv-al-waha",
+    "name": {
+      "ar": "شركة الواحة للمستلزمات",
+      "en": "Al Waha Supplies Co."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "warehouses": 3,
+    "relations": [
+      "supplier"
+    ],
+    "status": "preferred",
+    "verified": true,
+    "rating": 4.7,
+    "ratingsCount": 41,
+    "onTimePct": 93,
+    "ordersFulfilled": 84,
+    "payDays": 30,
+    "deliveryDays": 1,
+    "coversMyProducts": 22,
+    "cr": "1000000002",
+    "vatNo": "300000000000002",
+    "cityAverageRating": 4.3,
+    "contact": {
+      "name": {
+        "ar": "فهد الشمري",
+        "en": "Fahad Al Shammari"
+      },
+      "title": {
+        "ar": "مسؤول المبيعات",
+        "en": "Sales lead"
+      },
+      "phone": "055 000 1201",
+      "email": "sales@alwaha-supplies.example",
+      "whatsapp": "055 000 1201"
+    },
+    "orderContact": {
+      "name": {
+        "ar": "خالد الشهري",
+        "en": "Khalid Al Shehri"
+      },
+      "title": {
+        "ar": "مكتب الطلبات",
+        "en": "Order desk"
+      },
+      "phone": "055 000 1202",
+      "email": "orders@alwaha-supplies.example",
+      "whatsapp": "055 000 1202"
+    },
+    "criteria": {
+      "onTime": 4.8,
+      "quality": 4.7,
+      "prices": 4.4,
+      "response": 4.9
+    }
+  },
+  {
+    "id": "prv-gulf",
+    "name": {
+      "ar": "مستودع الخليج الطبي",
+      "en": "Gulf Medical Depot"
+    },
+    "type": {
+      "ar": "مستودع طبي",
+      "en": "Medical depot"
+    },
+    "city": {
+      "ar": "جدة",
+      "en": "Jeddah"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "preferred",
+    "verified": true,
+    "rating": 4.6,
+    "ratingsCount": 126,
+    "onTimePct": 94,
+    "ordersFulfilled": 126,
+    "payDays": 30,
+    "deliveryDays": 2,
+    "coversMyProducts": 31,
+    "cr": "1000000003",
+    "vatNo": "300000000000003",
+    "contact": {
+      "name": {
+        "ar": "سلطان الحارثي",
+        "en": "Sultan Al Harthi"
+      },
+      "title": {
+        "ar": "مدير الحسابات",
+        "en": "Account manager"
+      },
+      "phone": "050 000 1301",
+      "email": "orders@gulf-medical-depot.example",
+      "whatsapp": "050 000 1301"
+    },
+    "criteria": {
+      "onTime": 4.7,
+      "quality": 4.6,
+      "prices": 4.8,
+      "response": 4.5
+    }
+  },
+  {
+    "id": "prv-nova",
+    "name": {
+      "ar": "شركة نوفا الطبية",
+      "en": "Nova Medical Co."
+    },
+    "type": {
+      "ar": "أجهزة ومستهلكات",
+      "en": "Devices and consumables"
+    },
+    "city": {
+      "ar": "الدمام",
+      "en": "Dammam"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 38,
+    "onTimePct": 88,
+    "ordersFulfilled": 64,
+    "payDays": 30,
+    "deliveryDays": 3,
+    "coversMyProducts": 14,
+    "cr": "1000000004",
+    "vatNo": "300000000000004",
+    "contact": {
+      "name": {
+        "ar": "علي القرني",
+        "en": "Ali Al Qarni"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 1401",
+      "email": "sales@nova-medical.example",
+      "whatsapp": "054 000 1401"
+    },
+    "criteria": {
+      "onTime": 4.2,
+      "quality": 4.4,
+      "prices": 4.3,
+      "response": 4.1
+    }
+  },
+  {
+    "id": "prv-al-riaya-trading",
+    "name": {
+      "ar": "مؤسسة الرعاية الطبية التجارية",
+      "en": "Al Riaya Medical Trading Est."
+    },
+    "type": {
+      "ar": "موزّع",
+      "en": "Distributor"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "under-watch",
+    "verified": true,
+    "rating": 3.9,
+    "ratingsCount": 22,
+    "onTimePct": 71,
+    "ordersFulfilled": 40,
+    "payDays": 30,
+    "deliveryDays": 3,
+    "coversMyProducts": 9,
+    "cr": "1000000005",
+    "vatNo": "300000000000005",
+    "contact": {
+      "name": {
+        "ar": "ناصر العتيبي",
+        "en": "Nasser Al Otaibi"
+      },
+      "title": {
+        "ar": "المالك",
+        "en": "Owner"
+      },
+      "phone": "056 000 1501",
+      "email": "info@alriaya-trading.example",
+      "whatsapp": "056 000 1501"
+    },
+    "criteria": {
+      "onTime": 3.4,
+      "quality": 4.1,
+      "prices": 4,
+      "response": 3.8
+    }
+  },
+  {
+    "id": "prv-al-rawabi",
+    "name": {
+      "ar": "الروابي للمستلزمات الطبية",
+      "en": "Al Rawabi Medical Supplies"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.2,
+    "ratingsCount": 18,
+    "onTimePct": 89,
+    "ordersFulfilled": 36,
+    "payDays": 30,
+    "deliveryDays": 2,
+    "coversMyProducts": 6,
+    "cr": "1000000006",
+    "vatNo": "300000000000006",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "055 000 1601",
+      "email": "sales@al-rawabi.example",
+      "whatsapp": "055 000 1601"
+    },
+    "criteria": {
+      "onTime": 4.2,
+      "quality": 4.2,
+      "prices": 4,
+      "response": 4.3
+    }
+  },
+  {
+    "id": "prv-al-manar",
+    "name": {
+      "ar": "مستودع المنار الطبي",
+      "en": "Al Manar Medical Depot"
+    },
+    "type": {
+      "ar": "مستودع طبي",
+      "en": "Medical depot"
+    },
+    "city": {
+      "ar": "جدة",
+      "en": "Jeddah"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.4,
+    "ratingsCount": 27,
+    "onTimePct": 92,
+    "ordersFulfilled": 54,
+    "payDays": 30,
+    "deliveryDays": 3,
+    "coversMyProducts": 8,
+    "cr": "1000000007",
+    "vatNo": "300000000000007",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "055 000 1602",
+      "email": "sales@al-manar.example",
+      "whatsapp": "055 000 1602"
+    },
+    "criteria": {
+      "onTime": 4.4,
+      "quality": 4.4,
+      "prices": 4.2,
+      "response": 4.5
+    }
+  },
+  {
+    "id": "prv-al-safwa",
+    "name": {
+      "ar": "مؤسسة الصفوة التجارية",
+      "en": "Al Safwa Trading Est."
+    },
+    "type": {
+      "ar": "موزّع",
+      "en": "Distributor"
+    },
+    "city": {
+      "ar": "الدمام",
+      "en": "Dammam"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4,
+    "ratingsCount": 15,
+    "onTimePct": 86,
+    "ordersFulfilled": 30,
+    "payDays": 30,
+    "deliveryDays": 4,
+    "coversMyProducts": 10,
+    "cr": "1000000008",
+    "vatNo": "300000000000008",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "055 000 1603",
+      "email": "sales@al-safwa.example",
+      "whatsapp": "055 000 1603"
+    },
+    "criteria": {
+      "onTime": 4,
+      "quality": 4,
+      "prices": 3.8,
+      "response": 4.1
+    }
+  },
+  {
+    "id": "prv-al-noor-central",
+    "name": {
+      "ar": "صيدلية النور المركزية",
+      "en": "Al Noor Central Pharmacy"
+    },
+    "type": {
+      "ar": "صيدلية",
+      "en": "Pharmacy"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 31,
+    "onTimePct": 90,
+    "ordersFulfilled": 62,
+    "payDays": 30,
+    "deliveryDays": 2,
+    "coversMyProducts": 12,
+    "cr": "1000000009",
+    "vatNo": "300000000000009",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "055 000 1604",
+      "email": "sales@al-noor-central.example",
+      "whatsapp": "055 000 1604"
+    },
+    "criteria": {
+      "onTime": 4.3,
+      "quality": 4.3,
+      "prices": 4.1,
+      "response": 4.3999999999999995
+    }
+  },
+  {
+    "id": "prv-al-reef",
+    "name": {
+      "ar": "الريف للمستهلكات الطبية",
+      "en": "Al Reef Medical Consumables"
+    },
+    "type": {
+      "ar": "مستهلكات",
+      "en": "Consumables"
+    },
+    "city": {
+      "ar": "القصيم",
+      "en": "Al Qassim"
+    },
+    "relations": [
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.1,
+    "ratingsCount": 12,
+    "onTimePct": 84,
+    "ordersFulfilled": 24,
+    "payDays": 30,
+    "deliveryDays": 3,
+    "coversMyProducts": 14,
+    "cr": "1000000010",
+    "vatNo": "300000000000010",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "055 000 1605",
+      "email": "sales@al-reef.example",
+      "whatsapp": "055 000 1605"
+    },
+    "criteria": {
+      "onTime": 4.1,
+      "quality": 4.1,
+      "prices": 3.8999999999999995,
+      "response": 4.199999999999999
+    }
+  },
+  {
+    "id": "prv-al-shifa",
+    "name": {
+      "ar": "مجمع الشفاء الطبي",
+      "en": "Al Shifa Medical Complex"
+    },
+    "type": {
+      "ar": "مجمع طبي",
+      "en": "Medical complex"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "area": {
+      "ar": "الملز",
+      "en": "Al Malaz"
+    },
+    "relations": [
+      "buyer",
+      "supplier"
+    ],
+    "status": "regular",
+    "verified": true,
+    "rating": 4.5,
+    "ratingsCount": 57,
+    "onTimePct": 90,
+    "ordersFulfilled": 57,
+    "payDays": 21,
+    "deliveryDays": 4,
+    "coversMyProducts": 12,
+    "cr": "1000000011",
+    "vatNo": "300000000000011",
+    "contact": {
+      "name": {
+        "ar": "محمد الشهراني",
+        "en": "Mohammed Al Shahrani"
+      },
+      "title": {
+        "ar": "الحسابات",
+        "en": "Accounts"
+      },
+      "phone": "055 000 1101",
+      "email": "accounts@alshifa-complex.example",
+      "whatsapp": "055 000 1102"
+    },
+    "criteria": {
+      "onTime": 4.5,
+      "quality": 4.6,
+      "prices": 4.3,
+      "response": 4.4
+    }
+  },
+  {
+    "id": "prv-al-nukhba",
+    "name": {
+      "ar": "مؤسسة النخبة الطبية",
+      "en": "Al Nukhba Medical Est."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer",
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 41,
+    "onTimePct": 84,
+    "ordersFulfilled": 41,
+    "payDays": 18,
+    "deliveryDays": 5,
+    "coversMyProducts": 10,
+    "cr": "1000000012",
+    "vatNo": "300000000000012",
+    "contact": {
+      "name": {
+        "ar": "يوسف المالكي",
+        "en": "Yousef Al Malki"
+      },
+      "title": {
+        "ar": "مدير المبيعات",
+        "en": "Sales manager"
+      },
+      "phone": "050 000 1201",
+      "email": "sales@alnukhba-med.example",
+      "whatsapp": "050 000 1201"
+    },
+    "criteria": {
+      "onTime": 4.1,
+      "quality": 4.3,
+      "prices": 4.4,
+      "response": 4.2
+    }
+  },
+  {
+    "id": "prv-al-basma",
+    "name": {
+      "ar": "عيادات البسمة",
+      "en": "Al Basma Clinics"
+    },
+    "type": {
+      "ar": "عيادات أسنان",
+      "en": "Dental clinics"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "onTimePct": null,
+    "ordersFulfilled": 0,
+    "payDays": 25,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000013",
+    "vatNo": "300000000000013",
+    "contact": {
+      "name": {
+        "ar": "د. هند الصالح",
+        "en": "Dr. Hind Al Saleh"
+      },
+      "title": {
+        "ar": "مديرة العيادات",
+        "en": "Clinic manager"
+      },
+      "phone": "054 000 1301",
+      "email": "purchasing@albasma-clinics.example",
+      "whatsapp": "054 000 1301"
+    },
+    "criteria": null
+  },
+  {
+    "id": "prv-al-riaya-dispensary",
+    "name": {
+      "ar": "مستوصف الرعاية",
+      "en": "Al Riaya Dispensary"
+    },
+    "type": {
+      "ar": "مستوصف",
+      "en": "Dispensary"
+    },
+    "city": {
+      "ar": "الخرج",
+      "en": "Al Kharj"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "late-payer",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "onTimePct": null,
+    "ordersFulfilled": 0,
+    "payDays": 40,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000014",
+    "vatNo": "300000000000014",
+    "contact": {
+      "name": {
+        "ar": "بندر الدوسري",
+        "en": "Bandar Al Dossary"
+      },
+      "title": {
+        "ar": "الإدارة",
+        "en": "Administration"
+      },
+      "phone": "059 000 1401",
+      "email": "admin@alriaya-dispensary.example",
+      "whatsapp": "059 000 1401"
+    },
+    "criteria": null
+  },
+  {
+    "id": "prv-al-yasmeen",
+    "name": {
+      "ar": "صيدلية الياسمين الأولى",
+      "en": "Al Yasmeen Al Oula Pharmacy"
+    },
+    "type": {
+      "ar": "صيدلية",
+      "en": "Pharmacy"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer",
+      "supplier"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": 4.9,
+    "ratingsCount": 212,
+    "onTimePct": 97,
+    "ordersFulfilled": 212,
+    "payDays": 15,
+    "deliveryDays": 2,
+    "coversMyProducts": 16,
+    "cr": "1000000015",
+    "vatNo": "300000000000015",
+    "contact": {
+      "name": {
+        "ar": "راكان العنزي",
+        "en": "Rakan Al Anazi"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "055 000 1501",
+      "email": "orders@alyasmeen-pharmacy.example",
+      "whatsapp": "055 000 1501"
+    },
+    "criteria": {
+      "onTime": 4.9,
+      "quality": 4.9,
+      "prices": 4.7,
+      "response": 4.9
+    }
+  },
+  {
+    "id": "prv-al-mada",
+    "name": {
+      "ar": "شركة المدى للمستلزمات الطبية",
+      "en": "Al Mada Medical Supplies Co."
+    },
+    "type": {
+      "ar": "مستودع مستلزمات",
+      "en": "Supplies depot"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.8,
+    "ratingsCount": 126,
+    "deliveryDays": 2,
+    "coversMyProducts": 18,
+    "cr": "1000000021",
+    "vatNo": "300000000000021"
+  },
+  {
+    "id": "prv-al-murjan",
+    "name": {
+      "ar": "شركة المرجان لتوزيع الأدوية",
+      "en": "Al Murjan Pharma Distribution Co."
+    },
+    "type": {
+      "ar": "موزّع أدوية",
+      "en": "Pharma distributor"
+    },
+    "city": {
+      "ar": "جدة",
+      "en": "Jeddah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.5,
+    "ratingsCount": 342,
+    "deliveryDays": 3,
+    "coversMyProducts": 11,
+    "cr": "1000000022",
+    "vatNo": "300000000000022"
+  },
+  {
+    "id": "prv-al-salam",
+    "name": {
+      "ar": "مستشفى السلام التخصصي",
+      "en": "Al Salam Specialist Hospital"
+    },
+    "type": {
+      "ar": "مستشفى (يبيع الفائض)",
+      "en": "Hospital (sells surplus)"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.4,
+    "ratingsCount": 58,
+    "deliveryDays": 1,
+    "coversMyProducts": 7,
+    "cr": "1000000023",
+    "vatNo": "300000000000023"
+  },
+  {
+    "id": "prv-al-aman",
+    "name": {
+      "ar": "مؤسسة الأمان للأجهزة الطبية",
+      "en": "Al Aman Medical Devices Est."
+    },
+    "type": {
+      "ar": "أجهزة طبية",
+      "en": "Medical devices"
+    },
+    "city": {
+      "ar": "الخبر",
+      "en": "Al Khobar"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "in-review",
+    "verified": false,
+    "rating": 4.1,
+    "ratingsCount": 87,
+    "deliveryDays": 4,
+    "coversMyProducts": 5,
+    "cr": "1000000024",
+    "vatNo": "300000000000024"
+  },
+  {
+    "id": "prv-al-fajr",
+    "name": {
+      "ar": "الفجر للمستلزمات الطبية",
+      "en": "Al Fajr Medical Supplies"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.7,
+    "ratingsCount": 206,
+    "deliveryDays": 2,
+    "coversMyProducts": 11,
+    "cr": "1000000050",
+    "vatNo": "300000000000050",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5000",
+      "email": "sales@al-fajr-medical.example",
+      "whatsapp": "054 000 5000"
+    }
+  },
+  {
+    "id": "prv-al-wadi",
+    "name": {
+      "ar": "مؤسسة الوادي الطبية",
+      "en": "Al Wadi Medical Est."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "جدة",
+      "en": "Jeddah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.7,
+    "ratingsCount": 17,
+    "deliveryDays": 1,
+    "coversMyProducts": 11,
+    "cr": "1000000051",
+    "vatNo": "300000000000051",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5001",
+      "email": "sales@al-wadi-medical.example",
+      "whatsapp": "054 000 5001"
+    }
+  },
+  {
+    "id": "prv-al-bayan",
+    "name": {
+      "ar": "مستودع البيان الطبي",
+      "en": "Al Bayan Medical Depot"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الدمام",
+      "en": "Dammam"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.2,
+    "ratingsCount": 211,
+    "deliveryDays": 2,
+    "coversMyProducts": 10,
+    "cr": "1000000052",
+    "vatNo": "300000000000052",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5002",
+      "email": "sales@al-bayan-medical.example",
+      "whatsapp": "054 000 5002"
+    }
+  },
+  {
+    "id": "prv-al-nahda",
+    "name": {
+      "ar": "شركة النهضة للمستلزمات",
+      "en": "Al Nahda Supplies Co."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "مكة",
+      "en": "Makkah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.5,
+    "ratingsCount": 44,
+    "deliveryDays": 2,
+    "coversMyProducts": 15,
+    "cr": "1000000053",
+    "vatNo": "300000000000053",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5003",
+      "email": "sales@al-nahda-medical.example",
+      "whatsapp": "054 000 5003"
+    }
+  },
+  {
+    "id": "prv-al-saqr",
+    "name": {
+      "ar": "الصقر للتجارة الطبية",
+      "en": "Al Saqr Medical Trading"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "المدينة",
+      "en": "Madinah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "in-review",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 185,
+    "deliveryDays": 4,
+    "coversMyProducts": 9,
+    "cr": "1000000054",
+    "vatNo": "300000000000054",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5004",
+      "email": "sales@al-saqr-medical.example",
+      "whatsapp": "054 000 5004"
+    }
+  },
+  {
+    "id": "prv-al-qamar",
+    "name": {
+      "ar": "مستودع القمر الطبي",
+      "en": "Al Qamar Medical Depot"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الخبر",
+      "en": "Al Khobar"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 94,
+    "deliveryDays": 3,
+    "coversMyProducts": 6,
+    "cr": "1000000055",
+    "vatNo": "300000000000055",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5005",
+      "email": "sales@al-qamar-medical.example",
+      "whatsapp": "054 000 5005"
+    }
+  },
+  {
+    "id": "prv-al-zahra",
+    "name": {
+      "ar": "الزهراء لمستلزمات العيادات",
+      "en": "Al Zahra Clinic Supplies"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "أبها",
+      "en": "Abha"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.5,
+    "ratingsCount": 145,
+    "deliveryDays": 2,
+    "coversMyProducts": 5,
+    "cr": "1000000056",
+    "vatNo": "300000000000056",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5006",
+      "email": "sales@al-zahra-medical.example",
+      "whatsapp": "054 000 5006"
+    }
+  },
+  {
+    "id": "prv-al-ufuq",
+    "name": {
+      "ar": "مؤسسة الأفق الطبية",
+      "en": "Al Ufuq Medical Est."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "تبوك",
+      "en": "Tabuk"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.4,
+    "ratingsCount": 60,
+    "deliveryDays": 4,
+    "coversMyProducts": 6,
+    "cr": "1000000057",
+    "vatNo": "300000000000057",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5007",
+      "email": "sales@al-ufuq-medical.example",
+      "whatsapp": "054 000 5007"
+    }
+  },
+  {
+    "id": "prv-al-muntaza",
+    "name": {
+      "ar": "شركة المنتزه الطبية",
+      "en": "Al Muntaza Medical Co."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "القصيم",
+      "en": "Al Qassim"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.5,
+    "ratingsCount": 147,
+    "deliveryDays": 1,
+    "coversMyProducts": 10,
+    "cr": "1000000058",
+    "vatNo": "300000000000058",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5008",
+      "email": "sales@al-muntaza-medical.example",
+      "whatsapp": "054 000 5008"
+    }
+  },
+  {
+    "id": "prv-al-diyar",
+    "name": {
+      "ar": "الديار للمستلزمات الطبية",
+      "en": "Al Diyar Medical Supplies"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.2,
+    "ratingsCount": 159,
+    "deliveryDays": 1,
+    "coversMyProducts": 3,
+    "cr": "1000000059",
+    "vatNo": "300000000000059",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5009",
+      "email": "sales@al-diyar-medical.example",
+      "whatsapp": "054 000 5009"
+    }
+  },
+  {
+    "id": "prv-al-shuruq",
+    "name": {
+      "ar": "مستودع الشروق الطبي",
+      "en": "Al Shuruq Medical Depot"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "جدة",
+      "en": "Jeddah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.7,
+    "ratingsCount": 92,
+    "deliveryDays": 1,
+    "coversMyProducts": 5,
+    "cr": "1000000060",
+    "vatNo": "300000000000060",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5010",
+      "email": "sales@al-shuruq-medical.example",
+      "whatsapp": "054 000 5010"
+    }
+  },
+  {
+    "id": "prv-al-sahra",
+    "name": {
+      "ar": "مؤسسة الصحراء الطبية",
+      "en": "Al Sahra Medical Est."
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الدمام",
+      "en": "Dammam"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 147,
+    "deliveryDays": 4,
+    "coversMyProducts": 4,
+    "cr": "1000000061",
+    "vatNo": "300000000000061",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5011",
+      "email": "sales@al-sahra-medical.example",
+      "whatsapp": "054 000 5011"
+    }
+  },
+  {
+    "id": "prv-al-marwa",
+    "name": {
+      "ar": "المروة للمستلزمات الطبية",
+      "en": "Al Marwa Medical Supplies"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "مكة",
+      "en": "Makkah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.2,
+    "ratingsCount": 66,
+    "deliveryDays": 2,
+    "coversMyProducts": 4,
+    "cr": "1000000062",
+    "vatNo": "300000000000062",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5012",
+      "email": "sales@al-marwa-medical.example",
+      "whatsapp": "054 000 5012"
+    }
+  },
+  {
+    "id": "prv-al-burj",
+    "name": {
+      "ar": "مستودع البرج الطبي",
+      "en": "Al Burj Medical Depot"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "المدينة",
+      "en": "Madinah"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 3.9,
+    "ratingsCount": 46,
+    "deliveryDays": 5,
+    "coversMyProducts": 6,
+    "cr": "1000000063",
+    "vatNo": "300000000000063",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5013",
+      "email": "sales@al-burj-medical.example",
+      "whatsapp": "054 000 5013"
+    }
+  },
+  {
+    "id": "prv-al-rimal",
+    "name": {
+      "ar": "الرمال للتجارة الطبية",
+      "en": "Al Rimal Medical Trading"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "الخبر",
+      "en": "Al Khobar"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.3,
+    "ratingsCount": 88,
+    "deliveryDays": 4,
+    "coversMyProducts": 16,
+    "cr": "1000000064",
+    "vatNo": "300000000000064",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5014",
+      "email": "sales@al-rimal-medical.example",
+      "whatsapp": "054 000 5014"
+    }
+  },
+  {
+    "id": "prv-al-nakhla",
+    "name": {
+      "ar": "النخلة لمستلزمات الرعاية",
+      "en": "Al Nakhla Care Supplies"
+    },
+    "type": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "city": {
+      "ar": "أبها",
+      "en": "Abha"
+    },
+    "relations": [
+      "directory"
+    ],
+    "status": "verified",
+    "verified": true,
+    "rating": 4.8,
+    "ratingsCount": 199,
+    "deliveryDays": 3,
+    "coversMyProducts": 12,
+    "cr": "1000000065",
+    "vatNo": "300000000000065",
+    "generated": true,
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 5015",
+      "email": "sales@al-nakhla-medical.example",
+      "whatsapp": "054 000 5015"
+    }
+  },
+  {
+    "id": "prv-al-wurud",
+    "name": {
+      "ar": "مستشفى الورود التخصصي",
+      "en": "Al Wurud Specialist Hospital"
+    },
+    "type": {
+      "ar": "مستشفى",
+      "en": "Hospital"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000031",
+    "vatNo": "300000000000031",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3101",
+      "email": "purchasing@al-wurud.example",
+      "whatsapp": "053 000 3101"
+    }
+  },
+  {
+    "id": "prv-al-nada-clinics",
+    "name": {
+      "ar": "مجمع عيادات الندى",
+      "en": "Al Nada Clinics Complex"
+    },
+    "type": {
+      "ar": "مجمع عيادات",
+      "en": "Clinics complex"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000032",
+    "vatNo": "300000000000032",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3102",
+      "email": "purchasing@al-nada-clinics.example",
+      "whatsapp": "053 000 3102"
+    }
+  },
+  {
+    "id": "prv-al-faisaliah",
+    "name": {
+      "ar": "مستوصف الفيصلية",
+      "en": "Al Faisaliah Clinic"
+    },
+    "type": {
+      "ar": "مستوصف",
+      "en": "Clinic"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000033",
+    "vatNo": "300000000000033",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3103",
+      "email": "purchasing@al-faisaliah.example",
+      "whatsapp": "053 000 3103"
+    }
+  },
+  {
+    "id": "prv-al-amal-hospital",
+    "name": {
+      "ar": "مستشفى الأمل الأهلي",
+      "en": "Al Amal Private Hospital"
+    },
+    "type": {
+      "ar": "مستشفى",
+      "en": "Hospital"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000034",
+    "vatNo": "300000000000034",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3104",
+      "email": "purchasing@al-amal-hospital.example",
+      "whatsapp": "053 000 3104"
+    }
+  },
+  {
+    "id": "prv-dar-al-afiya",
+    "name": {
+      "ar": "عيادات دار العافية",
+      "en": "Dar Al Afiya Clinics"
+    },
+    "type": {
+      "ar": "عيادات",
+      "en": "Clinics"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000035",
+    "vatNo": "300000000000035",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3105",
+      "email": "purchasing@dar-al-afiya.example",
+      "whatsapp": "053 000 3105"
+    }
+  },
+  {
+    "id": "prv-al-nukhba-complex",
+    "name": {
+      "ar": "مجمع النخبة الطبي",
+      "en": "Al Nukhba Medical Complex"
+    },
+    "type": {
+      "ar": "مجمع طبي",
+      "en": "Medical complex"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000036",
+    "vatNo": "300000000000036",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3106",
+      "email": "purchasing@al-nukhba-complex.example",
+      "whatsapp": "053 000 3106"
+    }
+  },
+  {
+    "id": "prv-al-salama",
+    "name": {
+      "ar": "مستشفى السلامة العام",
+      "en": "Al Salama General Hospital"
+    },
+    "type": {
+      "ar": "مستشفى",
+      "en": "Hospital"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000037",
+    "vatNo": "300000000000037",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3107",
+      "email": "purchasing@al-salama.example",
+      "whatsapp": "053 000 3107"
+    }
+  },
+  {
+    "id": "prv-first-care",
+    "name": {
+      "ar": "مركز الرعاية الأولى",
+      "en": "First Care Center"
+    },
+    "type": {
+      "ar": "مركز طبي",
+      "en": "Medical center"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000038",
+    "vatNo": "300000000000038",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3108",
+      "email": "purchasing@first-care.example",
+      "whatsapp": "053 000 3108"
+    }
+  },
+  {
+    "id": "prv-riyadh-smile",
+    "name": {
+      "ar": "عيادة ابتسامة الرياض للأسنان",
+      "en": "Riyadh Smile Dental Clinic"
+    },
+    "type": {
+      "ar": "عيادة أسنان",
+      "en": "Dental clinic"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000039",
+    "vatNo": "300000000000039",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3109",
+      "email": "purchasing@riyadh-smile.example",
+      "whatsapp": "053 000 3109"
+    }
+  },
+  {
+    "id": "prv-al-amal-dispensary",
+    "name": {
+      "ar": "مستوصف الأمل",
+      "en": "Al Amal Dispensary"
+    },
+    "type": {
+      "ar": "مستوصف",
+      "en": "Dispensary"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000040",
+    "vatNo": "300000000000040",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3110",
+      "email": "purchasing@al-amal-dispensary.example",
+      "whatsapp": "053 000 3110"
+    }
+  },
+  {
+    "id": "prv-al-hayah-clinic",
+    "name": {
+      "ar": "عيادة الحياة للأسرة",
+      "en": "Al Hayah Family Clinic"
+    },
+    "type": {
+      "ar": "عيادة",
+      "en": "Clinic"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000041",
+    "vatNo": "300000000000041",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3111",
+      "email": "purchasing@al-hayah-clinic.example",
+      "whatsapp": "053 000 3111"
+    }
+  },
+  {
+    "id": "prv-al-majd-pharmacy",
+    "name": {
+      "ar": "صيدلية المجد",
+      "en": "Al Majd Pharmacy"
+    },
+    "type": {
+      "ar": "صيدلية",
+      "en": "Pharmacy"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000042",
+    "vatNo": "300000000000042",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3112",
+      "email": "purchasing@al-majd-pharmacy.example",
+      "whatsapp": "053 000 3112"
+    }
+  },
+  {
+    "id": "prv-al-rawdah-center",
+    "name": {
+      "ar": "مركز الروضة الطبي",
+      "en": "Al Rawdah Medical Center"
+    },
+    "type": {
+      "ar": "مركز طبي",
+      "en": "Medical center"
+    },
+    "city": {
+      "ar": "الرياض",
+      "en": "Riyadh"
+    },
+    "relations": [
+      "buyer"
+    ],
+    "status": "active",
+    "verified": true,
+    "rating": null,
+    "ratingsCount": 0,
+    "deliveryDays": null,
+    "coversMyProducts": 0,
+    "cr": "1000000043",
+    "vatNo": "300000000000043",
+    "contact": {
+      "name": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "title": {
+        "ar": "المشتريات",
+        "en": "Purchasing"
+      },
+      "phone": "053 000 3113",
+      "email": "purchasing@al-rawdah-center.example",
+      "whatsapp": "053 000 3113"
+    }
+  }
+]

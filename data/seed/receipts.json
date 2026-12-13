@@ -1,0 +1,1548 @@
+[
+  {
+    "id": "GRN-1448-091",
+    "poId": "PO-1448-118",
+    "providerId": "prv-gulf",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-12-07T12:20:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-thermometer",
+        "qtyOrdered": 120,
+        "qtyReceived": 120,
+        "qtyDamaged": 0,
+        "batchId": "B-2611-0533",
+        "expiry": null,
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-gauze",
+        "qtyOrdered": 150,
+        "qtyReceived": 150,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0544",
+        "expiry": "2027-07-24",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-n95",
+        "qtyOrdered": 100,
+        "qtyReceived": 100,
+        "qtyDamaged": 0,
+        "batchId": "B-2611-0712",
+        "expiry": "2029-03-16",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qtyOrdered": 230,
+        "qtyReceived": 230,
+        "qtyDamaged": 0,
+        "batchId": "B-2610-0688",
+        "expiry": "2029-08-12",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-ecg-electrodes",
+        "qtyOrdered": 140,
+        "qtyReceived": 140,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0291",
+        "expiry": "2028-01-28",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 22,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-089",
+    "poId": "PO-1448-116",
+    "providerId": "prv-al-waha",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-12-04T11:05:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qtyOrdered": 300,
+        "qtyReceived": 280,
+        "qtyDamaged": 20,
+        "batchId": "B-2611-0907",
+        "expiry": "2027-10-15",
+        "condition": "damaged",
+        "issue": {
+          "ar": "20 علبة وصلت تالفة",
+          "en": "20 boxes damaged on arrival"
+        }
+      },
+      {
+        "productId": "prd-gloves-l",
+        "qtyOrdered": 200,
+        "qtyReceived": 200,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0318",
+        "expiry": "2028-01-26",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-tongue-depressors",
+        "qtyOrdered": 100,
+        "qtyReceived": 100,
+        "qtyDamaged": 0,
+        "batchId": "B-2611-0255",
+        "expiry": "2028-12-07",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "discrepancy",
+    "durationMin": 41,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-088",
+    "poId": "PO-1448-114",
+    "providerId": "prv-al-waha",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-12-02T11:15:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-latex-m",
+        "qtyOrdered": 300,
+        "qtyReceived": 300,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0422",
+        "expiry": "2027-11-09",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-n95",
+        "qtyOrdered": 200,
+        "qtyReceived": 200,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0423",
+        "expiry": "2029-03-05",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-surgical-gloves-75",
+        "qtyOrdered": 150,
+        "qtyReceived": 150,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0424",
+        "expiry": "2028-07-27",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-087",
+    "poId": "PO-1448-112",
+    "providerId": "prv-al-shifa",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-11-28T11:40:00+03:00",
+    "byUserId": "u-noura",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qtyOrdered": 240,
+        "qtyReceived": 240,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-0560",
+        "expiry": "2027-06-25",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-syringes-5",
+        "qtyOrdered": 100,
+        "qtyReceived": 100,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-0577",
+        "expiry": "2028-08-26",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qtyOrdered": 20,
+        "qtyReceived": 20,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-0599",
+        "expiry": null,
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-thermometer",
+        "qtyOrdered": 50,
+        "qtyReceived": 50,
+        "qtyDamaged": 0,
+        "batchId": "B-2610-0520",
+        "expiry": null,
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 18,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-086",
+    "poId": "PO-1448-107",
+    "providerId": "prv-gulf",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-11-27T10:30:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qtyOrdered": 200,
+        "qtyReceived": 200,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0405",
+        "expiry": "2027-07-24",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qtyOrdered": 150,
+        "qtyReceived": 150,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0406",
+        "expiry": "2027-07-29",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-085",
+    "poId": "PO-1448-108",
+    "providerId": "prv-al-nukhba",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-11-22T11:20:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qtyOrdered": 100,
+        "qtyReceived": 60,
+        "qtyDamaged": 40,
+        "batchId": "B-2609-1102",
+        "expiry": "2027-06-19",
+        "condition": "damaged",
+        "issue": {
+          "ar": "40 علبة تالفة",
+          "en": "40 boxes damaged"
+        }
+      },
+      {
+        "productId": "prd-bandages",
+        "qtyOrdered": 120,
+        "qtyReceived": 120,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-0310",
+        "expiry": "2027-01-01",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qtyOrdered": 80,
+        "qtyReceived": 80,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-1130",
+        "expiry": "2028-07-02",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "discrepancy",
+    "durationMin": 38,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-084",
+    "poId": "PO-1448-104",
+    "providerId": "prv-al-yasmeen",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-11-20T13:15:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-glucose-strips",
+        "qtyOrdered": 60,
+        "qtyReceived": 60,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-0021",
+        "expiry": "2027-05-16",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-083",
+    "poId": "PO-1448-106",
+    "providerId": "prv-gulf",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-11-18T10:40:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qtyOrdered": 600,
+        "qtyReceived": 600,
+        "qtyDamaged": 0,
+        "batchId": "B-2612-0077",
+        "expiry": "2027-06-18",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-082",
+    "poId": "PO-1448-102",
+    "providerId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-11-18T09:10:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-gauze-roll",
+        "qtyOrdered": 150,
+        "qtyReceived": 150,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-0129",
+        "expiry": "2027-01-31",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-gauze",
+        "qtyOrdered": 200,
+        "qtyReceived": 200,
+        "qtyDamaged": 0,
+        "batchId": "B-2611-0640",
+        "expiry": "2027-08-14",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-bandages",
+        "qtyOrdered": 120,
+        "qtyReceived": 120,
+        "qtyDamaged": 0,
+        "batchId": "B-2610-0650",
+        "expiry": "2028-06-23",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-tape",
+        "qtyOrdered": 100,
+        "qtyReceived": 100,
+        "qtyDamaged": 0,
+        "batchId": "B-2610-0660",
+        "expiry": "2028-08-23",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-081",
+    "poId": "PO-1448-103",
+    "providerId": "prv-gulf",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-11-16T09:40:00+03:00",
+    "byUserId": "u-noura",
+    "lines": [
+      {
+        "productId": "prd-saline-500",
+        "qtyOrdered": 240,
+        "qtyReceived": 240,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-0611",
+        "expiry": "2027-05-05",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-080",
+    "poId": "PO-1448-101",
+    "providerId": "prv-nova",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-11-14T12:30:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-swabs",
+        "qtyOrdered": 100,
+        "qtyReceived": 100,
+        "qtyDamaged": 0,
+        "batchId": "B-2611-0390",
+        "expiry": "2027-09-11",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-078",
+    "poId": "PO-1448-099",
+    "providerId": "prv-al-shifa",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-11-11T10:10:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-syringes-5",
+        "qtyOrdered": 120,
+        "qtyReceived": 120,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-0420",
+        "expiry": "2028-07-23",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-071",
+    "poId": "PO-1448-100",
+    "providerId": "prv-al-riaya-trading",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-10-31T10:00:00+03:00",
+    "byUserId": "u-noura",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qtyOrdered": 120,
+        "qtyReceived": 120,
+        "qtyDamaged": 0,
+        "batchId": "B-2603-0510",
+        "expiry": "2027-02-27",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-068",
+    "poId": "PO-1448-109",
+    "providerId": "prv-al-waha",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-10-23T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qtyOrdered": 200,
+        "qtyReceived": 200,
+        "qtyDamaged": 0,
+        "batchId": "B-2604-0870",
+        "expiry": "2027-08-14",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-062",
+    "poId": "PO-1448-097",
+    "providerId": "prv-al-waha",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-10-02T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-gauze",
+        "qtyOrdered": 60,
+        "qtyReceived": 60,
+        "qtyDamaged": 0,
+        "batchId": "B-2604-0530",
+        "expiry": "2026-12-30",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-057",
+    "poId": "PO-1448-088",
+    "providerId": "prv-al-waha",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-09-14T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-n95",
+        "qtyOrdered": 80,
+        "qtyReceived": 80,
+        "qtyDamaged": 0,
+        "batchId": "B-2603-0880",
+        "expiry": "2027-03-11",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 25,
+    "note": null
+  },
+  {
+    "id": "GRN-1448-020",
+    "poId": "PO-1448-040",
+    "providerId": "prv-al-noor-central",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-06-19T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-lancets",
+        "qtyOrdered": 636,
+        "qtyReceived": 636,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-7972",
+        "expiry": "2028-09-05",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-iv-set",
+        "qtyOrdered": 832,
+        "qtyReceived": 832,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-5515",
+        "expiry": "2029-03-19",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-bed-paper",
+        "qtyOrdered": 628,
+        "qtyReceived": 628,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-4095",
+        "expiry": "2027-12-15",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 17,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-021",
+    "poId": "PO-1448-041",
+    "providerId": "prv-al-reef",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-06-22T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-sanitizer",
+        "qtyOrdered": 670,
+        "qtyReceived": 670,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-7381",
+        "expiry": "2028-05-21",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qtyOrdered": 657,
+        "qtyReceived": 657,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-5111",
+        "expiry": "2027-09-26",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qtyOrdered": 671,
+        "qtyReceived": 671,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-4159",
+        "expiry": "2028-06-14",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 38,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-022",
+    "poId": "PO-1448-042",
+    "providerId": "prv-al-manar",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-06-23T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-isolation-gown",
+        "qtyOrdered": 410,
+        "qtyReceived": 410,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-1531",
+        "expiry": "2028-07-31",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qtyOrdered": 163,
+        "qtyReceived": 163,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-3661",
+        "expiry": "2028-01-11",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qtyOrdered": 210,
+        "qtyReceived": 210,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-1410",
+        "expiry": "2029-03-29",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 26,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-023",
+    "poId": "PO-1448-043",
+    "providerId": "prv-al-rawabi",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-07-01T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qtyOrdered": 270,
+        "qtyReceived": 270,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-1129",
+        "expiry": "2028-01-28",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qtyOrdered": 271,
+        "qtyReceived": 271,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-8297",
+        "expiry": "2028-11-04",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-iv-set",
+        "qtyOrdered": 491,
+        "qtyReceived": 491,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5684",
+        "expiry": "2028-10-17",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 15,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-024",
+    "poId": "PO-1448-044",
+    "providerId": "prv-al-rawabi",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-07-02T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qtyOrdered": 626,
+        "qtyReceived": 626,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-6895",
+        "expiry": "2027-12-17",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-suction-catheter",
+        "qtyOrdered": 20,
+        "qtyReceived": 20,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-1774",
+        "expiry": "2027-01-11",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qtyOrdered": 44,
+        "qtyReceived": 44,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-9456",
+        "expiry": "2027-01-06",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 19,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-025",
+    "poId": "PO-1448-045",
+    "providerId": "prv-al-manar",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-07-04T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qtyOrdered": 450,
+        "qtyReceived": 450,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-3303",
+        "expiry": "2027-11-08",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qtyOrdered": 451,
+        "qtyReceived": 451,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5011",
+        "expiry": "2028-06-02",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qtyOrdered": 332,
+        "qtyReceived": 332,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-3899",
+        "expiry": "2027-12-19",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 24,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-026",
+    "poId": "PO-1448-046",
+    "providerId": "prv-al-rawabi",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-07-10T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qtyOrdered": 502,
+        "qtyReceived": 502,
+        "qtyDamaged": 0,
+        "batchId": "B-2606-2465",
+        "expiry": "2027-11-15",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-sanitizer",
+        "qtyOrdered": 606,
+        "qtyReceived": 606,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-4911",
+        "expiry": "2028-06-17",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qtyOrdered": 380,
+        "qtyReceived": 380,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-1938",
+        "expiry": "2028-08-06",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 39,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-027",
+    "poId": "PO-1448-047",
+    "providerId": "prv-al-manar",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-07-15T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-chlorhexidine",
+        "qtyOrdered": 331,
+        "qtyReceived": 331,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-3287",
+        "expiry": "2028-08-30",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-pulse-oximeter",
+        "qtyOrdered": 924,
+        "qtyReceived": 924,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-3838",
+        "expiry": "2028-10-31",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qtyOrdered": 751,
+        "qtyReceived": 751,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-1726",
+        "expiry": "2028-11-26",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 30,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-028",
+    "poId": "PO-1448-048",
+    "providerId": "prv-al-manar",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-07-18T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-insulin-syringes",
+        "qtyOrdered": 995,
+        "qtyReceived": 995,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5990",
+        "expiry": "2028-07-16",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-lancets",
+        "qtyOrdered": 917,
+        "qtyReceived": 917,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-7897",
+        "expiry": "2028-01-06",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qtyOrdered": 875,
+        "qtyReceived": 875,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-2808",
+        "expiry": "2028-02-21",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 35,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-029",
+    "poId": "PO-1448-049",
+    "providerId": "prv-al-manar",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-07-25T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-bed-paper",
+        "qtyOrdered": 831,
+        "qtyReceived": 831,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-3165",
+        "expiry": "2028-01-10",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qtyOrdered": 464,
+        "qtyReceived": 464,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-3102",
+        "expiry": "2028-12-09",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qtyOrdered": 741,
+        "qtyReceived": 741,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-2169",
+        "expiry": "2029-01-13",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 19,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-030",
+    "poId": "PO-1448-050",
+    "providerId": "prv-al-reef",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-07-29T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-syringes-10",
+        "qtyOrdered": 355,
+        "qtyReceived": 355,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-7945",
+        "expiry": "2029-02-21",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-suction-catheter",
+        "qtyOrdered": 440,
+        "qtyReceived": 440,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-7975",
+        "expiry": "2029-04-12",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-chlorhexidine",
+        "qtyOrdered": 147,
+        "qtyReceived": 147,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-6580",
+        "expiry": "2028-10-13",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 15,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-031",
+    "poId": "PO-1448-051",
+    "providerId": "prv-al-rawabi",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-07-30T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qtyOrdered": 23,
+        "qtyReceived": 23,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5776",
+        "expiry": "2027-02-08",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-face-shield",
+        "qtyOrdered": 578,
+        "qtyReceived": 578,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5064",
+        "expiry": "2028-07-03",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qtyOrdered": 4209,
+        "qtyReceived": 4209,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5211",
+        "expiry": "2027-09-22",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 33,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-032",
+    "poId": "PO-1448-052",
+    "providerId": "prv-al-reef",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-07-31T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-syringes-10",
+        "qtyOrdered": 572,
+        "qtyReceived": 572,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-2399",
+        "expiry": "2029-03-12",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-shoe-covers",
+        "qtyOrdered": 886,
+        "qtyReceived": 886,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-9309",
+        "expiry": "2028-06-23",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-elastic-bandage",
+        "qtyOrdered": 733,
+        "qtyReceived": 733,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-1458",
+        "expiry": "2028-08-06",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 20,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-033",
+    "poId": "PO-1448-053",
+    "providerId": "prv-al-reef",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-08-03T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-elastic-bandage",
+        "qtyOrdered": 427,
+        "qtyReceived": 427,
+        "qtyDamaged": 0,
+        "batchId": "B-2607-5302",
+        "expiry": "2028-12-17",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-oxygen-mask",
+        "qtyOrdered": 453,
+        "qtyReceived": 453,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-2174",
+        "expiry": "2028-08-21",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-face-shield",
+        "qtyOrdered": 552,
+        "qtyReceived": 552,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-6954",
+        "expiry": "2029-04-08",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 36,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-034",
+    "poId": "PO-1448-054",
+    "providerId": "prv-al-safwa",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-08-10T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-suction-catheter",
+        "qtyOrdered": 892,
+        "qtyReceived": 892,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-4477",
+        "expiry": "2029-04-29",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qtyOrdered": 644,
+        "qtyReceived": 644,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-2863",
+        "expiry": "2029-02-19",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-face-shield",
+        "qtyOrdered": 760,
+        "qtyReceived": 760,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-3176",
+        "expiry": "2028-01-19",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 33,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-035",
+    "poId": "PO-1448-055",
+    "providerId": "prv-al-noor-central",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-08-17T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-syringes-3",
+        "qtyOrdered": 374,
+        "qtyReceived": 374,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-8634",
+        "expiry": "2029-03-05",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qtyOrdered": 34,
+        "qtyReceived": 34,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-9668",
+        "expiry": "2027-02-08",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-foley-16",
+        "qtyOrdered": 47,
+        "qtyReceived": 47,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-2889",
+        "expiry": "2027-01-28",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 31,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-036",
+    "poId": "PO-1448-056",
+    "providerId": "prv-al-safwa",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-08-18T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-dressing-pads",
+        "qtyOrdered": 445,
+        "qtyReceived": 445,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-6532",
+        "expiry": "2028-05-12",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-isolation-gown",
+        "qtyOrdered": 883,
+        "qtyReceived": 883,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-5021",
+        "expiry": "2027-12-29",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qtyOrdered": 551,
+        "qtyReceived": 551,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-9821",
+        "expiry": "2027-12-06",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 38,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-037",
+    "poId": "PO-1448-057",
+    "providerId": "prv-al-safwa",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-08-25T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-foley-16",
+        "qtyOrdered": 624,
+        "qtyReceived": 624,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-8586",
+        "expiry": "2028-06-17",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-iv-set",
+        "qtyOrdered": 595,
+        "qtyReceived": 595,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-6319",
+        "expiry": "2028-02-26",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-syringes-10",
+        "qtyOrdered": 577,
+        "qtyReceived": 577,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-3331",
+        "expiry": "2028-03-06",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 17,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-038",
+    "poId": "PO-1448-058",
+    "providerId": "prv-al-rawabi",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-08-26T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-ecg-electrodes",
+        "qtyOrdered": 237,
+        "qtyReceived": 237,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-4364",
+        "expiry": "2027-12-04",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-n95",
+        "qtyOrdered": 424,
+        "qtyReceived": 424,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-4738",
+        "expiry": "2028-02-27",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-nebulizer-mask",
+        "qtyOrdered": 204,
+        "qtyReceived": 204,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-1434",
+        "expiry": "2028-10-14",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 28,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-039",
+    "poId": "PO-1448-059",
+    "providerId": "prv-al-reef",
+    "branchId": "br-olaya",
+    "receivedAt": "2026-08-29T10:00:00+03:00",
+    "byUserId": "u-hessa",
+    "lines": [
+      {
+        "productId": "prd-steri-bags",
+        "qtyOrdered": 452,
+        "qtyReceived": 452,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-4320",
+        "expiry": "2028-04-08",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-ringer-500",
+        "qtyOrdered": 245,
+        "qtyReceived": 245,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-6928",
+        "expiry": "2028-05-26",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-syringes-3",
+        "qtyOrdered": 616,
+        "qtyReceived": 616,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-4261",
+        "expiry": "2028-12-14",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 15,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-040",
+    "poId": "PO-1448-060",
+    "providerId": "prv-al-reef",
+    "branchId": "br-malaz",
+    "receivedAt": "2026-08-30T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-foley-16",
+        "qtyOrdered": 338,
+        "qtyReceived": 338,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-5660",
+        "expiry": "2028-06-02",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-nasal-cannula",
+        "qtyOrdered": 289,
+        "qtyReceived": 289,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-4083",
+        "expiry": "2028-06-01",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qtyOrdered": 269,
+        "qtyReceived": 269,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-7123",
+        "expiry": "2027-07-16",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 15,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-041",
+    "poId": "PO-1448-061",
+    "providerId": "prv-al-safwa",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-09-01T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-urine-bag",
+        "qtyOrdered": 561,
+        "qtyReceived": 561,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-9388",
+        "expiry": "2029-02-06",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-cotton-roll",
+        "qtyOrdered": 32,
+        "qtyReceived": 32,
+        "qtyDamaged": 0,
+        "batchId": "B-2608-1237",
+        "expiry": "2027-02-22",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-povidone",
+        "qtyOrdered": 779,
+        "qtyReceived": 779,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-6557",
+        "expiry": "2028-05-02",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 17,
+    "note": null,
+    "generated": true
+  },
+  {
+    "id": "GRN-1448-042",
+    "poId": "PO-1448-062",
+    "providerId": "prv-al-safwa",
+    "branchId": "br-nakheel",
+    "receivedAt": "2026-09-04T10:00:00+03:00",
+    "byUserId": "u-saad",
+    "lines": [
+      {
+        "productId": "prd-nebulizer-mask",
+        "qtyOrdered": 46,
+        "qtyReceived": 46,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-1767",
+        "expiry": "2027-02-27",
+        "condition": "good",
+        "issue": null
+      },
+      {
+        "productId": "prd-sharps-5l",
+        "qtyOrdered": 419,
+        "qtyReceived": 419,
+        "qtyDamaged": 0,
+        "batchId": "B-2609-8502",
+        "expiry": "2027-10-17",
+        "condition": "good",
+        "issue": null
+      }
+    ],
+    "status": "matched",
+    "durationMin": 24,
+    "note": null,
+    "generated": true
+  }
+]

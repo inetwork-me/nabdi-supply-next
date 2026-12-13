@@ -1,5 +1,38 @@
 {
   "currentUserId": "u-reem",
   "currentBranchId": "br-nakheel",
-  "today": "2026-12-10"
+  "today": "2026-12-10",
+  "now": "10:40",
+  "thresholds": {
+    "targetCoverDays": 30,
+    "leadTimeDays": 3,
+    "safetyStockDays": 7,
+    "nearExpiryWindowDays": 90,
+    "minMarginPct": 8,
+    "maxNearExpiryDiscountPct": 25,
+    "autoApprovePoUnderHalalas": 2000000,
+    "assistantDraftsListings": true,
+    "nearExpiryAlerts": {
+      "inApp": true,
+      "email": true,
+      "whatsapp": true
+    }
+  },
+  "notifications": {
+    "inApp": true,
+    "whatsapp": {
+      "on": true,
+      "number": "055 000 7721",
+      "urgentOnly": true
+    },
+    "sms": false,
+    "email": {
+      "on": true,
+      "dailyAt": "08:00"
+    },
+    "quietHours": {
+      "from": "22:00",
+      "to": "07:00"
+    }
+  }
 }

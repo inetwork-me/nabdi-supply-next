@@ -1,0 +1,38 @@
+[
+  {
+    "id": "TCK-0142",
+    "subject": {
+      "ar": "شحنة ناقصة من الواحة",
+      "en": "Short shipment from Al Waha"
+    },
+    "topicId": "topic-receiving",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-116"
+    },
+    "status": "in-progress",
+    "createdAt": "2026-12-04T12:00:00+03:00",
+    "lastReplyAt": "2026-12-10T08:40:00+03:00",
+    "channel": {
+      "whatsapp": "055 000 7721",
+      "email": "purchasing@alrayhan-pharma.example"
+    }
+  },
+  {
+    "id": "TCK-0137",
+    "subject": {
+      "ar": "تغيير الآيبان",
+      "en": "Changing the IBAN"
+    },
+    "topicId": "topic-invoices",
+    "orderRef": null,
+    "status": "resolved",
+    "createdAt": "2026-11-30T10:00:00+03:00",
+    "lastReplyAt": "2026-12-09T13:00:00+03:00",
+    "closedAt": "2026-12-09T13:00:00+03:00",
+    "channel": {
+      "whatsapp": "055 000 7721",
+      "email": "purchasing@alrayhan-pharma.example"
+    }
+  }
+]
