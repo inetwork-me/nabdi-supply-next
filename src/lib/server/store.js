@@ -44,10 +44,23 @@ function ensure(collection) {
   return ensuring.get(collection)
 }
 
+/**
+ * Read the file; if it vanished (a reset from another module instance: in dev, pages and route handlers each hold
+ * their own copy of this module and its `ensuring` cache), forget the cached seeding and seed again once.
+ */
+async function readFile(collection) {
+  try {
+    return await fs.readFile(await ensure(collection), 'utf8')
+  } catch (e) {
+    if (e?.code !== 'ENOENT') throw e
+    ensuring.delete(collection)
+    return fs.readFile(await ensure(collection), 'utf8')
+  }
+}
+
 export async function readCollection(collection) {
   await resetting
-  const file = await ensure(collection)
-  return JSON.parse(await fs.readFile(file, 'utf8'))
+  return JSON.parse(await readFile(collection))
 }
 
 /** Read-modify-write under a per-collection lock. `fn` gets the rows and returns the new rows. */
@@ -55,10 +68,9 @@ export async function updateCollection(collection, fn) {
   await resetting
   const prev = locks.get(collection) ?? Promise.resolve()
   const next = prev.then(async () => {
-    const file = await ensure(collection)
-    const rows = JSON.parse(await fs.readFile(file, 'utf8'))
+    const rows = JSON.parse(await readFile(collection))
     const out = await fn(rows)
-    await writeAtomic(file, JSON.stringify(out, null, 2))
+    await writeAtomic(await ensure(collection), JSON.stringify(out, null, 2))
     return out
   })
   locks.set(collection, next.catch(() => {}))
