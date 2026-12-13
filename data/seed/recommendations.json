@@ -317,14 +317,15 @@
     "status": "accepted",
     "decidedAt": "2026-11-16T17:15:00+03:00",
     "outcome": {
-      "profitHalalas": -36750
+      "profitHalalas": 40320
     },
     "action": {
       "qty": 140,
-      "discountPct": 15
+      "discountPct": 15,
+      "priceHalalas": 1488
     },
     "effect": {
-      "profitHalalas": -36750
+      "profitHalalas": 40320
     },
     "confidence": "medium",
     "why": [],
@@ -431,14 +432,15 @@
     "status": "accepted",
     "decidedAt": "2026-11-17T15:58:00+03:00",
     "outcome": {
-      "profitHalalas": -20700
+      "profitHalalas": 3300
     },
     "action": {
       "qty": 60,
-      "discountPct": 15
+      "discountPct": 15,
+      "priceHalalas": 1955
     },
     "effect": {
-      "profitHalalas": -20700
+      "profitHalalas": 3300
     },
     "confidence": "low",
     "why": [],
@@ -488,10 +490,11 @@
     "outcome": null,
     "action": {
       "qty": 70,
-      "discountPct": 10
+      "discountPct": 10,
+      "priceHalalas": 1575
     },
     "effect": {
-      "profitHalalas": -12250
+      "profitHalalas": 26250
     },
     "confidence": "medium",
     "why": [],
@@ -513,15 +516,16 @@
     "status": "edited",
     "decidedAt": "2026-11-21T13:04:00+03:00",
     "outcome": {
-      "profitHalalas": -4400,
+      "profitHalalas": 800,
       "editedQty": 16
     },
     "action": {
       "qty": 20,
-      "discountPct": 20
+      "discountPct": 20,
+      "priceHalalas": 880
     },
     "effect": {
-      "profitHalalas": -4400
+      "profitHalalas": 800
     },
     "confidence": "high",
     "why": [],
@@ -843,14 +847,15 @@
     "status": "accepted",
     "decidedAt": "2026-11-25T17:54:00+03:00",
     "outcome": {
-      "profitHalalas": -8700
+      "profitHalalas": 3300
     },
     "action": {
       "qty": 20,
-      "discountPct": 15
+      "discountPct": 15,
+      "priceHalalas": 2465
     },
     "effect": {
-      "profitHalalas": -8700
+      "profitHalalas": 3300
     },
     "confidence": "high",
     "why": [],
@@ -874,10 +879,11 @@
     "outcome": null,
     "action": {
       "qty": 14,
-      "discountPct": 15
+      "discountPct": 15,
+      "priceHalalas": 5100
     },
     "effect": {
-      "profitHalalas": -12600
+      "profitHalalas": 4200
     },
     "confidence": "medium",
     "why": [],
@@ -927,10 +933,11 @@
     "outcome": null,
     "action": {
       "qty": 110,
-      "discountPct": 15
+      "discountPct": 15,
+      "priceHalalas": 5270
     },
     "effect": {
-      "profitHalalas": -102300
+      "profitHalalas": 7700
     },
     "confidence": "low",
     "why": [],
@@ -1847,6 +1854,9 @@
     "inputs": {
       "productId": "prd-swabs",
       "stock": 610,
+      "onHandQty": 610,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 6,
       "avgDaily90": 5.4,
       "trendPct": 11,
@@ -1863,6 +1873,8 @@
       "marketDemand": 600,
       "marketMedianHalalas": 1820,
       "qty": 380,
+      "totalListQty": 380,
+      "branchCards": 1,
       "picks": [
         {
           "batchId": "B-2611-0290",
@@ -1908,7 +1920,7 @@
       "costHalalas": 288000
     },
     "effect": {
-      "profitHalalas": 55440
+      "profitHalalas": 54000
     },
     "confidence": "high",
     "why": [
@@ -1930,28 +1942,31 @@
           "safetyStockDays": 7,
           "avgDaily": 4,
           "stock": 38,
-          "onOrder": 100,
-          "need": 66
+          "onOrder": 0,
+          "need": 166
         }
       },
       {
         "key": "roundedToCarton",
         "params": {
-          "qty": 70,
+          "qty": 160,
           "cartonSize": 10
         }
       },
       {
         "key": "lastBuyPrice",
         "params": {
-          "priceHalalas": 1720,
-          "costHalalas": 120400
+          "priceHalalas": 1800,
+          "costHalalas": 288000
         }
       }
     ],
     "inputs": {
       "productId": "prd-syringes-5",
       "stock": 38,
+      "onHandQty": 38,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 4,
       "avgDaily90": 3.8,
       "trendPct": 5.3,
@@ -1962,14 +1977,27 @@
       "targetQty": 120,
       "safetyQty": 28,
       "coverDays": 9.5,
-      "onOrder": 100,
-      "needQty": 66,
+      "onOrder": 0,
+      "needQty": 166,
       "qty": 160,
       "lastBuyPriceHalalas": 1800,
       "sellPriceHalalas": 4800,
       "gapDays": 4.5,
       "gapUnits": 18,
-      "protectedProfitHalalas": 55440
+      "protectedProfitHalalas": 54000,
+      "override": {
+        "reason": "figma-card-qty",
+        "engine": {
+          "qty": 170,
+          "priceHalalas": 1800,
+          "confidence": "high"
+        },
+        "card": {
+          "qty": 160,
+          "priceHalalas": 1800,
+          "confidence": "high"
+        }
+      }
     },
     "status": "open",
     "createdAt": "2026-12-09T18:40:00+03:00",
@@ -1985,11 +2013,11 @@
     "batchId": "B-2607-0381",
     "branchId": "br-olaya",
     "action": {
-      "qty": 36,
+      "qty": 28,
       "priceHalalas": 7200
     },
     "effect": {
-      "profitHalalas": 43200
+      "profitHalalas": 33600
     },
     "confidence": "high",
     "why": [
@@ -2006,7 +2034,7 @@
         "params": {
           "avgDaily": 3,
           "days": 38,
-          "sellable": 36,
+          "sellable": 28,
           "leftover": 0
         }
       },
@@ -2020,7 +2048,10 @@
     ],
     "inputs": {
       "productId": "prd-cannula-22g",
-      "stock": 86,
+      "stock": 78,
+      "onHandQty": 86,
+      "reservedQty": 8,
+      "listedQty": 0,
       "avgDaily30": 3,
       "avgDaily90": 2.8,
       "trendPct": 7.1,
@@ -2030,19 +2061,20 @@
       "cartonSize": 10,
       "targetQty": 90,
       "safetyQty": 21,
-      "coverDays": 28.7,
+      "coverDays": 26,
       "batchId": "B-2607-0381",
-      "qty": 36,
+      "qty": 28,
       "expiry": "2027-01-17",
       "daysToExpiry": 38,
       "aheadQty": 0,
-      "sellableBeforeExpiry": 36,
+      "sellableBeforeExpiry": 28,
       "leftover": 0,
       "batchCostHalalas": 6000,
       "batchPriceHalalas": 7200,
       "nearExpiryWindowDays": 90,
       "laterBatchId": "B-2611-0644",
-      "profitHalalas": 43200
+      "profitHalalas": 33600,
+      "branchSells": true
     },
     "status": "open",
     "createdAt": "2026-12-10T06:00:00+03:00",
@@ -2111,7 +2143,10 @@
     ],
     "inputs": {
       "productId": "prd-gauze",
-      "stock": 380,
+      "stock": 330,
+      "onHandQty": 380,
+      "reservedQty": 50,
+      "listedQty": 0,
       "avgDaily30": 6,
       "avgDaily90": 6.2,
       "trendPct": -3.2,
@@ -2121,7 +2156,7 @@
       "cartonSize": 10,
       "targetQty": 180,
       "safetyQty": 42,
-      "coverDays": 63.3,
+      "coverDays": 55,
       "batchId": "B-2609-0233",
       "qty": 180,
       "expiry": "2026-12-25",
@@ -2164,18 +2199,18 @@
       {
         "key": "coverAboveTarget",
         "params": {
-          "stock": 108,
-          "coverDays": 108,
+          "stock": 78,
+          "coverDays": 78,
           "targetCoverDays": 30
         }
       },
       {
         "key": "surplusFormula",
         "params": {
-          "stock": 108,
+          "stock": 78,
           "targetQty": 30,
           "safetyQty": 7,
-          "surplus": 71
+          "surplus": 41
         }
       },
       {
@@ -2218,7 +2253,10 @@
     ],
     "inputs": {
       "productId": "prd-thermometer",
-      "stock": 108,
+      "stock": 78,
+      "onHandQty": 108,
+      "reservedQty": 30,
+      "listedQty": 0,
       "avgDaily30": 1,
       "avgDaily90": 1.3,
       "trendPct": -23.1,
@@ -2228,13 +2266,15 @@
       "cartonSize": 20,
       "targetQty": 30,
       "safetyQty": 7,
-      "coverDays": 108,
-      "surplus": 71,
+      "coverDays": 78,
+      "surplus": 41,
       "marketSold": 120,
       "marketAvailable": 80,
       "marketDemand": 40,
       "marketMedianHalalas": 4700,
       "qty": 40,
+      "totalListQty": 40,
+      "branchCards": 1,
       "picks": [
         {
           "batchId": "B-2611-0533",
@@ -2262,13 +2302,6 @@
     }
   },
   {
-    "id": "rec-070",
-    "title": {
-      "ar": "اطلب 150 علبة كمامات جراحية",
-      "en": "Reorder 150 boxes of surgical masks"
-    },
-    "status": "open",
-    "createdAt": "2026-12-10T06:00:00+03:00",
     "type": "reorder",
     "productId": "prd-masks",
     "branchId": "br-olaya",
@@ -2320,7 +2353,14 @@
       "onOrder": 0,
       "qty": 150,
       "lastBuyPriceHalalas": 390
-    }
+    },
+    "id": "rec-070",
+    "title": {
+      "ar": "اطلب 150 علبة كمامات جراحية",
+      "en": "Reorder 150 boxes of surgical masks"
+    },
+    "status": "open",
+    "createdAt": "2026-12-10T06:00:00+03:00"
   },
   {
     "id": "rec-071",
@@ -2350,32 +2390,32 @@
       {
         "key": "paceBeforeExpiry",
         "params": {
-          "avgDaily": 3,
+          "avgDaily": 2.5,
           "days": 22,
-          "sellable": 66,
-          "leftover": 9
+          "sellable": 55,
+          "leftover": 20
         }
       },
       {
         "key": "discount",
         "params": {
-          "discountPct": 10,
+          "discountPct": 15,
           "maxDiscountPct": 25,
           "fromHalalas": 2000,
-          "toHalalas": 1800
+          "toHalalas": 1700
         }
       },
       {
         "key": "aboveCost",
         "params": {
-          "byHalalas": 300,
+          "byHalalas": 200,
           "costHalalas": 1500
         }
       },
       {
         "key": "ifSoldVsNot",
         "params": {
-          "ifSoldHalalas": 22500,
+          "ifSoldHalalas": 15000,
           "ifNotSoldHalalas": -112500
         }
       }
@@ -2383,23 +2423,26 @@
     "inputs": {
       "productId": "prd-bandages",
       "stock": 75,
-      "avgDaily30": 3,
-      "avgDaily90": 3.1,
-      "trendPct": -3.2,
+      "onHandQty": 75,
+      "reservedQty": 0,
+      "listedQty": 0,
+      "avgDaily30": 2.5,
+      "avgDaily90": 2.6,
+      "trendPct": -3.8,
       "targetCoverDays": 30,
       "safetyStockDays": 7,
       "leadTimeDays": 3,
       "cartonSize": 20,
-      "targetQty": 90,
-      "safetyQty": 21,
-      "coverDays": 25,
+      "targetQty": 75,
+      "safetyQty": 17.5,
+      "coverDays": 30,
       "batchId": "B-2609-0310",
       "qty": 75,
       "expiry": "2027-01-01",
       "daysToExpiry": 22,
       "aheadQty": 0,
-      "sellableBeforeExpiry": 66,
-      "leftover": 9,
+      "sellableBeforeExpiry": 55,
+      "leftover": 20,
       "batchCostHalalas": 1500,
       "batchPriceHalalas": 2000,
       "nearExpiryWindowDays": 90,
@@ -2424,12 +2467,12 @@
     "batchId": "B-2608-0129",
     "branchId": "br-nakheel",
     "action": {
-      "qty": 90,
+      "qty": 66,
       "priceHalalas": 2400
     },
     "effect": {
-      "profitHalalas": 81000,
-      "lossIfUnsoldHalalas": 57000
+      "profitHalalas": 59400,
+      "lossIfUnsoldHalalas": 21000
     },
     "confidence": "low",
     "why": [
@@ -2447,7 +2490,7 @@
           "avgDaily": 1,
           "days": 52,
           "sellable": 52,
-          "leftover": 38
+          "leftover": 14
         }
       },
       {
@@ -2459,7 +2502,10 @@
     ],
     "inputs": {
       "productId": "prd-gauze-roll",
-      "stock": 90,
+      "stock": 66,
+      "onHandQty": 90,
+      "reservedQty": 24,
+      "listedQty": 0,
       "avgDaily30": 1,
       "avgDaily90": 1.2,
       "trendPct": -16.7,
@@ -2469,19 +2515,20 @@
       "cartonSize": 10,
       "targetQty": 30,
       "safetyQty": 7,
-      "coverDays": 90,
+      "coverDays": 66,
       "batchId": "B-2608-0129",
-      "qty": 90,
+      "qty": 66,
       "expiry": "2027-01-31",
       "daysToExpiry": 52,
       "aheadQty": 0,
       "sellableBeforeExpiry": 52,
-      "leftover": 38,
+      "leftover": 14,
       "batchCostHalalas": 1500,
       "batchPriceHalalas": 2400,
       "nearExpiryWindowDays": 90,
       "laterBatchId": null,
-      "profitHalalas": 81000
+      "profitHalalas": 59400,
+      "branchSells": true
     },
     "status": "open",
     "createdAt": "2026-12-07T06:00:00+03:00",
@@ -2516,7 +2563,10 @@
     ],
     "inputs": {
       "productId": "prd-gauze",
-      "stock": 380,
+      "stock": 330,
+      "onHandQty": 380,
+      "reservedQty": 50,
+      "listedQty": 0,
       "avgDaily30": 6,
       "avgDaily90": 6.2,
       "trendPct": -3.2,
@@ -2526,7 +2576,7 @@
       "cartonSize": 10,
       "targetQty": 180,
       "safetyQty": 42,
-      "coverDays": 63.3,
+      "coverDays": 55,
       "batchId": "B-2605-0117",
       "qty": 40,
       "expiry": "2026-12-09",
@@ -2567,6 +2617,9 @@
     "inputs": {
       "productId": "prd-alcohol-70",
       "stock": 0,
+      "onHandQty": 0,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 2,
       "avgDaily90": 2.1,
       "trendPct": -4.8,
@@ -2617,6 +2670,9 @@
     "inputs": {
       "productId": "prd-tongue-depressors",
       "stock": 70,
+      "onHandQty": 70,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 1,
       "avgDaily90": 1.1,
       "trendPct": -9.1,
@@ -2682,7 +2738,10 @@
     ],
     "inputs": {
       "productId": "prd-gauze",
-      "stock": 380,
+      "stock": 330,
+      "onHandQty": 380,
+      "reservedQty": 50,
+      "listedQty": 0,
       "avgDaily30": 6,
       "avgDaily90": 6.2,
       "trendPct": -3.2,
@@ -2692,7 +2751,7 @@
       "cartonSize": 10,
       "targetQty": 180,
       "safetyQty": 42,
-      "coverDays": 63.3,
+      "coverDays": 55,
       "batchId": "B-2609-0251",
       "qty": 60,
       "expiry": "2027-01-30",
@@ -2704,7 +2763,8 @@
       "batchPriceHalalas": 2300,
       "nearExpiryWindowDays": 90,
       "laterBatchId": "B-2603-0510",
-      "profitHalalas": 24000
+      "profitHalalas": 24000,
+      "branchSells": true
     },
     "status": "open",
     "createdAt": "2026-12-08T06:00:00+03:00",
@@ -2768,6 +2828,9 @@
     "inputs": {
       "productId": "prd-caps",
       "stock": 0,
+      "onHandQty": 0,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 4,
       "avgDaily90": 4.2,
       "trendPct": -4.8,
@@ -2800,12 +2863,12 @@
     "productId": "prd-gauze",
     "branchId": "br-olaya",
     "action": {
-      "qty": 150,
-      "priceHalalas": 1780,
-      "costHalalas": 267000
+      "qty": 230,
+      "priceHalalas": 1900,
+      "costHalalas": 437000
     },
     "effect": {
-      "profitHalalas": 2080
+      "profitHalalas": 1600
     },
     "confidence": "high",
     "why": [
@@ -2827,28 +2890,31 @@
           "safetyStockDays": 7,
           "avgDaily": 6,
           "stock": 14,
-          "onOrder": 80,
-          "need": 146
+          "onOrder": 0,
+          "need": 226
         }
       },
       {
         "key": "roundedToCarton",
         "params": {
-          "qty": 150,
+          "qty": 230,
           "cartonSize": 10
         }
       },
       {
         "key": "lastBuyPrice",
         "params": {
-          "priceHalalas": 1780,
-          "costHalalas": 267000
+          "priceHalalas": 1900,
+          "costHalalas": 437000
         }
       }
     ],
     "inputs": {
       "productId": "prd-gauze",
       "stock": 14,
+      "onHandQty": 14,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 6,
       "avgDaily90": 6.2,
       "trendPct": -3.2,
@@ -2859,33 +2925,27 @@
       "targetQty": 180,
       "safetyQty": 42,
       "coverDays": 2.3,
-      "onOrder": 80,
-      "needQty": 146,
-      "qty": 150,
-      "lastBuyPriceHalalas": 1780,
+      "onOrder": 0,
+      "needQty": 226,
+      "qty": 230,
+      "lastBuyPriceHalalas": 1900,
       "sellPriceHalalas": 2300,
       "gapDays": 0.7,
       "gapUnits": 4,
-      "protectedProfitHalalas": 2080
+      "protectedProfitHalalas": 1600
     },
     "status": "open",
     "createdAt": "2026-12-06T11:30:00+03:00",
     "title": {
-      "ar": "اطلب 150 علبة شاش معقم لفرع العليا",
-      "en": "Reorder 150 boxes of sterile gauze for Al Olaya"
+      "ar": "اطلب 230 علبة شاش معقم لفرع العليا",
+      "en": "Reorder 230 boxes of sterile gauze for Al Olaya"
     }
   },
   {
     "id": "rec-079",
-    "title": {
-      "ar": "اعرض 280 علبة قفازات نيتريل M",
-      "en": "List 280 boxes of nitrile gloves M"
-    },
-    "status": "open",
-    "createdAt": "2026-12-09T06:00:00+03:00",
     "type": "list",
     "productId": "prd-gloves-m",
-    "batchId": "B-2610-0156",
+    "batchId": "B-2611-0412",
     "branchId": "br-nakheel",
     "action": {
       "qty": 280,
@@ -2900,25 +2960,49 @@
       {
         "key": "coverAboveTarget",
         "params": {
-          "stock": 2400,
-          "coverDays": 57.1,
+          "stock": 1900,
+          "coverDays": 45.2,
           "targetCoverDays": 30
         }
       },
       {
         "key": "surplusFormula",
         "params": {
-          "stock": 2400,
+          "stock": 1900,
           "targetQty": 1260,
           "safetyQty": 294,
-          "surplus": 846
+          "surplus": 346
+        }
+      },
+      {
+        "key": "marketDemand",
+        "params": {
+          "sold": 12400,
+          "available": 3200,
+          "demand": 9200
+        }
+      },
+      {
+        "key": "roundedToCarton",
+        "params": {
+          "qty": 280,
+          "cartonSize": 10
         }
       },
       {
         "key": "fefoFirst",
         "params": {
-          "batchId": "B-2610-0156",
-          "expiry": null
+          "batchId": "B-2611-0412",
+          "expiry": "2027-04-29"
+        }
+      },
+      {
+        "key": "priceBand",
+        "params": {
+          "floorHalalas": 2603,
+          "ceilingHalalas": 2310,
+          "priceHalalas": 2750,
+          "minMarginPct": 8
         }
       },
       {
@@ -2930,137 +3014,186 @@
     ],
     "inputs": {
       "productId": "prd-gloves-m",
-      "stock": 2400,
+      "stock": 1900,
+      "onHandQty": 2400,
+      "reservedQty": 100,
+      "listedQty": 400,
       "avgDaily30": 42,
       "avgDaily90": 39,
       "trendPct": 12.4,
       "targetCoverDays": 30,
       "safetyStockDays": 7,
+      "leadTimeDays": 14,
+      "cartonSize": 10,
       "targetQty": 1260,
       "safetyQty": 294,
-      "surplus": 846,
-      "cartonSize": 10,
+      "coverDays": 45.2,
+      "surplus": 346,
+      "marketSold": 12400,
+      "marketAvailable": 3200,
+      "marketDemand": 9200,
+      "marketMedianHalalas": 2310,
       "qty": 280,
+      "totalListQty": 280,
+      "branchCards": 1,
+      "picks": [
+        {
+          "batchId": "B-2611-0412",
+          "qty": 280,
+          "costHalalas": 2410,
+          "expiry": "2027-04-29",
+          "branchId": "br-nakheel",
+          "profitHalalas": 95200
+        }
+      ],
       "batchCostHalalas": 2410,
+      "minMarginPct": 8,
+      "floorHalalas": 2603,
+      "ceilingHalalas": 2310,
+      "listUndercutPct": 4,
       "priceHalalas": 2750,
       "marginPerUnitHalalas": 340,
-      "profitHalalas": 95200
+      "profitHalalas": 95200,
+      "override": {
+        "reason": "figma-card-listing-price",
+        "engine": {
+          "qty": 340,
+          "priceHalalas": 2310,
+          "confidence": "low"
+        },
+        "card": {
+          "qty": 280,
+          "priceHalalas": 2750,
+          "confidence": "medium"
+        }
+      }
+    },
+    "status": "open",
+    "createdAt": "2026-12-09T06:00:00+03:00",
+    "title": {
+      "ar": "اعرض 280 علبة قفازات نيتريل M",
+      "en": "List 280 boxes of nitrile gloves M"
     }
   },
   {
     "id": "rec-080",
     "type": "list",
-    "productId": "prd-ringer-500",
-    "batchId": "B-2608-6928",
-    "branchId": "br-olaya",
+    "productId": "prd-latex-m",
+    "batchId": "B-2606-4416",
+    "branchId": "br-nakheel",
     "action": {
-      "qty": 60,
-      "priceHalalas": 1250,
-      "costHalalas": 960
+      "qty": 50,
+      "priceHalalas": 1750,
+      "costHalalas": 1400
     },
     "effect": {
-      "profitHalalas": 17400
+      "profitHalalas": 17500
     },
     "confidence": "high",
     "why": [
       {
         "key": "coverAboveTarget",
         "params": {
-          "stock": 217,
-          "coverDays": 54.3,
+          "stock": 162,
+          "coverDays": 54,
           "targetCoverDays": 30
         }
       },
       {
         "key": "surplusFormula",
         "params": {
-          "stock": 217,
-          "targetQty": 120,
-          "safetyQty": 28,
-          "surplus": 69
+          "stock": 162,
+          "targetQty": 90,
+          "safetyQty": 21,
+          "surplus": 51
         }
       },
       {
         "key": "marketDemand",
         "params": {
-          "sold": 3000,
-          "available": 1650,
-          "demand": 1350
+          "sold": 2250,
+          "available": 1238,
+          "demand": 1012
         }
       },
       {
         "key": "roundedToCarton",
         "params": {
-          "qty": 60,
-          "cartonSize": 20
+          "qty": 50,
+          "cartonSize": 10
         }
       },
       {
         "key": "fefoFirst",
         "params": {
-          "batchId": "B-2608-6928",
-          "expiry": "2028-05-26"
+          "batchId": "B-2606-4416",
+          "expiry": "2028-09-06"
         }
       },
       {
         "key": "priceBand",
         "params": {
-          "floorHalalas": 1037,
-          "ceilingHalalas": 1300,
-          "priceHalalas": 1250,
+          "floorHalalas": 1512,
+          "ceilingHalalas": 1820,
+          "priceHalalas": 1750,
           "minMarginPct": 8
         }
       },
       {
         "key": "trend",
         "params": {
-          "trendPct": 8.1
+          "trendPct": -6.3
         }
       }
     ],
     "inputs": {
-      "productId": "prd-ringer-500",
-      "stock": 217,
-      "avgDaily30": 4,
-      "avgDaily90": 3.7,
-      "trendPct": 8.1,
+      "productId": "prd-latex-m",
+      "stock": 162,
+      "onHandQty": 272,
+      "reservedQty": 0,
+      "listedQty": 110,
+      "avgDaily30": 3,
+      "avgDaily90": 3.2,
+      "trendPct": -6.3,
       "targetCoverDays": 30,
       "safetyStockDays": 7,
       "leadTimeDays": 3,
-      "cartonSize": 20,
-      "targetQty": 120,
-      "safetyQty": 28,
-      "coverDays": 54.3,
-      "surplus": 69,
-      "marketSold": 3000,
-      "marketAvailable": 1650,
-      "marketDemand": 1350,
-      "marketMedianHalalas": 1300,
-      "qty": 60,
+      "cartonSize": 10,
+      "targetQty": 90,
+      "safetyQty": 21,
+      "coverDays": 54,
+      "surplus": 51,
+      "marketSold": 2250,
+      "marketAvailable": 1238,
+      "marketDemand": 1012,
+      "marketMedianHalalas": 1820,
+      "qty": 50,
+      "totalListQty": 50,
+      "branchCards": 1,
       "picks": [
         {
-          "batchId": "B-2608-6928",
-          "qty": 60,
-          "costHalalas": 960,
-          "expiry": "2028-05-26",
-          "branchId": "br-olaya",
-          "profitHalalas": 17400
+          "batchId": "B-2606-4416",
+          "qty": 50,
+          "costHalalas": 1400,
+          "expiry": "2028-09-06",
+          "branchId": "br-nakheel",
+          "profitHalalas": 17500
         }
       ],
-      "batchCostHalalas": 960,
+      "batchCostHalalas": 1400,
       "minMarginPct": 8,
-      "floorHalalas": 1037,
-      "ceilingHalalas": 1300,
+      "floorHalalas": 1512,
+      "ceilingHalalas": 1820,
       "listUndercutPct": 4,
-      "priceHalalas": 1250,
-      "marginPerUnitHalalas": 290,
-      "profitHalalas": 17400
+      "priceHalalas": 1750,
+      "marginPerUnitHalalas": 350,
+      "profitHalalas": 17500
     },
     "status": "open",
     "createdAt": "2026-12-08T06:00:00+03:00",
     "title": {
-      "ar": "اعرض 60 عبوة محلول رينجر لاكتات 500 مل",
-      "en": "List 60 bags of Ringer's lactate 500 ml"
+      "ar": "اعرض 50 علبة قفازات لاتكس مقاس M (100 قطعة)",
+      "en": "List 50 boxes of Latex gloves size M (100 pcs)"
     }
   },
   {
@@ -3137,6 +3270,9 @@
     "inputs": {
       "productId": "prd-chlorhexidine",
       "stock": 211,
+      "onHandQty": 211,
+      "reservedQty": 0,
+      "listedQty": 0,
       "avgDaily30": 2,
       "avgDaily90": 1.9,
       "trendPct": 5.3,
@@ -3153,6 +3289,8 @@
       "marketDemand": 675,
       "marketMedianHalalas": 3535,
       "qty": 120,
+      "totalListQty": 120,
+      "branchCards": 1,
       "picks": [
         {
           "batchId": "B-2607-3287",
@@ -3182,42 +3320,42 @@
   {
     "id": "rec-082",
     "type": "list",
-    "productId": "prd-latex-m",
-    "batchId": "B-2606-4416",
-    "branchId": "br-nakheel",
+    "productId": "prd-n95",
+    "batchId": "B-2605-4858",
+    "branchId": "br-olaya",
     "action": {
       "qty": 160,
-      "priceHalalas": 1750,
-      "costHalalas": 1400
+      "priceHalalas": 4600,
+      "costHalalas": 3600
     },
     "effect": {
-      "profitHalalas": 56000
+      "profitHalalas": 160000
     },
     "confidence": "high",
     "why": [
       {
         "key": "coverAboveTarget",
         "params": {
-          "stock": 272,
-          "coverDays": 90.7,
+          "stock": 240,
+          "coverDays": 120,
           "targetCoverDays": 30
         }
       },
       {
         "key": "surplusFormula",
         "params": {
-          "stock": 272,
-          "targetQty": 90,
-          "safetyQty": 21,
-          "surplus": 161
+          "stock": 240,
+          "targetQty": 60,
+          "safetyQty": 14,
+          "surplus": 166
         }
       },
       {
         "key": "marketDemand",
         "params": {
-          "sold": 2250,
-          "available": 1238,
-          "demand": 1012
+          "sold": 1500,
+          "available": 825,
+          "demand": 675
         }
       },
       {
@@ -3230,69 +3368,74 @@
       {
         "key": "fefoFirst",
         "params": {
-          "batchId": "B-2606-4416",
-          "expiry": "2028-09-06"
+          "batchId": "B-2605-4858",
+          "expiry": "2028-01-21"
         }
       },
       {
         "key": "priceBand",
         "params": {
-          "floorHalalas": 1512,
-          "ceilingHalalas": 1820,
-          "priceHalalas": 1750,
+          "floorHalalas": 3888,
+          "ceilingHalalas": 4785,
+          "priceHalalas": 4600,
           "minMarginPct": 8
         }
       },
       {
         "key": "trend",
         "params": {
-          "trendPct": -6.3
+          "trendPct": -9.1
         }
       }
     ],
     "inputs": {
-      "productId": "prd-latex-m",
-      "stock": 272,
-      "avgDaily30": 3,
-      "avgDaily90": 3.2,
-      "trendPct": -6.3,
+      "productId": "prd-n95",
+      "stock": 240,
+      "onHandQty": 240,
+      "reservedQty": 0,
+      "listedQty": 0,
+      "avgDaily30": 2,
+      "avgDaily90": 2.2,
+      "trendPct": -9.1,
       "targetCoverDays": 30,
       "safetyStockDays": 7,
       "leadTimeDays": 3,
       "cartonSize": 10,
-      "targetQty": 90,
-      "safetyQty": 21,
-      "coverDays": 90.7,
-      "surplus": 161,
-      "marketSold": 2250,
-      "marketAvailable": 1238,
-      "marketDemand": 1012,
-      "marketMedianHalalas": 1820,
+      "targetQty": 60,
+      "safetyQty": 14,
+      "coverDays": 120,
+      "surplus": 166,
+      "marketSold": 1500,
+      "marketAvailable": 825,
+      "marketDemand": 675,
+      "marketMedianHalalas": 4785,
       "qty": 160,
+      "totalListQty": 160,
+      "branchCards": 1,
       "picks": [
         {
-          "batchId": "B-2606-4416",
+          "batchId": "B-2605-4858",
           "qty": 160,
-          "costHalalas": 1400,
-          "expiry": "2028-09-06",
-          "branchId": "br-nakheel",
-          "profitHalalas": 56000
+          "costHalalas": 3600,
+          "expiry": "2028-01-21",
+          "branchId": "br-olaya",
+          "profitHalalas": 160000
         }
       ],
-      "batchCostHalalas": 1400,
+      "batchCostHalalas": 3600,
       "minMarginPct": 8,
-      "floorHalalas": 1512,
-      "ceilingHalalas": 1820,
+      "floorHalalas": 3888,
+      "ceilingHalalas": 4785,
       "listUndercutPct": 4,
-      "priceHalalas": 1750,
-      "marginPerUnitHalalas": 350,
-      "profitHalalas": 56000
+      "priceHalalas": 4600,
+      "marginPerUnitHalalas": 1000,
+      "profitHalalas": 160000
     },
     "status": "open",
     "createdAt": "2026-12-06T06:00:00+03:00",
     "title": {
-      "ar": "اعرض 160 علبة قفازات لاتكس مقاس M (100 قطعة)",
-      "en": "List 160 boxes of Latex gloves size M (100 pcs)"
+      "ar": "اعرض 160 علبة كمامات N95 (20)",
+      "en": "List 160 boxes of N95 respirators (20)"
     }
   }
 ]

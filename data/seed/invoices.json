@@ -127,7 +127,7 @@
     "counterpartyId": "prv-al-riaya-dispensary",
     "lines": [
       {
-        "productId": "prd-masks",
+        "productId": "prd-tourniquet",
         "qty": 40,
         "priceHalalas": 1295
       }
@@ -1522,7 +1522,7 @@
     "zatcaReportedAt": "2026-07-23T13:01:00+03:00",
     "status": "paid",
     "generated": true,
-    "counterpartyId": "prv-al-faisaliah",
+    "counterpartyId": "prv-al-khuzama",
     "lines": [
       {
         "productId": "prd-povidone",
@@ -1615,7 +1615,7 @@
     "zatcaReportedAt": "2026-08-04T13:01:00+03:00",
     "status": "paid",
     "generated": true,
-    "counterpartyId": "prv-al-salama",
+    "counterpartyId": "prv-al-sanabel",
     "lines": [
       {
         "productId": "prd-bed-paper",
@@ -1672,7 +1672,7 @@
     "zatcaReportedAt": "2026-08-08T13:01:00+03:00",
     "status": "paid",
     "generated": true,
-    "counterpartyId": "prv-al-salama",
+    "counterpartyId": "prv-al-sanabel",
     "lines": [
       {
         "productId": "prd-sanitizer",
@@ -1894,7 +1894,7 @@
     "zatcaReportedAt": "2026-08-23T13:01:00+03:00",
     "status": "paid",
     "generated": true,
-    "counterpartyId": "prv-al-faisaliah",
+    "counterpartyId": "prv-al-khuzama",
     "lines": [
       {
         "productId": "prd-nebulizer-mask",
@@ -2277,7 +2277,7 @@
     "zatcaReportedAt": "2026-10-18T13:01:00+03:00",
     "status": "paid",
     "generated": true,
-    "counterpartyId": "prv-al-faisaliah",
+    "counterpartyId": "prv-al-khuzama",
     "lines": [
       {
         "productId": "prd-suction-catheter",

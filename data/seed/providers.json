@@ -1506,10 +1506,10 @@
     }
   },
   {
-    "id": "prv-al-faisaliah",
+    "id": "prv-al-khuzama",
     "name": {
-      "ar": "مستوصف الفيصلية",
-      "en": "Al Faisaliah Clinic"
+      "ar": "مستوصف الخزامى",
+      "en": "Al Khuzama Clinic"
     },
     "type": {
       "ar": "مستوصف",
@@ -1540,7 +1540,7 @@
         "en": "Purchasing"
       },
       "phone": "053 000 3103",
-      "email": "purchasing@al-faisaliah.example",
+      "email": "purchasing@al-khuzama.example",
       "whatsapp": "053 000 3103"
     }
   },
@@ -1662,10 +1662,10 @@
     }
   },
   {
-    "id": "prv-al-salama",
+    "id": "prv-al-sanabel",
     "name": {
-      "ar": "مستشفى السلامة العام",
-      "en": "Al Salama General Hospital"
+      "ar": "مستشفى السنابل العام",
+      "en": "Al Sanabel General Hospital"
     },
     "type": {
       "ar": "مستشفى",
@@ -1696,15 +1696,15 @@
         "en": "Purchasing"
       },
       "phone": "053 000 3107",
-      "email": "purchasing@al-salama.example",
+      "email": "purchasing@al-sanabel.example",
       "whatsapp": "053 000 3107"
     }
   },
   {
-    "id": "prv-first-care",
+    "id": "prv-al-masar",
     "name": {
-      "ar": "مركز الرعاية الأولى",
-      "en": "First Care Center"
+      "ar": "مركز المسار للرعاية",
+      "en": "Al Masar Care Center"
     },
     "type": {
       "ar": "مركز طبي",
@@ -1735,7 +1735,7 @@
         "en": "Purchasing"
       },
       "phone": "053 000 3108",
-      "email": "purchasing@first-care.example",
+      "email": "purchasing@al-masar.example",
       "whatsapp": "053 000 3108"
     }
   },

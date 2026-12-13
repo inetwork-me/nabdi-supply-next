@@ -216,7 +216,7 @@
   },
   {
     "id": "SO-1448-063",
-    "buyerProviderId": "prv-first-care",
+    "buyerProviderId": "prv-al-masar",
     "branchId": "br-nakheel",
     "lines": [
       {
@@ -232,10 +232,10 @@
         "batchId": "B-2612-0544"
       },
       {
-        "productId": "prd-swabs",
-        "qty": 60,
-        "priceHalalas": 1750,
-        "batchId": "B-2611-0457"
+        "productId": "prd-urine-bag",
+        "qty": 75,
+        "priceHalalas": 1400,
+        "batchId": "B-2610-0688"
       },
       {
         "productId": "prd-tape",
@@ -523,7 +523,7 @@
     "branchId": "br-nakheel",
     "lines": [
       {
-        "productId": "prd-masks",
+        "productId": "prd-tourniquet",
         "qty": 40,
         "priceHalalas": 1295,
         "batchId": "B-2604-0733"
@@ -753,7 +753,7 @@
   },
   {
     "id": "SO-1448-026",
-    "buyerProviderId": "prv-al-faisaliah",
+    "buyerProviderId": "prv-al-khuzama",
     "branchId": "br-olaya",
     "lines": [
       {
@@ -910,7 +910,7 @@
   },
   {
     "id": "SO-1448-030",
-    "buyerProviderId": "prv-al-salama",
+    "buyerProviderId": "prv-al-sanabel",
     "branchId": "br-nakheel",
     "lines": [
       {
@@ -984,7 +984,7 @@
   },
   {
     "id": "SO-1448-032",
-    "buyerProviderId": "prv-al-salama",
+    "buyerProviderId": "prv-al-sanabel",
     "branchId": "br-nakheel",
     "lines": [
       {
@@ -1270,7 +1270,7 @@
   },
   {
     "id": "SO-1448-039",
-    "buyerProviderId": "prv-al-faisaliah",
+    "buyerProviderId": "prv-al-khuzama",
     "branchId": "br-olaya",
     "lines": [
       {
@@ -1766,7 +1766,7 @@
   },
   {
     "id": "SO-1448-052",
-    "buyerProviderId": "prv-al-faisaliah",
+    "buyerProviderId": "prv-al-khuzama",
     "branchId": "br-nakheel",
     "lines": [
       {

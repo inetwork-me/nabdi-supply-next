@@ -39,11 +39,12 @@ export const salesOrders = [
   so('SO-1448-067', 'prv-al-basma', N, [L('prd-gauze-roll', 40, 24, { batchId: 'B-2608-0129' })], 'shipped', {
     createdAt: HT(27, 6, '11:30'), acceptedAt: HT(27, 6, '12:00'), shippedAt: HT(28, 6, '11:00'), dueAt: TODAY, shipping: own('Fahad Al Anazi', 'SHP-88195', 2),
   }),
-  // RFQ-1448-041 (First Care Center) awarded to us → the 5th in-progress order (accepted)
-  so('SO-1448-063', 'prv-first-care', N, [
+  // RFQ-1448-041 (Al Masar Care Center) awarded to us → the 5th in-progress order (accepted).
+  // Decision 6.32: the swabs line became 75 urine bags (same 1,050.00) so no swab box is reserved (rec #1 plans on all 610).
+  so('SO-1448-063', 'prv-al-masar', N, [
     L('prd-gloves-m', 100, 27, { batchId: 'B-2610-0156' }),
     L('prd-gauze', 50, 22, { batchId: 'B-2612-0544' }),
-    L('prd-swabs', 60, 17.5, { batchId: 'B-2611-0457' }),
+    L('prd-urine-bag', 75, 14, { batchId: 'B-2610-0688' }),
     L('prd-tape', 60, 21, { batchId: 'B-2610-0377' }),
     L('prd-thermometer', 30, 45, { batchId: 'B-2611-0533' }),
     L('prd-n95', 50, 46, { batchId: 'B-2611-0712' }),
@@ -74,8 +75,8 @@ export const salesOrders = [
   so('SO-1448-060', 'prv-al-shifa', N, [L('prd-gauze', 40, 18.4, { batchId: 'B-2611-0640' }), L('prd-bandages', 14, 17, { batchId: 'B-2603-0219' })], 'delivered', {
     createdAt: HT(12, 6, '10:00'), acceptedAt: HT(12, 6, '10:30'), shippedAt: HT(13, 6, '09:00'), deliveredAt: HT(14, 6, '11:00'), dueAt: H(14, 6), invoiceId: 'INV-1448-0288',
   }),
-  // Invoices 123:9404: INV-1448-0297, 40 medical masks, VAT-inclusive 12.95 (decision 6.2)
-  so('SO-1448-055', 'prv-al-riaya-dispensary', N, [L('prd-masks', 40, 12.95, { batchId: 'B-2604-0733' })], 'delivered', {
+  // Invoices 123:9404: INV-1448-0297, VAT-inclusive 12.95 (decision 6.2). Decision 6.34: 40 tourniquets (net 11.26 over cost 8.00), not masks at cost 3.90
+  so('SO-1448-055', 'prv-al-riaya-dispensary', N, [L('prd-tourniquet', 40, 12.95, { batchId: 'B-2604-0733' })], 'delivered', {
     pricesIncludeVat: true, createdAt: HT(17, 5, '10:00'), acceptedAt: HT(17, 5, '11:00'), shippedAt: HT(18, 5, '09:00'), deliveredAt: HT(19, 5, '12:00'), dueAt: H(19, 5), invoiceId: 'INV-1448-0297',
   }),
 ]

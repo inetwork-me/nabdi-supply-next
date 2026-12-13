@@ -4,6 +4,7 @@ import path from 'node:path'
 import { vat } from '@/lib/money'
 import { shellCounts } from '@/lib/domain/counts'
 import { poTotalWithVat } from '@/lib/domain/po-status'
+import { recommend } from '@/lib/domain/assistant'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
 const SEED = path.join(ROOT, 'data/seed')
@@ -15,6 +16,10 @@ const arrays = Object.entries(db).filter(([, v]) => Array.isArray(v))
 const ids = Object.fromEntries(arrays.map(([n, rows]) => [n, new Set(rows.map((r) => r.id))]))
 const branches = new Set(db.org.branches.map((b) => b.id))
 const today = db.settings.today
+const now = `${today}T${db.settings.now}:00+03:00`
+const batchById = new Map(db.batches.map((b) => [b.id, b]))
+const daysTo = (iso) => Math.round((Date.parse(iso) - Date.parse(today)) / 86400000)
+const HOLDING = ['active', 'paused']
 
 /** Walk every value: fn(key, value, pathParts, collection). */
 function walk(fn) {
@@ -36,6 +41,7 @@ const FIELD = {
   partyId: 'providers', invitedProviderIds: 'providers', userId: 'users', byUserId: 'users', decidedBy: 'users', managerId: 'users', currentUserId: 'users',
   roleId: 'roles', poId: 'purchaseOrders', rfqId: 'rfqs', soId: 'salesOrders', invoiceId: 'invoices', grnId: 'receipts', receiptIds: 'receipts',
   awardedOfferId: 'rfqOffers', myOfferId: 'rfqOffers', offerId: 'marketOffers', topicId: 'helpTopics', articleIds: 'articles',
+  recommendationId: 'recommendations',
 }
 const BRANCH_FIELDS = ['branchId', 'fromBranchId', 'deliveryBranchId', 'currentBranchId']
 
@@ -175,9 +181,16 @@ describe('seed: fictional demo data (DATA_MODEL §3.17)', () => {
     })
     expect(bad).toEqual([])
   })
-  it('no provider keeps a renamed real-company name', () => {
-    const text = JSON.stringify(db.providers)
-    for (const name of ['Al Dawaa', 'الدواء الأول', 'Hayat Pharma', 'حياة لتوزيع', 'Dar Al Shifa', 'دار الشفاء', 'Al Rayyan', 'الريان']) expect(text).not.toContain(name)
+  it('no collection keeps a renamed real-company name (DATA_MODEL §6 rename mapping)', () => {
+    const old = [
+      'Al Dawaa', 'الدواء الأول', 'Hayat Pharma', 'حياة لتوزيع', 'Dar Al Shifa', 'دار الشفاء', 'Al Rayyan', 'الريان',
+      'Al Salama General Hospital', 'مستشفى السلامة', 'First Care', 'الرعاية الأولى', 'Al Faisaliah', 'الفيصلية',
+      'prv-al-salama', 'prv-first-care', 'prv-al-faisaliah',
+    ]
+    for (const [name, data] of Object.entries(db)) {
+      const text = JSON.stringify(data)
+      for (const o of old) expect(text.includes(o), `${name} contains "${o}"`).toBe(false)
+    }
   })
   it('every seed script starts with the demo header', () => {
     const files = []
@@ -191,5 +204,151 @@ describe('seed: fictional demo data (DATA_MODEL §3.17)', () => {
     scan(path.join(ROOT, 'scripts/seed'))
     expect(files.length).toBeGreaterThan(10)
     for (const f of files) expect(readFileSync(f, 'utf8').split(/\r?\n/)[0], f).toBe(HEADER)
+  })
+})
+
+describe('seed: listings agree with stock', () => {
+  const free = new Map(db.batches.map((b) => [b.id, Math.max(0, b.qtyOnHand - b.qtyReserved)]))
+  const fefo = (a, b) => (a.expiry ?? '9999').localeCompare(b.expiry ?? '9999') || a.id.localeCompare(b.id)
+  it('Σ qtyListed of active and paused listings fits in the free qty of their batches (FEFO)', () => {
+    const room = new Map(free)
+    for (const l of db.listings.filter((x) => HOLDING.includes(x.status))) {
+      let left = l.qtyListed
+      for (const b of l.batchIds.map((id) => batchById.get(id)).sort(fefo)) {
+        const take = Math.min(left, room.get(b.id))
+        room.set(b.id, room.get(b.id) - take)
+        left -= take
+      }
+      expect(left, `${l.id} lists ${l.qtyListed}`).toBe(0)
+    }
+  })
+  it("each listing's batches belong to its product and branch", () => {
+    for (const l of db.listings) {
+      for (const id of l.batchIds) {
+        const b = batchById.get(id)
+        expect([b.productId, b.branchId], `${l.id} → ${id}`).toEqual([l.productId, l.branchId])
+      }
+    }
+  })
+  it('assistant drafts point at their open recommendation (same product, qty and price)', () => {
+    const recs = new Map(db.recommendations.map((r) => [r.id, r]))
+    for (const l of db.listings.filter((x) => x.recommendationId)) {
+      const r = recs.get(l.recommendationId)
+      expect([l.status, l.createdBy, r.status, r.productId, r.action.qty, r.action.priceHalalas], l.id)
+        .toEqual(['draft', 'assistant', 'open', l.productId, l.qtyListed, l.priceHalalas])
+    }
+  })
+})
+
+describe('seed: batch status (DATA_MODEL §6 status precedence)', () => {
+  const onActive = new Set(db.listings.filter((l) => l.status === 'active').flatMap((l) => l.batchIds))
+  const live = db.batches.filter((b) => b.qtyOnHand > 0 && b.status !== 'written-off')
+  it('expired exactly when the expiry has passed', () => {
+    for (const b of live) expect(b.status === 'expired', b.id).toBe(b.expiry != null && b.expiry < today)
+  })
+  it('near-expiry batches expire within the near-expiry window', () => {
+    for (const b of live.filter((x) => x.status === 'near-expiry')) expect(daysTo(b.expiry), b.id).toBeLessThanOrEqual(db.settings.thresholds.nearExpiryWindowDays)
+  })
+  it('listed exactly when on an active listing (near-expiry within 45 days and expired take priority)', () => {
+    for (const b of live) {
+      if (b.status === 'listed') expect(onActive.has(b.id), b.id).toBe(true)
+      if (onActive.has(b.id) && b.status !== 'expired') expect(b.status, b.id).toBe(b.expiry && daysTo(b.expiry) <= 45 ? 'near-expiry' : 'listed')
+    }
+  })
+  it('qty-0 batches are sold out or written off', () => {
+    for (const b of db.batches.filter((x) => x.qtyOnHand === 0)) expect(['sold-out', 'written-off'], b.id).toContain(b.status)
+  })
+})
+
+describe('seed: open recommendations agree with their own math', () => {
+  const open = db.recommendations.filter((r) => r.status === 'open')
+  const p = (r, key) => r.why.find((w) => w.key === key)?.params
+  it('why params match action / effect (qty, price, profit)', () => {
+    for (const r of open) {
+      const at = (k) => p(r, k)
+      const b = r.batchId ? batchById.get(r.batchId) : null
+      const msg = (k) => `${r.id} ${k}`
+      if (r.inputs.qty != null) expect(r.inputs.qty, msg('inputs.qty')).toBe(r.action.qty)
+      if (at('roundedToCarton')) expect(at('roundedToCarton').qty, msg('roundedToCarton')).toBe(r.action.qty)
+      if (at('lastBuyPrice')) expect(at('lastBuyPrice'), msg('lastBuyPrice')).toEqual({ priceHalalas: r.action.priceHalalas, costHalalas: r.action.costHalalas })
+      if (r.type === 'reorder' && r.action.priceHalalas != null) {
+        expect(r.action.costHalalas, msg('cost')).toBe(r.action.qty * r.action.priceHalalas)
+        if (r.inputs.lastBuyPriceHalalas !== undefined) expect(r.inputs.lastBuyPriceHalalas, msg('inputs.lastBuyPrice')).toBe(r.action.priceHalalas)
+      }
+      if (at('fefoFirst')) expect(at('fefoFirst'), msg('fefoFirst')).toEqual({ batchId: r.batchId, expiry: b.expiry ?? null })
+      if (at('expiresIn')) expect(at('expiresIn'), msg('expiresIn')).toEqual({ batchId: r.batchId, days: daysTo(b.expiry), expiry: b.expiry })
+      if (r.type === 'list') {
+        const picks = r.inputs.picks
+        expect(picks.reduce((s, x) => s + x.qty, 0), msg('picks qty')).toBe(r.action.qty)
+        for (const x of picks) expect(x.profitHalalas, msg(`pick ${x.batchId}`)).toBe(x.qty * (r.action.priceHalalas - batchById.get(x.batchId).costHalalas))
+        expect(picks.reduce((s, x) => s + x.profitHalalas, 0), msg('profit')).toBe(r.effect.profitHalalas)
+        expect([r.inputs.priceHalalas, r.inputs.profitHalalas, at('priceBand').priceHalalas], msg('price')).toEqual([r.action.priceHalalas, r.effect.profitHalalas, r.action.priceHalalas])
+      }
+      if (r.type === 'drop-price' || r.type === 'sell-first') {
+        expect(r.effect.profitHalalas, msg('profit')).toBe(r.action.qty * (r.action.priceHalalas - b.costHalalas))
+        const pace = at('paceBeforeExpiry')
+        expect(pace.sellable + pace.leftover, msg('pace')).toBe(r.action.qty)
+        if (r.effect.lossIfUnsoldHalalas != null) {
+          expect(r.effect.lossIfUnsoldHalalas, msg('loss')).toBe((r.type === 'drop-price' ? r.action.qty : pace.leftover) * b.costHalalas)
+        }
+      }
+      if (r.type === 'drop-price') {
+        expect(at('discount'), msg('discount')).toMatchObject({ discountPct: r.action.discountPct, fromHalalas: b.priceHalalas, toHalalas: r.action.priceHalalas })
+        expect(r.action.priceHalalas, msg('new price')).toBe(Math.round(b.priceHalalas * (1 - r.action.discountPct / 100)))
+        expect(at('ifSoldVsNot'), msg('ifSoldVsNot')).toEqual({ ifSoldHalalas: r.effect.profitHalalas, ifNotSoldHalalas: -r.effect.lossIfUnsoldHalalas })
+        const side = at('aboveCost') ?? at('underCost')
+        expect(side.byHalalas, msg('cost gap')).toBe(Math.abs(r.action.priceHalalas - b.costHalalas))
+        expect([r.inputs.discountPct, r.inputs.newPriceHalalas, r.inputs.ifSoldHalalas], msg('inputs')).toEqual([r.action.discountPct, r.action.priceHalalas, r.effect.profitHalalas])
+      }
+      if (r.type === 'write-off') expect(r.action.costHalalas, msg('write-off')).toBe(r.action.qty * b.costHalalas)
+    }
+  })
+  it('generated drop-price history uses qty × (new price − cost)', () => {
+    for (const r of db.recommendations.filter((x) => x.status !== 'open' && x.type === 'drop-price' && x.inputs && x.action.priceHalalas != null)) {
+      const b = batchById.get(r.batchId)
+      expect(r.effect.profitHalalas, r.id).toBe(r.action.qty * (r.action.priceHalalas - b.costHalalas))
+    }
+  })
+  it('the engine on the seed state reproduces rec #1 exactly: list 380 swabs at 17.50, +2,090', () => {
+    const market = Object.fromEntries(db.marketStats.map((m) => [m.productId, { sold: m.sold30d, available: m.available, medianHalalas: m.medianHalalas }]))
+    const recs = recommend({
+      products: db.products.filter((x) => x.id === 'prd-swabs'), batches: db.batches, market, thresholds: db.settings.thresholds, today,
+      listings: db.listings, sellableBranchIds: ['br-nakheel', 'br-olaya'],
+    })
+    const list = recs.find((r) => r.type === 'list')
+    expect(list.inputs).toMatchObject({ stock: 610, targetQty: 180, safetyQty: 42, surplus: 388 })
+    expect([list.action.qty, list.action.priceHalalas, list.effect.profitHalalas, list.batchId, list.confidence]).toEqual([380, 1750, 209000, 'B-2611-0290', 'high'])
+    expect(list.inputs.picks.map((x) => [x.batchId, x.qty])).toEqual([['B-2611-0290', 250], ['B-2611-0457', 130]])
+    const stored = db.recommendations.find((r) => r.id === 'rec-065')
+    expect([stored.action, stored.effect, stored.why, stored.inputs]).toEqual([list.action, list.effect, list.why, list.inputs])
+  })
+})
+
+describe('seed: notifications follow their events', () => {
+  const find = (type, id) => db[REF[type]].find((r) => r.id === id)
+  const eventAt = (n) => {
+    const r = find(n.ref.type, n.ref.id)
+    switch (n.ref.type) {
+      case 'purchaseOrder': return n.kind === 'po-shipped' ? r.shippedAt : r.createdAt
+      case 'salesOrder': case 'recommendation': return r.createdAt
+      case 'batch': return r.receivedAt
+      case 'payment': return r.at
+      case 'rfqOffer': return r.receivedAt
+      case 'invoice': return n.kind === 'invoice-overdue' ? r.dueAt : r.issuedAt
+      default: return null // product: no event date
+    }
+  }
+  it("each notification's at is ≥ its event and ≤ now", () => {
+    for (const n of db.notifications) {
+      expect(n.at <= now, `${n.id} after now`).toBe(true)
+      const at = eventAt(n)
+      if (at) expect(Date.parse(n.at) >= Date.parse(at.length === 10 ? `${at}T00:00:00+03:00` : at), `${n.id} before ${n.ref.id} (${at})`).toBe(true)
+    }
+  })
+  it('payment notifications carry the payment amount and its invoice', () => {
+    for (const n of db.notifications.filter((x) => x.kind === 'payment-received')) {
+      const pay = find('payment', n.ref.id)
+      expect([n.params.invoiceId, n.params.amountHalalas], n.id).toEqual([pay.invoiceId, pay.amount])
+    }
   })
 })

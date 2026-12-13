@@ -566,7 +566,7 @@
       "type": "salesOrder",
       "id": "SO-1448-026"
     },
-    "partyId": "prv-al-faisaliah",
+    "partyId": "prv-al-khuzama",
     "byUserId": "u-majed"
   },
   {
@@ -581,7 +581,7 @@
       "type": "salesOrder",
       "id": "SO-1448-026"
     },
-    "partyId": "prv-al-faisaliah",
+    "partyId": "prv-al-khuzama",
     "byUserId": "u-majed"
   },
   {
@@ -897,7 +897,7 @@
       "type": "salesOrder",
       "id": "SO-1448-030"
     },
-    "partyId": "prv-al-salama",
+    "partyId": "prv-al-sanabel",
     "byUserId": "u-sara"
   },
   {
@@ -942,7 +942,7 @@
       "type": "salesOrder",
       "id": "SO-1448-032"
     },
-    "partyId": "prv-al-salama",
+    "partyId": "prv-al-sanabel",
     "byUserId": "u-sara"
   },
   {
@@ -957,7 +957,7 @@
       "type": "salesOrder",
       "id": "SO-1448-032"
     },
-    "partyId": "prv-al-salama",
+    "partyId": "prv-al-sanabel",
     "byUserId": "u-sara"
   },
   {
@@ -972,7 +972,7 @@
       "type": "salesOrder",
       "id": "SO-1448-032"
     },
-    "partyId": "prv-al-salama",
+    "partyId": "prv-al-sanabel",
     "byUserId": "u-sara"
   },
   {
@@ -1302,7 +1302,7 @@
       "type": "salesOrder",
       "id": "SO-1448-039"
     },
-    "partyId": "prv-al-faisaliah",
+    "partyId": "prv-al-khuzama",
     "byUserId": "u-majed"
   },
   {
@@ -1918,7 +1918,7 @@
       "type": "salesOrder",
       "id": "SO-1448-052"
     },
-    "partyId": "prv-al-faisaliah",
+    "partyId": "prv-al-khuzama",
     "byUserId": "u-sara"
   },
   {
@@ -1948,7 +1948,7 @@
       "type": "salesOrder",
       "id": "SO-1448-052"
     },
-    "partyId": "prv-al-faisaliah",
+    "partyId": "prv-al-khuzama",
     "byUserId": "u-sara"
   },
   {
@@ -2016,7 +2016,7 @@
     "id": "mv-0135",
     "at": "2026-10-29T09:00:00+03:00",
     "type": "sale",
-    "productId": "prd-masks",
+    "productId": "prd-tourniquet",
     "batchId": "B-2604-0733",
     "branchId": "br-nakheel",
     "qty": -40,
@@ -2732,7 +2732,7 @@
       "type": "salesOrder",
       "id": "SO-1448-063"
     },
-    "partyId": "prv-first-care",
+    "partyId": "prv-al-masar",
     "byUserId": "u-sara"
   },
   {
@@ -2747,22 +2747,22 @@
       "type": "salesOrder",
       "id": "SO-1448-063"
     },
-    "partyId": "prv-first-care",
+    "partyId": "prv-al-masar",
     "byUserId": "u-sara"
   },
   {
     "id": "mv-0184",
     "at": "2026-12-09T16:20:00+03:00",
     "type": "reserve",
-    "productId": "prd-swabs",
-    "batchId": "B-2611-0457",
+    "productId": "prd-urine-bag",
+    "batchId": "B-2610-0688",
     "branchId": "br-nakheel",
-    "qty": 60,
+    "qty": 75,
     "ref": {
       "type": "salesOrder",
       "id": "SO-1448-063"
     },
-    "partyId": "prv-first-care",
+    "partyId": "prv-al-masar",
     "byUserId": "u-sara"
   },
   {
@@ -2777,7 +2777,7 @@
       "type": "salesOrder",
       "id": "SO-1448-063"
     },
-    "partyId": "prv-first-care",
+    "partyId": "prv-al-masar",
     "byUserId": "u-sara"
   },
   {
@@ -2792,7 +2792,7 @@
       "type": "salesOrder",
       "id": "SO-1448-063"
     },
-    "partyId": "prv-first-care",
+    "partyId": "prv-al-masar",
     "byUserId": "u-sara"
   },
   {
@@ -2807,7 +2807,7 @@
       "type": "salesOrder",
       "id": "SO-1448-063"
     },
-    "partyId": "prv-first-care",
+    "partyId": "prv-al-masar",
     "byUserId": "u-sara"
   },
   {

@@ -92,8 +92,8 @@ export const handBatches = [
   b('B-2604-0530', 'prd-gauze', N, 0, 23.83, 23, H(21, 7), 'in-stock', { receivedAt: HT(21, 4, '10:00'), grnId: 'GRN-1448-062', providerId: 'prv-al-waha' }),
   b('B-2603-0880', 'prd-n95', N, 0, 32.39, 46, H(3, 10), 'in-stock', { receivedAt: HT(3, 4, '10:00'), grnId: 'GRN-1448-057', providerId: 'prv-al-waha' }),
 
-  // SO-1448-055 (INV-1448-0297, 40 medical masks, Rabi II): an older mask batch, sold out
-  b('B-2604-0733', 'prd-masks', N, 0, 3.9, 4.2, H(10, 1, 1449), 'in-stock', { receivedAt: HT(2, 4, '10:00'), providerId: 'prv-gulf' }),
+  // SO-1448-055 (INV-1448-0297, 40 tourniquets, Jumada I): an older tourniquet batch, sold out (decision 6.34)
+  b('B-2604-0733', 'prd-tourniquet', N, 0, 8, 12.5, null, 'in-stock', { receivedAt: HT(2, 4, '10:00'), providerId: 'prv-al-riaya-trading' }),
 
   // PO-1448-107 (RFQ-1448-044 IV fluids → Gulf) received into Al Malaz on GRN-1448-086
   b('B-2612-0405', 'prd-saline-500', 'br-malaz', 0, 9.6, 16.5, H(20, 2, 1449), 'in-stock', { receivedAt: HT(17, 6, '10:30'), grnId: 'GRN-1448-086', providerId: 'prv-gulf' }),

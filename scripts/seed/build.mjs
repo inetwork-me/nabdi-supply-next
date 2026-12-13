@@ -68,6 +68,19 @@ const listings = [...clone(handListings), ...moreListings({ batches, products })
 const marketOffers = [...clone(handOffers), ...moreOffers({ products, handOffers })]
 const marketStats = [...clone(handStats), ...moreMarketStats({ products, handStats })]
 
+// batch status precedence (decision 6.40): written-off > sold-out > expired > on an active listing (near-expiry within 45 days,
+// else listed) > not listed (a stale `listed` becomes near-expiry inside the near-expiry window, else in-stock) > as stored
+const NEAR_LISTED_DAYS = 45
+const onActive = new Set(listings.filter((l) => l.status === 'active').flatMap((l) => l.batchIds))
+const daysLeft = (b) => (b.expiry ? Math.round((Date.parse(b.expiry) - Date.parse(TODAY)) / 86400000) : null)
+for (const b of batches) {
+  if (['written-off', 'sold-out'].includes(b.status)) continue
+  const d = daysLeft(b)
+  if (d != null && d < 0) b.status = 'expired'
+  else if (onActive.has(b.id)) b.status = d != null && d <= NEAR_LISTED_DAYS ? 'near-expiry' : 'listed'
+  else if (b.status === 'listed') b.status = d != null && d <= settings.thresholds.nearExpiryWindowDays ? 'near-expiry' : 'in-stock'
+}
+
 // ── invoices and payments ────────────────────────────────────────────────────
 const orderById = new Map([...salesOrders, ...purchaseOrders].map((o) => [o.id, o]))
 const invoices = [...clone(salesInvoices), ...clone(purchaseInvoices), ...ph.invoices, ...sh.invoices]
@@ -76,7 +89,7 @@ const payments = fillPayments({ invoices, handPayments: clone(handPayments), pos
 
 // ── assistant ────────────────────────────────────────────────────────────────
 const ctx = engineContext({ purchaseOrders, marketStats })
-const open = buildOpenRecs({ recommend, specs: openRecs, engineListCount, products, batches, thresholds: settings.thresholds, ctx, fillerPool: FILLER_POOL })
+const open = buildOpenRecs({ recommend, specs: openRecs, engineListCount, products, batches, listings, thresholds: settings.thresholds, ctx, fillerPool: FILLER_POOL })
 const recommendations = [...buildHistory({ visible: historyVisible, products, batches }), ...open]
 
 // ── providers, movements, stats, help ────────────────────────────────────────

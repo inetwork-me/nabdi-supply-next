@@ -24,6 +24,7 @@ export const notifications = [
     { providerId: 'prv-al-riaya-dispensary', days: 10, amountHalalas: sar(518) }, true),
   n('ntf-002', HT(26, 6, '11:30'), 'stock', 'low-stock', { type: 'product', id: 'prd-gauze' },
     { branchId: 'br-olaya', qty: 14, coverDays: 2.3 }, true),
-  n('ntf-001', HT(25, 6, '16:00'), 'payments', 'provider-invoice-due', { type: 'invoice', id: 'WH-INV-20931' },
-    { providerId: 'prv-al-waha', amountHalalas: sar(8452.5), dueAt: H(1, 8) }, true),
+  // decision 6.42: the 25 Jumada II slot can't point at WH-INV-20931 (issued today); it is Nova's NV-77804, due 4 Rajab
+  n('ntf-001', HT(25, 6, '16:00'), 'payments', 'provider-invoice-due', { type: 'invoice', id: 'NV-77804' },
+    { providerId: 'prv-nova', amountHalalas: sar(2185), dueAt: H(4, 7) }, true),
 ]

@@ -975,7 +975,7 @@
     "id": "RFQ-1448-059",
     "direction": "incoming",
     "title": null,
-    "buyerProviderId": "prv-al-faisaliah",
+    "buyerProviderId": "prv-al-khuzama",
     "lines": [
       {
         "productId": "prd-gloves-m",
@@ -1148,7 +1148,7 @@
     "id": "RFQ-1448-045",
     "direction": "incoming",
     "title": null,
-    "buyerProviderId": "prv-al-salama",
+    "buyerProviderId": "prv-al-sanabel",
     "lines": [
       {
         "productId": "prd-syringes-3",
@@ -1182,7 +1182,7 @@
     "id": "RFQ-1448-041",
     "direction": "incoming",
     "title": null,
-    "buyerProviderId": "prv-first-care",
+    "buyerProviderId": "prv-al-masar",
     "lines": [
       {
         "productId": "prd-gloves-m",
@@ -1197,9 +1197,9 @@
         "minShelfLifeMonths": null
       },
       {
-        "productId": "prd-swabs",
-        "qty": 60,
-        "targetPriceHalalas": 1750,
+        "productId": "prd-urine-bag",
+        "qty": 75,
+        "targetPriceHalalas": 1400,
         "minShelfLifeMonths": null
       },
       {

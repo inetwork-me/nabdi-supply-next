@@ -44,7 +44,7 @@ export const visibleProducts = [
 export const otherSeenProducts = [
   p('prd-gloves-l', 'NS-GLV-L100', ['NG-L-100'], 'Nitrile gloves size L (100 pcs)', 'قفازات نيتريل مقاس L (100 قطعة)', C.consumables, U.box, 100, 10, 9, 8.4, { gen: [22.8, 25.5] }),
   p('prd-caps', 'NS-CAP-100', ['CP-SRG-100'], 'Surgical caps (100 pcs)', 'أغطية رأس طبية (100 قطعة)', C.protection, U.box, 100, 20, 4, 4.2, { gen: [10.7, 21] }),
-  p('prd-bandages', 'NS-BND-100', ['BD-100', 'AB-100'], 'Adhesive bandages (100 pcs)', 'لاصق جروح (100 قطعة)', C.dressings, U.box, 100, 20, 3, 3.1, { marketMedianHalalas: 1850, gen: [15, 20] }),
+  p('prd-bandages', 'NS-BND-100', ['BD-100', 'AB-100'], 'Adhesive bandages (100 pcs)', 'لاصق جروح (100 قطعة)', C.dressings, U.box, 100, 20, 2.5, 2.6, { marketMedianHalalas: 1850, gen: [15, 20] }), // decision 6.39: 2.5 a day (card 7's 15% tier)
   p('prd-gauze-roll', 'NS-GRL-1012', ['GR-10-12'], 'Gauze roll bandage 10 cm (12)', 'رباط شاش ملفوف 10 سم (12 حبة)', C.dressings, U.box, 12, 10, 1, 1.2, { gen: [15, 24] }),
   p('prd-alcohol-70', 'NS-ALC70-500', [], 'Medical alcohol 70% 500 ml', 'كحول طبي 70% 500 مل', C.antiseptics, U.bottle, 1, 20, 2, 2.1, { gen: [13, 17] }),
   p('prd-tongue-depressors', 'NS-TDP-100', [], 'Wooden tongue depressors (100)', 'خافض لسان خشبي (100)', C.consumables, U.box, 100, 20, 1, 1.1, { gen: [9, 12.5] }),

@@ -112,13 +112,15 @@ export const rfqBuyers = [
   // §3.17 rename: was "Al Rayyan Specialist Hospital" «مستشفى الريان التخصصي» (matches a real Riyadh hospital)
   ['prv-al-wurud', 'Al Wurud Specialist Hospital', 'مستشفى الورود التخصصي', 'Hospital', 'مستشفى'],
   ['prv-al-nada-clinics', 'Al Nada Clinics Complex', 'مجمع عيادات الندى', 'Clinics complex', 'مجمع عيادات'],
-  ['prv-al-faisaliah', 'Al Faisaliah Clinic', 'مستوصف الفيصلية', 'Clinic', 'مستوصف'],
+  // §3.17 rename: was "Al Faisaliah Clinic" «مستوصف الفيصلية» (decision 6.31)
+  ['prv-al-khuzama', 'Al Khuzama Clinic', 'مستوصف الخزامى', 'Clinic', 'مستوصف'],
   ['prv-al-amal-hospital', 'Al Amal Private Hospital', 'مستشفى الأمل الأهلي', 'Hospital', 'مستشفى'],
   // §3.17 rename: was "Dar Al Shifa Clinics" «عيادات دار الشفاء»
   ['prv-dar-al-afiya', 'Dar Al Afiya Clinics', 'عيادات دار العافية', 'Clinics', 'عيادات'],
   ['prv-al-nukhba-complex', 'Al Nukhba Medical Complex', 'مجمع النخبة الطبي', 'Medical complex', 'مجمع طبي'],
-  ['prv-al-salama', 'Al Salama General Hospital', 'مستشفى السلامة العام', 'Hospital', 'مستشفى'],
-  ['prv-first-care', 'First Care Center', 'مركز الرعاية الأولى', 'Medical center', 'مركز طبي'],
+  // §3.17 renames: were "Al Salama General Hospital" «مستشفى السلامة العام» and "First Care Center" «مركز الرعاية الأولى» (decision 6.31)
+  ['prv-al-sanabel', 'Al Sanabel General Hospital', 'مستشفى السنابل العام', 'Hospital', 'مستشفى'],
+  ['prv-al-masar', 'Al Masar Care Center', 'مركز المسار للرعاية', 'Medical center', 'مركز طبي'],
   ['prv-riyadh-smile', 'Riyadh Smile Dental Clinic', 'عيادة ابتسامة الرياض للأسنان', 'Dental clinic', 'عيادة أسنان'],
   ['prv-al-amal-dispensary', 'Al Amal Dispensary', 'مستوصف الأمل', 'Dispensary', 'مستوصف'],
   // three more buyers so "Buy from me" has 18 (generated filler, generic names)

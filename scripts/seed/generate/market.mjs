@@ -75,7 +75,7 @@ export function moreMarketStats({ products, handStats }) {
   })
 }
 
-/** 8 more active listings (14 active) and 18 more ended (22 ended). */
+/** 14 active listings (the hand-written Figma ones are assistant drafts, decision 6.35) and 18 more ended (22 ended). */
 export function moreListings({ batches, products }) {
   const rnd = prng(0x115717)
   const byProduct = new Map(products.map((p) => [p.id, p]))
@@ -85,15 +85,16 @@ export function moreListings({ batches, products }) {
   const base = (b, qty, f) => ({
     id: id(), productId: b.productId, batchIds: [b.id], branchId: b.branchId, qtyListed: qty, priceHalalas: b.priceHalalas,
     minPriceHalalas: Math.round(b.costHalalas * 1.08), minOrderQty: 10, deliveryDays: 2, isDeal: false, wasPriceHalalas: null, channel: 'nabdi',
-    pauseReason: null, endReason: null, pausedAt: null, endedAt: null, createdBy: 'user', generated: true, ...f,
+    pauseReason: null, endReason: null, pausedAt: null, endedAt: null, createdBy: 'user', recommendationId: null, generated: true, ...f,
   })
   // gloves M: Stock shows B-2610-0156 / B-2611-0412 as "Listed"; History row 1 listed 200 from B-2612-0077
   const gl = batches.filter((b) => ['B-2610-0156', 'B-2611-0412'].includes(b.id))
-  out.push({ ...base(gl[0], 600, { status: 'active', startedAt: '2026-11-20T10:00:00+03:00', lastEventAt: '2026-12-09T13:05:00+03:00', soldQty: 120, views: 530 }), batchIds: gl.map((b) => b.id) })
+  out.push({ ...base(gl[0], 200, { // decision 6.36: 200 still on offer (rec-079 lists 280 more)
+    status: 'active', startedAt: '2026-11-20T10:00:00+03:00', lastEventAt: '2026-12-09T13:05:00+03:00', soldQty: 120, views: 530 }), batchIds: gl.map((b) => b.id) })
   const olaya = batches.find((b) => b.id === 'B-2612-0077')
   out.push(base(olaya, 200, { status: 'active', startedAt: '2026-12-09T11:20:00+03:00', lastEventAt: '2026-12-09T11:20:00+03:00', soldQty: 0, views: 34, createdBy: 'assistant' }))
   const live = batches.filter((b) => b.generated && b.branchId !== 'br-malaz' && b.qtyOnHand > 40 && b.status === 'in-stock')
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 12; i++) {
     const b = live.splice(rnd.int(0, live.length - 1), 1)[0]
     const qty = Math.min(b.qtyOnHand, rnd.int(2, 12) * 10)
     out.push(base(b, qty, { status: 'active', startedAt: `${addDays(TODAY, -rnd.int(3, 40))}T10:00:00+03:00`, lastEventAt: `${addDays(TODAY, -rnd.int(0, 3))}T12:00:00+03:00`, soldQty: rnd.int(0, Math.floor(qty / 2)), views: rnd.int(20, 400) }))

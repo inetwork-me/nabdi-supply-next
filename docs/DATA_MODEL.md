@@ -173,3 +173,45 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
 | Hayat Pharma Distribution Co. / شركة حياة لتوزيع الأدوية | Al Murjan Pharma Distribution Co. / شركة المرجان لتوزيع الأدوية | `prv-al-murjan` |
 | Dar Al Shifa Clinics / عيادات دار الشفاء | Dar Al Afiya Clinics / عيادات دار العافية | `prv-dar-al-afiya` |
 | Al Rayyan Specialist Hospital / مستشفى الريان التخصصي | Al Wurud Specialist Hospital / مستشفى الورود التخصصي | `prv-al-wurud` |
+| Al Faisaliah Clinic / مستوصف الفيصلية | Al Khuzama Clinic / مستوصف الخزامى | `prv-al-khuzama` (was `prv-al-faisaliah`) |
+| Al Salama General Hospital / مستشفى السلامة العام | Al Sanabel General Hospital / مستشفى السنابل العام | `prv-al-sanabel` (was `prv-al-salama`) |
+| First Care Center / مركز الرعاية الأولى | Al Masar Care Center / مركز المسار للرعاية | `prv-al-masar` (was `prv-first-care`) |
+
+### Review fixes after the assistant engine change (commit 92317ce), decisions 31–43
+31. Three more buyer names that read like real Saudi companies are renamed (table above): Al Faisaliah Clinic, Al Salama General Hospital and First Care Center. The ids change too. `seed.test.js` greps **every** collection for all old names and ids, both EN and AR.
+32. **No swab box is reserved.** SO-1448-063 (RFQ-1448-041 award, accepted) used to reserve 60 swabs on B-2611-0457. That line is now **75 urine bags @ 14.00 from B-2610-0688**, which keeps the same 1,050.00, so the order, RFQ and offer stay at 9,760.00 with 6 lines. RFQ-1448-041's line and OFR-1448-0410's price follow. The Movements reservation row (decision 25) becomes 75 urine bags on B-2610-0688.
+33. **Lead decision: rec #1 comes out of the engine exactly.** lst-001 (swabs, 380 @ 17.50) is a `draft` with `createdBy: 'assistant'` and `recommendationId: 'rec-065'`. Settings has "assistant drafts listings" on, and accepting the card publishes the draft (Wave 4 flow). All 610 boxes are free, so 610 − 180 − 42 = 388 → 380, FEFO B-2611-0290 (250) + B-2611-0457 (130), +2,090, High. This supersedes decision 21. B-2611-0457 is now `in-stock`; Figma showed it as "Listed". SO-1448-074 (status new) is a direct order and reserves nothing.
+34. **INV-1448-0297 / SO-1448-055 sell 40 tourniquets, not masks.** Batch B-2604-0733 is now a sold-out tourniquet batch (cost 8.00, list 12.50). 12.95 VAT-inclusive is 11.26 net, a plausible price above cost. The 3.90-cost mask price made no sense. The invoice stays 518.00 VAT-inclusive (decision 2). Figma's line text "medical masks" is not reproduced.
+35. **The other five Figma listings are the open cards' drafts too.** lst-002 (gauze deal 180 @ 18.40, rec-068), lst-003 (bandage deal 75 @ 17.00, rec-071), lst-004 (gauze roll 66 @ 24.00, rec-072), lst-005 (thermometers 40 @ 45.00, rec-069) and lst-006 (cannula 28 @ 72.00, rec-067) duplicate exactly what their card proposes.
+    - The engine plans on free stock, so an active listing on those batches would erase the card. For cards 4, 5 and 7 there is no quantity that keeps both.
+    - So they are assistant drafts linked by `recommendationId`, with no sales or views yet. The earlier gauze, bandage, gauze roll and cannula sales orders stay as direct orders.
+    - Active stays at 14: the generator now makes 12 active listings instead of 6. There are 8 drafts, 2 paused and 22 ended.
+36. **`qtyListed` = the units a listing holds now (still on offer).** `soldQty` is what has already left through it. Active and paused listings hold stock, and Σ qtyListed must fit the free qty (on hand − reserved) of their batches, spread FEFO. That means:
+    - lst-008 masks 100 → 60
+    - lst-009 saline 150 → 80
+    - the generated gloves M listing 600 → 200
+
+    A draft's qtyListed is the quantity it will hold once published, which is its card's qty.
+37. **Engine context per card.** The engine gets `listings` and `sellableBranchIds: ['br-nakheel', 'br-olaya']`. The last buy price and qty on order are taken **as of the card's createdAt**: last buy price from the branch's own latest PO first, then any branch.
+    - rec-066's 18.00 is now derived: PO-1448-099 is Al Nakheel's last syringes PO before the card. PO-1448-126 (17.20, 100 on order) was created after the card.
+    - rec-078 now asks for 230 @ 19.00. PO-1448-122's 80 boxes were placed after that card, so its title changed from 150.
+38. **Card overrides are explicit.** When a Figma card differs from the engine, the build applies the card's qty / price / confidence and rebuilds action, effect, `why` and `inputs` from them. `inputs.override = { reason, engine, card }` keeps the engine's own values.
+    - rec-066: qty 160 vs the engine's 170.
+    - rec-079: 280 @ 27.50 (our gloves listing price), Medium, +952 vs the engine's 340 @ 23.10 (market median under cost), Low.
+    - rec-079's first pick is B-2611-0412 (expiry 2027-04-29). B-2610-0156 expires within the near-expiry window, so the engine never lists it. This fixes the null `fefoFirst` expiry.
+39. **Bandages sell 2.5 a day** (avgDaily30 2.5, avgDaily90 2.6). B-2609-0310 (75, 22 days) then has 20 left over (27%), and the engine's own 15% tier gives card 7 exactly: 17.00, +150, −1,125 if not sold. The `why` no longer says 10% / 18.00.
+40. **Batch status precedence:**
+    1. `written-off`
+    2. `sold-out` (qty 0)
+    3. `expired` (expiry < today)
+    4. on an **active** listing: `near-expiry` if it expires within 45 days, otherwise `listed`
+    5. not on an active listing: a stale `listed` becomes `near-expiry` inside the 90-day window, otherwise `in-stock`
+    6. otherwise, as stored
+
+    Paused listings hold stock but don't change the status. Effects: B-2612-0077 is now `listed`; B-2611-0533, B-2611-0457 and B-2608-0129 / B-2609-0251 left `listed`.
+41. **PAY-1448-0141** (Al Nukhba, INV-1448-0312, 634.80) is dated today 05:35, just before notification ntf-006 at 05:40, so INV-0312 is paid today. Generated PAY-0142 / 0143 (7–8 Dec) are now numbered after it but dated before it.
+42. **Notification ntf-001** ("provider invoice due", 25 Jumada II) can't point at WH-INV-20931, which is issued today. It points at Nova's NV-77804 (2,185.00, due 4 Rajab). Every notification's `at` now falls on or after its event and at or before now.
+43. **Generated drop-price history** uses the engine formula: profit = qty × (new price − cost), with new price = round(price × (1 − d%)). The new price is stored in `action.priceHalalas`.
+    - The counts hold: 18 open, 6 today; List 6 · Reorder 4 · Near expiry 8.
+    - Cards 3 and 8 keep the engine's free qty (28 and 66; Figma 36 and 90) because of reservations, as before.
+    - The filler list card rec-082 is now N95 at Al Olaya, because the engine changed.

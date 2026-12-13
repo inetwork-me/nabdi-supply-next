@@ -109,7 +109,7 @@ const inc = (id, buyerProviderId, lines, myStatus, f) => ({
 export const incomingRfqs = [
   inc('RFQ-1448-061', 'prv-al-wurud', [ln('prd-gloves-m', 200, 21, 6), ln('prd-gauze', 150, 16, 6), ln('prd-syringes-5', 100, 16, 12)], 'awaiting', { sentAt: HT(29, 6, '11:00'), closesAt: H(4, 7), deliverBy: H(8, 7) }),
   inc('RFQ-1448-060', 'prv-al-nada-clinics', [ln('prd-gauze', 100, 18, 6), ln('prd-masks', 200, 4.2, 6), ln('prd-tape', 100, 18), ln('prd-swabs', 100, 12, 24)], 'awaiting', { sentAt: HT(29, 6, '09:30'), closesAt: H(3, 7), deliverBy: H(7, 7) }),
-  inc('RFQ-1448-059', 'prv-al-faisaliah', [ln('prd-gloves-m', 100, 25, 6), ln('prd-saline-500', 100, 14, 9)], 'awaiting', { sentAt: HT(28, 6, '14:10'), closesAt: H(2, 7), deliverBy: H(5, 7) }),
+  inc('RFQ-1448-059', 'prv-al-khuzama', [ln('prd-gloves-m', 100, 25, 6), ln('prd-saline-500', 100, 14, 9)], 'awaiting', { sentAt: HT(28, 6, '14:10'), closesAt: H(2, 7), deliverBy: H(5, 7) }),
   inc('RFQ-1448-054', 'prv-al-amal-hospital', [ln('prd-gloves-m', 200, 25, 6), ln('prd-gauze', 150, 20, 6), ln('prd-syringes-5', 50, 18, 12), ln('prd-masks', 500, 4.4, 6), ln('prd-thermometer', 40, 50)], 'submitted', {
     sentAt: HT(26, 6, '10:00'), closesAt: H(5, 7), deliverBy: H(10, 7), offersCount: 6, myRank: 2, myOfferId: 'OFR-1448-0540',
   }),
@@ -120,10 +120,10 @@ export const incomingRfqs = [
     sentAt: HT(22, 6, '09:00'), closesAt: H(7, 7), deliverBy: H(12, 7), offersCount: 4, myRank: 3, myOfferId: 'OFR-1448-0490',
   }),
   // closed, no offer sent (myStatus has no "none" value: lost, with myOfferId null)
-  inc('RFQ-1448-045', 'prv-al-salama', [ln('prd-syringes-3', 50, 21), ln('prd-lancets', 50, 22)], 'lost', { sentAt: HT(20, 6, '10:00'), closesAt: H(27, 6), deliverBy: H(1, 7), offersCount: 4, myOfferId: null }),
+  inc('RFQ-1448-045', 'prv-al-sanabel', [ln('prd-syringes-3', 50, 21), ln('prd-lancets', 50, 22)], 'lost', { sentAt: HT(20, 6, '10:00'), closesAt: H(27, 6), deliverBy: H(1, 7), offersCount: 4, myOfferId: null }),
   // awarded to us: the buyer's award became SO-1448-063
-  inc('RFQ-1448-041', 'prv-first-care', [
-    ln('prd-gloves-m', 100, 27), ln('prd-gauze', 50, 22), ln('prd-swabs', 60, 17.5), ln('prd-tape', 60, 21), ln('prd-thermometer', 30, 45), ln('prd-n95', 50, 46),
+  inc('RFQ-1448-041', 'prv-al-masar', [
+    ln('prd-gloves-m', 100, 27), ln('prd-gauze', 50, 22), ln('prd-urine-bag', 75, 14), ln('prd-tape', 60, 21), ln('prd-thermometer', 30, 45), ln('prd-n95', 50, 46),
   ], 'won', { sentAt: HT(16, 6, '10:00'), closesAt: H(24, 6), deliverBy: H(3, 7), offersCount: 5, myRank: 1, myOfferId: 'OFR-1448-0410', soId: 'SO-1448-063' }),
   inc('RFQ-1448-035', 'prv-al-amal-dispensary', [ln('prd-gauze', 60, 21, 6)], 'submitted', { sentAt: HT(28, 6, '16:00'), closesAt: H(3, 7), deliverBy: H(6, 7), offersCount: 2, myRank: 1, myOfferId: 'OFR-1448-0350' }),
   inc('RFQ-1448-034', 'prv-al-shifa', [ln('prd-masks', 40, 4.5, 6)], 'submitted', { sentAt: HT(29, 6, '10:30'), closesAt: H(2, 7), deliverBy: H(4, 7), offersCount: 3, myRank: 2, myOfferId: 'OFR-1448-0340' }),
@@ -200,7 +200,7 @@ export const rfqOffers = [
   off('OFR-1448-0540', R['RFQ-1448-054'], 'org', [23.8, 19.2, 17, 4.2, 47.25], { status: 'submitted', deliveryDays: 2, validUntil: H(8, 7), receivedAt: HT(27, 6, '11:30') }),
   off('OFR-1448-0530', R['RFQ-1448-053'], 'org', [19, 19, 23.25], { status: 'submitted', deliveryDays: 2, validUntil: H(9, 7), receivedAt: HT(26, 6, '10:10') }),
   off('OFR-1448-0490', R['RFQ-1448-049'], 'org', [43, 52, 38, 19.5], { status: 'submitted', deliveryDays: 3, validUntil: H(10, 7), receivedAt: HT(23, 6, '14:00') }),
-  off('OFR-1448-0410', R['RFQ-1448-041'], 'org', [27, 22, 17.5, 21, 45, 46], { status: 'awarded', deliveryDays: 2, validUntil: H(28, 6), receivedAt: HT(18, 6, '10:00') }),
+  off('OFR-1448-0410', R['RFQ-1448-041'], 'org', [27, 22, 14, 21, 45, 46], { status: 'awarded', deliveryDays: 2, validUntil: H(28, 6), receivedAt: HT(18, 6, '10:00') }),
   off('OFR-1448-0350', R['RFQ-1448-035'], 'org', [20.5], { status: 'submitted', deliveryDays: 2, validUntil: H(5, 7), receivedAt: HT(29, 6, '09:00') }),
   off('OFR-1448-0340', R['RFQ-1448-034'], 'org', [4.4], { status: 'submitted', deliveryDays: 1, validUntil: H(4, 7), receivedAt: HT(29, 6, '15:00') }),
   off('OFR-1448-0330', R['RFQ-1448-033'], 'org', [25.5, 21.5, 16.8], { status: 'submitted', deliveryDays: 2, validUntil: H(4, 7), receivedAt: HT(29, 6, '10:20') }),

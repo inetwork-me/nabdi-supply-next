@@ -140,12 +140,12 @@
     "kind": "provider-invoice-due",
     "ref": {
       "type": "invoice",
-      "id": "WH-INV-20931"
+      "id": "NV-77804"
     },
     "params": {
-      "providerId": "prv-al-waha",
-      "amountHalalas": 845250,
-      "dueAt": "2027-01-09"
+      "providerId": "prv-nova",
+      "amountHalalas": 218500,
+      "dueAt": "2026-12-13"
     },
     "read": true
   }
