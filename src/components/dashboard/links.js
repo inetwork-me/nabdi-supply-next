@@ -1,11 +1,11 @@
 /**
  * Every Dashboard target in one place (cross-page links are "not wired" in Figma; map §2 proposals + lead decisions).
- * Modules not built yet get a query the module can honour later; the route itself exists today.
+ * Wave 3 modules use their own routes; modules not built yet get a query the module can honour later.
  */
 export const LINKS = {
-  newRfq: '/rfq?new=1',
-  uploadShortage: '/rfq?new=1&from=upload',
-  repeatOrder: '/purchase-orders?tab=completed',
+  newRfq: '/rfq/new',
+  uploadShortage: '/rfq/new?from=upload',
+  repeatOrder: '/purchase-orders/completed',
   listProduct: '/listings?sheet=new',
   assistant: '/assistant',
   rec: (id, open = 'math') => `/assistant?rec=${encodeURIComponent(id)}&open=${open}`,
@@ -18,14 +18,14 @@ export const LINKS = {
   listings: '/listings',
   reports: '/reports',
   rfq: '/rfq',
-  rfqFromReorder: '/rfq?new=1&from=reorder',
-  incoming: '/rfq?tab=incoming',
-  sendOffer: (id) => `/rfq?tab=incoming&rfq=${encodeURIComponent(id)}&sheet=offer`,
-  compare: (id) => `/compare?rfq=${encodeURIComponent(id)}`,
+  rfqFromReorder: '/rfq/new?from=reorder',
+  incoming: '/rfq/incoming',
+  sendOffer: (id) => `/rfq/incoming?offer=${encodeURIComponent(id)}`,
+  compare: (id) => `/compare/${encodeURIComponent(id)}`,
   purchaseOrders: '/purchase-orders',
-  po: (id) => `/purchase-orders?po=${encodeURIComponent(id)}`,
-  receive: (id) => `/receiving?po=${encodeURIComponent(id)}`,
-  ret: (id) => `/receiving?tab=returns&ret=${encodeURIComponent(id)}`,
+  po: (id) => `/purchase-orders/${encodeURIComponent(id)}`,
+  receive: (id) => `/receiving/${encodeURIComponent(id)}`,
+  ret: (id) => `/receiving/returns?ret=${encodeURIComponent(id)}`,
   salesOrders: '/sales-orders',
   so: (id) => `/sales-orders?so=${encodeURIComponent(id)}`,
   soInProgress: '/sales-orders?tab=in-progress',

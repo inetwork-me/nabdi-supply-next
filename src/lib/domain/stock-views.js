@@ -68,14 +68,14 @@ const live = (b) => b.status !== 'written-off' && b.status !== 'sold-out' && (b.
 
 /**
  * Batches tab rows (describeBatches rows). status 'all' = live batches (the «126 تشغيلة»); a written-off / sold-out
- * status shows those records instead. q matches the batch number and the product name / code.
+ * status shows those records instead. q matches the batch number, its receipt (GRN) and the product name / code.
  */
 export function filterBatches(batches, { q = '', status = 'all', productsById = {} } = {}) {
   return batches
     .filter((b) => (status === 'all' ? live(b) : b.status === status))
     .filter((b) => {
       const p = productsById[b.productId]
-      return matches(q, [b.id, ...both(p?.name), p?.code ?? '', ...(p?.aliases ?? [])])
+      return matches(q, [b.id, b.grnId ?? '', ...both(p?.name), p?.code ?? '', ...(p?.aliases ?? [])])
     })
     .sort(byExpiry)
 }
@@ -134,14 +134,14 @@ export function periodStart(today, period) {
   return addDays(today, -Number(period))
 }
 
-/** Movements tab: q (product, batch, reference id, party text), type, period; newest first. Rows carry `refId` and `partyText`. */
+/** Movements tab: q (product, batch, reference id or the underlying GRN/RET/doc id, party text), type, period; newest first. Rows carry `refId` and `partyText`. */
 export function filterMovements(rows, { q = '', type = 'all', from = null, productsById = {} } = {}) {
   return rows
     .filter((m) => type === 'all' || m.type === type)
     .filter((m) => !from || String(m.at).slice(0, 10) >= from)
     .filter((m) => {
       const p = productsById[m.productId]
-      return matches(q, [m.batchId ?? '', m.refId ?? '', ...both(m.partyText), ...both(p?.name), p?.code ?? ''])
+      return matches(q, [m.batchId ?? '', m.refId ?? '', m.docId ?? '', ...both(m.partyText), ...both(p?.name), p?.code ?? ''])
     })
     .sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : String(b.id).localeCompare(String(a.id))))
 }

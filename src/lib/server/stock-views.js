@@ -197,7 +197,7 @@ export async function getMovementsTab({ branch = 'all', q = '', type = 'all', pe
       }
       return {
         id: m.id, at: m.at, type: m.type, productId: m.productId, product: lean(all.productsById[m.productId]), batchId: m.batchId,
-        branchId: m.branchId, qty: m.qty, refId, refType, party, partyText: party?.text ?? party?.reason ?? null,
+        branchId: m.branchId, qty: m.qty, refId, refType, docId: ref.id ?? null, party, partyText: party?.text ?? party?.reason ?? null,
       }
     })
   const rows = filterMovements(resolved, { q, type, from: periodStart(all.today, period), productsById: all.productsById })

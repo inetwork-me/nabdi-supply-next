@@ -117,7 +117,7 @@ export function PoDetailView({ data }) {
             <bdi dir="ltr">{po.id}</bdi> · {providerName}
           </>
         }
-        description={subtitle}
+        description={linkRfq(subtitle, po.rfqId)}
         actions={headerActions}
         primary={primary}
       />
@@ -372,5 +372,18 @@ function DeliveryCard({ data, f, className }) {
         </SummaryBox>
       </div>
     </Card>
+  )
+}
+
+/** The RFQ id inside the subtitle becomes a link to that RFQ (it stays LTR inside Arabic). */
+function linkRfq(text, rfqId) {
+  if (!rfqId || !text.includes(rfqId)) return text
+  const [before, ...rest] = text.split(rfqId)
+  return (
+    <>
+      {before}
+      <Link href={`/rfq/${encodeURIComponent(rfqId)}`} dir="ltr" className="text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">{rfqId}</Link>
+      {rest.join(rfqId)}
+    </>
   )
 }

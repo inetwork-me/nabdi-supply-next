@@ -78,12 +78,16 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
   const t = useTranslations('stock')
   const tc = useTranslations('common')
   const actions = useStockActions()
-  const [active, setActive] = React.useState(tab)
+  // The clicked tab shows at once (pending) until its route renders. Next keeps a left route alive but hidden
+  // (<Activity>), so the cleanup clears pending when this route is hidden: coming back shows the route's own tab.
+  const [pending, setPending] = React.useState(null)
   const [seen, setSeen] = React.useState(tab)
   if (seen !== tab) {
     setSeen(tab)
-    setActive(tab)
+    setPending(null)
   }
+  React.useEffect(() => () => setPending(null), [])
+  const active = pending ?? tab
   const router = useRouter()
   React.useEffect(() => {
     for (const s of STOCK_TABS) router.prefetch(s.href)
@@ -91,7 +95,7 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
   const go = (key) => {
     const s = STOCK_TABS.find((x) => x.key === key)
     if (!s || key === tab) return
-    setActive(key)
+    setPending(key)
     router.push(s.href)
   }
   return (
