@@ -153,7 +153,7 @@ test.describe('assistant · writes', () => {
     expect(statuses).toEqual([200, 409, 409])
     for (const r of res.filter((x) => x.status() === 409)) expect((await r.json()).error).toBe('recNotOpen')
     const ok = await res.find((r) => r.status() === 200).json()
-    expect(ok.result.href).toBe('/rfq')
+    expect(ok.result.href).toBe(`/rfq/new?draft=${ok.result.rfqId}`)
     const rfqs = await (await request.get('/api/rfqs?recommendationId=rec-070')).json()
     expect(rfqs).toHaveLength(1)
     expect(rfqs[0].status).toBe('draft')

@@ -50,7 +50,7 @@ export function useRecActions(f, { onDone } = {}) {
         return notify.success(t('toast.discountApplied', { batch: ltr(rec.batchId) }), { description: t('toast.discountAppliedBody', { price: f.money(price) }), ...(result?.listingId ? { action: viewListing } : {}) })
       }
       case 'reorder':
-        return notify.success(t('toast.rfqDraft', { id: ltr(result?.rfqId ?? '') }), { description: t('toast.rfqDraftBody'), action: { label: t('toast.viewRfq'), onClick: () => router.push('/rfq') } })
+        return notify.success(t('toast.rfqDraft', { id: ltr(result?.rfqId ?? '') }), { description: t('toast.rfqDraftBody'), action: { label: t('toast.viewRfq'), onClick: () => router.push(result?.href ?? '/rfq') } })
       case 'write-off':
         return notify.success(t('toast.writtenOff', { qty: f.qty(qty, rec.product), batch: ltr(rec.batchId) }), { description: t('toast.writtenOffBody', { amount: f.whole(-(result?.lossHalalas ?? 0)) }) })
       default:

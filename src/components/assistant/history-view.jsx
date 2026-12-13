@@ -100,7 +100,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
                   <Icon name="chart" size={16} />{t('history.menu.math')}
                 </DropdownMenuItem>
                 {r.outcome?.rfqId && (
-                  <DropdownMenuItem onSelect={() => router.push('/rfq')}>
+                  <DropdownMenuItem onSelect={() => router.push(`/rfq/${r.outcome.rfqId}`)}>
                     <Icon name="document-text" size={16} />{t('history.menu.rfq')}
                   </DropdownMenuItem>
                 )}

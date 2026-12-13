@@ -225,7 +225,7 @@ async function acceptLocked({ id, edits = null, userId }) {
       invitedProviderIds: [], awardedOfferId: null, poId: null, note: null, createdAt: at, sentAt: null, closesAt: null, deliverBy: null, viewedBy: 0,
     }
     await updateCollection('rfqs', (rows) => [...rows, row])
-    result = { rfqId, href: '/rfq' }
+    result = { rfqId, href: `/rfq/new?draft=${rfqId}` }
   } else if (rec.type === 'write-off') {
     const out = await writeOffBatchLocked({ batchId: rec.batchId, qty: v.qty, reason: writeOffReason('expired'), userId })
     result = { docId: out.docId, lossHalalas: out.lossHalalas, batchId: rec.batchId }
