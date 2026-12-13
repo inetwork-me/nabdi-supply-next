@@ -42,8 +42,9 @@ export const openPos = [
   po('PO-1448-124', 'prv-gulf', N, t('BP & diabetes', 'الضغط والسكري'), [L('prd-bp-monitor', 100, 145), L('prd-glucose-strips', 150, 38.5), L('prd-lancets', 125, 21.8)], 'pending-approval', {
     // over the 20,000 limit → second approval by Fahad Al Qahtani (finance manager)
     source: 'rfq', rfqId: 'RFQ-1448-048', createdBy: 'u-fahad-d', createdAt: HT(29, 6, '10:20'), expectedAt: H(6, 7),
-    approvals: [approved('u-reem', HT(29, 6, '11:00')), { userId: 'u-fahad-q', at: null, decision: 'pending' }],
-    history: [h('draft', HT(29, 6, '10:20'), 'u-fahad-d'), h('pending-approval', HT(29, 6, '11:00'), 'u-reem')],
+    // Waits for Reem's first approval; it is over her 20,000 limit, so approving adds Fahad Al Qahtani's step 2 (Wave 3 map §4).
+    approvals: [{ userId: 'u-reem', at: null, decision: 'pending', step: 1 }],
+    history: [h('draft', HT(29, 6, '10:20'), 'u-fahad-d'), h('pending-approval', HT(29, 6, '10:25'), 'u-fahad-d')],
   }),
   po('PO-1448-123', 'prv-gulf', N, t('Saline and Ringer bags', 'محلول ملحي ورينجر'), [L('prd-saline-500', 240, 9.7), L('prd-ringer-500', 240, 9.7)], 'shipped', {
     source: 'assistant', createdAt: HT(26, 6, '08:30'), approvals: [approved('u-reem', HT(26, 6, '08:30'))], expectedAt: TODAY, expectedBy: DT(TODAY, '16:00'),
@@ -52,7 +53,8 @@ export const openPos = [
   }),
   po('PO-1448-122', 'prv-al-yasmeen', O, t('Swabs & gauze', 'مسحات وشاش'), [L('prd-swabs', 120, 12), L('prd-gauze', 80, 18)], 'pending-approval', {
     source: 'market', createdBy: 'u-turki', createdAt: HT(28, 6, '15:00'), expectedAt: H(4, 7),
-    approvals: [{ userId: 'u-reem', at: null, decision: 'pending' }],
+    // Marketplace orders always get one approval (no RFQ competition), even under the auto-approve threshold.
+    approvals: [{ userId: 'u-reem', at: null, decision: 'pending', step: 1 }],
     history: [h('draft', HT(28, 6, '15:00'), 'u-turki'), h('pending-approval', HT(28, 6, '15:00'), 'u-turki')],
   }),
   po('PO-1448-121', 'prv-gulf', N, t('Clinic supplies', 'مستلزمات العيادات'), [

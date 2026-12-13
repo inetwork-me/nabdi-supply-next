@@ -2,7 +2,7 @@ import 'server-only'
 import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
 import { nextDocNo } from '@/lib/domain/ids'
-import { next as nextPoStatus, poTotalWithVat } from '@/lib/domain/po-status'
+import { next as nextPoStatus, poTotalWithVat, applyApproval, applyRejection } from '@/lib/domain/po-status'
 import { toHijri } from '@/lib/dates'
 
 /**
@@ -76,7 +76,9 @@ const STAMP = { ship: 'shippedAt', deliver: 'deliveredAt', close: 'closedAt', ca
 
 /**
  * Move a PO by an event (approve, reject, accept, decline, prepare, ship, deliver, close, cancel; see po-status.js).
- * Appends history; approve/reject also append to approvals; ship/deliver/close/cancel stamp their time.
+ * approve follows the two-step rule (applyApproval): over the approver's role limit (roles[].poLimitHalalas) it stays
+ * pending-approval with a pending step-2 entry for settings.thresholds.secondApproverUserId; reject → draft (applyRejection).
+ * Appends history; ship/deliver/close/cancel stamp their time.
  * patch: extra fields to set in the same write (e.g. { receiptIds, trackingNo }). Illegal move → 409 'poTransition'.
  */
 export async function advancePoLocked(poId, event, { userId, patch = {}, note } = {}) {
@@ -85,8 +87,23 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
   const po = pos.find((p) => p.id === poId)
   if (!po) throw new ActionError('poNotFound', 404)
   let status
+  let approvalsPatch = null
   try {
-    status = nextPoStatus(po, event, { thresholds })
+    if (event === 'approve') {
+      // Two-step rule: the approver's role limit; the second approver comes from settings.
+      const [users, roles] = await Promise.all([readCollection('users'), readCollection('roles')])
+      const role = roles.find((r) => r.id === users.find((u) => u.id === userId)?.roleId)
+      const isSecond = (po.approvals ?? []).some((a) => a.userId === userId && a.decision === 'pending' && a.step === 2)
+      const r = applyApproval(po, userId, { limitHalalas: isSecond ? null : (role?.poLimitHalalas ?? null), secondApproverId: thresholds.secondApproverUserId ?? null, at })
+      status = r.status
+      approvalsPatch = r.approvals
+    } else if (event === 'reject') {
+      const r = applyRejection(po, userId, { at, note })
+      status = r.status
+      approvalsPatch = r.approvals
+    } else {
+      status = nextPoStatus(po, event, { thresholds })
+    }
   } catch {
     throw new ActionError('poTransition', 409)
   }
@@ -96,7 +113,7 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
     updated = {
       ...p, ...patch, status,
       history: [...(p.history ?? []), { status, at, byUserId: userId ?? null, ...(note ? { note } : {}) }],
-      ...(event === 'approve' || event === 'reject' ? { approvals: [...(p.approvals ?? []), { userId, at, decision: event === 'approve' ? 'approved' : 'rejected', ...(note ? { note } : {}) }] } : {}),
+      ...(approvalsPatch ? { approvals: approvalsPatch } : {}),
       ...(STAMP[event] ? { [STAMP[event]]: at } : {}),
     }
     return updated

@@ -59,7 +59,7 @@ export const org = {
 
 // frame: Settings › Users 151:10111 / 147:3136 (roles table)
 export const roles = [
-  { id: 'role-admin', name: t('Admin', 'مدير النظام'), permissions: t('Everything, incl. branches and users', 'كل الصلاحيات، ومعها الفروع والمستخدمين'), modules: '*' },
+  { id: 'role-admin', name: t('Admin', 'مدير النظام'), permissions: t('Everything, incl. branches and users', 'كل الصلاحيات، ومعها الفروع والمستخدمين'), modules: '*', poLimitHalalas: 2000000 }, // Reem: «حدّك 20,000 ر.س للأمر» (Wave 3 map §4)
   {
     id: 'role-purchasing', name: t('Purchasing officer', 'مسؤول مشتريات'),
     permissions: t('RFQs and purchase orders up to SAR 20,000', 'طلبات التسعير وأوامر الشراء لحد 20,000 ر.س'),
@@ -114,6 +114,7 @@ export const settings = {
     minMarginPct: 8,
     maxNearExpiryDiscountPct: 25,
     autoApprovePoUnderHalalas: 2000000,
+    secondApproverUserId: 'u-fahad-q', // finance manager: second approval over the approver's limit
     assistantDraftsListings: true,
     nearExpiryAlerts: { inApp: true, email: true, whatsapp: true },
   },

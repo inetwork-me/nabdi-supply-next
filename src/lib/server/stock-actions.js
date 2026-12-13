@@ -112,3 +112,62 @@ async function addBatchLocked({ batchId, productId, branchId, qty, costHalalas, 
   await updateCollection('movements', (rows) => [...rows, { id, at, type: 'receive', productId, batchId, branchId, qty: q, ref: { type: 'stockDoc', id: docId }, partyId: null, byUserId: userId }])
   return batch
 }
+
+/**
+ * Receive goods into a batch (Receiving › receive page; inside withStoreLock). Same batch number + product + branch +
+ * expiry + cost as an existing live batch → the quantity is added to it (a provider batch split over two deliveries,
+ * e.g. PO-1448-125's B-2612-0318). The same number with different product/branch/expiry/cost → 409 'batchExists'.
+ * New number → a new batch (status in-stock, grnId, providerId). Always appends a `receive` movement ref'd to the GRN.
+ * Returns the batch as stored.
+ */
+export async function receiveIntoBatchLocked({ batchId, productId, branchId, qty, costHalalas, priceHalalas = null, expiry = null, grnId, providerId = null, userId }) {
+  const { today, at } = await nowIso()
+  if (!BATCH_NO.test(String(batchId ?? ''))) throw new ActionError('batchNoInvalid')
+  if (!isQty(qty)) throw new ActionError('qtyInvalid')
+  if (typeof costHalalas !== 'number' || !Number.isInteger(costHalalas) || costHalalas <= 0) throw new ActionError('priceInvalid')
+  if (expiry != null && (!isRealIsoDate(expiry) || expiry <= today)) throw new ActionError('expiryInvalid')
+  const batches = await readCollection('batches')
+  const existing = batches.find((b) => b.id === batchId)
+  let stored
+  if (existing) {
+    const same = existing.productId === productId && existing.branchId === branchId && (existing.expiry ?? null) === (expiry ?? null) && existing.costHalalas === costHalalas
+    if (!same) throw new ActionError('batchExists', 409)
+    await updateCollection('batches', (rows) => rows.map((b) => {
+      if (b.id !== batchId) return b
+      stored = { ...b, qtyOnHand: b.qtyOnHand + qty, status: b.status === 'sold-out' || b.status === 'written-off' ? 'in-stock' : b.status }
+      return stored
+    }))
+  } else {
+    const products = await readCollection('products')
+    if (!products.some((p) => p.id === productId)) throw new ActionError('productNotFound', 404)
+    stored = { id: batchId, productId, branchId, qtyOnHand: qty, qtyReserved: 0, costHalalas, priceHalalas: priceHalalas ?? Math.round(costHalalas * 1.2), expiry: expiry ?? null, status: 'in-stock', receivedAt: at, grnId, providerId }
+    await updateCollection('batches', (rows) => [...rows, stored])
+  }
+  const id = await nextMovementId()
+  await updateCollection('movements', (rows) => [...rows, { id, at, type: 'receive', productId, batchId, branchId, qty, ref: { type: 'receipt', id: grnId }, partyId: providerId, byUserId: userId }])
+  return stored
+}
+
+/**
+ * Send goods back to the provider (Receiving › return sheet; inside withStoreLock). qty ≤ what can leave the batch
+ * (writeOffMax: on hand − reserved − listed). Appends a negative `return` movement ref'd to the RET document.
+ * Damaged goods that were never put into stock (refused at the door) don't call this: they never entered a batch.
+ */
+export async function returnOutLocked({ batchId, qty, returnId, providerId = null, userId }) {
+  const { at } = await nowIso()
+  const batches = await readCollection('batches')
+  const batch = batches.find((b) => b.id === batchId)
+  if (!batch) throw new ActionError('batchNotFound', 404)
+  if (!isQty(qty)) throw new ActionError('qtyInvalid')
+  if (qty > (await writeOffMax(batch))) throw new ActionError('qtyTooHigh')
+  let stored
+  await updateCollection('batches', (rows) => rows.map((b) => {
+    if (b.id !== batchId) return b
+    const left = b.qtyOnHand - qty
+    stored = { ...b, qtyOnHand: left, status: left === 0 ? 'sold-out' : b.status }
+    return stored
+  }))
+  const id = await nextMovementId()
+  await updateCollection('movements', (rows) => [...rows, { id, at, type: 'return', productId: batch.productId, batchId, branchId: batch.branchId, qty: -qty, ref: { type: 'return', id: returnId }, partyId: providerId, byUserId: userId }])
+  return stored
+}

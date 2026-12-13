@@ -232,13 +232,9 @@
     "approvals": [
       {
         "userId": "u-reem",
-        "at": "2026-12-09T11:00:00+03:00",
-        "decision": "approved"
-      },
-      {
-        "userId": "u-fahad-q",
         "at": null,
-        "decision": "pending"
+        "decision": "pending",
+        "step": 1
       }
     ],
     "createdBy": "u-fahad-d",
@@ -256,8 +252,8 @@
       },
       {
         "status": "pending-approval",
-        "at": "2026-12-09T11:00:00+03:00",
-        "byUserId": "u-reem"
+        "at": "2026-12-09T10:25:00+03:00",
+        "byUserId": "u-fahad-d"
       }
     ],
     "note": null,
@@ -360,7 +356,8 @@
       {
         "userId": "u-reem",
         "at": null,
-        "decision": "pending"
+        "decision": "pending",
+        "step": 1
       }
     ],
     "createdBy": "u-turki",

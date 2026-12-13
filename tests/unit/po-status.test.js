@@ -94,3 +94,36 @@ describe('so state machine', () => {
     expect(soStepIndex('declined')).toBe(-1)
   })
 })
+
+import { applyApproval, applyRejection, shouldAutoApprove as autoOk, canTransition as canT } from '@/lib/domain/po-status'
+describe('two-step approval', () => {
+  const big = { status: 'pending-approval', lines: [{ qty: 100, priceHalalas: 23000 }], approvals: [{ userId: 'u-reem', at: null, decision: 'pending', step: 1 }] } // 26,450 incl VAT
+  it('over the approver limit: step 1 approved, step 2 pending for the finance manager, status stays pending', () => {
+    const r = applyApproval(big, 'u-reem', { limitHalalas: 2000000, secondApproverId: 'u-fahad-q', at: 'T1' })
+    expect(r.status).toBe('pending-approval'); expect(r.needsSecond).toBe(true)
+    expect(r.approvals).toEqual([{ userId: 'u-reem', at: 'T1', decision: 'approved', step: 1 }, { userId: 'u-fahad-q', at: null, decision: 'pending', step: 2 }])
+    const r2 = applyApproval({ ...big, approvals: r.approvals }, 'u-fahad-q', { limitHalalas: null, secondApproverId: 'u-fahad-q', at: 'T2' })
+    expect(r2.status).toBe('approved'); expect(r2.approvals[1]).toMatchObject({ decision: 'approved', step: 2, at: 'T2' })
+  })
+  it('under the limit: one approval approves', () => {
+    const small = { ...big, lines: [{ qty: 10, priceHalalas: 1000 }] }
+    expect(applyApproval(small, 'u-reem', { limitHalalas: 2000000, secondApproverId: 'u-fahad-q' }).status).toBe('approved')
+  })
+  it('exactly at the limit needs the second approval', () => {
+    const at = { ...big, lines: [{ qty: 1, priceHalalas: 2000000 / 1.15 }] }
+    expect(applyApproval(at, 'u-reem', { limitHalalas: 2000000, secondApproverId: 'u-fahad-q' }).needsSecond).toBe(true)
+  })
+  it('refuses a double approval and a PO not waiting', () => {
+    const done = { ...big, approvals: [{ userId: 'u-reem', decision: 'approved', step: 1 }, { userId: 'u-fahad-q', decision: 'pending', step: 2 }] }
+    expect(() => applyApproval(done, 'u-reem')).toThrow()
+    expect(() => applyApproval({ ...big, status: 'approved' }, 'u-reem')).toThrow()
+  })
+  it('reject sends it back to draft', () => {
+    const r = applyRejection(big, 'u-reem', { at: 'T', note: 'x' })
+    expect(r.status).toBe('draft'); expect(r.approvals).toEqual([{ userId: 'u-reem', at: 'T', decision: 'rejected', note: 'x' }])
+  })
+  it('market orders are never auto-approved; receiving may come before ship', () => {
+    expect(autoOk({ source: 'market', lines: [{ qty: 1, priceHalalas: 100 }] }, { autoApprovePoUnderHalalas: 2000000 })).toBe(false)
+    expect(canT('accepted', 'delivered')).toBe(true); expect(canT('preparing', 'delivered')).toBe(true)
+  })
+})

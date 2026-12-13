@@ -11,6 +11,7 @@
     "minMarginPct": 8,
     "maxNearExpiryDiscountPct": 25,
     "autoApprovePoUnderHalalas": 2000000,
+    "secondApproverUserId": "u-fahad-q",
     "assistantDraftsListings": true,
     "nearExpiryAlerts": {
       "inApp": true,

@@ -9,7 +9,8 @@
       "ar": "كل الصلاحيات، ومعها الفروع والمستخدمين",
       "en": "Everything, incl. branches and users"
     },
-    "modules": "*"
+    "modules": "*",
+    "poLimitHalalas": 2000000
   },
   {
     "id": "role-purchasing",
