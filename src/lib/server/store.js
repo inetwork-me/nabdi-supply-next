@@ -1,6 +1,7 @@
 import 'server-only'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
+import { AsyncLocalStorage } from 'node:async_hooks'
 
 /**
  * JSON file store. One file per collection in data/db (seeded from data/seed/*.json on first read).
@@ -8,6 +9,7 @@ import path from 'node:path'
  * - Writes are atomic (write file.tmp, then rename) and serialised per collection.
  * - The first-read seeding of a collection runs once even under parallel requests.
  * - Reads and writes wait for a running reset.
+ * - withStoreLock is all-or-nothing: if its function throws, every collection it wrote is restored.
  */
 const DATA_DIR = path.join(process.cwd(), 'data')
 const SEED_DIR = path.join(DATA_DIR, 'seed')
@@ -86,7 +88,10 @@ export async function updateCollection(collection, fn) {
   await resetting
   const prev = locks.get(collection) ?? Promise.resolve()
   const next = prev.then(async () => {
-    const rows = JSON.parse(await readFile(collection))
+    const text = await readFile(collection)
+    const txn = transaction.getStore()
+    if (txn && !txn.has(collection)) txn.set(collection, text)
+    const rows = JSON.parse(text)
     const out = await fn(rows)
     await writeAtomic(await ensure(collection), JSON.stringify(out, null, 2))
     return out
@@ -98,6 +103,8 @@ export async function updateCollection(collection, fn) {
 const LOCK_FILE = path.join(DATA_DIR, '.write.lock')
 const LOCK_STALE_MS = 15000
 let inProcess = Promise.resolve()
+/** Inside withStoreLock: collection → its file text before the first write in this run (for rollback). */
+const transaction = new AsyncLocalStorage()
 
 async function acquireFileLock() {
   for (let attempt = 0; ; attempt++) {
@@ -121,13 +128,22 @@ async function acquireFileLock() {
  * / module instances (a lock file next to data/db), so two requests can't both pass a check on the same stock.
  * Everything that checks-then-writes (write-off, add batch, accept a recommendation …) must run inside withStoreLock.
  * `fn` gets no arguments; use readCollection / updateCollection inside it as usual.
+ * All or nothing: when `fn` throws (an ActionError after some writes, an I/O error …), every collection it wrote is
+ * put back as it was before the run, then the error is passed on.
  */
 export function withStoreLock(fn) {
   const run = inProcess.then(async () => {
     await resetting
     await acquireFileLock()
+    const before = new Map()
     try {
-      return await fn()
+      return await transaction.run(before, fn)
+    } catch (e) {
+      for (const [collection, text] of before) {
+        await Promise.all([...locks.values()])
+        await writeAtomic(fileOf(collection), text).catch((err) => console.error('[store] rollback failed', collection, err))
+      }
+      throw e
     } finally {
       await fs.rm(LOCK_FILE, { force: true })
     }

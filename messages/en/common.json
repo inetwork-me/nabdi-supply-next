@@ -18,7 +18,8 @@
     "linesRequired": "Add at least one item.",
     "poNotFound": "We couldn't find that purchase order.",
     "poTransition": "This purchase order has changed. Refresh and try again.",
-    "storeBusy": "The system is busy. Try again in a few seconds."
+    "storeBusy": "The system is busy. Try again in a few seconds.",
+    "notAllowed": "You don't have access to this section. Ask your admin."
   },
   "comingSoon": "This step arrives in a later wave."
 }

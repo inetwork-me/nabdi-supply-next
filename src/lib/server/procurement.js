@@ -121,7 +121,7 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
       ...p, ...patch, status,
       history: [...(p.history ?? []), { status, at, byUserId: userId ?? null, ...(note ? { note } : {}) }],
       ...(approvalsPatch ? { approvals: approvalsPatch } : {}),
-      ...(STAMP[event] ? { [STAMP[event]]: at } : {}),
+      ...(STAMP[event] && patch[STAMP[event]] == null ? { [STAMP[event]]: at } : {}), // a patch may carry the real time (e.g. a back-dated receipt)
     }
     return updated
   }))

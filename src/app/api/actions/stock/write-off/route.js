@@ -1,6 +1,6 @@
 import { connection } from 'next/server'
 import { action, readJson, ok, ActionError } from '@/lib/server/http'
-import { getSession } from '@/lib/server/session'
+import { actionSession } from '@/lib/server/session'
 import { writeOffBatch } from '@/lib/server/stock-actions'
 import { WRITE_OFF_REASONS } from '@/lib/domain/stock-views'
 import ar from '../../../../../../messages/ar/stock.json'
@@ -13,7 +13,7 @@ export const POST = action(async (request) => {
   if (bad) return bad
   const key = body.reason ?? 'expired'
   if (!WRITE_OFF_REASONS.includes(key)) throw new ActionError('invalidBody')
-  const { user } = await getSession()
+  const { user } = await actionSession('stock')
   const res = await writeOffBatch({
     batchId: body.batchId,
     qty: body.qty,

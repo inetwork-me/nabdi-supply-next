@@ -1,6 +1,6 @@
 import { connection } from 'next/server'
 import { action, readJson, ok } from '@/lib/server/http'
-import { getSession } from '@/lib/server/session'
+import { actionSession } from '@/lib/server/session'
 import { addBatch } from '@/lib/server/stock-actions'
 
 /** POST /api/actions/stock/add-batch → { ok, batch } (Stock › Add batch sheet). Validation lives in addBatch. */
@@ -8,7 +8,7 @@ export const POST = action(async (request) => {
   await connection()
   const [body, bad] = await readJson(request)
   if (bad) return bad
-  const { user } = await getSession()
+  const { user } = await actionSession('stock')
   const batch = await addBatch({
     batchId: typeof body.batchId === 'string' ? body.batchId.trim().toUpperCase() : body.batchId,
     productId: body.productId,

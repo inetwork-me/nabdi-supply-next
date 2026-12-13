@@ -1,7 +1,8 @@
 import 'server-only'
 import { readCollection } from './store'
-import { hiddenModulesFor } from '@/lib/domain/visibility'
+import { hiddenModulesFor, isModuleVisible } from '@/lib/domain/visibility'
 import { shellCounts } from '@/lib/domain/counts'
+import { ActionError } from './http'
 
 /**
  * The signed-in context (no login screens in this build: the seeded user, see brief §9).
@@ -27,4 +28,15 @@ export async function getSession() {
   const hiddenModules = hiddenModulesFor({ branch, role })
   const counts = await shellCounts({ readCollection, hiddenModules, today: settings?.today })
   return { org, branch, user, role, settings, hiddenModules, counts, unread: (counts.notifications ?? 0) > 0 }
+}
+
+/**
+ * Session for a module action (POST /api/actions/<module>/…): 403 'notAllowed' when the user's ROLE doesn't have the
+ * module. Branch switches are not checked on purpose: hiding a module for a branch hides its screens, but its open
+ * orders must keep working (brief §6, "hiding a module never breaks a flow").
+ */
+export async function actionSession(module) {
+  const session = await getSession()
+  if (!session.user || !isModuleVisible(module, { role: session.role })) throw new ActionError('notAllowed', 403)
+  return session
 }
