@@ -365,3 +365,54 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - Padding of the first column set to 8/0. Dictionary updated.
 - Both languages: the contact mobile now shows a real number (55 418 7721) instead of the grey placeholder.
 - Audit: no overlaps, no overflow, no Arabic in the English frames, no clipped frames.
+
+## Notifications & Help · Arabic (page 3:17)
+- Sections:
+  - Notifications · Main 154:57
+  - Help · Main 156:2908
+  - Overlays 157:4677
+  - States 159:6699
+- 23 frames:
+  - **Notifications (4 tabs × 1440/768):** All 155:2900/155:3652, Orders 155:4202/155:4773, Stock & expiry 155:5256/155:5823, Payments 155:6302/155:6869.
+  - **Help centre:** 156:2910 / 156:3733.
+  - **Article:** 156:4303 / 156:4824.
+  - **Overlays:**
+    - Notification settings sheet 158:5067 / 158:6582
+    - Settings saved toast 158:5419
+    - All read + toast 158:5575
+    - Ticket sheet 158:6083 / 158:6910
+    - Ticket sent toast 158:6441
+  - **States:** Loading 159:6701, Empty 159:6933, Error 159:7444, Help no results 159:7686.
+- Gaps filled:
+  - **Notifications:** 9 notifications grouped Today / Yesterday / This week, 5 of them new (matches the sidebar count of 5). They cover:
+    - PO shipped, new sales order, quote on an RFQ;
+    - batch near expiry (FEFO), assistant reorder, low stock at Al Olaya;
+    - payment received, invoice 10 days overdue, provider invoice due.
+  - **Channels card:** in-app always on, WhatsApp 0554187721 for urgent only, SMS off, email daily summary at 8 AM, quiet hours 10 PM–7 AM. Equal height with the list.
+  - **Notification settings sheet:**
+    - switches for 4 types;
+    - channels as cards (in-app, WhatsApp, SMS, Email);
+    - email summary Select;
+    - quiet hours switch.
+  - **Help centre:**
+    - search with popular chips;
+    - 6 topic cards, equal height;
+    - top questions in the library Accordion;
+    - Nabdi team contact: WhatsApp 0533 210 400, phone 920 001 234, support@nabdisupply.sa, Sunday–Thursday 8 AM–10 PM;
+    - My tickets: TCK-0142 in progress, TCK-0137 resolved.
+  - **Article:** how the assistant works out the suggested quantity. It has 4 steps, the formula and a worked example (900 − 740 = 160), a feedback row, related articles and the Help Bar.
+  - **Ticket sheet:** topic, order number, description, attachment, and reply channels (WhatsApp + email, never app-only).
+  - **Wording:** the page uses «الإشعارات» to match the sidebar label. The pharmacy WhatsApp number now matches the Settings contact mobile.
+- Prototype: 103 links, 4 flows.
+  - Tabs.
+  - Notification settings (header and card) → sheet → saved toast.
+  - Mark all as read → read state with no badges and the sidebar count hidden.
+  - Sidebar switches between Notifications and Help.
+  - Open ticket (header and contact card) → sheet → ticket sent toast.
+  - Topic «المخزون والمساعد الذكي» → article; Help Bar → ticket sheet; search → no results.
+  - Error → Try again.
+- Not wired:
+  - Notification rows: their targets are on other pages, and Figma can't link across pages.
+  - The other 5 topics (one sample article only).
+  - Mark all as read at 768.
+- Audit: no overlaps, no overflow, no clipped frames, no «تم».
