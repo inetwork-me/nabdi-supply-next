@@ -114,6 +114,7 @@ export const settings = {
     minMarginPct: 8,
     maxNearExpiryDiscountPct: 25,
     autoApprovePoUnderHalalas: 2000000,
+    approverUserId: 'u-reem', // step-1 approver for POs that are not auto-approved
     secondApproverUserId: 'u-fahad-q', // finance manager: second approval over the approver's limit
     assistantDraftsListings: true,
     nearExpiryAlerts: { inApp: true, email: true, whatsapp: true },

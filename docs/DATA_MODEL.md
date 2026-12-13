@@ -215,3 +215,9 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
     - The counts hold: 18 open, 6 today; List 6 · Reorder 4 · Near expiry 8.
     - Cards 3 and 8 keep the engine's free qty (28 and 66; Figma 36 and 90) because of reservations, as before.
     - The filler list card rec-082 is now N95 at Al Olaya, because the engine changed.
+
+### Wave 3 decisions (lead)
+
+44. **PO approval rounds.** `settings.thresholds.approverUserId` (u-reem) is the step-1 approver. Every PO that is submitted and not auto-approved gets `{userId, at:null, decision:'pending', step:1}`, both on create and on resubmit after a send-back. A resubmit starts a fresh `approvals` round; the old round stays in `history`. Over the approver's role `poLimitHalalas` a pending step 2 goes to `thresholds.secondApproverUserId` (u-fahad-q). Market POs are never auto-approved.
+45. **Returns follow Figma: goods leave stock when the provider collects them.** A return request only holds the units (`batch.qtyReserved += qty`, line `qtyHeld`), with no movement. Collection (`collectReturnLocked`) releases the hold and writes the negative `return` movement; a rejected or cancelled return releases the hold (`releaseReturnHoldLocked`). Returns opened at receiving (`fromReceipt: true`) hold nothing, because the damaged or short units never entered stock.
+46. **Receipt fields** (Receiving): `status: 'draft' | 'confirmed' | 'with-issues'`; a draft is `DRAFT-<poId>`, one per PO. Lines carry `qtyOrdered, qtyReceived, qtyDamaged, qtyShort, batchId, expiry, condition, issue`. Totals: `netHalalas, vatHalalas, payableHalalas` (good qty × PO price, incl. VAT). Also `invoiceId` (as billed), `returnId`, `confirmedAt`. **Return fields:** `compensation, details, reasonKey, fromReceipt, createdBy`.

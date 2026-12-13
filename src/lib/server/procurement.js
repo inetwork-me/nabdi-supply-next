@@ -60,12 +60,17 @@ export async function createPurchaseOrderLocked({ providerId, rfqId = null, offe
   const po = {
     ...draft,
     status,
-    approvals: status === 'approved' ? [{ userId: null, at, decision: 'auto-approved' }] : [],
+    approvals: status === 'approved' ? [{ userId: null, at, decision: 'auto-approved' }] : firstStep(thresholds),
     history: [...draft.history, { status, at, byUserId: status === 'approved' ? null : userId }],
     totalHalalas: poTotalWithVat(draft),
   }
   await updateCollection('purchaseOrders', (rows) => [...rows, po])
   return po
+}
+
+/** The pending step-1 approval a PO gets when it waits for approval (settings.thresholds.approverUserId). */
+function firstStep(thresholds) {
+  return thresholds.approverUserId ? [{ userId: thresholds.approverUserId, at: null, decision: 'pending', step: 1 }] : []
 }
 
 export function createPurchaseOrder(args) {
@@ -103,6 +108,8 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
       approvalsPatch = r.approvals
     } else {
       status = nextPoStatus(po, event, { thresholds })
+      // A (re)submitted PO that needs approval starts a fresh approval round with the step-1 approver (history keeps the old round).
+      if (event === 'submit' && status === 'pending-approval') approvalsPatch = firstStep(thresholds)
     }
   } catch {
     throw new ActionError('poTransition', 409)

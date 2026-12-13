@@ -1,7 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
-import { receiveIntoBatchLocked, returnOutLocked } from './stock-actions'
+import { receiveIntoBatchLocked, holdForReturnLocked } from './stock-actions'
 import { advancePoLocked, allocateDocNoLocked, businessNow } from './procurement'
 import { matches } from '@/lib/domain/stock-views'
 import { listedByBatch } from '@/lib/domain/assistant'
@@ -415,8 +415,8 @@ export function saveReceiptDraft(body, userId) {
 }
 
 /**
- * Return request from a receipt (map §5.9, lead decision): the batch leaves stock now through returnOutLocked
- * (`return` movement, −qty, ref RET) and a RET row is written with status awaiting-provider.
+ * Return request from a receipt (map §5.9; Figma: goods leave stock when the provider collects them): the units are
+ * held on the batch (qtyReserved += qty, no movement yet) and a RET row is written with status awaiting-provider.
  */
 export function createReturn(body, userId) {
   return withStoreLock(async () => {
@@ -431,10 +431,10 @@ export function createReturn(body, userId) {
     if (typeof qty !== 'number' || !Number.isInteger(qty) || qty < 1) throw new ActionError('qtyInvalid')
     if (qty > returnableQty({ grnId: r.id, batchId: line.batchId, qtyReceived: line.qtyReceived, returns })) throw new ActionError('returnQtyTooHigh')
     const id = await allocateDocNoLocked('returns', 'RET', { today })
-    await returnOutLocked({ batchId: line.batchId, qty, returnId: id, providerId: r.providerId, userId })
+    await holdForReturnLocked({ batchId: line.batchId, qty })
     const row = {
       id, providerId: r.providerId, poId: r.poId, grnId: r.id,
-      lines: [{ productId: line.productId, batchId: line.batchId, qty, reason: SHEET_REASON[body.reasonKey], reasonKey: body.reasonKey }],
+      lines: [{ productId: line.productId, batchId: line.batchId, qty, qtyHeld: qty, reason: SHEET_REASON[body.reasonKey], reasonKey: body.reasonKey }],
       compensation: body.compensation, details: text(body.details) || null, status: 'awaiting-provider', createdAt: at, resolvedAt: null,
       fromReceipt: false, createdBy: userId ?? null,
     }

@@ -171,3 +171,42 @@ export async function returnOutLocked({ batchId, qty, returnId, providerId = nul
   await updateCollection('movements', (rows) => [...rows, { id, at, type: 'return', productId: batch.productId, batchId, branchId: batch.branchId, qty: -qty, ref: { type: 'return', id: returnId }, partyId: providerId, byUserId: userId }])
   return stored
 }
+
+
+/**
+ * Hold units of a batch for a return request (Receiving › return sheet; inside withStoreLock). Figma: the goods
+ * "leave your stock when they collect them", so a request only reserves: qtyReserved += qty, no movement.
+ * qty ≤ writeOffMax (on hand − reserved − listed). The provider's collection later calls collectReturnLocked.
+ */
+export async function holdForReturnLocked({ batchId, qty }) {
+  const batches = await readCollection('batches')
+  const batch = batches.find((b) => b.id === batchId)
+  if (!batch) throw new ActionError('batchNotFound', 404)
+  if (!isQty(qty)) throw new ActionError('qtyInvalid')
+  if (qty > (await writeOffMax(batch))) throw new ActionError('qtyTooHigh')
+  let stored
+  await updateCollection('batches', (rows) => rows.map((b) => {
+    if (b.id !== batchId) return b
+    stored = { ...b, qtyReserved: (b.qtyReserved ?? 0) + qty }
+    return stored
+  }))
+  return stored
+}
+
+/** The provider collected a held return: release the hold and take the units out (negative `return` movement). */
+export async function collectReturnLocked({ batchId, qty, returnId, providerId = null, userId }) {
+  await releaseReturnHoldLocked({ batchId, qty })
+  return returnOutLocked({ batchId, qty, returnId, providerId, userId })
+}
+
+/** A held return was cancelled or rejected: give the units back to free stock. */
+export async function releaseReturnHoldLocked({ batchId, qty }) {
+  let stored
+  await updateCollection('batches', (rows) => rows.map((b) => {
+    if (b.id !== batchId) return b
+    stored = { ...b, qtyReserved: Math.max(0, (b.qtyReserved ?? 0) - qty) }
+    return stored
+  }))
+  if (!stored) throw new ActionError('batchNotFound', 404)
+  return stored
+}

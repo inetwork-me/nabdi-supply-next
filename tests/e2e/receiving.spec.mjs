@@ -1,5 +1,5 @@
 // Receiving & returns (Wave 3): tabs are routes (AR/EN), old Dashboard URLs redirect, the receive flow writes a GRN +
-// batches + movements + PO delivered (and a RET for damaged / short), a return from a receipt leaves stock, and two
+// batches + movements + PO delivered (and a RET for damaged / short), a return from a receipt is held until collection, and two
 // parallel receives of one PO give one GRN and one 409. Writes run in the desktop project only; every write test starts
 // from the seed and the demo data is reset afterwards. Selectors use roles + accessible names.
 import { execSync } from 'node:child_process'
@@ -183,7 +183,7 @@ test.describe('data and writes (desktop, serial, from the seed)', () => {
     await expect(page.getByRole('table').getByRole('row', { name: /RET-1448-015/ })).toContainText('Awaiting provider')
   })
 
-  test('a return from a receipt takes the qty out of the batch', async ({ page, request }) => {
+  test('a return from a receipt holds the qty until the provider collects it', async ({ page, request }) => {
     const before = await (await request.get('/api/batches/B-2612-0544')).json()
     await page.goto('/en/receiving/receipts?return=new&grn=GRN-1448-091&batch=B-2612-0544')
     const sheet = page.getByRole('dialog', { name: 'New return request' })
@@ -198,9 +198,10 @@ test.describe('data and writes (desktop, serial, from the seed)', () => {
     await expect(page.getByRole('table').getByRole('row', { name: /RET-1448-015/ })).toContainText('From GRN-1448-091')
 
     const after = await (await request.get('/api/batches/B-2612-0544')).json()
-    expect(after.qtyOnHand).toBe(before.qtyOnHand - 15)
+    expect(after.qtyOnHand).toBe(before.qtyOnHand)
+    expect(after.qtyReserved ?? 0).toBe((before.qtyReserved ?? 0) + 15)
     const mvs = await (await request.get('/api/movements')).json()
-    expect(mvs.filter((m) => m.ref?.id === 'RET-1448-015').map((m) => [m.type, m.qty, m.batchId])).toEqual([['return', -15, 'B-2612-0544']])
+    expect(mvs.filter((m) => m.ref?.id === 'RET-1448-015')).toHaveLength(0)
   })
 
   test('two parallel receives of the same PO: one GRN, one 409', async ({ request }) => {
