@@ -105,6 +105,14 @@ The JSON store (`src/lib/server/store.js`) keeps one file per collection: seed d
     - Award delivery 3 Rajab is the provider's promise, before the 10 Rajab deadline (not a conflict).
     - Dashboard «تم الشحن» → «انشحن» (copy rule); flagged for the design chat.
 
+17. **Fictional demo data (user decision 2026-12-13).**
+    - Every seed file is labelled fictional demo data. A header comment goes on each fixture, and `org.demo = true` is set.
+    - VAT and CR numbers, including the org's, are **placeholders**: same length and format, obviously not real. VAT is `3000000000000NN` with a 15-digit pattern; CR is `10000000NN` (10 digits). IBANs and account numbers are placeholders too: `SA00 0000 0000 0000 0000 00NN`.
+    - Provider names that match a well-known real Saudi company are replaced by fictional names, AR + EN. Al Dawaa Al Awal, Hayat Pharma Distribution and Dar Al Shifa Clinics are among them. The mapping is logged in §4.
+    - Generic names stay (Al Waha Supplies, Gulf Medical Depot, Al Shifa Medical Complex, …).
+    - Phone numbers use the 05x 000 xxxx placeholder range, and emails use `.example` domains.
+    - This overrides §3.13 for the numbers only. The Figma screens still match in layout and copy.
+
 ## 4. Sidebar counts (from data)
 - assistant = open recommendations created today (6, "+6 new today")
 - rfq = incoming RFQs awaiting my offer (3)
