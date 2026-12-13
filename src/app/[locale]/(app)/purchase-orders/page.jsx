@@ -1,8 +1,9 @@
 import { setRequestLocale } from 'next-intl/server'
-import { ModulePlaceholder } from '@/components/supply/module-placeholder'
+import { PoTabPage } from './_shared'
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ModulePlaceholder module="purchase-orders" />
+  // legacy: old Dashboard URLs ?po=<id> / ?tab=… redirect (inside the Suspense child, where searchParams are read).
+  return <PoTabPage tab="inProgress" searchParams={searchParams} locale={locale} legacy />
 }
