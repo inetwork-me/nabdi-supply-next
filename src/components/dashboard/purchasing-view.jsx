@@ -85,7 +85,7 @@ export async function PurchasingView({ data, locale }) {
           href={LINKS.reports}
           label={t('purchasing.kpi.savings')}
           icon="discount-circle"
-          value={<KpiMoney value={kpis.savings.value ?? 0} locale={locale} />}
+          value={<KpiMoney value={kpis.savings.value} locale={locale} />}
           delta={kpis.savings.pct != null ? pct(kpis.savings.pct, locale) : undefined}
           tone={deltaTone(kpis.savings.pct)}
           trend="up"
@@ -123,12 +123,13 @@ export async function PurchasingView({ data, locale }) {
               {stockAlerts.rows.map((r) => {
                 const qty = qtyUnit(t, r.qty, r.product, locale)
                 const days = formatNumber(r.days ?? 0)
+                const cover = (r.days ?? 0) <= 0 ? 'zero' : 'other'
                 const name = pick(r.product.name, locale)
                 return (
                   <Link key={r.productId} href={LINKS.product(r.productId)} className="block rounded-md text-inherit no-underline outline-none hover:bg-muted/50 focus-visible:ring-[3px] focus-visible:ring-ring/50">
                     <ListRow
                       title={name}
-                      meta={r.limit != null ? t('purchasing.alerts.row', { qty, limit: formatNumber(r.limit), days }) : t('purchasing.alerts.rowNoLimit', { qty, days })}
+                      meta={r.limit != null ? t('purchasing.alerts.row', { qty, limit: formatNumber(r.limit), days, cover }) : t('purchasing.alerts.rowNoLimit', { qty, days, cover })}
                       trailing={r.progress != null && <Progress value={r.progress} className="w-[120px]" aria-label={name} />}
                     />
                   </Link>

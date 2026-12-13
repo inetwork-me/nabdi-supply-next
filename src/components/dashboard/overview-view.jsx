@@ -16,8 +16,13 @@ import { money, pct, qtyUnit, relText, deltaText, monthLabel } from './format'
 import { deltaTone } from '@/lib/domain/dashboard'
 import { ltr } from '@/lib/domain/ids'
 
-/** Money for a KPI: compact below lg (the 768 frames: «1.28 مليون ر.س»), whole riyals from lg. */
-export function KpiMoney({ value, locale }) {
+/**
+ * Money for a KPI in whole riyals; `compact` only for Stock value below lg (the 768 frame: «1.28 مليون ر.س»).
+ * An unknown value shows «—», never «0 ر.س».
+ */
+export function KpiMoney({ value, locale, compact = false }) {
+  if (value == null || Number.isNaN(value)) return <span aria-label="—">—</span>
+  if (!compact) return money(value, locale)
   return (
     <>
       <span className="lg:hidden">{money(value, locale, { compact: true })}</span>
@@ -91,7 +96,7 @@ export async function OverviewView({ data, locale }) {
           href={LINKS.stock}
           label={t('overview.kpi.stockValue')}
           icon="box"
-          value={<KpiMoney value={kpis.stockValue.value} locale={locale} />}
+          value={<KpiMoney value={kpis.stockValue.value} locale={locale} compact />}
           delta={deltaText(kpis.stockValue.delta, locale)}
           tone={deltaTone(kpis.stockValue.delta)}
           trend={kpis.stockValue.delta > 0 ? 'up' : 'neutral'}
@@ -112,7 +117,7 @@ export async function OverviewView({ data, locale }) {
           href={LINKS.reports}
           label={t('overview.kpi.netProfit')}
           icon="wallet-money"
-          value={<KpiMoney value={kpis.profit.value ?? 0} locale={locale} />}
+          value={<KpiMoney value={kpis.profit.value} locale={locale} />}
           delta={deltaText(kpis.profit.delta, locale)}
           tone={deltaTone(kpis.profit.delta)}
           trend="up"

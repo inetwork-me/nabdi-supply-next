@@ -8,7 +8,7 @@ export const LINKS = {
   repeatOrder: '/purchase-orders?tab=completed',
   listProduct: '/listings?sheet=new',
   assistant: '/assistant',
-  rec: (id, action = 'math') => `/assistant?rec=${encodeURIComponent(id)}&action=${action}`,
+  rec: (id, open = 'math') => `/assistant?rec=${encodeURIComponent(id)}&open=${open}`,
   stock: '/stock',
   nearExpiry: '/stock/near-expiry',
   batch: (id) => `/stock/batches?q=${encodeURIComponent(id)}`,

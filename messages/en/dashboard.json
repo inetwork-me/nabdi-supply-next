@@ -169,8 +169,8 @@
       "title": "Stock alerts",
       "subtitle": "{count, plural, one {# product} other {# products}} below the reorder point",
       "rfqAll": "RFQ for all",
-      "row": "{qty} left · reorder at {limit} · {days} days",
-      "rowNoLimit": "{qty} left · {days} days",
+      "row": "{qty} left · reorder at {limit} · {cover, select, zero {Out of stock} other {{days} days}}",
+      "rowNoLimit": "{qty} left · {cover, select, zero {Out of stock} other {{days} days}}",
       "autoReorderSoon": "Soon: auto-reorder via NabdiTech",
       "empty": "All your products are above the reorder point"
     },

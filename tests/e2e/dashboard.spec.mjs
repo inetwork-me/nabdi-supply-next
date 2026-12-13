@@ -89,7 +89,33 @@ test('overview: KPI, alert, card and row links land on their routes', async ({ p
   if (isDesktop(page)) await follow(page, from, main.getByRole('link', { name: t.actions.uploadShortage, exact: true }), lands(L, '/rfq', 'new=1&from=upload'))
   // Recommendations card
   await follow(page, from, main.getByRole('link', { name: t.common.allRecommendations, exact: true }), lands(L, '/assistant'))
-  await follow(page, from, main.locator('table a[href*="/assistant?rec="]'), /\/ar\/assistant\?rec=rec-\d+&action=math$/)
+  await follow(page, from, main.locator('table a[href*="/assistant?rec="]'), /\/ar\/assistant\?rec=rec-\d+&open=math$/)
+  expect(errors).toEqual([])
+})
+
+test('overview: a recommendation row opens the math sheet; Edit / Dismiss open their dialogs', async ({ page }) => {
+  test.skip(!isDesktop(page), 'same links at 768')
+  const errors = trackErrors(page)
+  const from = '/ar/dashboard'
+  await open(page, 'ar', '/dashboard')
+  const href = await page.locator('main table a[href*="/assistant?rec="]:visible').first().getAttribute('href')
+  const id = new URL(href, 'http://x').searchParams.get('rec')
+  // The assistant reads ?rec=&open= in its own module: skip until that side is merged.
+  await page.goto(`/ar/assistant?rec=${id}&open=math`, { waitUntil: 'networkidle' })
+  const reads = await page.getByRole('dialog').first().isVisible({ timeout: 5_000 }).catch(() => false)
+  test.skip(!reads, 'assistant does not read ?rec=&open= yet (assistant builder)')
+
+  await page.goto(from, { waitUntil: 'networkidle' })
+  await page.locator('main table a[href*="/assistant?rec="]:visible').first().click()
+  await expect(page).toHaveURL(new RegExp(`/ar/assistant\\?rec=${id}&open=math$`), { timeout: 60_000 })
+  await expect(page.getByRole('dialog')).toBeVisible({ timeout: 30_000 })
+  for (const [item, open] of [[M.ar.overview.recs.edit, 'edit'], [M.ar.overview.recs.dismiss, 'dismiss']]) {
+    await page.goto(from, { waitUntil: 'networkidle' })
+    await page.locator('main table [data-row-menu]:visible').first().click()
+    await page.getByRole('menuitem', { name: item }).click()
+    await expect(page).toHaveURL(new RegExp(`/ar/assistant\\?rec=${id}&open=${open}$`), { timeout: 60_000 })
+    await expect(page.getByRole('dialog')).toBeVisible({ timeout: 30_000 })
+  }
   expect(errors).toEqual([])
 })
 
@@ -183,6 +209,10 @@ test('states: loading, empty and error (dev preview) keep the page top and tabs'
   await page.goto('/ar/dashboard?state=empty')
   await expect(page.getByText(M.ar.states.emptyTitle)).toBeVisible({ timeout: 60_000 })
   await expect(page.getByRole('link', { name: M.ar.states.emptyAction })).toHaveAttribute('href', '/ar/stock?sheet=add-batch')
+  // Add stock opens Stock's Add batch sheet (not just the URL).
+  await page.getByRole('link', { name: M.ar.states.emptyAction }).filter({ visible: true }).first().click()
+  await expect(page).toHaveURL(/\/ar\/stock\?sheet=add-batch$/, { timeout: 60_000 })
+  await expect(page.getByRole('dialog')).toBeVisible({ timeout: 30_000 })
   await page.goto('/ar/dashboard/purchasing?state=error')
   await expect(page.getByText(M.ar.states.errorTitle)).toBeVisible({ timeout: 60_000 })
   await expect(tab(page, 'ar', 'purchasing')).toHaveAttribute('aria-selected', 'true')

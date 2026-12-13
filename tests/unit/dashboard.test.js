@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import * as D from '@/lib/domain/dashboard'
+import { describeBatches } from '@/lib/domain/stock'
+import { nearExpiryView } from '@/lib/domain/stock-views'
+import seedBatches from '../../data/seed/batches.json'
+import seedListings from '../../data/seed/listings.json'
+import settings from '../../data/seed/settings.json'
 
 const today = '2026-12-10' // 1 Rajab 1448 (Thursday)
 
@@ -281,5 +286,21 @@ describe('recommendations and empty org', () => {
     expect(D.isEmptyOrg({})).toBe(true)
     expect(D.isEmptyOrg({ batches: [batch('a')] })).toBe(false)
     expect(D.isEmptyOrg({ batches: [batch('a', { status: 'written-off' })], rfqs: [{ direction: 'incoming' }] })).toBe(true)
+  })
+})
+
+describe('near expiry matches Stock › Near expiry (one rule, M5)', () => {
+  it('any status counts: a listed batch inside the window is near expiry', () => {
+    const rows = [batch('l', { status: 'listed', daysToExpiry: 40 }), batch('x', { status: 'expired', daysToExpiry: -1 }), batch('far', { daysToExpiry: 91 })]
+    expect(D.nearExpiry(rows, { window: 90 })).toMatchObject({ count: 1, value: 1000, ids: ['l'] })
+  })
+  it('seed: same count and value as the Stock view (14 batches)', () => {
+    const rows = describeBatches({ batches: seedBatches, listings: seedListings, today: settings.today })
+    const window = settings.thresholds.nearExpiryWindowDays
+    const stock = nearExpiryView(rows, { window }).alert
+    const mine = D.nearExpiry(rows, { window })
+    expect(mine.count).toBe(stock.count)
+    expect(mine.value).toBe(stock.valueHalalas)
+    expect(mine.count).toBe(14)
   })
 })

@@ -31,6 +31,9 @@ export function SalesChart({ series, delta, isBest, current, monthName, year }) 
       yTickFormatter={(v) => compactTick(v, locale).replace(' ', '\u00A0')}
       footer={footer}
       ariaLabel={`${t('title')} · ${t('subtitle', { year })}`}
+      // Y labels sit outside the plot (Figma 7:72). In RTL the tick's `start` anchor is its right edge, so «10 ألف»
+      // grew back over the plot; `end` = the left edge in RTL (and the same as today's anchor in LTR).
+      className="[&_.recharts-yAxis-tick-labels_text]:[text-anchor:end]"
     />
   )
 }

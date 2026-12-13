@@ -23,11 +23,13 @@ export function KpiLink({ href, ...props }) {
 /** Content card (rounded-xl border bg-card shadow-sm p-6) with a header: title, subtitle, action at the logical end. */
 export function SectionCard({ title, subtitle, action, gap = 'gap-4', className, children, ...props }) {
   return (
-    <Card className={cn('h-full', gap, className)} {...props}>
-      <CardHeader>
+    // min-w-0: a grid item may shrink below its rows' content (390: no horizontal overflow).
+    <Card className={cn('h-full min-w-0', gap, className)} {...props}>
+      {/* Below sm the action drops under the title instead of pushing the card wider. */}
+      <CardHeader className="max-sm:has-data-[slot=card-action]:grid-cols-1">
         <CardTitle as="h2">{title}</CardTitle>
         {subtitle && <CardDescription>{subtitle}</CardDescription>}
-        {action && <CardAction>{action}</CardAction>}
+        {action && <CardAction className="max-sm:col-start-1 max-sm:row-span-1 max-sm:row-start-3 max-sm:mt-3 max-sm:justify-self-start">{action}</CardAction>}
       </CardHeader>
       {children}
     </Card>

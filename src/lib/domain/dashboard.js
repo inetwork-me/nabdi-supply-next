@@ -157,9 +157,10 @@ export function listedValue(listings = [], branchIds) {
   return listings.filter((l) => l.status === 'active' && inScope(branchIds)(l)).reduce((s, l) => s + (l.qtyListed ?? 0) * (l.priceHalalas ?? 0), 0)
 }
 
-/** Live, unexpired batches with status near-expiry and expiry within `window` days: { count, value, ids }. */
+/** Live, unexpired batches expiring within `window` days, any status ("Loss you can avoid"): { count, value, ids }. */
 export function nearExpiry(batches = [], { window = 90 } = {}) {
-  const rows = batches.filter((b) => isLive(b) && b.status === 'near-expiry' && b.daysToExpiry != null && b.daysToExpiry >= 0 && b.daysToExpiry <= window)
+  // Same rule as Stock › Near expiry and the assistant: live, not expired, 0 ≤ daysToExpiry ≤ window, any status.
+  const rows = batches.filter((b) => isLive(b) && b.status !== 'expired' && b.daysToExpiry != null && b.daysToExpiry >= 0 && b.daysToExpiry <= window)
   return { count: rows.length, value: rows.reduce((s, b) => s + b.qtyOnHand * b.costHalalas, 0), ids: rows.map((b) => b.id) }
 }
 
