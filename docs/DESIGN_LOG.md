@@ -312,3 +312,36 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - Ratings turned fully amber after the text swap; now only the ★ is amber.
 - EN copy: column headers "Purchases" / "6-month sales", "Invoice overdue / 10 days · SAR 518.00", "Sell your products", "CR and licence checked", "From 41 buyers", "Surplus stock", "Monitors and cannulas", badge "In review" (dictionary updated). Amount cells padding 0/4.
 - Audit: no overlaps, no overflow, no Arabic in the English frames.
+
+## Settings · Arabic (page 3:16)
+- Frames (1440 / 768):
+  - Company 147:60 / 147:1261
+  - Branches 147:2030 / 147:2657
+  - Users & roles 147:3136 / 147:3846
+  - Payment & VAT 147:4397 / 147:5100
+  - Assistant thresholds 147:5663 / 147:6380
+- Overlays:
+  - Invite user sheet: 148:4560 at 1440, 148:4887 at 768.
+  - Invite sent toast 148:4752.
+  - Settings saved toast 148:4831.
+- States: Loading 148:5069 · Error 148:5166.
+- Layout: at 1440, a settings nav card (5 Sidebar Items) sits next to the panel. At 768 a "Section" Select replaces the nav.
+- Gaps filled:
+  - Company: Al Rayhan Medical Pharmacy, CR / VAT numbers, short national address, purchasing email, switches for logo printing and Hijri-first documents.
+  - Branches: 3 branches. Al Malaz is "buy only", with selling on Nabdi off. A per-branch modules card notes that turning a module off breaks nothing (modular rule).
+  - Users: 12 users. The list shows job titles instead of emails, so the column fits. 1 invite is pending. Roles card lists 5 roles.
+  - Payment & VAT: 15% VAT, e-invoice QR, payment methods as text only (bank transfer, mada / credit card, 30-day terms up to SAR 20,000), collection IBAN, invoice prefix INV-1448- (LRM-wrapped).
+  - Assistant thresholds: the shortfall formula in an Info alert.
+    - Stock: cover 30 d, lead time 3 d, safety stock 7 d.
+    - Expiry and prices: 90-day expiry window, 8% minimum margin, 25% maximum discount.
+    - Approvals: auto-approve POs under SAR 20,000; the assistant drafts listings; near-expiry alerts go by notification, email and WhatsApp.
+  - Invite sheet: invite sent by WhatsApp + email (never app-only).
+- Prototype: 70 links.
+  - Nav between sections at 1440; breadcrumb goes back to Company.
+  - The 768 Section select cycles through the sections.
+  - Invite flow: sheet → toast (1440) or back to Users (768).
+  - Save on Assistant thresholds → Saved toast.
+  - Error state: Try again → Company.
+  - Flows: "Settings · AR · 1440" and "Settings · AR · 768".
+- Not wired: "Add branch" (no branch sheet designed). Cancel and the other Save buttons don't navigate, because a link to the same frame isn't allowed.
+- Audit: no overlaps, no overflow, no clipped frames, no «تم».
