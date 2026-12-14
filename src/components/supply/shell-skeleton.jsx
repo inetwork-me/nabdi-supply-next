@@ -14,7 +14,6 @@ export function ShellSkeleton() {
           <Skeleton className="h-4 w-40" />
         </div>
         <main className="flex flex-1 flex-col gap-4 p-4 md:p-6 lg:gap-6 lg:p-8">
-          <Skeleton className="h-9 w-56" />
           <Skeleton className="h-64 w-full rounded-xl" />
         </main>
       </div>

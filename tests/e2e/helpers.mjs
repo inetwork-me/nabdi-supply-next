@@ -38,7 +38,7 @@ export function trackErrors(page) {
 /** URL path matcher for /<locale><href> (no trailing slash, optional query/hash). */
 export const pathRe = (locale, href) => new RegExp(`/${locale}${esc(href)}/?(?:[?#].*)?$`)
 
-/** The page shows the module: visible h1 = label, breadcrumb's current page = label. */
+/** The page shows the module: sr-only h1 (v1.1 compact page top) = label, breadcrumb's current page = label. */
 export async function expectModulePage(page, item, locale, { breadcrumb = true } = {}) {
   await expect(page.getByRole('heading', { level: 1, name: item.label[locale], exact: true })).toBeVisible()
   if (breadcrumb) {
