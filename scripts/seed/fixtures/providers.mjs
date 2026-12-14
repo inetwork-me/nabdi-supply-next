@@ -99,12 +99,15 @@ export const buyers = [
 ]
 
 // frame: Directory 144:10553 / 140:2171 (4 visible rows; the rest is generated filler)
+// Directory contacts (Wave 5): placeholder sales desks so «راسلهم» has somewhere to go (decision 17 placeholders).
+const desk = (n, slug) => ({ contact: { name: t('Sales desk', 'مكتب المبيعات'), title: t('Sales', 'المبيعات'), phone: phone(4, 4100 + n), email: `sales@${slug}.example`, whatsapp: phone(4, 4100 + n) } })
+
 export const directory = [
-  { id: 'prv-al-mada', name: t('Al Mada Medical Supplies Co.', 'شركة المدى للمستلزمات الطبية'), type: t('Supplies depot', 'مستودع مستلزمات'), city: RIYADH, relations: ['directory'], status: 'verified', verified: true, rating: 4.8, ratingsCount: 126, deliveryDays: 2, coversMyProducts: 18, ...ids(21) },
-  // §3.17 rename: was "Hayat Pharma Distribution Co." «شركة حياة لتوزيع الأدوية»
-  { id: 'prv-al-murjan', name: t('Al Murjan Pharma Distribution Co.', 'شركة المرجان لتوزيع الأدوية'), type: t('Pharma distributor', 'موزّع أدوية'), city: t('Jeddah', 'جدة'), relations: ['directory'], status: 'verified', verified: true, rating: 4.5, ratingsCount: 342, deliveryDays: 3, coversMyProducts: 11, ...ids(22) },
-  { id: 'prv-al-salam', name: t('Al Salam Specialist Hospital', 'مستشفى السلام التخصصي'), type: t('Hospital (sells surplus)', 'مستشفى (يبيع الفائض)'), city: RIYADH, relations: ['directory'], status: 'verified', verified: true, rating: 4.4, ratingsCount: 58, deliveryDays: 1, coversMyProducts: 7, ...ids(23) },
-  { id: 'prv-al-aman', name: t('Al Aman Medical Devices Est.', 'مؤسسة الأمان للأجهزة الطبية'), type: t('Medical devices', 'أجهزة طبية'), city: t('Al Khobar', 'الخبر'), relations: ['directory'], status: 'in-review', verified: false, rating: 4.1, ratingsCount: 87, deliveryDays: 4, coversMyProducts: 5, ...ids(24) },
+  { id: 'prv-al-mada', name: t('Al Mada Medical Supplies Co.', 'شركة المدى للمستلزمات الطبية'), type: t('Supplies depot', 'مستودع مستلزمات'), city: RIYADH, relations: ['directory'], status: 'verified', verified: true, rating: 4.8, ratingsCount: 126, deliveryDays: 2, coversMyProducts: 18, ...ids(21), ...desk(21, 'al-mada') },
+  // §3.17 rename + decision 11 (no medicines in Supply): was "Hayat Pharma Distribution Co." «شركة حياة لتوزيع الأدوية»
+  { id: 'prv-al-murjan', name: t('Al Murjan Medical Supplies Distribution Co.', 'شركة المرجان لتوزيع المستلزمات الطبية'), type: t('Supplies distributor', 'موزّع مستلزمات'), city: t('Jeddah', 'جدة'), relations: ['directory'], status: 'verified', verified: true, rating: 4.5, ratingsCount: 342, deliveryDays: 3, coversMyProducts: 11, ...ids(22), ...desk(22, 'al-murjan') },
+  { id: 'prv-al-salam', name: t('Al Salam Specialist Hospital', 'مستشفى السلام التخصصي'), type: t('Hospital (sells surplus)', 'مستشفى (يبيع الفائض)'), city: RIYADH, relations: ['directory'], status: 'verified', verified: true, rating: 4.4, ratingsCount: 58, deliveryDays: 1, coversMyProducts: 7, ...ids(23), ...desk(23, 'al-salam') },
+  { id: 'prv-al-aman', name: t('Al Aman Medical Devices Est.', 'مؤسسة الأمان للأجهزة الطبية'), type: t('Medical devices', 'أجهزة طبية'), city: t('Al Khobar', 'الخبر'), relations: ['directory'], status: 'in-review', verified: false, rating: 4.1, ratingsCount: 87, deliveryDays: 4, coversMyProducts: 5, ...ids(24), ...desk(24, 'al-aman') },
 ]
 
 // frame: Incoming RFQs 65:17530 / 60:2254 · Dashboard 27:22577 (buyers named in RFQs)

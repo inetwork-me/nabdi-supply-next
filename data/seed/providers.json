@@ -792,6 +792,19 @@
     "coversMyProducts": 18,
     "cr": "1000000021",
     "vatNo": "300000000000021",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 4121",
+      "email": "sales@al-mada.example",
+      "whatsapp": "054 000 4121"
+    },
     "sells": {
       "ar": "مستودع مستلزمات",
       "en": "Supplies depot"
@@ -802,12 +815,12 @@
   {
     "id": "prv-al-murjan",
     "name": {
-      "ar": "شركة المرجان لتوزيع الأدوية",
-      "en": "Al Murjan Pharma Distribution Co."
+      "ar": "شركة المرجان لتوزيع المستلزمات الطبية",
+      "en": "Al Murjan Medical Supplies Distribution Co."
     },
     "type": {
-      "ar": "موزّع أدوية",
-      "en": "Pharma distributor"
+      "ar": "موزّع مستلزمات",
+      "en": "Supplies distributor"
     },
     "city": {
       "ar": "جدة",
@@ -824,9 +837,22 @@
     "coversMyProducts": 11,
     "cr": "1000000022",
     "vatNo": "300000000000022",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 4122",
+      "email": "sales@al-murjan.example",
+      "whatsapp": "054 000 4122"
+    },
     "sells": {
-      "ar": "موزّع أدوية",
-      "en": "Pharma distributor"
+      "ar": "موزّع مستلزمات",
+      "en": "Supplies distributor"
     },
     "joinedAt": "2022-08-01T10:00:00+03:00",
     "listedCount": 342
@@ -856,6 +882,19 @@
     "coversMyProducts": 7,
     "cr": "1000000023",
     "vatNo": "300000000000023",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 4123",
+      "email": "sales@al-salam.example",
+      "whatsapp": "054 000 4123"
+    },
     "sells": {
       "ar": "مستشفى (يبيع الفائض)",
       "en": "Hospital (sells surplus)"
@@ -888,6 +927,19 @@
     "coversMyProducts": 5,
     "cr": "1000000024",
     "vatNo": "300000000000024",
+    "contact": {
+      "name": {
+        "ar": "مكتب المبيعات",
+        "en": "Sales desk"
+      },
+      "title": {
+        "ar": "المبيعات",
+        "en": "Sales"
+      },
+      "phone": "054 000 4124",
+      "email": "sales@al-aman.example",
+      "whatsapp": "054 000 4124"
+    },
     "sells": {
       "ar": "أجهزة طبية",
       "en": "Medical devices"

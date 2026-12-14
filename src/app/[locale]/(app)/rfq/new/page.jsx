@@ -35,7 +35,7 @@ async function Content({ locale, searchParams }) {
   if (!draftId && from === 'reorder') redirect(`/${locale}${await reorderTarget()}`)
   let data
   try {
-    data = await getNewRfqForm({ draftId, productId: one(sp.product, null), qty: one(sp.qty, null), fromId: from && from !== 'upload' ? from : null, missing: one(sp.missing, null) })
+    data = await getNewRfqForm({ draftId, productId: one(sp.product, null), qty: one(sp.qty, null), fromId: from && from !== 'upload' ? from : null, missing: one(sp.missing, null), providerId: one(sp.provider, null) })
   } catch (e) {
     console.error('[rfq] new RFQ read failed', e)
   }

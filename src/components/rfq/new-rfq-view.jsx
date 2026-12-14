@@ -57,8 +57,8 @@ function initial(data) {
     deliverBy: d?.deliverBy && d.deliverBy > today ? d.deliverBy : addDays(today, 9),
     closesAt: d?.closesAt && d.closesAt >= today ? d.closesAt : addDays(today, 2),
     paymentTerms: d?.paymentTerms ?? 'net-30',
-    scope: d?.scope ?? 'market',
-    invited: d?.invitedProviderIds ?? [],
+    scope: d?.scope ?? (data.invite?.length ? 'selected' : 'market'),
+    invited: d?.invitedProviderIds ?? data.invite ?? [],
     note: d?.note ?? '',
   }
 }

@@ -257,7 +257,7 @@ export async function getRfqDetail(id) {
 /* New RFQ form                                                                                                       */
 /* ----------------------------------------------------------------------------------------------------------------- */
 
-export async function getNewRfqForm({ draftId = null, productId = null, qty = null, fromId = null, missing = null } = {}) {
+export async function getNewRfqForm({ draftId = null, productId = null, qty = null, fromId = null, missing = null, providerId = null } = {}) {
   const ctx = await base()
   const last = lastPoPrices(ctx.pos)
   const products = ctx.products
@@ -304,6 +304,8 @@ export async function getNewRfqForm({ draftId = null, productId = null, qty = nu
     draft,
     draftMissing,
     prefill,
+    // `?provider=<id>` (Providers › «اطلب أسعار منهم»): send to that provider only
+    invite: !draft && providerId && suppliers.some((s) => s.id === providerId) ? [providerId] : null,
   }
 }
 
