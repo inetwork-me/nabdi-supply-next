@@ -1,1 +1,311 @@
-{}
+{
+  "title": "Settings",
+  "subtitle": "Your business, branches and users, how you take payment and VAT, and the smart assistant’s limits.",
+  "crumbs": {
+    "home": "Home",
+    "settings": "Settings"
+  },
+  "nav": {
+    "label_proposed": "Settings sections",
+    "section": "Section",
+    "company": "Company",
+    "branches": "Branches",
+    "users": "Users & roles",
+    "payment": "Payment & VAT",
+    "assistant": "Assistant thresholds"
+  },
+  "actions": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "addBranch": "Add branch",
+    "inviteUser": "Invite a user",
+    "changeLogo": "Change logo",
+    "sendInvite": "Send invite",
+    "ok": "OK",
+    "tryAgain": "Try again",
+    "close_proposed": "Close",
+    "more_proposed": "More options",
+    "branchModules_proposed": "Branch modules",
+    "editBranch_proposed": "Edit branch",
+    "changeRole_proposed": "Change role",
+    "changeBranches_proposed": "Change branches",
+    "resendInvite_proposed": "Send the invite again",
+    "deactivateUser_proposed": "Deactivate account",
+    "addBranchConfirm_proposed": "Add branch"
+  },
+  "company": {
+    "title": "Business identity",
+    "description": "Shown on invoices, purchase orders and in the Nabdi directory",
+    "onNabdi": "On Nabdi since {year} · {count, plural, one {# branch} other {# branches}}",
+    "logoAlt_proposed": "{name} logo",
+    "logoHint_proposed": "PNG, JPG or SVG, under 1 MB",
+    "fields": {
+      "businessName": "Business name",
+      "businessType": "Business type",
+      "cr": "Commercial registration",
+      "vatNo": "VAT number",
+      "city": "City",
+      "nationalAddress": "National address",
+      "contactMobile": "Contact mobile",
+      "purchasingEmail": "Purchasing email"
+    },
+    "businessTypes_proposed": {
+      "pharmacy": "Pharmacy",
+      "hospital": "Hospital",
+      "clinic": "Clinic",
+      "medicalStore": "Medical store",
+      "careCenter": "Care center",
+      "supplier": "Medical supplies provider"
+    },
+    "cities_proposed": {
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "makkah": "Makkah",
+      "madinah": "Madinah",
+      "dammam": "Dammam",
+      "khobar": "Al Khobar",
+      "qassim": "Qassim",
+      "abha": "Abha",
+      "tabuk": "Tabuk",
+      "hail": "Hail"
+    },
+    "documents": {
+      "title": "Documents",
+      "printLogo": "Print the logo on invoices and purchase orders",
+      "hijriFirst": "Hijri date first, Gregorian below it",
+      "hijriFirstHint": "On every document and report"
+    }
+  },
+  "branches": {
+    "title": "Your branches",
+    "description": "Stock value at cost, {amount} in total",
+    "cols": {
+      "branch": "Branch",
+      "managerUsers": "Manager and users",
+      "modules": "Modules",
+      "status": "Status",
+      "stockValue": "Stock value"
+    },
+    "users": "{count, plural, one {# user} other {# users}}",
+    "status": {
+      "main": "Main branch",
+      "active": "Active",
+      "buyingOnly": "Buying only",
+      "sellingOnly_proposed": "Selling only"
+    },
+    "modules": {
+      "allOn": "All modules on",
+      "count": "{count} modules",
+      "onOf": "{on} of {total} modules",
+      "offLine": {
+        "selling": "Selling on Nabdi off",
+        "buying_proposed": "Marketplace and buying off",
+        "assistant_proposed": "Smart assistant off",
+        "other_proposed": "{module} off"
+      },
+      "offCount_proposed": "{count, plural, one {# module off} other {# modules off}}"
+    },
+    "modulesCard": {
+      "title": "{branch} modules",
+      "description": "Turn any module on or off for this branch only",
+      "buying": "Marketplace and buying",
+      "buyingHint": "Orders from providers and receives",
+      "selling": "Selling on Nabdi",
+      "sellingHint": "Lists products and takes sales orders",
+      "assistant": "Smart assistant",
+      "assistantHint": "Reorder recommendations for the branch",
+      "invoices_proposed": "Invoices & payments",
+      "invoicesHint_proposed": "The branch’s invoices and payments",
+      "reports_proposed": "Reports",
+      "reportsHint_proposed": "Profit, stock age and expiry losses",
+      "providers_proposed": "Providers",
+      "providersHint_proposed": "Suppliers, buyers and the Nabdi directory",
+      "alertTitle": "Turning a module off breaks nothing",
+      "alertBody": "Open orders carry on as normal; the branch just can’t start new ones in that module."
+    },
+    "sheet_proposed": {
+      "title": "Add branch",
+      "description": "A new branch starts with every module on; turn off what it doesn’t need.",
+      "nameAr": "Branch name (Arabic)",
+      "nameEn": "Branch name (English)",
+      "district": "District",
+      "city": "City",
+      "manager": "Branch manager"
+    }
+  },
+  "users": {
+    "title": "Users",
+    "description": "{users, plural, one {# user} other {# users}} in {branches, plural, one {# branch} other {# branches}}",
+    "cols": {
+      "user": "User",
+      "branches": "Branches",
+      "role": "Role",
+      "status": "Status",
+      "lastSignIn": "Last sign-in"
+    },
+    "branchesAll": "All branches",
+    "branchesCount": "{count, plural, one {# branch} other {# branches}}",
+    "branchesAnd": "and {branch}",
+    "roleShort": {
+      "role-admin": "All permissions",
+      "role-purchasing_proposed": "RFQs and purchase orders",
+      "role-stock": "Receiving and batches",
+      "role-sales": "Listings and sales orders",
+      "role-accountant": "Invoices and reports"
+    },
+    "status": {
+      "active": "Active",
+      "invited": "Invite pending",
+      "inviteExpired_proposed": "Invite expired",
+      "inactive_proposed": "Deactivated"
+    },
+    "lastSignIn": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "time": "{time}",
+      "never": "Not yet",
+      "neverLine2": "signed in",
+      "date_proposed": "{date}"
+    },
+    "pager": {
+      "showing": "Showing {from} to {to} of {total, plural, one {# user} other {# users}}",
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "roles": {
+    "title": "Roles",
+    "description": "Each role sees only the modules it needs",
+    "count": "{count, plural, one {# user} other {# users}}",
+    "lineWithCount": "{line} · {count}",
+    "line": {
+      "role-admin": "Everything, including branches and users",
+      "role-purchasing": "RFQs and purchase orders up to {limit}",
+      "role-stock": "Receiving, returns and batches",
+      "role-sales": "Listings and sales orders",
+      "role-accountant": "Invoices, payments and reports"
+    }
+  },
+  "payment": {
+    "vat": {
+      "title": "VAT",
+      "vatNo": "VAT number",
+      "vatRate": "VAT rate",
+      "vatRateFixed_proposed": "The statutory rate; it can’t be changed here",
+      "pricesIncludeVat": "My listed prices include VAT",
+      "pricesIncludeVatHint": "If off, {rate} is added at checkout",
+      "eInvoiceQr": "E-invoices with a QR code",
+      "eInvoiceQrHint": "As e-invoicing rules require"
+    },
+    "methods": {
+      "title": "Payment methods you accept from buyers",
+      "bankTransfer": "Bank transfer",
+      "bankTransferHint": "To the account below",
+      "card": "mada or credit card",
+      "cardHint": "Funds arrive within 2 working days",
+      "terms": "{days}-day terms for trusted buyers",
+      "termsHint": "Up to {amount} per buyer"
+    },
+    "account": {
+      "title": "Collection account and invoice numbers",
+      "iban": "IBAN",
+      "holder": "Account holder",
+      "invoicePrefix": "Invoice prefix",
+      "nextInvoiceNo": "Next invoice number",
+      "autoNumberHint_proposed": "Updates automatically with every invoice"
+    }
+  },
+  "assistant": {
+    "formulaTitle": "How the assistant works out what to list",
+    "formulaBody": "Surplus = stock − (cover days × average daily sales) − safety stock. It lists the surplus up to market demand, earliest-expiring batches first.",
+    "days": "{count, plural, one {day} other {days}}",
+    "stock": {
+      "title": "Stock",
+      "targetCover": "Target cover",
+      "targetCoverHint": "How many days your stock should last",
+      "leadTime": "Lead time",
+      "leadTimeHint": "From order to arrival",
+      "safetyStock": "Safety stock",
+      "safetyStockHint": "A buffer on top of cover"
+    },
+    "expiry": {
+      "title": "Expiry and prices",
+      "window": "Near-expiry window",
+      "windowHint": "Suggests a deal inside it",
+      "minMargin": "Minimum margin",
+      "minMarginHint": "Never suggests a lower price",
+      "maxDiscount": "Maximum near-expiry discount",
+      "maxDiscountHint": "Any loss is shown to you"
+    },
+    "approvals": {
+      "title": "Approvals",
+      "autoApprove": "Auto-approve purchase orders under",
+      "autoApproveHint": "Above this, an admin approves",
+      "draftListings": "Let the assistant draft listings",
+      "draftListingsHint": "Nothing goes live without your OK",
+      "expiryAlerts": "Alert me when a batch nears expiry",
+      "expiryAlertsHint": "By notification, email and WhatsApp"
+    }
+  },
+  "invite": {
+    "title": "Invite a user",
+    "description": "They get a link to activate their account and set a password.",
+    "fields": {
+      "name": "Full name",
+      "mobile": "Mobile",
+      "email": "Email",
+      "branch": "Branch",
+      "role": "Role"
+    },
+    "placeholder": {
+      "name_proposed": "e.g. Lama Al Shehri",
+      "mobile_proposed": "05XXXXXXXX",
+      "email_proposed": "name@example.com",
+      "branch_proposed": "Choose a branch",
+      "role_proposed": "Choose a role"
+    },
+    "allBranches_proposed": "All branches",
+    "channelsLegend": "Where should we send the invite?",
+    "alertTitle": "They only see the modules their role allows",
+    "roleNote": {
+      "role-purchasing": "A purchasing officer can request prices and issue purchase orders up to {limit}. The link is valid for 7 days.",
+      "role-admin_proposed": "An admin sees every module and adds branches and users. The link is valid for 7 days.",
+      "role-stock_proposed": "A stock officer receives shipments and records returns and batches. The link is valid for 7 days.",
+      "role-sales_proposed": "A sales officer lists products and handles sales orders. The link is valid for 7 days.",
+      "role-accountant_proposed": "An accountant handles invoices, payments and reports. The link is valid for 7 days."
+    }
+  },
+  "channels": {
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "email": "email"
+  },
+  "toast": {
+    "inviteSentTitle": "Invite sent",
+    "inviteSentBody": "Sent to {name} by {channels}.",
+    "savedTitle": "Settings saved",
+    "savedBody": {
+      "assistant": "The assistant will use the new limits for its next recommendations.",
+      "company_proposed": "The new details appear on your next invoices and purchase orders.",
+      "branches_proposed": "{branch}’s modules changed; open orders carry on as normal.",
+      "payment_proposed": "The payment methods and account appear on your next invoices.",
+      "branchAdded_proposed": "{branch} added, with every module on."
+    },
+    "inviteResentTitle_proposed": "Invite sent again",
+    "roleChangedTitle_proposed": "Role saved",
+    "roleChangedBody_proposed": "{name} is now {role}.",
+    "logoChangedTitle_proposed": "Logo changed",
+    "logoChangedBody_proposed": "The new logo appears on your next invoices and purchase orders."
+  },
+  "states": {
+    "loading_proposed": "Loading settings…",
+    "errorTitle": "We couldn’t load the settings",
+    "errorBody": "Something went wrong with the connection. Try again, and contact support if it keeps happening.",
+    "noAccessTitle_proposed": "Settings are for admins only",
+    "noAccessBody_proposed": "Ask your admin if you need to change the company, branches or users."
+  },
+  "roleDialog_proposed": {
+    "description": "{name}’s new role applies from their next sign-in.",
+    "save": "Save role"
+  }
+}

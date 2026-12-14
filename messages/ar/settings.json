@@ -1,1 +1,309 @@
-{}
+{
+  "title": "الإعدادات",
+  "subtitle": "بيانات منشأتك وفروعك ومستخدميك، وطريقة الدفع والضريبة، وحدود المساعد الذكي.",
+  "crumbs": {
+    "home": "الرئيسية",
+    "settings": "الإعدادات"
+  },
+  "nav": {
+    "label_proposed": "أقسام الإعدادات",
+    "section": "القسم",
+    "company": "بيانات المنشأة",
+    "branches": "الفروع",
+    "users": "المستخدمون والصلاحيات",
+    "payment": "الدفع والضريبة",
+    "assistant": "حدود المساعد الذكي"
+  },
+  "actions": {
+    "save": "احفظ التغييرات",
+    "cancel": "إلغاء",
+    "addBranch": "أضف فرع",
+    "inviteUser": "ادعُ مستخدم",
+    "changeLogo": "غيّر الشعار",
+    "sendInvite": "أرسل الدعوة",
+    "ok": "تمام",
+    "tryAgain": "جرّب مرة ثانية",
+    "close_proposed": "إغلاق",
+    "more_proposed": "خيارات أكثر",
+    "branchModules_proposed": "وحدات الفرع",
+    "editBranch_proposed": "عدّل الفرع",
+    "changeRole_proposed": "غيّر الدور",
+    "changeBranches_proposed": "غيّر الفروع",
+    "resendInvite_proposed": "أرسل الدعوة مرة ثانية",
+    "deactivateUser_proposed": "وقّف الحساب",
+    "addBranchConfirm_proposed": "أضف الفرع"
+  },
+  "company": {
+    "title": "هوية المنشأة",
+    "description": "تطلع على الفواتير وأوامر الشراء وفي دليل نبضي",
+    "onNabdi": "على نبضي من {year} · {count, plural, one {فرع واحد} two {فرعين} few {# فروع} many {# فرع} other {# فرع}}",
+    "logoAlt_proposed": "شعار {name}",
+    "logoHint_proposed": "صورة PNG أو JPG أو SVG، أقل من 1 ميغا",
+    "fields": {
+      "businessName": "اسم المنشأة",
+      "businessType": "نوع المنشأة",
+      "cr": "السجل التجاري",
+      "vatNo": "الرقم الضريبي",
+      "city": "المدينة",
+      "nationalAddress": "العنوان الوطني",
+      "contactMobile": "جوال التواصل",
+      "purchasingEmail": "إيميل المشتريات"
+    },
+    "businessTypes_proposed": {
+      "pharmacy": "صيدلية",
+      "hospital": "مستشفى",
+      "clinic": "مستوصف",
+      "medicalStore": "مستودع طبي",
+      "careCenter": "مركز رعاية",
+      "supplier": "مورّد مستلزمات طبية"
+    },
+    "cities_proposed": {
+      "riyadh": "الرياض",
+      "jeddah": "جدة",
+      "makkah": "مكة",
+      "madinah": "المدينة المنورة",
+      "dammam": "الدمام",
+      "khobar": "الخبر",
+      "qassim": "القصيم",
+      "abha": "أبها",
+      "tabuk": "تبوك",
+      "hail": "حائل"
+    },
+    "documents": {
+      "title": "المستندات",
+      "printLogo": "اطبع الشعار على الفواتير وأوامر الشراء",
+      "hijriFirst": "التاريخ الهجري أول، والميلادي تحته",
+      "hijriFirstHint": "على كل المستندات والتقارير"
+    }
+  },
+  "branches": {
+    "title": "فروعك",
+    "description": "قيمة المخزون بالتكلفة، المجموع {amount}",
+    "cols": {
+      "branch": "الفرع",
+      "managerUsers": "المدير والمستخدمين",
+      "modules": "الوحدات",
+      "status": "الحالة",
+      "stockValue": "قيمة المخزون"
+    },
+    "users": "{count, plural, one {# مستخدم} two {# مستخدمين} few {# مستخدمين} many {# مستخدم} other {# مستخدم}}",
+    "status": {
+      "main": "الفرع الرئيسي",
+      "active": "نشط",
+      "buyingOnly": "شراء فقط",
+      "sellingOnly_proposed": "بيع فقط"
+    },
+    "modules": {
+      "allOn": "كل الوحدات شغالة",
+      "count": "{count} وحدة",
+      "onOf": "{on} من {total} وحدة",
+      "offLine": {
+        "selling": "البيع على نبضي موقّف",
+        "buying_proposed": "السوق والشراء موقّف",
+        "assistant_proposed": "المساعد الذكي موقّف",
+        "other_proposed": "{module} موقّفة"
+      },
+      "offCount_proposed": "{count, plural, one {وحدة موقّفة} two {وحدتين موقّفة} few {# وحدات موقّفة} many {# وحدة موقّفة} other {# وحدة موقّفة}}"
+    },
+    "modulesCard": {
+      "title": "وحدات {branch}",
+      "description": "شغّل أو وقّف أي وحدة لهالفرع بس",
+      "buying": "السوق والشراء",
+      "buyingHint": "يطلب من المزوّدين ويستلم",
+      "selling": "البيع على نبضي",
+      "sellingHint": "يعرض منتجاته ويستقبل طلبات بيع",
+      "assistant": "المساعد الذكي",
+      "assistantHint": "توصيات إعادة الطلب للفرع",
+      "invoices_proposed": "الفواتير والمدفوعات",
+      "invoicesHint_proposed": "فواتير الفرع ومدفوعاته",
+      "reports_proposed": "التقارير",
+      "reportsHint_proposed": "الأرباح وعمر المخزون وخسائر الانتهاء",
+      "providers_proposed": "المزوّدون",
+      "providersHint_proposed": "المزوّدين والمشترين ودليل نبضي",
+      "alertTitle": "إيقاف وحدة ما يكسر شي",
+      "alertBody": "الطلبات المفتوحة تكمل عادي، بس الفرع ما يقدر يبدأ طلب جديد في الوحدة الموقّفة."
+    },
+    "sheet_proposed": {
+      "title": "أضف فرع",
+      "description": "الفرع الجديد يبدأ وكل وحداته شغالة، وتقدر توقّف اللي ما يحتاجه.",
+      "nameAr": "اسم الفرع",
+      "nameEn": "اسم الفرع بالإنجليزي",
+      "district": "الحي",
+      "city": "المدينة",
+      "manager": "مدير الفرع"
+    }
+  },
+  "users": {
+    "title": "المستخدمون",
+    "description": "{users, plural, one {# مستخدم} two {# مستخدمين} few {# مستخدمين} many {# مستخدم} other {# مستخدم}} في {branches, plural, one {فرع واحد} two {فرعين} few {# فروع} many {# فرع} other {# فرع}}",
+    "cols": {
+      "user": "المستخدم",
+      "branches": "الفروع",
+      "role": "الدور",
+      "status": "الحالة",
+      "lastSignIn": "آخر دخول"
+    },
+    "branchesAll": "كل الفروع",
+    "branchesCount": "{count, plural, one {فرع واحد} two {فرعين} few {# فروع} many {# فرع} other {# فرع}}",
+    "branchesAnd": "و{branch}",
+    "roleShort": {
+      "role-admin": "كل الصلاحيات",
+      "role-purchasing_proposed": "طلبات تسعير وأوامر شراء",
+      "role-stock": "استلام ومرتجعات وتشغيلات",
+      "role-sales": "عروض وطلبات بيع",
+      "role-accountant": "فواتير ومدفوعات وتقارير"
+    },
+    "status": {
+      "active": "نشط",
+      "invited": "الدعوة معلّقة",
+      "inviteExpired_proposed": "انتهت الدعوة",
+      "inactive_proposed": "موقّف"
+    },
+    "lastSignIn": {
+      "today": "اليوم {time}",
+      "yesterday": "أمس {time}",
+      "never": "ما دخل للحين",
+      "date_proposed": "{date}"
+    },
+    "pager": {
+      "showing": "عرض {from} إلى {to} من {total, plural, one {# مستخدم} two {# مستخدمين} few {# مستخدمين} many {# مستخدم} other {# مستخدم}}",
+      "previous": "السابق",
+      "next": "التالي"
+    }
+  },
+  "roles": {
+    "title": "الأدوار",
+    "description": "كل دور يشوف الوحدات اللي يحتاجها بس",
+    "count": "{count, plural, one {# مستخدم} two {# مستخدمين} few {# مستخدمين} many {# مستخدم} other {# مستخدم}}",
+    "lineWithCount": "{line} · {count}",
+    "line": {
+      "role-admin": "كل الصلاحيات، ويضيف فروع ومستخدمين",
+      "role-purchasing": "طلبات تسعير وأوامر شراء حتى {limit}",
+      "role-stock": "استلام ومرتجعات وتشغيلات",
+      "role-sales": "عروض وطلبات بيع",
+      "role-accountant": "فواتير ومدفوعات وتقارير"
+    }
+  },
+  "payment": {
+    "vat": {
+      "title": "ضريبة القيمة المضافة",
+      "vatNo": "الرقم الضريبي",
+      "vatRate": "نسبة الضريبة",
+      "vatRateFixed_proposed": "النسبة النظامية، ما تتغيّر من هنا",
+      "pricesIncludeVat": "أسعاري المعروضة تشمل الضريبة",
+      "pricesIncludeVatHint": "لو مقفل، تنضاف {rate} وقت الطلب",
+      "eInvoiceQr": "فواتير إلكترونية مع رمز QR",
+      "eInvoiceQrHint": "حسب متطلبات الفوترة الإلكترونية"
+    },
+    "methods": {
+      "title": "طرق الدفع اللي تقبلها من المشترين",
+      "bankTransfer": "تحويل بنكي",
+      "bankTransferHint": "للحساب اللي تحت",
+      "card": "بطاقة مدى أو بطاقة ائتمانية",
+      "cardHint": "يوصلك المبلغ خلال يومين عمل",
+      "terms": "آجل {days} يوم للمشترين الموثوقين",
+      "termsHint": "حد أعلى {amount} لكل مشتري"
+    },
+    "account": {
+      "title": "حساب التحصيل وترقيم الفواتير",
+      "iban": "الآيبان",
+      "holder": "اسم صاحب الحساب",
+      "invoicePrefix": "بادئة الفاتورة",
+      "nextInvoiceNo": "رقم الفاتورة الجاية",
+      "autoNumberHint_proposed": "يتحدّث تلقائيًا مع كل فاتورة"
+    }
+  },
+  "assistant": {
+    "formulaTitle": "كيف يحسب المساعد الكمية اللي يعرضها",
+    "formulaBody": "الفائض = المخزون − (أيام التغطية × متوسط البيع اليومي) − مخزون الأمان. يعرض الفائض بحدود طلب السوق، والتشغيلات الأقرب انتهاءً أول.",
+    "days": "{count, plural, one {يوم} two {يومين} few {أيام} many {يوم} other {يوم}}",
+    "stock": {
+      "title": "المخزون",
+      "targetCover": "أيام التغطية المستهدفة",
+      "targetCoverHint": "كم يوم يكفيك المخزون",
+      "leadTime": "مدة التوريد",
+      "leadTimeHint": "من الطلب لين يوصل",
+      "safetyStock": "مخزون الأمان",
+      "safetyStockHint": "احتياط فوق التغطية"
+    },
+    "expiry": {
+      "title": "الانتهاء والأسعار",
+      "window": "نافذة قرب الانتهاء",
+      "windowHint": "قبلها يقترح عرض بخصم",
+      "minMargin": "أقل هامش ربح",
+      "minMarginHint": "ما يقترح سعر أقل منه",
+      "maxDiscount": "أقصى خصم قرب الانتهاء",
+      "maxDiscountHint": "ولو فيه خسارة، تبان لك"
+    },
+    "approvals": {
+      "title": "الموافقات",
+      "autoApprove": "اعتمد أوامر الشراء تلقائيًا تحت",
+      "autoApproveHint": "اللي فوقها تحتاج موافقة مدير النظام",
+      "draftListings": "خلّ المساعد يجهّز مسودات عروض لوحده",
+      "draftListingsHint": "ما تنعرض في السوق إلا بعد موافقتك",
+      "expiryAlerts": "نبهني لما تقرب تشغيلة من الانتهاء",
+      "expiryAlertsHint": "بإشعار وإيميل ورسالة واتساب"
+    }
+  },
+  "invite": {
+    "title": "ادعُ مستخدم",
+    "description": "يوصله رابط يفعّل فيه حسابه ويختار كلمة المرور.",
+    "fields": {
+      "name": "الاسم",
+      "mobile": "الجوال",
+      "email": "الإيميل",
+      "branch": "الفرع",
+      "role": "الدور"
+    },
+    "placeholder": {
+      "name_proposed": "مثلًا: لمى الشهري",
+      "mobile_proposed": "05XXXXXXXX",
+      "email_proposed": "name@example.com",
+      "branch_proposed": "اختر الفرع",
+      "role_proposed": "اختر الدور"
+    },
+    "allBranches_proposed": "كل الفروع",
+    "channelsLegend": "وين نرسل الدعوة؟",
+    "alertTitle": "يشوف بس الوحدات اللي يسمح فيها دوره",
+    "roleNote": {
+      "role-purchasing": "مسؤول المشتريات يطلب أسعار ويصدر أوامر شراء حتى {limit}. الرابط صالح 7 أيام.",
+      "role-admin_proposed": "مدير النظام يشوف كل الوحدات ويضيف فروع ومستخدمين. الرابط صالح 7 أيام.",
+      "role-stock_proposed": "مسؤول المخزون يستلم الشحنات ويسجّل المرتجعات والتشغيلات. الرابط صالح 7 أيام.",
+      "role-sales_proposed": "مسؤول المبيعات يعرض المنتجات ويتابع طلبات البيع. الرابط صالح 7 أيام.",
+      "role-accountant_proposed": "المحاسب يتابع الفواتير والمدفوعات والتقارير. الرابط صالح 7 أيام."
+    }
+  },
+  "channels": {
+    "whatsapp": "واتساب",
+    "sms": "رسالة SMS",
+    "email": "الإيميل"
+  },
+  "toast": {
+    "inviteSentTitle": "انرسلت الدعوة",
+    "inviteSentBody": "وصلت ل{name} على {channels}.",
+    "savedTitle": "انحفظت الإعدادات",
+    "savedBody": {
+      "assistant": "المساعد بيحسب توصياته الجاية بالحدود الجديدة.",
+      "company_proposed": "البيانات الجديدة تطلع في الفواتير وأوامر الشراء الجاية.",
+      "branches_proposed": "وحدات {branch} تغيّرت، والطلبات المفتوحة تكمل عادي.",
+      "payment_proposed": "طرق الدفع والحساب الجديد تطلع في الفواتير الجاية.",
+      "branchAdded_proposed": "انضاف {branch}، وكل وحداته شغالة."
+    },
+    "inviteResentTitle_proposed": "انرسلت الدعوة مرة ثانية",
+    "roleChangedTitle_proposed": "انحفظ الدور",
+    "roleChangedBody_proposed": "{name} صار {role}.",
+    "logoChangedTitle_proposed": "تغيّر الشعار",
+    "logoChangedBody_proposed": "الشعار الجديد يطلع في الفواتير وأوامر الشراء الجاية."
+  },
+  "states": {
+    "loading_proposed": "نحمّل الإعدادات…",
+    "errorTitle": "ما قدرنا نحمّل الإعدادات",
+    "errorBody": "صار خلل في الاتصال. جرّب مرة ثانية، ولو تكرر الخطأ كلّم الدعم.",
+    "noAccessTitle_proposed": "الإعدادات لمدير النظام بس",
+    "noAccessBody_proposed": "كلّم مدير النظام لو تبي تغيّر شي في بيانات المنشأة أو الفروع أو المستخدمين."
+  },
+  "roleDialog_proposed": {
+    "description": "دور {name} الجديد يطبّق من دخوله الجاي.",
+    "save": "احفظ الدور"
+  }
+}
