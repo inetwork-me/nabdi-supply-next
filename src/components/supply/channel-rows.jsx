@@ -16,7 +16,7 @@ export const CHANNELS = [
   {
     key: 'print',
     label: { ar: 'نسخة مطبوعة', en: 'Printed copy' },
-    detail: { ar: 'تنطبع على ورق A4 مع رمز QR من طابعة الفرع', en: 'Printed on A4 with a QR code at the branch printer' },
+    detail: { ar: 'تنطبع على ورق A4 مع رمز QR من طابعة الفرع', en: 'Printed on A4 with the QR code, from the branch printer' },
   },
 ]
 
