@@ -10,6 +10,7 @@ import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
+import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { DashboardHeader } from '@/components/nabdi/dashboard-header'
 import { SupplySidebar, SHELL_T } from '@/components/supply/supply-sidebar'
@@ -25,13 +26,20 @@ export function AppShell({
   defaultCollapsed = false,
   provider,
   user,
-  providerLogo,
+  providerLogo: providerLogoProp,
+  /** org.logo (data URL) from Settings › Company: shown in the provider tile. */
+  logoUrl,
   onSignOut,
   activeHref,
   className,
   contentClassName,
 }) {
   const locale = useLocale()
+  const providerLogo = providerLogoProp ?? (logoUrl ? (
+    <Avatar className="size-8 rounded-md">
+      <AvatarImage src={logoUrl} alt="" className="object-contain" />
+    </Avatar>
+  ) : undefined)
   const [collapsed, setCollapsed] = React.useState(defaultCollapsed)
   const [drawer, setDrawer] = React.useState(false)
   const pathname = usePathname()

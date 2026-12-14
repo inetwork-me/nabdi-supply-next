@@ -115,7 +115,7 @@ export async function checkoutLocked({ branchId, deliverBy, paymentMethod, note 
   if (branch.buy === false) throw new ActionError('branchDoesNotBuy', 409)
   if (!PAYMENT_METHODS.includes(paymentMethod)) throw new ActionError('invalidBody')
   const pm = org.paymentMethods ?? {}
-  if ((paymentMethod === 'card' && pm.card === false) || (paymentMethod === 'bank' && pm.bankTransfer === false)) throw new ActionError('paymentNotEnabled', 409)
+  if ((paymentMethod === 'card' && pm.card === false) || (paymentMethod === 'bank' && pm.bankTransfer === false) || (paymentMethod === 'terms-30' && pm.terms === false)) throw new ActionError('paymentNotEnabled', 409)
   if (note != null && !(typeof note === 'string' && note.length <= 500)) throw new ActionError('invalidBody')
 
   const byId = new Map(offers.map((o) => [o.id, o]))

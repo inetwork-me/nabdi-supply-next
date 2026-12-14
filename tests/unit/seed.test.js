@@ -41,7 +41,7 @@ const FIELD = {
   partyId: 'providers', invitedProviderIds: 'providers', userId: 'users', byUserId: 'users', decidedBy: 'users', managerId: 'users', currentUserId: 'users',
   roleId: 'roles', poId: 'purchaseOrders', rfqId: 'rfqs', soId: 'salesOrders', invoiceId: 'invoices', grnId: 'receipts', receiptIds: 'receipts',
   awardedOfferId: 'rfqOffers', myOfferId: 'rfqOffers', offerId: 'marketOffers', topicId: 'helpTopics', articleIds: 'articles',
-  recommendationId: 'recommendations',
+  recommendationId: 'recommendations', relatedIds: 'articles', invitedBy: 'users',
 }
 const BRANCH_FIELDS = ['branchId', 'fromBranchId', 'deliveryBranchId', 'currentBranchId']
 

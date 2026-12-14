@@ -29,7 +29,7 @@ async function ShellWithSession({ children }) {
   const provider = { name: s.org.shortName, branch: s.branch?.shortName ?? s.branch?.name }
   const user = { initials: s.user.initials, name: s.user.name, role: s.user.title }
   return (
-    <AppShell hiddenModules={s.hiddenModules} counts={s.counts} unread={s.unread} provider={provider} user={user}>
+    <AppShell hiddenModules={s.hiddenModules} counts={s.counts} unread={s.unread} provider={provider} user={user} logoUrl={s.org.logo ?? undefined}>
       {children}
     </AppShell>
   )

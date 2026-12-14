@@ -175,7 +175,8 @@ export async function getMarketCart() {
     branches,
     earliest,
     creditAvailableHalalas: org.creditAvailableHalalas ?? 0,
-    methods: { 'terms-30': true, card: pm.card !== false, bank: pm.bankTransfer !== false },
+    // Settings › Payment & VAT switches (decision 69): terms, card and bank transfer
+    methods: { 'terms-30': pm.terms !== false, card: pm.card !== false, bank: pm.bankTransfer !== false },
     approver: person(approver),
     autoLimitHalalas: b.thresholds.autoApprovePoUnderHalalas ?? null,
   }

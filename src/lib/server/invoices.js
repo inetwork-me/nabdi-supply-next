@@ -195,6 +195,8 @@ export async function getInvoiceDetail(id) {
   const ours = {
     name: b.org.shortName ?? b.org.name, extra: branch?.name ?? null, vatNo: b.org.vatNo ?? null, cr: b.org.cr ?? null,
     address: [branch?.area ?? b.org.city].filter(Boolean), fullName: b.org.name ?? null,
+    // Settings › Company: the logo prints when «اطبع الشعار» is on
+    logo: b.org.documents?.printLogo !== false ? b.org.logo ?? null : null,
   }
   const them = partyCard(party, inv.kind === 'sales' ? order?.deliverTo ?? null : null)
   const bal = invoiceBalance(inv, b.payments)
@@ -211,6 +213,7 @@ export async function getInvoiceDetail(id) {
     buyer: inv.kind === 'sales' ? them : ours,
     termsDays: termsDays(order?.paymentTerms),
     vatRatePct: b.org.vatRatePct ?? 15,
+    eInvoiceQr: b.org.paymentMethods?.eInvoiceQr !== false,
     lines: detailLines(inv, b),
     balance: bal,
     display: invoiceDisplayStatus(inv, b.payments, { today: b.today }),

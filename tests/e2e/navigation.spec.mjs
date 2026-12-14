@@ -108,7 +108,9 @@ for (const locale of LOCALES) {
       test('/settings redirects to /settings/company', async ({ page }) => {
         await page.goto(`/${locale}/settings`)
         await expect(page).toHaveURL(pathRe(locale, '/settings/company'))
-        await expectModulePage(page, settings, locale)
+        // the breadcrumb ends on the section (Home › Settings › Company)
+        await expectModulePage(page, settings, locale, { breadcrumb: false })
+        await expect(page.getByRole('navigation', { name: 'breadcrumb' }).locator('[aria-current="page"]')).toHaveText(locale === 'ar' ? 'بيانات المنشأة' : 'Company')
       })
 
       test('every settings section answers 200 and keeps Settings current; unknown → not found', async ({ page, request }) => {
@@ -123,7 +125,7 @@ for (const locale of LOCALES) {
 
         for (const section of SETTINGS_SECTIONS) {
           await page.goto(`/${locale}/settings/${section}`)
-          await expectModulePage(page, settings, locale)
+          await expectModulePage(page, settings, locale, { breadcrumb: false })
           await expect(mainNav(page, locale).getByRole('link', { name: itemName(settings, locale) })).toHaveAttribute('aria-current', 'page')
         }
       })

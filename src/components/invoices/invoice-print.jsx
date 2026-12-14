@@ -21,6 +21,10 @@ export function InvoicePrint({ data, f }) {
       <style>{'@page { size: A4; margin: 14mm }'}</style>
       <header className="flex items-start justify-between gap-6 border-b border-border pb-4">
         <div className="flex flex-col gap-1">
+          {s?.logo && (
+            // eslint-disable-next-line @next/next/no-img-element -- a stored data URL, printed as is
+            <img src={s.logo} alt="" className="mb-1 h-12 w-auto object-contain" />
+          )}
           <span className="type-h3">{name(s)}</span>
           <span className="type-body-sm text-muted-foreground">{addr(s)}</span>
           <span className="type-body-sm">
@@ -80,7 +84,7 @@ export function InvoicePrint({ data, f }) {
         </TableBody>
       </Table>
       <div className="flex items-start justify-between gap-8">
-        {sales ? (
+        {sales && data.eInvoiceQr !== false ? (
           <div className="flex flex-col items-center gap-1">
             <div className="flex size-28 items-center justify-center rounded-md border-2 border-dashed border-border type-label text-muted-foreground">
               {t('print_proposed.qr')}
