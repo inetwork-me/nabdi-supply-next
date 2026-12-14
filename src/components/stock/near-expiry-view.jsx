@@ -78,7 +78,7 @@ function NearInner({ data }) {
 
   const menu = (r) => [
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${r.productId}`) },
-    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: r.status === 'expired', onSelect: () => router.push('/listings') },
+    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: r.status === 'expired', onSelect: () => router.push(`/listings?sheet=new&product=${encodeURIComponent(r.productId)}&batch=${encodeURIComponent(r.id)}`) },
     { key: 'r', label: t('menu.viewRecommendation'), icon: 'magic-star', onSelect: () => router.push('/assistant?type=near-expiry') },
     { key: 'w', label: t('menu.writeOff'), icon: 'trash', variant: 'destructive', separatorBefore: true, disabled: r.max <= 0, onSelect: () => actions.writeOff(r.id) },
   ]
@@ -155,7 +155,7 @@ function NearInner({ data }) {
               <Button variant="outline" size="sm" onClick={() => sel.toggleAll(false)}>
                 {t('nearExpiry.bulk.clear')}
               </Button>
-              <Button variant="outline" size="sm" onClick={() => router.push('/listings')} disabled={picked.every((r) => r.status === 'expired')}>
+              <Button variant="outline" size="sm" onClick={() => { const r = picked.find((x) => x.status !== 'expired'); router.push(r ? `/listings?sheet=new&product=${encodeURIComponent(r.productId)}&batch=${encodeURIComponent(r.id)}` : '/listings?sheet=new') }} disabled={picked.every((r) => r.status === 'expired')}>
                 <Icon name="tag" size={16} />
                 {t('nearExpiry.bulk.listDiscounted')}
               </Button>

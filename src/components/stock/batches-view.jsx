@@ -70,7 +70,7 @@ function BatchesInner({ data }) {
   const caption = (r) => t('cells.batchCaption', { product: f.pick(r.product?.name), qty: f.n(r.qtyOnHand), unit: f.unit(r.product?.unit, r.qtyOnHand), branch: f.branch(r.branchId) })
   const menu = (r) => [
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${r.productId}`) },
-    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: !r.live, onSelect: () => router.push('/listings') },
+    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: !r.live, onSelect: () => router.push(`/listings?sheet=new&product=${encodeURIComponent(r.productId)}&batch=${encodeURIComponent(r.id)}`) },
     { key: 'w', label: t('menu.writeOff'), icon: 'trash', variant: 'destructive', separatorBefore: true, disabled: !r.live || r.max <= 0, onSelect: () => actions.writeOff(r.id) },
   ]
 

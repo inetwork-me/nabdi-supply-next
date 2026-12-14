@@ -127,3 +127,12 @@ describe('two-step approval', () => {
     expect(canT('accepted', 'delivered')).toBe(true); expect(canT('preparing', 'delivered')).toBe(true)
   })
 })
+
+describe('SO transitions stay strict', () => {
+  it('an SO is shipped before it is delivered', async () => {
+    const { canTransitionSo } = await import('@/lib/domain/po-status')
+    expect(canTransitionSo('accepted', 'delivered')).toBe(false)
+    expect(canTransitionSo('preparing', 'delivered')).toBe(false)
+    expect(canTransitionSo('shipped', 'delivered')).toBe(true)
+  })
+})

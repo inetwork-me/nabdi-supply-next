@@ -66,6 +66,24 @@ for (const b of batches) if (b.qtyOnHand === 0 && b.status !== 'written-off') b.
 // ── listings and market ──────────────────────────────────────────────────────
 const listings = [...clone(handListings), ...moreListings({ batches, products })]
 const marketOffers = [...clone(handOffers), ...moreOffers({ products, handOffers })]
+
+// Listing views over the last 30 days and the 30 before (decision 51): the holding listings' all-time views split
+// proportionally so the totals match Figma's Listings stat (1,329 views, +240 on the period before).
+const spread = (rows, total, key) => {
+  const sum = rows.reduce((s, l) => s + l.views, 0)
+  const raw = rows.map((l) => (l.views * total) / sum)
+  const out = raw.map(Math.floor)
+  let left = total - out.reduce((s, v) => s + v, 0)
+  raw.map((v, i) => [v - Math.floor(v), i]).sort((x, y) => y[0] - x[0] || x[1] - y[1]).forEach(([, i]) => { if (left > 0) { out[i] += 1; left -= 1 } })
+  rows.forEach((l, i) => { l[key] = out[i] })
+}
+{
+  const holding = listings.filter((l) => ['active', 'paused'].includes(l.status) && l.views > 0)
+  spread(holding, 1329, 'views30')
+  spread(holding, 1329 - 240, 'views30Prev')
+  for (const l of listings) if (l.views30 == null) Object.assign(l, { views30: 0, views30Prev: 0 })
+}
+cart.userId = settings.currentUserId // decision 50: one cart per user
 const marketStats = [...clone(handStats), ...moreMarketStats({ products, handStats })]
 
 // batch status precedence (decision 6.40): written-off > sold-out > expired > on an active listing (near-expiry within 45 days,

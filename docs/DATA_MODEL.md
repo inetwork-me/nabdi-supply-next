@@ -222,3 +222,31 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
 45. **Returns follow Figma: goods leave stock when the provider collects them.** A return request only holds the units (`batch.qtyReserved += qty`, line `qtyHeld`), with no movement. Collection (`collectReturnLocked`) releases the hold and writes the negative `return` movement; a rejected or cancelled return releases the hold (`releaseReturnHoldLocked`). Returns opened at receiving (`fromReceipt: true`) hold nothing, because the damaged or short units never entered stock.
 46. **Receipt fields** (Receiving): `status: 'draft' | 'matched' | 'discrepancy'`; a draft is `DRAFT-<poId>`, one per PO. Lines carry `qtyOrdered, qtyReceived, qtyDamaged, qtyShort, batchId, expiry, condition, issue`. Totals: `netHalalas, vatHalalas, payableHalalas` (good qty × PO price, incl. VAT). Also `invoiceId` (as billed), `returnId`, `confirmedAt`. **Return fields:** `compensation, details, reasonKey, fromReceipt, createdBy`.
 47. **Separation of duties (user OK 2026-12-14: "go with the logical choice").** Whoever created a PO, by awarding an RFQ or ordering from the market, can't approve it: `advancePoLocked(...,'approve')` gives 403 `ownOrder`, though sending it back is still allowed. When the creator is the step-1 approver (`thresholds.approverUserId`), the PO goes straight to `secondApproverUserId` as `{step: 2, reason: 'ownOrder'}`, which has no limit. The seed's pending POs (PO-122 by u-turki, PO-124 by u-fahad-d) are not affected.
+
+### Wave 4 decisions (lead; see docs/WAVE4_SCREEN_MAP.md §5.5)
+
+48. **Listing price band** (`domain/listings.js`):
+    - **Normal listing:** floor = max pick cost × (1 + minMarginPct), where the product's own margin wins over thresholds. Below the floor gives `priceBelowFloor`. The ceiling is the market median and only warns (`priceAboveCeiling`).
+    - **Near-expiry deal** (a picked batch expires inside `nearExpiryWindowDays`): floor = was-price × (1 − `maxNearExpiryDiscountPct`), the same cap the assistant uses (Q4). Below the floor gives `dealTooDeep`. A price below cost is allowed, and a price at or above the was-price is not a deal. Figma's 15.20 (cost × 0.80) becomes 17.25 on publish.
+    - **Free to list** = on hand − reserved − held by other active/paused listings (`listingFreeQty`).
+    - **Shared writes:** `server/listings-core.js`. `reconcileListingsLocked` runs after write-off, return hold, and SO accept / cancel / ship. It ends listings whose batches are gone, trims holds to stock (newest first), and auto-pauses active non-deal listings when the product's stock (on hand − reserved) drops below safety stock (`below-safety-stock`).
+49. **Sales orders** (`domain/sales-orders.js`, `server/sales-orders-core.js`):
+    - **Reservation (Q1):** stock is reserved on accept, FEFO then FIFO (`planSoPicks`). A new order only shows the plan. Holds by other listings are off limits; the line's own listing hold is not.
+    - **Accept** writes `lines[].picks` / `listingId` and `reserve` movements, takes the units off the listing (qtyListed −, soldQty +; an emptied listing ends sold-out) and notifies the buyer.
+    - **Decline** (new only) frees nothing.
+    - **Cancel** (accepted or preparing) releases the reservation and gives listing holds back. A listing that ended sold-out comes back paused.
+    - **Ship** (accepted is prepared first) takes the picks out with `sale` movements and sends the shipment number on chosen channels (never app-only, `sentVia`).
+    - **Deliver** is marked by the seller; the invoice is Wave 5.
+    - **SO transitions:** an order must ship before it's delivered (a Wave 3 slip that loosened this is reverted).
+    - **Reply window (Q5):** `thresholds.soReplyHours: 4`, with no auto-cancel in v1. Shipment numbers are free text, defaulting to SHP-NNNNN (Q3). Drivers are in `org.drivers` (Q9).
+50. **Marketplace** (`server/market-core.js`):
+    - **Cart:** one cart document, owned by `cart.userId` (Q10). Other users see an empty cart and get 403 `cartNotYours` on writes.
+    - **Checkout** gives one market PO per provider, the bigger order first. POs always wait for approval, and the creator never approves (44 / 47). Offers' `available` goes down; a cancelled market PO gives it back (Q12, `lines[].offerId`).
+    - **Payment:** `terms-30` must fit within `org.creditAvailableHalalas` (Q14). Card and bank are mocked (Q11).
+    - **Deliver-by:** today + the slowest provider's fastest delivery.
+51. **Seed additions:**
+    - `listings.views30` / `views30Prev`: the holding listings' views split so the totals are 1,329 / 1,089, matching Figma's +240 (Q7).
+    - `org.drivers`: 3 fictional drivers.
+    - `cart.userId`.
+    - `thresholds.soReplyHours`.
+    - Outbound messages go through `server/outbound.js` `sendToPartyLocked`: mocked, returning the `sentVia` shape that invoices use.

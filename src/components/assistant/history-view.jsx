@@ -105,7 +105,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
                   </DropdownMenuItem>
                 )}
                 {r.outcome?.listingId && (
-                  <DropdownMenuItem onSelect={() => router.push('/listings')}>
+                  <DropdownMenuItem onSelect={() => router.push(`/listings/${encodeURIComponent(r.outcome.listingId)}`)}>
                     <Icon name="shop" size={16} />{t('history.menu.listing')}
                   </DropdownMenuItem>
                 )}

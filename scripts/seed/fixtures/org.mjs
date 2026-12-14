@@ -38,6 +38,12 @@ export const org = {
     eInvoiceQr: true,
   },
   creditAvailableHalalas: 4200000, // frame: Checkout 95:17162
+  // Own delivery drivers for the Ship sheet (decision 51; fictional, placeholder phones).
+  drivers: [
+    { id: 'drv-fahad-a', name: { ar: 'فهد العنزي', en: 'Fahad Al Anazi' }, phone: '055 000 7781' },
+    { id: 'drv-majed', name: { ar: 'ماجد الحربي', en: 'Majed Al Harbi' }, phone: '055 000 7782' },
+    { id: 'drv-sultan', name: { ar: 'سلطان القرني', en: 'Sultan Al Qarni' }, phone: '055 000 7783' },
+  ],
   branches: [
     {
       id: 'br-nakheel', name: t('Al Nakheel branch', 'فرع النخيل'), shortName: t('Al Nakheel', 'فرع النخيل'),
@@ -116,6 +122,7 @@ export const settings = {
     autoApprovePoUnderHalalas: 2000000,
     approverUserId: 'u-reem', // step-1 approver for POs that are not auto-approved
     secondApproverUserId: 'u-fahad-q', // finance manager: second approval over the approver's limit
+    soReplyHours: 4, // a new sales order waits this long for a reply (decision 49; no auto-cancel in v1)
     assistantDraftsListings: true,
     nearExpiryAlerts: { inApp: true, email: true, whatsapp: true },
   },

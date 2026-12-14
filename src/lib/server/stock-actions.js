@@ -4,6 +4,7 @@ import { ActionError } from './http'
 import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
 import { listedByBatch } from '@/lib/domain/assistant'
+import { reconcileListingsLocked } from './listings-core'
 
 /**
  * Shared stock writes (Stock module, Smart assistant, later Receiving). Each one keeps the batch, a stockDocs record and
@@ -37,7 +38,8 @@ async function nowIso() {
   return { today: settings.today, at: `${settings.today}T${time}:00+03:00` }
 }
 
-async function nextMovementId() {
+/** Next movement id (mv-NNNN). Inside withStoreLock: re-reads after every write, so sequential calls stay unique. */
+export async function nextMovementId() {
   const rows = await readCollection('movements')
   const max = rows.reduce((m, r) => Math.max(m, Number(String(r.id).replace(/\D/g, '')) || 0), 0)
   return `mv-${String(max + 1).padStart(4, '0')}`
@@ -78,6 +80,7 @@ export async function writeOffBatchLocked({ batchId, qty, reason, userId }) {
   }))
   const id = await nextMovementId()
   await updateCollection('movements', (rows) => [...rows, { id, at, type: 'write-off', productId: batch.productId, batchId, branchId: batch.branchId, qty: -q, ref: { type: 'stockDoc', id: docId }, partyId: null, byUserId: userId }])
+  await reconcileListingsLocked({ productId: batch.productId, branchId: batch.branchId })
   return { docId, lossHalalas: q * batch.costHalalas, batch: updated }
 }
 
@@ -190,6 +193,7 @@ export async function holdForReturnLocked({ batchId, qty }) {
     stored = { ...b, qtyReserved: (b.qtyReserved ?? 0) + qty }
     return stored
   }))
+  await reconcileListingsLocked({ productId: batch.productId, branchId: batch.branchId })
   return stored
 }
 
@@ -209,4 +213,81 @@ export async function releaseReturnHoldLocked({ batchId, qty }) {
   }))
   if (!stored) throw new ActionError('batchNotFound', 404)
   return stored
+}
+
+
+// ── Sales orders (Wave 4; decision 49: reserve on accept, stock leaves at ship) ──────────────────────────────
+
+/** One movement per pick, written one after another (ids stay unique). */
+async function soMovements(type, sign, { soId, picks, partyId, userId, at, batchesById }) {
+  for (const p of picks) {
+    const b = batchesById.get(p.batchId)
+    const id = await nextMovementId()
+    await updateCollection('movements', (rows) => [...rows, {
+      id, at, type, productId: b.productId, batchId: p.batchId, branchId: b.branchId, qty: sign * p.qty,
+      ref: { type: 'salesOrder', id: soId }, partyId: partyId ?? null, byUserId: userId ?? null,
+    }])
+  }
+}
+
+function checkPicks(picks) {
+  if (!Array.isArray(picks) || picks.length === 0) throw new ActionError('invalidBody')
+  for (const p of picks) if (typeof p?.batchId !== 'string' || !isQty(p.qty)) throw new ActionError('qtyInvalid')
+}
+
+/**
+ * Reserve an accepted SO's picks: qtyReserved += qty per batch, one `reserve` movement (+qty) each.
+ * Each pick must fit the batch's on hand − reserved (409 'notEnough'); listing holds are the caller's business
+ * (planSoPicks already leaves other listings' units out).
+ */
+export async function reserveForSoLocked({ soId, picks, partyId = null, userId, at }) {
+  checkPicks(picks)
+  const batches = await readCollection('batches')
+  const batchesById = new Map(batches.map((b) => [b.id, b]))
+  const need = new Map()
+  for (const p of picks) need.set(p.batchId, (need.get(p.batchId) ?? 0) + p.qty)
+  for (const [id, qty] of need) {
+    const b = batchesById.get(id)
+    if (!b) throw new ActionError('batchNotFound', 404)
+    if (qty > b.qtyOnHand - (b.qtyReserved ?? 0)) throw new ActionError('notEnough', 409)
+  }
+  await updateCollection('batches', (rows) => rows.map((b) => (need.has(b.id) ? { ...b, qtyReserved: (b.qtyReserved ?? 0) + need.get(b.id) } : b)))
+  await soMovements('reserve', 1, { soId, picks, partyId, userId, at, batchesById })
+}
+
+/** Undo a reservation (SO cancelled before shipping): qtyReserved −= qty (not below 0), `reserve` movement −qty. */
+export async function releaseSoReservationLocked({ soId, picks, partyId = null, userId, at }) {
+  checkPicks(picks)
+  const batches = await readCollection('batches')
+  const batchesById = new Map(batches.map((b) => [b.id, b]))
+  const less = new Map()
+  for (const p of picks) {
+    if (!batchesById.has(p.batchId)) throw new ActionError('batchNotFound', 404)
+    less.set(p.batchId, (less.get(p.batchId) ?? 0) + p.qty)
+  }
+  await updateCollection('batches', (rows) => rows.map((b) => (less.has(b.id) ? { ...b, qtyReserved: Math.max(0, (b.qtyReserved ?? 0) - less.get(b.id)) } : b)))
+  await soMovements('reserve', -1, { soId, picks, partyId, userId, at, batchesById })
+}
+
+/**
+ * Ship an SO's picks: qtyOnHand −= qty and qtyReserved −= qty per batch, one `sale` movement (−qty) each;
+ * a batch left with nothing on hand becomes `sold-out` (decision 6.18).
+ */
+export async function shipSoStockLocked({ soId, picks, partyId = null, userId, at }) {
+  checkPicks(picks)
+  const batches = await readCollection('batches')
+  const batchesById = new Map(batches.map((b) => [b.id, b]))
+  const out = new Map()
+  for (const p of picks) out.set(p.batchId, (out.get(p.batchId) ?? 0) + p.qty)
+  for (const [id, qty] of out) {
+    const b = batchesById.get(id)
+    if (!b) throw new ActionError('batchNotFound', 404)
+    if (qty > b.qtyOnHand) throw new ActionError('notEnough', 409)
+  }
+  await updateCollection('batches', (rows) => rows.map((b) => {
+    if (!out.has(b.id)) return b
+    const left = b.qtyOnHand - out.get(b.id)
+    return { ...b, qtyOnHand: left, qtyReserved: Math.max(0, (b.qtyReserved ?? 0) - out.get(b.id)), status: left === 0 ? 'sold-out' : b.status }
+  }))
+  await soMovements('sale', -1, { soId, picks, partyId, userId, at, batchesById })
 }

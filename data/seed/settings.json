@@ -13,6 +13,7 @@
     "autoApprovePoUnderHalalas": 2000000,
     "approverUserId": "u-reem",
     "secondApproverUserId": "u-fahad-q",
+    "soReplyHours": 4,
     "assistantDraftsListings": true,
     "nearExpiryAlerts": {
       "inApp": true,

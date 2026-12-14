@@ -51,7 +51,7 @@ function ProductInner({ data }) {
 
   const rfqHref = `/rfq?productId=${p.id}${a.suggestedQty ? `&qty=${a.suggestedQty}` : ''}`
   const batchMenu = (b) => [
-    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: b.status === 'expired', onSelect: () => router.push('/listings') },
+    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: b.status === 'expired', onSelect: () => router.push(`/listings?sheet=new&product=${encodeURIComponent(p.id)}&batch=${encodeURIComponent(b.id)}`) },
     { key: 'w', label: t('menu.writeOff'), icon: 'trash', variant: 'destructive', separatorBefore: true, disabled: b.max <= 0, onSelect: () => actions.writeOff(b.id) },
   ]
 
@@ -166,7 +166,7 @@ function ProductInner({ data }) {
             ))}
           </ListRows>
           <ActionGroup className="mt-auto">
-            <Button variant="outline" onClick={() => router.push('/listings')}>
+            <Button variant="outline" onClick={() => router.push(`/listings?sheet=new&product=${encodeURIComponent(p.id)}`)}>
               <Icon name="discount-shape" size={16} />
               {t('product.assistant.listAtDiscount')}
             </Button>

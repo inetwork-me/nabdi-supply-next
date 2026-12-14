@@ -133,9 +133,8 @@ export const SO_STEPS = ['new', 'accepted', 'preparing', 'shipped', 'delivered']
 /** Allowed SO moves: decline only while new; cancel after accepting and before shipping. */
 export const SO_TRANSITIONS = {
   new: ['accepted', 'declined'],
-  // Goods can arrive before the provider marks the PO shipped: receiving is the source of truth.
-  accepted: ['preparing', 'delivered', 'cancelled'],
-  preparing: ['shipped', 'delivered', 'cancelled'],
+  accepted: ['preparing', 'cancelled'],
+  preparing: ['shipped', 'cancelled'],
   shipped: ['delivered'],
   delivered: [],
   declined: [],

@@ -27,7 +27,7 @@ Read with `docs/CODE_CHAT_NABDI_SUPPLY_V1_BUILD.md` (the brief), `docs/DATA_MODE
 - Server reads: `src/lib/server/<module>.js` (server-only).
 - Actions: `src/app/api/actions/<module>/<action>/route.js`.
 - Pure logic: `src/lib/domain/*.js`, with unit tests in `tests/unit/`.
-- Shared files are the lead's: `src/lib/server/{store,repo,session,stock,http}.js`, `src/lib/domain/{stock,fefo,assistant,pnl,po-status,ids,visibility,counts}.js`, `src/lib/{format,money,dates}.js`, `src/lib/client/api.js`, `messages/{ar,en}/common.json`, `src/components/{ui,nabdi,supply}/**`, `src/i18n/**`.
+- Shared files are the lead's: `src/lib/server/{store,repo,session,stock,http,procurement,stock-actions,listings-core,sales-orders-core,market-core,outbound}.js`, `src/lib/domain/{stock,fefo,assistant,pnl,po-status,ids,visibility,counts,listings,sales-orders}.js`, `src/lib/{format,money,dates}.js`, `src/lib/client/api.js`, `messages/{ar,en}/common.json`, `src/components/{ui,nabdi,supply}/**`, `src/i18n/**`.
   - If you need a change in one of these, put it in your report. Don't edit it.
 
 ## Page pattern (Next 16, `cacheComponents: true`)

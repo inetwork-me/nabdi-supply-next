@@ -17,7 +17,13 @@ import { MOVEMENT_TONE, downloadCsv, useStockFormat, useStockQuery } from './use
 const DEFAULTS = { period: '30' }
 const PERIOD_KEY = { 7: 'last7Days', 30: 'last30Days', 90: 'last90Days', all: 'allTime' }
 /** Module route a movement's reference opens (detail routes belong to those modules). */
-const REF_ROUTE = { purchaseOrder: '/purchase-orders', receipt: '/receiving', return: '/receiving', salesOrder: '/sales-orders' }
+/** Where a movement's reference opens (detail pages since Waves 3–4). */
+const REF_ROUTE = {
+  purchaseOrder: (id) => `/purchase-orders/${encodeURIComponent(id)}`,
+  receipt: (id) => `/receiving/receipts?grn=${encodeURIComponent(id)}`,
+  return: (id) => `/receiving/returns?ret=${encodeURIComponent(id)}`,
+  salesOrder: (id) => `/sales-orders/${encodeURIComponent(id)}`,
+}
 
 export function MovementsView({ data }) {
   return (
@@ -82,7 +88,7 @@ function MovementsInner({ data }) {
       </span>
     )
   }
-  const openRef = (m) => (REF_ROUTE[m.refType] ? router.push(REF_ROUTE[m.refType]) : actions.comingSoon())
+  const openRef = (m) => (REF_ROUTE[m.refType] && m.refId ? router.push(REF_ROUTE[m.refType](m.refId)) : actions.comingSoon())
   const menu = (m) => [
     { key: 'r', label: t('menu.openReference'), icon: 'document-text', onSelect: () => openRef(m) },
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${m.productId}`) },

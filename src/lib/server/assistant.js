@@ -4,8 +4,8 @@ import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
 import { getStockState } from './stock'
 import { writeOffBatchLocked } from './stock-actions'
+import { publishListing } from './listings-core'
 import { isLive } from '@/lib/domain/stock'
-import { availableQty } from '@/lib/domain/fefo'
 import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
 import {
@@ -107,51 +107,6 @@ async function openRec(id) {
 /** Integer or undefined; anything else that was sent → NaN (fails validation). */
 const int = (v) => (v == null || v === '' ? undefined : Number.isInteger(v) ? v : Number.isFinite(Number(v)) && Number.isInteger(Number(v)) ? Number(v) : NaN)
 
-async function nextListingId() {
-  const rows = await readCollection('listings')
-  const max = rows.reduce((m, r) => Math.max(m, Number(String(r.id).replace(/\D/g, '')) || 0), 0)
-  return `lst-${String(max + 1).padStart(3, '0')}`
-}
-
-/** Free units of the given batches right now (on hand − reserved − held by other active/paused listings). */
-async function freeOf(batchIds, exceptListingId) {
-  const [batches, listings] = await Promise.all([readCollection('batches'), readCollection('listings')])
-  const live = batches.filter((b) => batchIds.includes(b.id) && isLive(b))
-  const held = listings
-    .filter((l) => l.id !== exceptListingId && ['active', 'paused'].includes(l.status) && (l.batchIds ?? []).some((id) => batchIds.includes(id)))
-    .reduce((s, l) => s + (l.qtyListed ?? 0), 0)
-  return { free: Math.max(0, live.reduce((s, b) => s + availableQty(b), 0) - held), batches: live }
-}
-
-/**
- * Publish the card's assistant draft (listings.recommendationId = id) or create an active listing.
- * Returns the listing id.
- */
-async function publishListing(rec, { qty, priceHalalas, batchIds, deal = false, wasPriceHalalas = null, minPriceHalalas, at }) {
-  const listings = await readCollection('listings')
-  const draft = listings.find((l) => l.recommendationId === rec.id && l.status === 'draft')
-  const ids = draft?.batchIds?.length ? draft.batchIds : batchIds
-  const { free } = await freeOf(ids, draft?.id)
-  if (qty > free) throw new ActionError('qtyAboveFree')
-  if (draft) {
-    await updateCollection('listings', (rows) => rows.map((l) => (l.id !== draft.id ? l : {
-      ...l, status: 'active', startedAt: at, lastEventAt: at, qtyListed: qty, priceHalalas,
-      ...(deal ? { isDeal: true, wasPriceHalalas: l.wasPriceHalalas ?? wasPriceHalalas } : {}),
-    })))
-    return draft.id
-  }
-  const id = await nextListingId()
-  const row = {
-    id, productId: rec.productId, batchIds: ids, branchId: rec.branchId, qtyListed: qty, priceHalalas,
-    minPriceHalalas: minPriceHalalas ?? priceHalalas, minOrderQty: rec.inputs?.cartonSize ?? 1, deliveryDays: 2,
-    isDeal: deal, wasPriceHalalas: deal ? wasPriceHalalas : null, channel: 'nabdi', status: 'active',
-    pauseReason: null, endReason: null, startedAt: at, pausedAt: null, endedAt: null, lastEventAt: at,
-    soldQty: 0, views: 0, createdBy: 'assistant', recommendationId: rec.id,
-  }
-  await updateCollection('listings', (rows) => [...rows, row])
-  return id
-}
-
 async function branchSells(branchId) {
   const org = await readCollection('org')
   const b = (org.branches ?? []).find((x) => x.id === branchId)
@@ -190,7 +145,7 @@ async function acceptLocked({ id, edits = null, userId }) {
 
   if (rec.type === 'list') {
     const listingId = await publishListing(rec, { qty: v.qty, priceHalalas: v.priceHalalas, batchIds: (i.picks ?? []).map((p) => p.batchId).concat(rec.batchId ? [rec.batchId] : []).filter((x, k, a) => a.indexOf(x) === k), minPriceHalalas: i.floorHalalas, at })
-    result = { listingId, href: '/listings' }
+    result = { listingId, href: `/listings/${listingId}` }
   } else if (rec.type === 'drop-price') {
     const listings = await readCollection('listings')
     const draft = listings.find((l) => l.recommendationId === rec.id && l.status === 'draft')
@@ -198,20 +153,20 @@ async function acceptLocked({ id, edits = null, userId }) {
     if (draft || !active) {
       if (draft || (await branchSells(rec.branchId))) {
         const listingId = await publishListing(rec, { qty: v.qty, priceHalalas: v.priceHalalas, batchIds: [rec.batchId], deal: true, wasPriceHalalas: i.batchPriceHalalas, minPriceHalalas: v.priceHalalas, at })
-        result = { listingId, href: '/listings', batchId: rec.batchId }
+        result = { listingId, href: `/listings/${listingId}`, batchId: rec.batchId }
       } else {
         result = { batchId: rec.batchId, href: `/stock/batches?q=${encodeURIComponent(rec.batchId)}` }
       }
     } else {
       await updateCollection('listings', (rows) => rows.map((l) => (l.id !== active.id ? l : { ...l, priceHalalas: v.priceHalalas, isDeal: true, wasPriceHalalas: l.wasPriceHalalas ?? l.priceHalalas, lastEventAt: at })))
-      result = { listingId: active.id, href: '/listings', batchId: rec.batchId }
+      result = { listingId: active.id, href: `/listings/${active.id}`, batchId: rec.batchId }
     }
     // The batch always carries the new deal price (Stock › batches shows it), whatever happened to the listing.
     await updateCollection('batches', (rows) => rows.map((b) => (b.id === rec.batchId ? { ...b, dealPriceHalalas: v.priceHalalas } : b)))
   } else if (rec.type === 'sell-first') {
     if (await branchSells(rec.branchId)) {
       const listingId = await publishListing(rec, { qty: v.qty, priceHalalas: v.priceHalalas, batchIds: [rec.batchId], minPriceHalalas: i.batchCostHalalas, at })
-      result = { listingId, href: '/listings' }
+      result = { listingId, href: `/listings/${listingId}` }
     } else {
       result = { batchId: rec.batchId, href: `/stock/batches?q=${encodeURIComponent(rec.batchId)}` }
     }

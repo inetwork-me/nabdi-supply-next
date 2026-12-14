@@ -57,6 +57,32 @@
     "eInvoiceQr": true
   },
   "creditAvailableHalalas": 4200000,
+  "drivers": [
+    {
+      "id": "drv-fahad-a",
+      "name": {
+        "ar": "فهد العنزي",
+        "en": "Fahad Al Anazi"
+      },
+      "phone": "055 000 7781"
+    },
+    {
+      "id": "drv-majed",
+      "name": {
+        "ar": "ماجد الحربي",
+        "en": "Majed Al Harbi"
+      },
+      "phone": "055 000 7782"
+    },
+    {
+      "id": "drv-sultan",
+      "name": {
+        "ar": "سلطان القرني",
+        "en": "Sultan Al Qarni"
+      },
+      "phone": "055 000 7783"
+    }
+  ],
   "branches": [
     {
       "id": "br-nakheel",

@@ -179,6 +179,6 @@ test.describe('assistant · writes', () => {
     expect(batch.dealPriceHalalas).toBeGreaterThan(0)
     const listing = (await (await request.get(`/api/listings?id=${result.listingId ?? ''}`)).json())[0]
     if (listing) expect(batch.dealPriceHalalas).toBe(listing.priceHalalas)
-    expect(result.href === '/listings' || result.href.startsWith('/stock/batches?q=')).toBe(true)
+    expect(result.href.startsWith('/listings/lst-') || result.href.startsWith('/stock/batches?q=')).toBe(true)
   })
 })

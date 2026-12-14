@@ -27,6 +27,6 @@ export const LINKS = {
   receive: (id) => `/receiving/${encodeURIComponent(id)}`,
   ret: (id) => `/receiving/returns?ret=${encodeURIComponent(id)}`,
   salesOrders: '/sales-orders',
-  so: (id) => `/sales-orders?so=${encodeURIComponent(id)}`,
-  soInProgress: '/sales-orders?tab=in-progress',
+  so: (id) => `/sales-orders/${encodeURIComponent(id)}`,
+  soInProgress: '/sales-orders/in-progress',
 }

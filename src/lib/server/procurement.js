@@ -51,7 +51,7 @@ export async function createPurchaseOrderLocked({ providerId, rfqId = null, offe
   const id = await allocateDocNoLocked('purchaseOrders', 'PO', { today })
   const draft = {
     id, providerId, rfqId, offerId, branchId, title: title ?? null,
-    lines: lines.map((l) => ({ productId: l.productId, qty: l.qty, priceHalalas: l.priceHalalas, batchNo: l.batchNo ?? null, expiry: l.expiry ?? null })),
+    lines: lines.map((l) => ({ productId: l.productId, qty: l.qty, priceHalalas: l.priceHalalas, batchNo: l.batchNo ?? null, expiry: l.expiry ?? null, ...(l.offerId ? { offerId: l.offerId } : {}) })),
     status: 'draft', source, paymentTerms, approvals: [], createdBy: userId, createdAt: at,
     expectedAt, shippedAt: null, deliveredAt: null, invoiceId: null, trackingNo: null, receiptIds: [],
     history: [{ status: 'draft', at, byUserId: userId }], note, deliverTo,
@@ -137,6 +137,12 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
     }
     return updated
   }))
+  // A cancelled market order gives its quantities back to the providers' market offers (lines[].offerId).
+  if (event === 'cancel' && po.source === 'market') {
+    const back = new Map()
+    for (const l of po.lines ?? []) if (l.offerId) back.set(l.offerId, (back.get(l.offerId) ?? 0) + l.qty)
+    if (back.size) await updateCollection('marketOffers', (rows) => rows.map((o) => (back.has(o.id) ? { ...o, available: (o.available ?? 0) + back.get(o.id) } : o)))
+  }
   return updated
 }
 

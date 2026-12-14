@@ -37,7 +37,7 @@ export function useRecActions(f, { onDone } = {}) {
   const toastFor = useCallback((rec, { recommendation, result }) => {
     const t = f.t
     const qty = recommendation?.outcome?.editedQty ?? rec.action?.qty
-    const viewListing = { label: t('toast.viewListing'), onClick: () => router.push('/listings') }
+    const viewListing = { label: t('toast.viewListing'), onClick: () => router.push(result?.href ?? '/listings') }
     switch (rec.type) {
       case 'list':
         return notify.success(t('toast.listedTitle', { qty: f.qty(qty, rec.product), product: productNoun(rec, f.locale) }), { description: t('toast.listedBody'), action: viewListing })
