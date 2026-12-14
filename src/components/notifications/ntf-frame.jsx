@@ -36,7 +36,6 @@ export function NtfPageTop({ tab, onMarkAll, onSettings, marking = false }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       actions={[
         <Button key="s" variant="outline" onClick={onSettings} disabled={!onSettings}>
           <Icon name="setting-2" size={16} />
