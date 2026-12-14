@@ -596,7 +596,2002 @@
       "code": [
         "src/components/nabdi/quantity-stepper.jsx"
       ]
+    },
+    {
+      "name": "ListRow",
+      "file": "src/components/supply/list-row.jsx",
+      "note": "Supply local pattern: icon tile + text + end slot rows (Waves 5–6)"
     }
   ],
-  "frames": []
+  "frames": [
+    {
+      "page": "3:3",
+      "module": "Dashboard",
+      "frame": "Dashboard / Overview",
+      "figma": "7:72",
+      "route": "/dashboard",
+      "overlay": null,
+      "twins": {
+        "ar768": "14:1818",
+        "en1440": "27:14393",
+        "en768": "27:15551"
+      }
+    },
+    {
+      "page": "3:3",
+      "module": "Dashboard",
+      "frame": "Dashboard / Purchasing",
+      "figma": "12:852",
+      "route": "/dashboard/purchasing",
+      "overlay": null,
+      "twins": {
+        "ar768": "14:2773",
+        "en1440": "27:18500",
+        "en768": "27:19611"
+      }
+    },
+    {
+      "page": "3:3",
+      "module": "Dashboard",
+      "frame": "Dashboard / Sales",
+      "figma": "13:1335",
+      "route": "/dashboard/sales",
+      "overlay": null,
+      "twins": {
+        "ar768": "14:3527",
+        "en1440": "27:22577",
+        "en768": "27:23709"
+      }
+    },
+    {
+      "page": "3:3",
+      "module": "Dashboard",
+      "frame": "Dashboard / Loading",
+      "figma": "16:3214",
+      "route": "/dashboard",
+      "overlay": "state:loading / empty / error",
+      "twins": {
+        "ar768": null,
+        "en1440": "27:24637",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:3",
+      "module": "Dashboard",
+      "frame": "Dashboard / Empty",
+      "figma": "16:3800",
+      "route": "/dashboard",
+      "overlay": "state:loading / empty / error",
+      "twins": {
+        "ar768": null,
+        "en1440": "27:25367",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:3",
+      "module": "Dashboard",
+      "frame": "Dashboard / Error",
+      "figma": "16:4317",
+      "route": "/dashboard",
+      "overlay": "state:loading / empty / error",
+      "twins": {
+        "ar768": null,
+        "en1440": "27:26138",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Products",
+      "figma": "31:60",
+      "route": "/stock",
+      "overlay": null,
+      "twins": {
+        "ar768": "41:6627",
+        "en1440": "43:12991",
+        "en768": "43:14387"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Batches",
+      "figma": "34:986",
+      "route": "/stock/batches",
+      "overlay": null,
+      "twins": {
+        "ar768": "41:7423",
+        "en1440": "43:15483",
+        "en768": "43:16769"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Near expiry",
+      "figma": "35:1578",
+      "route": "/stock/near-expiry",
+      "overlay": null,
+      "twins": {
+        "ar768": "43:6658",
+        "en1440": "43:17761",
+        "en768": "43:19062"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Movements",
+      "figma": "36:2163",
+      "route": "/stock/movements",
+      "overlay": null,
+      "twins": {
+        "ar768": "43:7526",
+        "en1440": "43:20038",
+        "en768": "43:21232"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Product",
+      "figma": "39:2712",
+      "route": "/stock/products/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "43:8190",
+        "en1440": "43:22141",
+        "en768": "43:23251"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Add batch",
+      "figma": "40:3200",
+      "route": "/stock",
+      "overlay": "?sheet=add-batch",
+      "twins": {
+        "ar768": "43:8741",
+        "en1440": "43:26352",
+        "en768": "43:29280"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Write-off",
+      "figma": "40:4389",
+      "route": "/stock/products/[id]",
+      "overlay": "write-off dialog (client state)",
+      "twins": {
+        "ar768": "43:9372",
+        "en1440": "43:27926",
+        "en768": "43:30540"
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Loading",
+      "figma": "40:5794",
+      "route": "/stock",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "43:24138",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Empty",
+      "figma": "40:6359",
+      "route": "/stock",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "43:24871",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:4",
+      "module": "Stock",
+      "frame": "Stock / Error",
+      "figma": "40:6812",
+      "route": "/stock",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "43:25600",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Recommendations",
+      "figma": "47:59",
+      "route": "/assistant",
+      "overlay": null,
+      "twins": {
+        "ar768": "49:5128",
+        "en1440": "51:8693",
+        "en768": "51:10749"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Math",
+      "figma": "48:893",
+      "route": "/assistant",
+      "overlay": "?rec=<id> math overlay",
+      "twins": {
+        "ar768": "50:5813",
+        "en1440": "51:18712",
+        "en768": "51:24924"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Edit",
+      "figma": "48:1639",
+      "route": "/assistant",
+      "overlay": "?rec=<id> edit overlay",
+      "twins": {
+        "ar768": "50:6148",
+        "en1440": "51:20311",
+        "en768": "51:26294"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Dismiss",
+      "figma": "48:2721",
+      "route": "/assistant",
+      "overlay": "?rec=<id> dismiss overlay",
+      "twins": {
+        "ar768": "50:6430",
+        "en1440": "51:21904",
+        "en768": "51:27645"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Accepted",
+      "figma": "48:4227",
+      "route": "/assistant",
+      "overlay": "toast:accepted",
+      "twins": {
+        "ar768": "50:6704",
+        "en1440": "51:23460",
+        "en768": "51:28972"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Product analysis",
+      "figma": "49:3188",
+      "route": "/assistant/analysis",
+      "overlay": null,
+      "twins": {
+        "ar768": "49:6219",
+        "en1440": "51:12237",
+        "en768": "51:13525"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / History",
+      "figma": "49:4310",
+      "route": "/assistant/history",
+      "overlay": null,
+      "twins": {
+        "ar768": "49:6921",
+        "en1440": "51:14433",
+        "en768": "51:15609"
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Loading",
+      "figma": "50:8930",
+      "route": "/assistant",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "51:16500",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Empty",
+      "figma": "50:9497",
+      "route": "/assistant",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "51:17225",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:5",
+      "module": "Smart assistant",
+      "frame": "Smart assistant / Error",
+      "figma": "50:9953",
+      "route": "/assistant",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "51:17948",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / My RFQs",
+      "figma": "53:59",
+      "route": "/rfq",
+      "overlay": null,
+      "twins": {
+        "ar768": "62:4556",
+        "en1440": "65:7004",
+        "en768": "65:8796"
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Detail",
+      "figma": "56:1388",
+      "route": "/rfq/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "63:4700",
+        "en1440": "65:11890",
+        "en768": "65:13002"
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / New",
+      "figma": "58:1396",
+      "route": "/rfq/new",
+      "overlay": null,
+      "twins": {
+        "ar768": "64:4864",
+        "en1440": "65:13890",
+        "en768": "65:15917"
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Send",
+      "figma": "58:2630",
+      "route": "/rfq/new",
+      "overlay": "send step / dialog",
+      "twins": {
+        "ar768": "64:24774",
+        "en1440": "65:14885",
+        "en768": "65:16696"
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Incoming",
+      "figma": "60:2254",
+      "route": "/rfq/incoming",
+      "overlay": null,
+      "twins": {
+        "ar768": "62:5220",
+        "en1440": "65:17530",
+        "en768": "65:20325"
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Submit offer",
+      "figma": "61:2831",
+      "route": "/rfq/incoming",
+      "overlay": "?sheet=offer",
+      "twins": {
+        "ar768": "64:5627",
+        "en1440": "65:18799",
+        "en768": "65:21179"
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Loading",
+      "figma": "64:23541",
+      "route": "/rfq",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "65:22291",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Empty",
+      "figma": "64:23696",
+      "route": "/rfq",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "65:23007",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:6",
+      "module": "RFQs",
+      "frame": "RFQs / Error",
+      "figma": "64:23844",
+      "route": "/rfq",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "65:23725",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Awaiting",
+      "figma": "67:59",
+      "route": "/compare",
+      "overlay": null,
+      "twins": {
+        "ar768": "68:3477",
+        "en1440": "69:4883",
+        "en768": "69:7524"
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Awarded",
+      "figma": "67:1363",
+      "route": "/compare/awarded",
+      "overlay": null,
+      "twins": {
+        "ar768": "68:4433",
+        "en1440": "69:6443",
+        "en768": "69:8539"
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / RFQ-058",
+      "figma": "68:1287",
+      "route": "/compare/[rfqId]",
+      "overlay": null,
+      "twins": {
+        "ar768": "68:5099",
+        "en1440": "69:9400",
+        "en768": "69:10391"
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Award dialog",
+      "figma": "68:2073",
+      "route": "/compare/[rfqId]",
+      "overlay": "?award=<offerId>",
+      "twins": {
+        "ar768": "68:5660",
+        "en1440": "69:11166",
+        "en768": "69:13219"
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Awarded toast",
+      "figma": "68:2499",
+      "route": "/compare",
+      "overlay": "toast:awarded",
+      "twins": {
+        "ar768": null,
+        "en1440": "69:12201",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Loading",
+      "figma": "68:5866",
+      "route": "/compare",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "69:14043",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Empty",
+      "figma": "68:6010",
+      "route": "/compare",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "69:14752",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:7",
+      "module": "Compare prices",
+      "frame": "Compare prices / Error",
+      "figma": "68:6152",
+      "route": "/compare",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "69:15463",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / In progress",
+      "figma": "72:59",
+      "route": "/purchase-orders",
+      "overlay": null,
+      "twins": {
+        "ar768": "73:6097",
+        "en1440": "78:6092",
+        "en768": "78:9845"
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Approval",
+      "figma": "72:1384",
+      "route": "/purchase-orders/approval",
+      "overlay": null,
+      "twins": {
+        "ar768": "73:6783",
+        "en1440": "78:7743",
+        "en768": "78:10946"
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Completed",
+      "figma": "72:2162",
+      "route": "/purchase-orders/completed",
+      "overlay": null,
+      "twins": {
+        "ar768": "73:7419",
+        "en1440": "78:8749",
+        "en768": "78:11711"
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / PO-125",
+      "figma": "73:1811",
+      "route": "/purchase-orders/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "73:8082",
+        "en1440": "78:12563",
+        "en768": "78:13524"
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Approve dialog",
+      "figma": "73:2602",
+      "route": "/purchase-orders/[id]",
+      "overlay": "?approve=1",
+      "twins": {
+        "ar768": "73:8616",
+        "en1440": "78:14289",
+        "en768": "78:16393"
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Toast",
+      "figma": "73:2883",
+      "route": "/purchase-orders",
+      "overlay": "toast:approved",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:15356",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Loading",
+      "figma": "73:9063",
+      "route": "/purchase-orders",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:17216",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Empty",
+      "figma": "73:9201",
+      "route": "/purchase-orders",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:17931",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:8",
+      "module": "Purchase orders",
+      "frame": "Purchase orders / Error",
+      "figma": "73:9337",
+      "route": "/purchase-orders",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:18652",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Awaiting",
+      "figma": "74:59",
+      "route": "/receiving",
+      "overlay": null,
+      "twins": {
+        "ar768": "74:2966",
+        "en1440": "78:25956",
+        "en768": "78:29149"
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Receipts",
+      "figma": "74:1357",
+      "route": "/receiving/receipts",
+      "overlay": null,
+      "twins": {
+        "ar768": "74:3811",
+        "en1440": "78:27005",
+        "en768": "78:29955"
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Returns",
+      "figma": "74:2161",
+      "route": "/receiving/returns",
+      "overlay": null,
+      "twins": {
+        "ar768": "74:4473",
+        "en1440": "78:28100",
+        "en768": "78:30807"
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Receive",
+      "figma": "75:3109",
+      "route": "/receiving/[poId]",
+      "overlay": null,
+      "twins": {
+        "ar768": "76:5788",
+        "en1440": "78:31613",
+        "en768": "78:32546"
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Confirm",
+      "figma": "76:3492",
+      "route": "/receiving/[poId]",
+      "overlay": "confirm dialog",
+      "twins": {
+        "ar768": "76:6553",
+        "en1440": "78:33371",
+        "en768": "78:35462"
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Toast",
+      "figma": "76:3842",
+      "route": "/receiving",
+      "overlay": "toast:received",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:34336",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Return sheet",
+      "figma": "76:4235",
+      "route": "/receiving/returns",
+      "overlay": "?return=new",
+      "twins": {
+        "ar768": "76:6671",
+        "en1440": "78:36337",
+        "en768": "78:37545"
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Loading",
+      "figma": "76:7539",
+      "route": "/receiving",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:38510",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Empty",
+      "figma": "76:7676",
+      "route": "/receiving",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:39225",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:9",
+      "module": "Receiving & returns",
+      "frame": "Receiving & returns / Error",
+      "figma": "76:7811",
+      "route": "/receiving",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "78:39937",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / All products",
+      "figma": "84:929",
+      "route": "/marketplace",
+      "overlay": null,
+      "twins": {
+        "ar768": "92:4625",
+        "en1440": "95:7247",
+        "en768": "95:11405"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Deals",
+      "figma": "86:927",
+      "route": "/marketplace/deals",
+      "overlay": null,
+      "twins": {
+        "ar768": "92:5625",
+        "en1440": "95:9031",
+        "en768": "95:12640"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Bought before",
+      "figma": "86:2389",
+      "route": "/marketplace/bought-before",
+      "overlay": null,
+      "twins": {
+        "ar768": "92:6275",
+        "en1440": "95:10283",
+        "en768": "95:13621"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Product",
+      "figma": "87:1983",
+      "route": "/marketplace/products/[productId]",
+      "overlay": null,
+      "twins": {
+        "ar768": "93:6111",
+        "en1440": "95:14460",
+        "en768": "95:15475"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Cart",
+      "figma": "89:2419",
+      "route": "/marketplace/cart",
+      "overlay": null,
+      "twins": {
+        "ar768": "93:6707",
+        "en1440": "95:16257",
+        "en768": "95:18698"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Checkout",
+      "figma": "90:2818",
+      "route": "/marketplace/checkout",
+      "overlay": null,
+      "twins": {
+        "ar768": "93:7124",
+        "en1440": "95:17162",
+        "en768": "95:19368"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Placed",
+      "figma": "90:3538",
+      "route": "/marketplace/placed",
+      "overlay": null,
+      "twins": {
+        "ar768": "93:7515",
+        "en1440": "95:17995",
+        "en768": "95:19997"
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Loading",
+      "figma": "90:3981",
+      "route": "/marketplace",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "95:20504",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Empty",
+      "figma": "90:4150",
+      "route": "/marketplace",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "95:21321",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:10",
+      "module": "Marketplace",
+      "frame": "Marketplace / Error",
+      "figma": "90:4304",
+      "route": "/marketplace",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "95:22134",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Active",
+      "figma": "98:59",
+      "route": "/listings",
+      "overlay": null,
+      "twins": {
+        "ar768": "103:4933",
+        "en1440": "106:8534",
+        "en768": "106:12368"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Paused",
+      "figma": "98:1409",
+      "route": "/listings/paused",
+      "overlay": null,
+      "twins": {
+        "ar768": "103:5998",
+        "en1440": "106:10228",
+        "en768": "106:13511"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Ended",
+      "figma": "98:2216",
+      "route": "/listings/ended",
+      "overlay": null,
+      "twins": {
+        "ar768": "103:6665",
+        "en1440": "106:11275",
+        "en768": "106:14318"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Gauze listing",
+      "figma": "99:1834",
+      "route": "/listings/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "103:7327",
+        "en1440": "106:15171",
+        "en768": "106:21201"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / New listing",
+      "figma": "100:3308",
+      "route": "/listings",
+      "overlay": "?sheet=new",
+      "twins": {
+        "ar768": "103:7983",
+        "en1440": "106:16256",
+        "en768": "106:23005"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Published toast",
+      "figma": "100:3617",
+      "route": "/listings",
+      "overlay": "toast:published",
+      "twins": {
+        "ar768": null,
+        "en1440": "106:17611",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Pause dialog",
+      "figma": "100:4994",
+      "route": "/listings/[id]",
+      "overlay": "?pause=1",
+      "twins": {
+        "ar768": "103:7892",
+        "en1440": "106:18820",
+        "en768": "106:22077"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Edit listing",
+      "figma": "105:7602",
+      "route": "/listings/[id]",
+      "overlay": "?sheet=edit",
+      "twins": {
+        "ar768": "105:8018",
+        "en1440": "106:19957",
+        "en768": "106:24100"
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Loading",
+      "figma": "100:5587",
+      "route": "/listings",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "106:25136",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Empty",
+      "figma": "100:5722",
+      "route": "/listings",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "106:25847",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:11",
+      "module": "My listings",
+      "frame": "My listings / Error",
+      "figma": "100:5857",
+      "route": "/listings",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "106:26564",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / New",
+      "figma": "109:1773",
+      "route": "/sales-orders",
+      "overlay": null,
+      "twins": {
+        "ar768": "113:6932",
+        "en1440": "115:7351",
+        "en768": "115:11007"
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / In progress",
+      "figma": "109:2749",
+      "route": "/sales-orders/in-progress",
+      "overlay": null,
+      "twins": {
+        "ar768": "113:7545",
+        "en1440": "115:8827",
+        "en768": "115:11940"
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Completed",
+      "figma": "109:3559",
+      "route": "/sales-orders/completed",
+      "overlay": null,
+      "twins": {
+        "ar768": "113:8214",
+        "en1440": "115:9915",
+        "en768": "115:12788"
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / SO-074",
+      "figma": "110:1755",
+      "route": "/sales-orders/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "113:8876",
+        "en1440": "115:13640",
+        "en768": "115:18904"
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Decline",
+      "figma": "111:2893",
+      "route": "/sales-orders/[id]",
+      "overlay": "?decline=1",
+      "twins": {
+        "ar768": "113:9337",
+        "en1440": "115:14500",
+        "en768": "115:19543"
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Accepted toast",
+      "figma": "111:3068",
+      "route": "/sales-orders",
+      "overlay": "toast:accepted",
+      "twins": {
+        "ar768": null,
+        "en1440": "115:15431",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Ship sheet",
+      "figma": "111:3103",
+      "route": "/sales-orders/[id]",
+      "overlay": "?ship=1",
+      "twins": {
+        "ar768": "113:9439",
+        "en1440": "115:16549",
+        "en768": "115:20239"
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Shipped toast",
+      "figma": "111:3410",
+      "route": "/sales-orders",
+      "overlay": "toast:shipped",
+      "twins": {
+        "ar768": null,
+        "en1440": "115:17794",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Loading",
+      "figma": "112:4051",
+      "route": "/sales-orders",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "115:21242",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Empty",
+      "figma": "112:4195",
+      "route": "/sales-orders",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "115:21953",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:12",
+      "module": "Sales orders",
+      "frame": "Sales orders / Error",
+      "figma": "112:4343",
+      "route": "/sales-orders",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "115:22670",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Sales invoices",
+      "figma": "117:59",
+      "route": "/invoices",
+      "overlay": null,
+      "twins": {
+        "ar768": "120:6628",
+        "en1440": "123:9404",
+        "en768": "123:13207"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Purchase invoices",
+      "figma": "117:1357",
+      "route": "/invoices/purchases",
+      "overlay": null,
+      "twins": {
+        "ar768": "120:7634",
+        "en1440": "123:11016",
+        "en768": "123:14268"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Payments",
+      "figma": "117:2162",
+      "route": "/invoices/payments",
+      "overlay": null,
+      "twins": {
+        "ar768": "120:8298",
+        "en1440": "123:12112",
+        "en768": "123:15120"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Invoice detail",
+      "figma": "118:1829",
+      "route": "/invoices/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "120:8958",
+        "en1440": "123:15972",
+        "en768": "123:24246"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Send sheet",
+      "figma": "119:2940",
+      "route": "/invoices/[id]",
+      "overlay": "?send=1",
+      "twins": {
+        "ar768": "120:9415",
+        "en1440": "123:16812",
+        "en768": "123:24888"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Sent toast",
+      "figma": "119:3236",
+      "route": "/invoices",
+      "overlay": "toast:sent",
+      "twins": {
+        "ar768": null,
+        "en1440": "123:17744",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Record dialog (detail)",
+      "figma": "119:3357",
+      "route": "/invoices/[id]",
+      "overlay": "?record=1",
+      "twins": {
+        "ar768": "120:9560",
+        "en1440": "123:18612",
+        "en768": "123:25610"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Record dialog (list)",
+      "figma": "119:3630",
+      "route": "/invoices",
+      "overlay": "?record=1",
+      "twins": {
+        "ar768": "120:9755",
+        "en1440": "123:19561",
+        "en768": "123:27360"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Recorded toast",
+      "figma": "119:3812",
+      "route": "/invoices",
+      "overlay": "toast:recorded",
+      "twins": {
+        "ar768": null,
+        "en1440": "123:20768",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Pay sheet",
+      "figma": "119:4019",
+      "route": "/invoices/purchases",
+      "overlay": "?pay=<invoiceId>",
+      "twins": {
+        "ar768": "120:9697",
+        "en1440": "123:21886",
+        "en768": "123:26364"
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Paid toast",
+      "figma": "119:4296",
+      "route": "/invoices",
+      "overlay": "toast:paid",
+      "twins": {
+        "ar768": null,
+        "en1440": "123:23130",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Loading",
+      "figma": "120:5369",
+      "route": "/invoices",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "123:28324",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Empty",
+      "figma": "120:5519",
+      "route": "/invoices",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "123:29039",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:13",
+      "module": "Invoices & payments",
+      "frame": "Invoices & payments / Error",
+      "figma": "120:5671",
+      "route": "/invoices",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "123:29760",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / P&L",
+      "figma": "130:59",
+      "route": "/reports",
+      "overlay": null,
+      "twins": {
+        "ar768": "132:4865",
+        "en1440": "134:25266",
+        "en768": "134:29097"
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Stock ageing",
+      "figma": "130:1484",
+      "route": "/reports/ageing",
+      "overlay": null,
+      "twins": {
+        "ar768": "132:5935",
+        "en1440": "134:26719",
+        "en768": "134:30099"
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Expiry losses",
+      "figma": "130:2413",
+      "route": "/reports/expiry",
+      "overlay": null,
+      "twins": {
+        "ar768": "132:6664",
+        "en1440": "134:27935",
+        "en768": "134:31073"
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / P&L by batch",
+      "figma": "131:2490",
+      "route": "/reports/products/[productId]",
+      "overlay": null,
+      "twins": {
+        "ar768": "132:7387",
+        "en1440": "134:31995",
+        "en768": "134:35594"
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Export dialog",
+      "figma": "131:3260",
+      "route": "?export=1",
+      "overlay": "any report",
+      "twins": {
+        "ar768": "132:7935",
+        "en1440": "134:33001",
+        "en768": "134:36388"
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Exported toast",
+      "figma": "131:3499",
+      "route": "/reports",
+      "overlay": "toast:exported",
+      "twins": {
+        "ar768": null,
+        "en1440": "134:34361",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Loading",
+      "figma": "132:3595",
+      "route": "/reports",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "134:37483",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Empty",
+      "figma": "132:3751",
+      "route": "/reports",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "134:38199",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:14",
+      "module": "Reports",
+      "frame": "Reports / Error",
+      "figma": "132:3902",
+      "route": "/reports",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "134:38916",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / I buy from",
+      "figma": "140:59",
+      "route": "/providers",
+      "overlay": null,
+      "twins": {
+        "ar768": "140:2975",
+        "en1440": "144:7846",
+        "en768": "144:11642"
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / They buy from me",
+      "figma": "140:1364",
+      "route": "/providers/buyers",
+      "overlay": null,
+      "twins": {
+        "ar768": "140:3820",
+        "en1440": "144:9457",
+        "en768": "144:12703"
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Directory",
+      "figma": "140:2171",
+      "route": "/providers/directory",
+      "overlay": null,
+      "twins": {
+        "ar768": "140:4486",
+        "en1440": "144:10553",
+        "en768": "144:13555"
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Al Waha detail",
+      "figma": "141:3708",
+      "route": "/providers/[id]",
+      "overlay": null,
+      "twins": {
+        "ar768": "142:4621",
+        "en1440": "144:14407",
+        "en768": "144:17748"
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Rate dialog",
+      "figma": "141:4533",
+      "route": "/providers/[id]",
+      "overlay": "?rate=<poId>",
+      "twins": {
+        "ar768": "142:5293",
+        "en1440": "144:15471",
+        "en768": "144:18599"
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Rated toast",
+      "figma": "141:4751",
+      "route": "/providers",
+      "overlay": "toast:rated",
+      "twins": {
+        "ar768": null,
+        "en1440": "144:16653",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Invite sheet",
+      "figma": "143:5673",
+      "route": "/providers",
+      "overlay": "?invite=1",
+      "twins": {
+        "ar768": "143:5889",
+        "en1440": "144:19551",
+        "en768": "144:21893"
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Invite sent toast",
+      "figma": "143:5854",
+      "route": "/providers",
+      "overlay": "toast:inviteSent",
+      "twins": {
+        "ar768": null,
+        "en1440": "144:20775",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Loading",
+      "figma": "143:7446",
+      "route": "/providers",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "144:22873",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Empty",
+      "figma": "143:7583",
+      "route": "/providers",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "144:23588",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:15",
+      "module": "Providers",
+      "frame": "Providers / Error",
+      "figma": "143:7720",
+      "route": "/providers",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "144:24309",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Company",
+      "figma": "147:60",
+      "route": "/settings/company",
+      "overlay": null,
+      "twins": {
+        "ar768": "147:1261",
+        "en1440": "151:6349",
+        "en768": "151:7659"
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Branches",
+      "figma": "147:2030",
+      "route": "/settings/branches",
+      "overlay": null,
+      "twins": {
+        "ar768": "147:2657",
+        "en1440": "151:8501",
+        "en768": "151:9439"
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Users & roles",
+      "figma": "147:3136",
+      "route": "/settings/users",
+      "overlay": null,
+      "twins": {
+        "ar768": "147:3846",
+        "en1440": "151:10111",
+        "en768": "151:11137"
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Payment & VAT",
+      "figma": "147:4397",
+      "route": "/settings/payment",
+      "overlay": null,
+      "twins": {
+        "ar768": "147:5100",
+        "en1440": "151:11895",
+        "en768": "151:12798"
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Assistant thresholds",
+      "figma": "147:5663",
+      "route": "/settings/assistant",
+      "overlay": null,
+      "twins": {
+        "ar768": "147:6380",
+        "en1440": "151:13463",
+        "en768": "151:14360"
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Invite sheet",
+      "figma": "148:4560",
+      "route": "/settings/users",
+      "overlay": "?invite=1",
+      "twins": {
+        "ar768": "148:4887",
+        "en1440": "151:15020",
+        "en768": "151:18148"
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Invite toast",
+      "figma": "148:4752",
+      "route": "/settings/company",
+      "overlay": "toast:inviteSent",
+      "twins": {
+        "ar768": null,
+        "en1440": "151:16184",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Saved toast",
+      "figma": "148:4831",
+      "route": "/settings/company",
+      "overlay": "toast:saved",
+      "twins": {
+        "ar768": null,
+        "en1440": "151:17228",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Loading",
+      "figma": "148:5069",
+      "route": "/settings/company",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "151:19057",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:16",
+      "module": "Settings (Wave 6)",
+      "frame": "Settings (Wave 6) / Error",
+      "figma": "148:5166",
+      "route": "/settings/company",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "151:19777",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / All",
+      "figma": "155:2900",
+      "route": "/notifications",
+      "overlay": null,
+      "twins": {
+        "ar768": "155:3652",
+        "en1440": "161:7935",
+        "en768": "161:9241"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Orders",
+      "figma": "155:4202",
+      "route": "/notifications/orders",
+      "overlay": null,
+      "twins": {
+        "ar768": "155:4773",
+        "en1440": "161:10105",
+        "en768": "161:10938"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Stock & expiry",
+      "figma": "155:5256",
+      "route": "/notifications/stock",
+      "overlay": null,
+      "twins": {
+        "ar768": "155:5823",
+        "en1440": "161:11567",
+        "en768": "161:12396"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Payments",
+      "figma": "155:6302",
+      "route": "/notifications/payments",
+      "overlay": null,
+      "twins": {
+        "ar768": "155:6869",
+        "en1440": "161:13021",
+        "en768": "161:13850"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Notification settings sheet",
+      "figma": "158:5067",
+      "route": "?settings=1",
+      "overlay": null,
+      "twins": {
+        "ar768": "158:6582",
+        "en1440": "161:17486",
+        "en768": "161:22354"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Settings saved toast",
+      "figma": "158:5419",
+      "route": "/notifications",
+      "overlay": "toast:saved",
+      "twins": {
+        "ar768": null,
+        "en1440": "161:18536",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / All read",
+      "figma": "158:5575",
+      "route": "/notifications",
+      "overlay": "toast:allRead",
+      "twins": {
+        "ar768": null,
+        "en1440": "161:19474",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Notif Loading",
+      "figma": "159:6701",
+      "route": "/notifications",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "161:24017",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Empty",
+      "figma": "159:6933",
+      "route": "/notifications",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "161:24724",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Error",
+      "figma": "159:7444",
+      "route": "/notifications",
+      "overlay": "states",
+      "twins": {
+        "ar768": null,
+        "en1440": "161:25453",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Help centre",
+      "figma": "156:2910",
+      "route": "/help",
+      "overlay": null,
+      "twins": {
+        "ar768": "156:3733",
+        "en1440": "161:14475",
+        "en768": "161:15433"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Article",
+      "figma": "156:4303",
+      "route": "/help/articles/art-034",
+      "overlay": null,
+      "twins": {
+        "ar768": "156:4824",
+        "en1440": "161:16155",
+        "en768": "161:16920"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Ticket sheet",
+      "figma": "158:6083",
+      "route": "/help",
+      "overlay": "?ticket=1",
+      "twins": {
+        "ar768": "158:6910",
+        "en1440": "161:20380",
+        "en768": "161:23188"
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Ticket sent toast",
+      "figma": "158:6441",
+      "route": "/notifications",
+      "overlay": "toast:ticketSent",
+      "twins": {
+        "ar768": null,
+        "en1440": "161:21409",
+        "en768": null
+      }
+    },
+    {
+      "page": "3:17",
+      "module": "Notifications & Help (Wave 6)",
+      "frame": "Notifications & Help (Wave 6) / Help no results",
+      "figma": "159:7686",
+      "route": "/help?q=تأمين طبي",
+      "overlay": null,
+      "twins": {
+        "ar768": null,
+        "en1440": "161:26178",
+        "en768": null
+      }
+    }
+  ]
 }
