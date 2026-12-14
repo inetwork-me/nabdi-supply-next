@@ -47,7 +47,7 @@ export function AppShell({
   return (
     <div data-slot="app-shell" className={cn('flex min-h-dvh bg-background', className)}>
       {/* ≥1024: full sidebar, or the rail when collapsed */}
-      <div className="sticky top-0 h-dvh shrink-0 max-lg:hidden">
+      <div className="sticky top-0 h-dvh shrink-0 max-lg:hidden print:hidden">
         {collapsed ? (
           <SupplyRail {...shared} onExpand={() => setCollapsed(false)} />
         ) : (
@@ -55,7 +55,7 @@ export function AppShell({
         )}
       </div>
       {/* <1024: the rail; expand opens the sidebar in a Sheet from the logical start */}
-      <div className="sticky top-0 h-dvh shrink-0 lg:hidden">
+      <div className="sticky top-0 h-dvh shrink-0 lg:hidden print:hidden">
         <SupplyRail {...shared} onExpand={() => setDrawer(true)} />
       </div>
       <Sheet open={drawer} onOpenChange={setDrawer}>
@@ -74,10 +74,13 @@ export function AppShell({
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <DashboardHeader crumbs={crumbs ?? pageCrumbs ?? undefined} unread={unread} onSignOut={onSignOut} {...(user ? { user } : {})} />
+        {/* Printing a document (waybill, order) shows the page content only. */}
+        <div className="contents print:hidden">
+          <DashboardHeader crumbs={crumbs ?? pageCrumbs ?? undefined} unread={unread} onSignOut={onSignOut} {...(user ? { user } : {})} />
+        </div>
         <main
           id="main"
-          className={cn('flex min-w-0 flex-1 flex-col gap-4 p-4 md:gap-4 md:p-6 lg:gap-6 lg:p-8', contentClassName)}
+          className={cn('flex min-w-0 flex-1 flex-col gap-4 p-4 md:gap-4 md:p-6 lg:gap-6 lg:p-8 print:p-0', contentClassName)}
         >
           <CrumbsContext.Provider value={setPageCrumbs}>{children}</CrumbsContext.Provider>
         </main>
