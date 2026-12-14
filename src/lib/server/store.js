@@ -131,6 +131,9 @@ async function acquireFileLock() {
  * All or nothing: when `fn` throws (an ActionError after some writes, an I/O error …), every collection it wrote is
  * put back as it was before the run, then the error is passed on.
  */
+/** True while running inside withStoreLock (it is not re-entrant: call `…Locked` functions directly there). */
+export const inStoreLock = () => transaction.getStore() !== undefined
+
 export function withStoreLock(fn) {
   const run = inProcess.then(async () => {
     await resetting

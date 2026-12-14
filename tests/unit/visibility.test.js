@@ -20,7 +20,9 @@ describe('isModuleVisible', () => {
   })
 
   it('branch.modules[m] === false hides the module', () => {
-    expect(isModuleVisible('stock', { branch: { modules: { stock: false } }, role: ALL })).toBe(false)
+    expect(isModuleVisible('reports', { branch: { modules: { reports: false } }, role: ALL })).toBe(false)
+    // stock is locked on (decision 61): a branch always holds stock
+    expect(isModuleVisible('stock', { branch: { modules: { stock: false } }, role: ALL })).toBe(true)
   })
 
   it('a missing key or true on the branch keeps the module on', () => {
@@ -42,7 +44,7 @@ describe('isModuleVisible', () => {
   })
 
   it('branch off wins over a role that lists the module', () => {
-    expect(isModuleVisible('stock', { branch: { modules: { stock: false } }, role: { modules: ['stock'] } })).toBe(false)
+    expect(isModuleVisible('reports', { branch: { modules: { reports: false } }, role: { modules: ['reports'] } })).toBe(false)
   })
 
   it('missing branch or context shows everything (role null = missing role, see below)', () => {

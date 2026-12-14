@@ -14,7 +14,9 @@
       "lineCount": 3,
       "expectedAt": "2026-12-10"
     },
-    "read": false
+    "readBy": [],
+    "branchId": "br-nakheel",
+    "dedupeKey": "po-shipped:PO-1448-125"
   },
   {
     "id": "ntf-008",
@@ -31,7 +33,7 @@
       "qty": 90,
       "totalHalalas": 184230
     },
-    "read": false
+    "readBy": []
   },
   {
     "id": "ntf-007",
@@ -48,7 +50,8 @@
       "days": 15,
       "qty": 180
     },
-    "read": false
+    "readBy": [],
+    "branchId": "br-nakheel"
   },
   {
     "id": "ntf-006",
@@ -64,7 +67,7 @@
       "providerId": "prv-al-nukhba",
       "amountHalalas": 63480
     },
-    "read": false
+    "readBy": []
   },
   {
     "id": "ntf-005",
@@ -81,7 +84,8 @@
       "coverDays": 9.5,
       "qty": 160
     },
-    "read": false
+    "readBy": [],
+    "branchId": "br-nakheel"
   },
   {
     "id": "ntf-004",
@@ -99,7 +103,20 @@
       "priceHalalas": 2280,
       "underMarketPct": 6
     },
-    "read": true
+    "readBy": [
+      "u-reem",
+      "u-saad",
+      "u-nouf",
+      "u-majed",
+      "u-fahad-q",
+      "u-fahad-d",
+      "u-noura",
+      "u-turki",
+      "u-abdullah",
+      "u-hessa",
+      "u-khalid",
+      "u-sara"
+    ]
   },
   {
     "id": "ntf-003",
@@ -115,7 +132,21 @@
       "days": 10,
       "amountHalalas": 51800
     },
-    "read": true
+    "readBy": [
+      "u-reem",
+      "u-saad",
+      "u-nouf",
+      "u-majed",
+      "u-fahad-q",
+      "u-fahad-d",
+      "u-noura",
+      "u-turki",
+      "u-abdullah",
+      "u-hessa",
+      "u-khalid",
+      "u-sara"
+    ],
+    "dedupeKey": "invoice-overdue:INV-1448-0297"
   },
   {
     "id": "ntf-002",
@@ -131,7 +162,21 @@
       "qty": 14,
       "coverDays": 2.3
     },
-    "read": true
+    "readBy": [
+      "u-reem",
+      "u-saad",
+      "u-nouf",
+      "u-majed",
+      "u-fahad-q",
+      "u-fahad-d",
+      "u-noura",
+      "u-turki",
+      "u-abdullah",
+      "u-hessa",
+      "u-khalid",
+      "u-sara"
+    ],
+    "branchId": "br-olaya"
   },
   {
     "id": "ntf-001",
@@ -147,6 +192,20 @@
       "amountHalalas": 218500,
       "dueAt": "2026-12-13"
     },
-    "read": true
+    "readBy": [
+      "u-reem",
+      "u-saad",
+      "u-nouf",
+      "u-majed",
+      "u-fahad-q",
+      "u-fahad-d",
+      "u-noura",
+      "u-turki",
+      "u-abdullah",
+      "u-hessa",
+      "u-khalid",
+      "u-sara"
+    ],
+    "dedupeKey": "provider-invoice-due:NV-77804"
   }
 ]

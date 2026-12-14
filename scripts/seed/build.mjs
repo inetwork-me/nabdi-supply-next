@@ -198,7 +198,7 @@ const strip = (x) => JSON.parse(JSON.stringify(x, (k, v) => (k.startsWith('_') |
 const collections = {
   org, users, roles, settings, providers, products, batches, movements, stockDocs, listings, marketOffers, marketStats, cart,
   rfqs, rfqOffers, purchaseOrders, receipts, returns, salesOrders, invoices, payments, recommendations, notifications,
-  helpTopics: topics, articles, tickets, helpContact, periodStats, ratings, invites,
+  helpTopics: topics, articles, tickets, helpContact, periodStats, ratings, invites, articleFeedback: [],
 }
 await fs.mkdir(OUT, { recursive: true })
 for (const [name, data] of Object.entries(collections)) {

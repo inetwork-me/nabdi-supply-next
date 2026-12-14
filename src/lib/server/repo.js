@@ -8,7 +8,7 @@ import { readCollection } from './store'
 export const COLLECTIONS = [
   'org', 'users', 'roles', 'settings', 'providers', 'products', 'batches', 'movements', 'stockDocs', 'listings',
   'marketOffers', 'marketStats', 'cart', 'rfqs', 'rfqOffers', 'purchaseOrders', 'receipts', 'returns', 'salesOrders',
-  'invoices', 'payments', 'recommendations', 'notifications', 'helpTopics', 'articles', 'tickets', 'helpContact', 'periodStats', 'ratings', 'invites',
+  'invoices', 'payments', 'recommendations', 'notifications', 'helpTopics', 'articles', 'tickets', 'helpContact', 'periodStats', 'ratings', 'invites', 'articleFeedback',
 ]
 const ALLOWED = new Set(COLLECTIONS)
 

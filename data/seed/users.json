@@ -90,7 +90,20 @@
     "status": "invited",
     "mobile": "055 000 0104",
     "email": "majed@alrayhan-pharma.example",
-    "lastSignInAt": null
+    "lastSignInAt": null,
+    "invitedAt": "2026-12-08T11:00:00+03:00",
+    "inviteExpiresAt": "2026-12-15T11:00:00+03:00",
+    "invitedBy": "u-reem",
+    "inviteSentVia": {
+      "whatsapp": {
+        "at": "2026-12-08T11:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-12-08T11:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "u-fahad-q",

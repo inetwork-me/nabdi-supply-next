@@ -4,6 +4,7 @@ import { ActionError } from './http'
 import { businessNow, allocateDocNoLocked } from './procurement'
 import { isRealIsoDate } from './stock-actions'
 import { sendToPartyLocked } from './outbound'
+import { notifyLocked } from './notifications-core'
 import { assertBranchAccess } from './access'
 import { picksOf } from '@/lib/domain/sales-orders'
 import {
@@ -162,7 +163,7 @@ export async function recordPaymentLocked({ invoiceId, amountHalalas, date, meth
   }
   await updateCollection('payments', (rows) => [...rows, payment])
   const invoice = await syncStatus(inv.id)
-  await notify({ kind: 'payment-received', type: 'payments', ref: { type: 'invoice', id: inv.id }, at, params: { providerId: inv.counterpartyId, branchId: inv.branchId ?? null, amountHalalas, paymentId: id } })
+  await notifyLocked({ kind: 'payment-received', ref: { type: 'payment', id }, at, branchId: inv.branchId ?? null, params: { invoiceId: inv.id, providerId: inv.counterpartyId, amountHalalas } })
   return { payment, invoice, balanceHalalas: balance - amountHalalas }
 }
 
@@ -211,12 +212,6 @@ async function giveBackCredit(invoiceId, amount) {
   await adjustCredit(back)
 }
 
-async function notify({ kind, type, ref, at, params }) {
-  const rows = await readCollection('notifications')
-  const n = rows.reduce((m, r) => Math.max(m, Number(String(r.id).replace(/\D/g, '')) || 0), 0) + 1
-  await updateCollection('notifications', (all) => [...all, { id: `ntf-${String(n).padStart(3, '0')}`, at, type, kind, ref, params, read: false }])
-}
-
 /**
  * Write down transfers out whose next business day has come (decision 55): pending → settled, credit back, invoice
  * status re-stored. Runs at the start of payment writes (reads already treat them as settled via paymentStatus).
@@ -242,6 +237,6 @@ export async function confirmPaymentOutLocked(paymentId, { userId } = {}) {
   await updateCollection('payments', (rows) => rows.map((x) => (x.id === paymentId ? { ...x, status: 'settled', confirmedAt: at } : x)))
   await giveBackCredit(inv.id, p.amount)
   const invoice = await syncStatus(inv.id)
-  await notify({ kind: 'payment-confirmed', type: 'payments', ref: { type: 'invoice', id: inv.id }, at, params: { providerId: inv.counterpartyId, branchId: inv.branchId ?? null, amountHalalas: p.amount, paymentId } })
+  await notifyLocked({ kind: 'payment-confirmed', ref: { type: 'payment', id: paymentId }, at, branchId: inv.branchId ?? null, params: { invoiceId: inv.id, providerId: inv.counterpartyId, amountHalalas: p.amount } })
   return { payment: { ...p, status: 'settled', confirmedAt: at }, invoice }
 }

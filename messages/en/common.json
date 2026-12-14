@@ -72,7 +72,41 @@
     "emailInvalid": "Enter a valid email.",
     "alreadyOnNabdi": "This business is already on Nabdi. Find it in the Nabdi directory.",
     "alreadyInvited": "You already invited them, and the invite hasn't expired yet.",
-    "periodInvalid": "Choose a valid period."
+    "periodInvalid": "Choose a valid period.",
+    "crInvalid": "The commercial registration must be 10 digits",
+    "vatNoInvalid": "The VAT number must be 15 digits, starting and ending with 3",
+    "nationalAddressInvalid": "Enter the full national address (4 letters and 4 digits)",
+    "ibanInvalid": "The IBAN must start with SA and have 24 characters",
+    "holderInvalid": "Enter the account holder’s name",
+    "noPaymentMethod": "Pick at least one payment method",
+    "thresholdInvalid": "This number is outside the allowed range",
+    "autoApproveAboveLimit": "The auto-approve limit can’t be above the purchasing officer’s limit",
+    "moduleLocked": "This module has to stay on in every branch",
+    "moduleOff": "This module is off for this branch",
+    "userExists": "A user with this mobile or email already exists",
+    "roleNotFound": "This role doesn’t exist",
+    "userNotFound": "This user doesn’t exist",
+    "notInvited": "This user has already activated their account",
+    "logoInvalid": "The logo must be a PNG, JPG or SVG image",
+    "logoTooBig": "The logo is over 1 MB",
+    "notificationNotFound": "This notification doesn’t exist",
+    "tabInvalid": "Invalid choice",
+    "summaryInvalid": "Invalid choice",
+    "topicNotFound": "Choose a topic",
+    "descriptionInvalid": "Describe the problem in at least 10 characters",
+    "orderRefInvalid": "We couldn’t find an order with this number",
+    "attachmentInvalid": "Up to 3 files, under 5 MB each",
+    "articleNotFound": "This article doesn’t exist",
+    "typeInvalid": "Pick from the list",
+    "cityInvalid": "Pick from the list",
+    "branchExists": "A branch with this name already exists",
+    "adminOnly": "Only an admin can change this"
   },
-  "comingSoon": "This step arrives in a later wave."
+  "comingSoon": "This step arrives in a later wave.",
+  "channelWords": {
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "email": "email"
+  },
+  "tryAgain": "Try again"
 }

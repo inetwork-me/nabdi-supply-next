@@ -22,20 +22,33 @@
     }
   },
   "notifications": {
+    "types": {
+      "orders": true,
+      "stock": true,
+      "payments": true,
+      "assistant": true
+    },
     "inApp": true,
     "whatsapp": {
       "on": true,
       "number": "055 000 7721",
       "urgentOnly": true
     },
-    "sms": false,
+    "sms": {
+      "on": false,
+      "number": "055 000 7721"
+    },
     "email": {
       "on": true,
+      "address": "purchasing@alrayhan-pharma.example",
+      "summary": "daily",
       "dailyAt": "08:00"
     },
     "quietHours": {
+      "on": true,
       "from": "22:00",
       "to": "07:00"
     }
-  }
+  },
+  "notificationsSweptOn": "2026-12-10"
 }

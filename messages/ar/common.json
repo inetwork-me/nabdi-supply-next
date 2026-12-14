@@ -72,7 +72,41 @@
     "emailInvalid": "اكتب إيميل صحيح.",
     "alreadyOnNabdi": "هالمنشأة موجودة في نبضي. دوّر عليها في دليل نبضي.",
     "alreadyInvited": "أرسلت لهم دعوة قبل، وللحين ما انتهت.",
-    "periodInvalid": "اختر فترة صحيحة."
+    "periodInvalid": "اختر فترة صحيحة.",
+    "crInvalid": "رقم السجل التجاري لازم يكون 10 أرقام",
+    "vatNoInvalid": "الرقم الضريبي لازم يكون 15 رقم ويبدأ وينتهي بـ 3",
+    "nationalAddressInvalid": "اكتب العنوان الوطني كامل (4 حروف و4 أرقام)",
+    "ibanInvalid": "الآيبان لازم يبدأ بـ SA وفيه 24 خانة",
+    "holderInvalid": "اكتب اسم صاحب الحساب",
+    "noPaymentMethod": "اختر طريقة دفع وحدة على الأقل",
+    "thresholdInvalid": "الرقم هذا برا الحدود المسموحة",
+    "autoApproveAboveLimit": "حد الاعتماد التلقائي ما يصير أعلى من حد مسؤول المشتريات",
+    "moduleLocked": "هالوحدة لازم تبقى شغالة في كل الفروع",
+    "moduleOff": "هالوحدة موقّفة في هالفرع",
+    "userExists": "فيه مستخدم بنفس الجوال أو الإيميل",
+    "roleNotFound": "الدور هذا مو موجود",
+    "userNotFound": "المستخدم هذا مو موجود",
+    "notInvited": "المستخدم هذا فعّل حسابه",
+    "logoInvalid": "الشعار لازم يكون صورة PNG أو JPG أو SVG",
+    "logoTooBig": "الشعار أكبر من 1 ميغا",
+    "notificationNotFound": "الإشعار هذا مو موجود",
+    "tabInvalid": "اختيار غير صحيح",
+    "summaryInvalid": "اختيار غير صحيح",
+    "topicNotFound": "اختر الموضوع",
+    "descriptionInvalid": "اكتب المشكلة بـ 10 حروف على الأقل",
+    "orderRefInvalid": "ما لقينا طلب بهالرقم",
+    "attachmentInvalid": "لين 3 ملفات، كل ملف أقل من 5 ميغا",
+    "articleNotFound": "المقالة هذي مو موجودة",
+    "typeInvalid": "اختر من القائمة",
+    "cityInvalid": "اختر من القائمة",
+    "branchExists": "فيه فرع بنفس الاسم",
+    "adminOnly": "بس مدير النظام يقدر يعدّل هنا"
   },
-  "comingSoon": "هالخطوة تجهز في موجة جاية."
+  "comingSoon": "هالخطوة تجهز في موجة جاية.",
+  "channelWords": {
+    "whatsapp": "واتساب",
+    "sms": "رسالة SMS",
+    "email": "الإيميل"
+  },
+  "tryAgain": "جرّب مرة ثانية"
 }

@@ -13,8 +13,8 @@ export const MODULE_KEYS = [
   'listings', 'sales-orders', 'stock', 'invoices', 'reports', 'providers', 'notifications', 'settings', 'help',
 ]
 
-/** Branch switches can't turn these off: Settings › Branches is where a branch's modules are switched back on. */
-export const BRANCH_LOCKED_ON = ['settings']
+/** Branch switches can't turn these off: Settings › Branches lives here, and every branch holds stock (decision 61). */
+export const BRANCH_LOCKED_ON = ['settings', 'stock']
 
 /**
  * No role in the context (undefined) = no role restriction (pure checks, tests).

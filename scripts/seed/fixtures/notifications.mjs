@@ -4,7 +4,17 @@
 // The 9 slots keep Figma's type, time and read state (4 today + the first of yesterday unread = 5).
 import { H, HT, DT, TODAY, YESTERDAY, sar } from '../lib.mjs'
 
-const n = (id, at, type, kind, ref, params, read) => ({ id, at, type, kind, ref, params, read })
+import { users } from './org.mjs'
+
+// Decision 63: read state per user (readBy). Figma's read rows are read by everyone; unread rows by no one.
+// branchId (for branch visibility) from the params; dedupeKey matches what the daily sweep / writers would use.
+const ALL_USERS = users.map((u) => u.id)
+const DEDUPE = { 'po-shipped': 'po-shipped', 'invoice-overdue': 'invoice-overdue', 'provider-invoice-due': 'provider-invoice-due' }
+const n = (id, at, type, kind, ref, params, read) => ({
+  id, at, type, kind, ref, params, readBy: read ? ALL_USERS : [],
+  ...(params.branchId ? { branchId: params.branchId } : {}),
+  ...(DEDUPE[kind] ? { dedupeKey: `${DEDUPE[kind]}:${ref.id}` } : {}),
+})
 
 // frame: Notifications › All 161:7935 / 155:2900 (relative times resolve to today 10:40)
 export const notifications = [

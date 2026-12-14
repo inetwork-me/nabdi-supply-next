@@ -9,6 +9,8 @@ export const org = {
   name: t('Al Rayhan Medical Pharmacy', 'صيدلية الريحان الطبية'),
   shortName: t('Al Rayhan', 'صيدلية الريحان'),
   type: t('Pharmacy', 'صيدلية'),
+  initials: t('AR', 'صر'), // Company avatar (Settings › Company, decision 69)
+  logo: null, // data URL once uploaded (≤ 1 MB)
   cr: crNo(1), // placeholder (§3.17)
   vatNo: vatNo(1), // placeholder (§3.17)
   vatRatePct: 15,
@@ -32,6 +34,7 @@ export const org = {
     bankTransfer: true,
     card: true,
     cardSettlementDays: 2,
+    terms: true, // "Pay on terms" switch (decision 69); termsDays + termsLimit apply when on
     termsDays: 30,
     termsLimitHalalas: 2000000,
     pricesIncludeVat: false, // state not readable in the frame; all frame prices are before VAT
@@ -47,17 +50,17 @@ export const org = {
   branches: [
     {
       id: 'br-nakheel', name: t('Al Nakheel branch', 'فرع النخيل'), shortName: t('Al Nakheel', 'فرع النخيل'),
-      area: t('Riyadh · Al Nakheel', 'الرياض · النخيل'), managerId: 'u-reem', isMain: true, status: 'main',
+      area: t('Riyadh · Al Nakheel', 'الرياض · حي النخيل'), managerId: 'u-reem', isMain: true, status: 'main',
       buy: true, sell: true, modules: {},
     },
     {
       id: 'br-olaya', name: t('Al Olaya branch', 'فرع العليا'), shortName: t('Al Olaya', 'فرع العليا'),
-      area: t('Riyadh · Al Olaya', 'الرياض · العليا'), managerId: 'u-majed', isMain: false, status: 'active',
+      area: t('Riyadh · Al Olaya', 'الرياض · حي العليا'), managerId: 'u-majed', isMain: false, status: 'active',
       buy: true, sell: true, modules: {},
     },
     {
       id: 'br-malaz', name: t('Al Malaz branch', 'فرع الملز'), shortName: t('Al Malaz', 'فرع الملز'),
-      area: t('Riyadh · Al Malaz', 'الرياض · الملز'), managerId: 'u-saad', isMain: false, status: 'buying-only',
+      area: t('Riyadh · Al Malaz', 'الرياض · حي الملز'), managerId: 'u-saad', isMain: false, status: 'buying-only',
       buy: true, sell: false, modules: { listings: false, 'sales-orders': false }, // 9 of 11 modules
     },
   ],
@@ -95,7 +98,7 @@ export const users = [
   { id: 'u-reem', name: t('Reem Al Otaibi', 'ريم العتيبي'), initials: t('RO', 'رع'), title: t('Purchasing lead', 'مديرة المشتريات'), roleId: 'role-admin', branchId: 'br-nakheel', branchIds: 'all', status: 'active', mobile: phone(5, 101), email: 'reem@alrayhan-pharma.example', lastSignInAt: DT(TODAY, '09:12') },
   { id: 'u-saad', name: t('Saad Al Dosari', 'سعد الدوسري'), initials: t('SD', 'سد'), title: t('Storekeeper', 'أمين المستودع'), roleId: 'role-stock', branchId: 'br-nakheel', branchIds: ['br-nakheel', 'br-malaz'], status: 'active', mobile: phone(5, 102), email: 'saad@alrayhan-pharma.example', lastSignInAt: DT(TODAY, '08:40') },
   { id: 'u-nouf', name: t('Nouf Al Qahtani', 'نوف القحطاني'), initials: t('NQ', 'نق'), title: t('Accountant', 'محاسبة'), roleId: 'role-accountant', branchId: 'br-nakheel', branchIds: 'all', status: 'active', mobile: phone(5, 103), email: 'nouf@alrayhan-pharma.example', lastSignInAt: DT(yesterday, '16:15') },
-  { id: 'u-majed', name: t('Majed Al Harbi', 'ماجد الحربي'), initials: t('MH', 'مح'), title: t('Pharmacist', 'صيدلي'), roleId: 'role-sales', branchId: 'br-olaya', branchIds: ['br-olaya'], status: 'invited', mobile: phone(5, 104), email: 'majed@alrayhan-pharma.example', lastSignInAt: null },
+  { id: 'u-majed', name: t('Majed Al Harbi', 'ماجد الحربي'), initials: t('MH', 'مح'), title: t('Pharmacist', 'صيدلي'), roleId: 'role-sales', branchId: 'br-olaya', branchIds: ['br-olaya'], status: 'invited', mobile: phone(5, 104), email: 'majed@alrayhan-pharma.example', lastSignInAt: null, invitedAt: DT(addDays(TODAY, -2), '11:00'), inviteExpiresAt: DT(addDays(TODAY, 5), '11:00'), invitedBy: 'u-reem', inviteSentVia: { whatsapp: { at: DT(addDays(TODAY, -2), '11:00') }, sms: null, email: { at: DT(addDays(TODAY, -2), '11:00') }, printed: false } }, // decision 62: link valid 7 days
   { id: 'u-fahad-q', name: t('Fahad Al Qahtani', 'فهد القحطاني'), initials: t('FQ', 'فق'), title: t('Finance manager', 'مدير المالية'), roleId: 'role-accountant', branchId: 'br-nakheel', branchIds: 'all', status: 'active', mobile: phone(5, 105), email: 'fahad.q@alrayhan-pharma.example', lastSignInAt: DT(yesterday, '13:02') },
   { id: 'u-fahad-d', name: t('Fahad Al Dosari', 'فهد الدوسري'), initials: t('FD', 'فد'), title: t('Purchasing officer', 'مسؤول مشتريات'), roleId: 'role-purchasing', branchId: 'br-nakheel', branchIds: ['br-nakheel'], status: 'active', mobile: phone(5, 106), email: 'fahad.d@alrayhan-pharma.example', lastSignInAt: DT(TODAY, '08:05') },
   { id: 'u-noura', name: t('Noura Al Harbi', 'نورة الحربي'), initials: t('NH', 'نح'), title: t('Stock officer', 'مسؤولة مخزون'), roleId: 'role-stock', branchId: 'br-nakheel', branchIds: ['br-nakheel'], status: 'active', mobile: phone(5, 107), email: 'noura@alrayhan-pharma.example', lastSignInAt: DT(yesterday, '17:48') },
@@ -126,12 +129,15 @@ export const settings = {
     assistantDraftsListings: true,
     nearExpiryAlerts: { inApp: true, email: true, whatsapp: true },
   },
+  // Org-level notification preferences (decision 65): types gate the outbound channels only; in-app shows everything.
   notifications: {
+    types: { orders: true, stock: true, payments: true, assistant: true },
     inApp: true,
     whatsapp: { on: true, number: phone(5, 7721), urgentOnly: true },
-    sms: false,
-    email: { on: true, dailyAt: '08:00' },
-    quietHours: { from: '22:00', to: '07:00' },
+    sms: { on: false, number: phone(5, 7721) },
+    email: { on: true, address: 'purchasing@alrayhan-pharma.example', summary: 'daily', dailyAt: '08:00' },
+    quietHours: { on: true, from: '22:00', to: '07:00' },
   },
+  notificationsSweptOn: TODAY, // the daily sweep of derived notifications ran for the seed's today (decision 64)
 }
 

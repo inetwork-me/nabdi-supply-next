@@ -320,3 +320,49 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
       - Dashboard «المشتريات» KPI → `/invoices/purchases`.
     - **Ratings:** providers keep `ratingExact` / `criteriaExact` (unrounded running means) next to the one-decimal values shown.
     - **CSV:** a text cell that starts with `= + - @`, a tab or a CR gets a leading apostrophe; numbers are left alone.
+
+### Wave 6 (Settings, Notifications, Help). Map: docs/WAVE6_SCREEN_MAP.md; open questions taken as the map proposes (§5.3)
+60. **Settings writes are admin only:** `actionSession('settings')`, plus `role.modules === '*'`, else 403 `adminOnly`. Non-admins don't have Settings in the sidebar. A direct URL renders a no-access state (`noAccess_proposed`), not a redirect.
+61. **Branch modules:**
+    - **Switchable (11):** assistant, marketplace, rfq, compare, purchase-orders, receiving, listings, sales-orders, invoices, reports, providers.
+    - **Locked on:** dashboard, notifications and help (`ALWAYS_ON`); settings and stock (`BRANCH_LOCKED_ON`). Switching a locked key → 409 `moduleLocked`.
+    - **Group switches** (buying, selling) write each `branch.modules[key]` and the `branch.buy` / `branch.sell` flag together. On = key removed.
+    - **Off means new work only:** a module that is off hides it for new work. Open records keep working; new records → `branchDoesNotBuy` / `branchDoesNotSell` / `moduleOff`.
+62. **User invites:**
+    - A new user has `status: 'invited'` plus `invitedAt`, `inviteExpiresAt` (+7 days), `invitedBy` and `inviteSentVia`. "Expired" is derived. Activation isn't built.
+    - The invite goes by `sendToAddressLocked` (WhatsApp / SMS / email, no print).
+    - Branch "all" stores `branchIds: 'all'`.
+63. **Notification read state is per user:**
+    - `readBy: userId[]` replaces `read`.
+    - A user sees a row when their **role** has the kind's module (a module switched off only for the branch doesn't hide it, and the row still opens) and they may use the row's branch.
+    - The badge and the lists use the same filter (`domain/notifications.js` `unreadCount`).
+64. **One notification writer:**
+    - `server/notifications-core.js` `notifyLocked({kind, ref, params, at, branchId, dedupeKey})`. One table in `domain/notifications.js` `KINDS` gives each kind's tab, module, icon, tone and urgency. `notificationTarget(n)` gives the route.
+    - **Current writers:**
+      - payment-received / payment-confirmed (invoices-core);
+      - po-shipped, on the PO's `shipped` transition (procurement `advancePoLocked`).
+      - so-new and rfq-offer come from other parties, so this build has no writer for them (seed rows only).
+    - **Daily sweep:** `sweepNotificationsLocked` runs from `getSession` on the first visit of a business day (`settings.notificationsSweptOn` < today; the seed sets it to its today). It adds, once each by dedupe key:
+      - invoice-overdue (sales);
+      - provider-invoice-due (purchase, ≤ 3 days, unpaid);
+      - batch-expiring, when a batch crosses 30 / 15 / 7 days since the last sweep.
+    - Payment kinds carry `ref {type:'payment'}` with `params.invoiceId`.
+65. **Notification preferences are org-level** (`settings.notifications` `{types, inApp, whatsapp{on, number, urgentOnly}, sms{on, number}, email{on, address, summary 'daily'|'instant', dailyAt}, quietHours{on, from, to}}`) and only admins can edit them.
+    - Types gate the outbound channels only; the in-app list shows everything.
+    - Urgent kinds (invoice-overdue, batch-expiring, low-stock, provider-invoice-due) bypass quiet hours and WhatsApp "urgent only".
+    - Email goes out per notification only with summary `instant`; otherwise it waits for the daily summary.
+66. **Support tickets** are org-level (everyone sees them), numbered `TCK-NNNN` after the highest id (`ids.js` `nextTicketId`; the next demo ticket is TCK-0143, not Figma's TCK-0151).
+    - New fields: `description`, `attachments` (metadata only), `channels`, `sentVia`, `byUserId`, `branchId`; status adds `open`.
+    - The confirmation goes out on at least one outbound channel (never app-only). The subject comes from the description (first 60 characters).
+67. **Help content follows Figma's copy** (topic and article titles, descriptions, the FAQ, art-034 fully structured). Numbers in examples follow the seed (decision 27: syringes). Contact details stay placeholders. `helpContact.hours` is structured `{days, from, to}` and the text is built with `formatClockWords`.
+68. **Thresholds** apply from the assistant's next run; saved recommendations aren't recalculated.
+    - Bounds: cover 1–180, lead time 0–60, safety 0–60, window 7–365, margin 0–90, discount 0–90.
+    - The auto-approve limit can't be above the purchasing role's `poLimitHalalas`.
+69. **Payment & VAT:**
+    - `vatRatePct`, `invoicePrefix` and `nextInvoiceNo` are read-only.
+    - New `paymentMethods.terms` switch and `org.initials`.
+    - `org.logo` is a data URL (≤ 1 MB, PNG/JPG/SVG).
+    - `pricesIncludeVat` affects new listings and invoices only.
+70. **Help search and feedback:**
+    - Search runs on the server over titles and bodies in the current locale, with Arabic normalisation; title hits come first.
+    - Feedback goes in a new `articleFeedback` collection `{articleId, userId, helpful, at}`, one vote per user and article (upsert).

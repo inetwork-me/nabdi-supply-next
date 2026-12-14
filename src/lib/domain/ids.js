@@ -55,3 +55,9 @@ export function ltr(text) {
   if (!s || (s.startsWith(LRI) && s.endsWith(PDI))) return s
   return `${LRI}${s}${PDI}`
 }
+
+/** Next support ticket id: TCK-NNNN after the highest existing one (decision 66). */
+export function nextTicketId(tickets = []) {
+  const max = tickets.reduce((m, t) => Math.max(m, Number(/^TCK-(\d+)$/.exec(String(t?.id ?? ''))?.[1] ?? 0)), 0)
+  return `TCK-${String(max + 1).padStart(4, '0')}`
+}

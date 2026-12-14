@@ -1,5 +1,7 @@
 import 'server-only'
-import { readCollection } from './store'
+import { inStoreLock, readCollection, withStoreLock } from './store'
+import { sweepNotificationsLocked } from './notifications-core'
+import { businessNow } from './procurement'
 import { hiddenModulesFor, isModuleVisible } from '@/lib/domain/visibility'
 import { shellCounts } from '@/lib/domain/counts'
 import { ActionError } from './http'
@@ -26,7 +28,13 @@ export async function getSession() {
     branches.find(allowed) ??
     branches[0]
   const hiddenModules = hiddenModulesFor({ branch, role })
-  const counts = await shellCounts({ readCollection, hiddenModules, today: settings?.today, branchId: branch?.id })
+  // first visit of a business day: the derived notifications (decision 64); later reads skip it
+  if (settings?.today && settings.notificationsSweptOn && settings.notificationsSweptOn < settings.today) {
+    const { at } = await businessNow()
+    const sweep = () => sweepNotificationsLocked({ today: settings.today, at })
+    await (inStoreLock() ? sweep() : withStoreLock(sweep))
+  }
+  const counts = await shellCounts({ readCollection, hiddenModules, today: settings?.today, branchId: branch?.id, user, role })
   return { org, branch, user, role, settings, hiddenModules, counts, unread: (counts.notifications ?? 0) > 0 }
 }
 

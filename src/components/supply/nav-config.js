@@ -104,4 +104,9 @@ export const SUB_CRUMBS = {
   '/stock/movements': { ar: 'الحركات', en: 'Movements' },
   '/assistant/analysis': { ar: 'تحليل المنتجات', en: 'Product analysis' },
   '/assistant/history': { ar: 'السجل', en: 'History' },
+  '/settings/company': { ar: 'بيانات المنشأة', en: 'Company' },
+  '/settings/branches': { ar: 'الفروع', en: 'Branches' },
+  '/settings/users': { ar: 'المستخدمون والصلاحيات', en: 'Users & roles' },
+  '/settings/payment': { ar: 'الدفع والضريبة', en: 'Payment & VAT' },
+  '/settings/assistant': { ar: 'حدود المساعد الذكي', en: 'Assistant thresholds' },
 }

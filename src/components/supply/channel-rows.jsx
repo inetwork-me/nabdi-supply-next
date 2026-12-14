@@ -4,6 +4,8 @@
 // Never app-only: WhatsApp · SMS · Email · Printed copy. Each row = bordered box (rounded-lg p-3, checked →
 // border-primary) with the channel name (Label sm) + detail (Caption muted; phone / email kept LTR) and a DS
 // Checkbox at the logical end. The whole row is the label, so the 44 px target is the row.
+// Wave 6: the in-app row (IN_APP, Notification settings sheet: always on → checked + disabled), a `disabled` list of keys,
+// and details that may be a node (e.g. «055 000 7721 · العاجل بس»: the caller wraps the number in <bdi dir="ltr">).
 import * as React from 'react'
 import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
@@ -20,27 +22,32 @@ export const CHANNELS = [
   },
 ]
 
+/** In the app: always on (Notifications). Put it first in `channels`. */
+export const IN_APP = { key: 'inApp', locked: true, label: { ar: 'داخل النظام', en: 'In the app' }, detail: { ar: 'شغّال دايمًا', en: 'Always on' } }
+
 /**
  * value: { whatsapp: true, email: true }. onChange(next). details: { whatsapp: '0551234567', email: 'a@b.sa' }
  * (shown LTR). legend: question above the rows (e.g. «وين ترسلها؟»). channels: override/limit the list.
  */
-export function ChannelRows({ value = {}, onChange, details = {}, legend, channels = CHANNELS, className }) {
+export function ChannelRows({ value = {}, onChange, details = {}, legend, channels = CHANNELS, disabled = [], className }) {
   const locale = useLocale()
   const id = React.useId()
   return (
     <fieldset data-slot="channel-rows" className={cn('flex flex-col gap-3', className)}>
       {legend && <legend className="mb-3 type-label-sm text-foreground">{legend}</legend>}
       {channels.map((c) => {
-        const checked = !!value[c.key]
+        const off = !!c.locked || disabled === true || (Array.isArray(disabled) && disabled.includes(c.key))
+        const checked = c.locked ? true : !!value[c.key]
         const detail = details[c.key] ?? c.detail?.[locale]
-        const isContact = !!details[c.key]
+        const isContact = typeof details[c.key] === 'string'
         const cid = `${id}-${c.key}`
         return (
           <label
             key={c.key}
             htmlFor={cid}
             className={cn(
-              'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 transition-colors hover:bg-accent/40',
+              'flex min-h-11 items-center gap-3 rounded-lg border bg-card p-3 transition-colors',
+              off ? 'cursor-not-allowed opacity-70' : 'cursor-pointer hover:bg-accent/40',
               checked ? 'border-primary' : 'border-border',
             )}
           >
@@ -52,7 +59,7 @@ export function ChannelRows({ value = {}, onChange, details = {}, legend, channe
                 </span>
               )}
             </span>
-            <Checkbox id={cid} checked={checked} onCheckedChange={(v) => onChange?.({ ...value, [c.key]: v === true })} />
+            <Checkbox id={cid} checked={checked} disabled={off} onCheckedChange={(v) => onChange?.({ ...value, [c.key]: v === true })} />
           </label>
         )
       })}

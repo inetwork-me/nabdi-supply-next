@@ -1,6 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
+import { notifyLocked } from './notifications-core'
 import { nextDocNo } from '@/lib/domain/ids'
 import { next as nextPoStatus, poTotalWithVat, applyApproval, applyRejection } from '@/lib/domain/po-status'
 import { toHijri } from '@/lib/dates'
@@ -137,6 +138,13 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
     }
     return updated
   }))
+  // The provider shipped (decision 64): in-app row, plus the channels the settings allow.
+  if (status === 'shipped' && po.status !== 'shipped') {
+    await notifyLocked({
+      kind: 'po-shipped', ref: { type: 'purchaseOrder', id: poId }, at, branchId: po.branchId ?? null, dedupeKey: `po-shipped:${poId}`,
+      params: { providerId: po.providerId, branchId: po.branchId ?? null, lineCount: (po.lines ?? []).length, expectedAt: updated.expectedAt ?? null },
+    })
+  }
   // A cancelled market order gives its quantities back to the providers' market offers (lines[].offerId).
   if (event === 'cancel' && po.source === 'market') {
     const back = new Map()
