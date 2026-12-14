@@ -1,7 +1,7 @@
 'use client'
 
 // Help article (Figma 156:4303 · 768 156:4824 · EN 161:16155; map §4.5). Crumb «الرئيسية › المساعدة › {topic}»,
-// title + «آخر تحديث {hijri} · تقرأها في {n} دقايق». Article card (736): lead, steps, formula (Alert Info), example,
+// sr-only title (no actions row, as Figma). Article card (736): lead, steps, formula (Alert Info), example,
 // feedback; side (360): «مقالات قريبة» + Help Bar → ticket sheet with the article's topic. Unstructured articles render
 // their body. The ticket sheet opens from ?ticket=1.
 import * as React from 'react'
