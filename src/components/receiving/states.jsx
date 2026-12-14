@@ -36,14 +36,12 @@ export function ReceivingLoading({ tab = 'awaiting' }) {
   )
 }
 
-/** Receive page fallback: header, alert, lines card, two cards. */
+/** Receive page fallback: alert, lines card, two cards. */
 export function ReceiveLoading() {
   const t = useTranslations('receiving')
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-4 lg:gap-6">
       <span className="sr-only">{t('states.receiveLoading_proposed')}</span>
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[480px] max-w-full" />
       <Skeleton className="h-[78px] rounded-xl" />
       <Skeleton className="h-[466px] rounded-xl" />
       <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">

@@ -1,6 +1,5 @@
 {
   "title": "Receiving & returns",
-  "subtitle": "Receive shipments, match them to the purchase order, and their batches go into stock. Send anything damaged or wrong back to the provider.",
   "crumbs": {
     "home": "Home",
     "module": "Receiving & returns"
@@ -140,8 +139,6 @@
   },
   "receive": {
     "title": "Receive shipment {po}",
-    "subtitle": "{provider} · Shipment {shipment} · Arrived {date} at {time}",
-    "subtitleExpected_proposed": "{provider} · Shipment {shipment} · Expected {date}",
     "howTitle": "Match what actually arrived",
     "howBody": "For each product, enter the received quantity, batch number and expiry date from the carton. Whatever you confirm goes straight into {branch} stock.",
     "linesTitle": "Received products",

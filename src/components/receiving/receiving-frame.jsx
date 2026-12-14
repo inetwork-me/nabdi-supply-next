@@ -60,7 +60,7 @@ export function ReceivingProvider({ data, children }) {
   )
 }
 
-/** Page Header (title, subtitle, Export list + New return request) and the tabs row (no tab-row action). */
+/** Compact page top: sr-only title; tabs at the start, «Page actions» (Export list + New return request) at the end. */
 export function ReceivingPageTop({ tab, onExport }) {
   const t = useTranslations('receiving')
   const actions = useReceivingActions()
@@ -74,15 +74,12 @@ export function ReceivingPageTop({ tab, onExport }) {
     router.push(s.href)
   }
   return (
-    <>
-      <PageHeader
-        title={t('title')}
-        description={t('subtitle')}
-        secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport ?? actions.comingSoon, disabled: !onExport }}
-        primary={{ label: t('actions.newReturn'), icon: 'refresh', onClick: () => actions.newReturn() }}
-      />
-      <div className="flex flex-wrap items-center justify-start gap-3">
-        {/* Controlled by the route only: Next keeps visited routes alive (hidden), so no local "active" state that could go stale. */}
+    <PageHeader
+      title={t('title')}
+      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport ?? actions.comingSoon, disabled: !onExport }}
+      primary={{ label: t('actions.newReturn'), icon: 'refresh', onClick: () => actions.newReturn() }}
+      tabs={
+        // Controlled by the route only: Next keeps visited routes alive (hidden), so no local "active" state that could go stale.
         <Tabs value={tab} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {RECEIVING_TABS.map((s) => (
@@ -92,7 +89,7 @@ export function ReceivingPageTop({ tab, onExport }) {
             ))}
           </TabsList>
         </Tabs>
-      </div>
-    </>
+      }
+    />
   )
 }

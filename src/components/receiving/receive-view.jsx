@@ -337,14 +337,10 @@ export function ReceiveView({ data }) {
     </Card>
   )
 
-  const subtitle = po.arrivedAt
-    ? t('receive.subtitle', { provider: f.pick(po.providerName), shipment: ltr(po.trackingNo ?? '—'), date: f.hijri(po.arrivedAt), time: f.time(po.arrivedAt) })
-    : t('receive.subtitleExpected_proposed', { provider: f.pick(po.providerName), shipment: ltr(po.trackingNo ?? '—'), date: po.expectedAt ? f.hijri(po.expectedAt) : '—' })
-
   return (
     <>
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.module'), href: '/receiving' }, { label: ltr(po.id) }]} />
-      <PageHeader title={t('receive.title', { po: ltr(po.id) })} description={subtitle} />
+      <PageHeader title={t('receive.title', { po: ltr(po.id) })} />
       <Alert variant="info">
         <AlertTitle>{t('receive.howTitle')}</AlertTitle>
         <AlertDescription>{t('receive.howBody', { branch: branchName })}</AlertDescription>
