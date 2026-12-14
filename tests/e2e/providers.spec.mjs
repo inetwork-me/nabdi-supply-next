@@ -57,7 +57,6 @@ test('I buy from: stats from the seed and Al Waha → supplier detail', async ({
   await rowLink(page, 'Al Waha Supplies Co.').click()
   await expect(page).toHaveURL(/\/en\/providers\/prv-al-waha$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Al Waha Supplies Co.' })).toBeVisible()
-  await expect(page.getByText('Medical supplies · Riyadh · On Nabdi since 1445').locator('visible=true')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Dealings history' })).toBeVisible()
   await expect(page.getByRole('table')).toContainText('PO-1448-116')
   await expect(page.getByText('From 41 businesses that bought from them').first()).toBeVisible()

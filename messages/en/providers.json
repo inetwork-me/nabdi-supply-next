@@ -1,6 +1,5 @@
 {
   "title": "Providers",
-  "subtitle": "Every business you buy from or sell to on Nabdi, with its rating and your history together.",
   "crumbs": {
     "home": "Home",
     "providers": "Providers"
@@ -149,7 +148,6 @@
     "inReview": "In review"
   },
   "detail": {
-    "subtitle": "{category} · {city} · On Nabdi since {year}",
     "lastDealing": "Last dealing {when} · {date}",
     "today": "today",
     "yesterday_proposed": "yesterday",

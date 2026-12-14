@@ -35,8 +35,6 @@ export function ProviderDetailView({ data }) {
   const name = f.pick(p.name)
   const rfqHref = `/rfq/new?provider=${encodeURIComponent(p.id)}`
   const hasContact = contactItems(data.contact, t).length > 0
-  const subtitle = [f.pick(p.type), f.pick(p.city)].filter(Boolean).join(' · ')
-  const description = p.joinedYear ? t('detail.subtitle', { category: f.pick(p.type), city: f.pick(p.city), year: p.joinedYear }) : subtitle
 
   const buyer = data.variant === 'buyer'
   const rfq = !buyer
@@ -58,7 +56,6 @@ export function ProviderDetailView({ data }) {
       <div className="flex flex-col gap-4 lg:gap-6">
         <PageHeader
           title={name}
-          description={description}
           actions={actions.length ? actions : undefined}
           primary={rfq ? { label: t('actions.requestPrices'), icon: 'document-text', href: rfqHref } : undefined}
         />

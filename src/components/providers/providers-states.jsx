@@ -86,8 +86,6 @@ export function ProviderDetailLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-4 lg:gap-6">
       <span className="sr-only">{t('states.loading')}</span>
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[480px] max-w-full" />
       <Skeleton className="h-6 w-72 max-w-full" />
       <StatSkeletons />
       <Skeleton className="h-[440px] rounded-xl" />

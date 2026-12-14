@@ -37,7 +37,6 @@ export function ProvidersPageTop({ tab, onExport, onInvite }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       actions={[
         <Button key="e" variant="outline" onClick={onExport} disabled={!onExport}>
           <Icon name="document-download" size={16} />

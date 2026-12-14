@@ -1,6 +1,5 @@
 {
   "title": "المزوّدون",
-  "subtitle": "كل منشأة تشتري منها أو تشتري منك على نبضي، بتقييمها وتاريخ تعاملك معها.",
   "crumbs": {
     "home": "الرئيسية",
     "providers": "المزوّدون"
@@ -149,7 +148,6 @@
     "inReview": "التوثيق قيد المراجعة"
   },
   "detail": {
-    "subtitle": "{category} · {city} · على نبضي من {year}",
     "lastDealing": "آخر تعامل {when} · {date}",
     "today": "اليوم",
     "yesterday_proposed": "أمس",
