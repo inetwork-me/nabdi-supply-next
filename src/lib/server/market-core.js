@@ -113,6 +113,7 @@ export async function checkoutLocked({ branchId, deliverBy, paymentMethod, note 
   if (!branch) throw new ActionError('branchNotFound', 404)
   await assertBranchAccess(userId, branchId)
   if (branch.buy === false) throw new ActionError('branchDoesNotBuy', 409)
+  if (branch.modules?.marketplace === false) throw new ActionError('moduleOff', 409)
   if (!PAYMENT_METHODS.includes(paymentMethod)) throw new ActionError('invalidBody')
   const pm = org.paymentMethods ?? {}
   if ((paymentMethod === 'card' && pm.card === false) || (paymentMethod === 'bank' && pm.bankTransfer === false) || (paymentMethod === 'terms-30' && pm.terms === false)) throw new ActionError('paymentNotEnabled', 409)

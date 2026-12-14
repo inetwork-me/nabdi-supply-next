@@ -164,9 +164,24 @@ export async function saveCompanyLocked(body = {}) {
   if (email && !V.isEmail(email)) throw new ActionError('emailInvalid')
   const docs = body.documents ?? {}
   if (typeof docs.printLogo !== 'boolean' || typeof docs.hijriFirst !== 'boolean') throw new ActionError('invalidBody')
+  // The rest of the app reads shortName / initials / whatsapp, and the notification channels default to the
+  // company contacts: keep them in step (review M4 / M5). A renamed org shows its new name everywhere.
+  const renamed = (org.name?.[locale] ?? '') !== name
+  const settings = await readCollection('settings')
+  const ntf = settings.notifications
+  if (ntf) {
+    const same = (a, b) => V.normalizeMobile(a ?? '') && V.normalizeMobile(a ?? '') === V.normalizeMobile(b ?? '')
+    const next = structuredClone(ntf)
+    if (mobile && ntf.whatsapp && same(ntf.whatsapp.number, org.mobile)) next.whatsapp.number = mobile
+    if (mobile && ntf.sms && same(ntf.sms.number, org.mobile)) next.sms.number = mobile
+    if (email && ntf.email && String(ntf.email.address ?? '').toLowerCase() === String(org.purchasingEmail ?? '').toLowerCase()) next.email.address = email
+    await updateCollection('settings', (s) => ({ ...s, notifications: next }))
+  }
   return updateOrg((o) => ({
     ...o,
     name: { ...(o.name ?? {}), [locale]: name },
+    ...(renamed ? { shortName: { ...(o.shortName ?? {}), [locale]: name }, initials: { ...(o.initials ?? {}), [locale]: V.initialsOf(name) } } : {}),
+    whatsapp: mobile ?? o.whatsapp ?? null,
     type: { ar: TYPES.ar[body.type], en: TYPES.en[body.type] },
     cr, vatNo,
     city: body.city ? { ar: CITIES.ar[body.city], en: CITIES.en[body.city] } : null,
@@ -223,6 +238,8 @@ export async function addBranchLocked({ name = {}, district, city, managerId, bu
   }
   branch.status = V.STORED_STATUS[V.branchDisplayStatus(branch)]
   await updateOrg((o) => ({ ...o, branches: [...(o.branches ?? []), branch] }))
+  // the manager can open and run the new branch (review M6)
+  await updateCollection('users', (rows) => rows.map((u) => (u.id === managerId && Array.isArray(u.branchIds) && !u.branchIds.includes(id) ? { ...u, branchIds: [...u.branchIds, id] } : u)))
   return { branch }
 }
 
@@ -253,7 +270,7 @@ export async function inviteUserLocked({ name, mobile, email, branchId, roleId, 
     to: { whatsapp: m, sms: m, email: em }, channels: list, template: 'user-invite',
     params: { org: org.name, role: role.name, link: `/invite/${id}` }, ref: { type: 'user', id }, at,
   })
-  if (!sentVia.whatsapp && !sentVia.sms && !sentVia.email) throw new ActionError('notSent', 409)
+  if (!sentVia.whatsapp && !sentVia.sms && !sentVia.email) throw new ActionError('inviteNotSent', 409)
   const initials = V.initialsOf(n)
   const user = {
     id, name: { ar: n, en: n }, initials: { ar: initials, en: initials }, title: { ar: '', en: '' }, roleId,
@@ -277,7 +294,7 @@ export async function resendInviteLocked({ userId: target, channels } = {}) {
   const list = channelsOf(channels ?? (used.length ? used : ['whatsapp', 'email']))
   const m = V.normalizeMobile(u.mobile)
   const { sentVia } = await sendToAddressLocked({ to: { whatsapp: m, sms: m, email: u.email }, channels: list, template: 'user-invite', params: { link: `/invite/${u.id}` }, ref: { type: 'user', id: u.id }, at })
-  if (!sentVia.whatsapp && !sentVia.sms && !sentVia.email) throw new ActionError('notSent', 409)
+  if (!sentVia.whatsapp && !sentVia.sms && !sentVia.email) throw new ActionError('inviteNotSent', 409)
   let user
   await updateCollection('users', (rows) => rows.map((x) => {
     if (x.id !== u.id) return x

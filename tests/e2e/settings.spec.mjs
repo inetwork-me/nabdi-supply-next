@@ -159,7 +159,9 @@ test.describe('writes (desktop, serial, from the seed)', () => {
     await expect(page.getByText('Settings saved')).toBeVisible()
     await page.reload()
     await expect(page.getByLabel('Commercial registration')).toHaveValue('1010563278')
-    await expect(page.getByText('Al Rayhan Pharmacy', { exact: true })).toBeVisible()
+    // the new name shows in the page and in the sidebar tile (review M4)
+    await expect(page.locator('#main').getByText('Al Rayhan Pharmacy', { exact: true })).toBeVisible()
+    await expect(page.getByRole('complementary').getByText('Al Rayhan Pharmacy', { exact: true }).first()).toBeVisible()
   })
 
   test('branch modules: switch saves at once and updates the row', async ({ page }) => {

@@ -23,13 +23,21 @@ export default async function AppLayout({ children, params }) {
   )
 }
 
+/** A short URL for the stored logo; the version changes with the logo so the browser re-fetches it. */
+function logoUrlOf(logo) {
+  if (!logo) return undefined
+  let h = 0
+  for (let i = 0; i < logo.length; i += 97) h = (h * 31 + logo.charCodeAt(i)) | 0
+  return `/api/org/logo?v=${(h >>> 0).toString(36)}-${logo.length}`
+}
+
 async function ShellWithSession({ children }) {
   await connection()
   const s = await getSession()
   const provider = { name: s.org.shortName, branch: s.branch?.shortName ?? s.branch?.name }
   const user = { initials: s.user.initials, name: s.user.name, role: s.user.title }
   return (
-    <AppShell hiddenModules={s.hiddenModules} counts={s.counts} unread={s.unread} provider={provider} user={user} logoUrl={s.org.logo ?? undefined}>
+    <AppShell hiddenModules={s.hiddenModules} counts={s.counts} unread={s.unread} provider={provider} user={user} logoUrl={logoUrlOf(s.org.logo)}>
       {children}
     </AppShell>
   )

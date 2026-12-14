@@ -104,9 +104,8 @@ test('every link and chip on the help centre', async ({ page }) => {
   await page.getByRole('link', { name: 'Read the full article' }).click()
   await expect(page).toHaveURL(/art-016$/)
   await page.goto('/en/help')
-  await page.getByRole('link', { name: 'See all questions' }).click()
+  await clickUntil(page.getByRole('link', { name: 'See all questions' }), page.getByRole('heading', { level: 1, name: 'All articles' }))
   await expect(page).toHaveURL(/\/en\/help\/topics\/all$/)
-  await expect(page.getByRole('heading', { level: 1, name: 'All articles' })).toBeVisible()
   await expect(page.locator('[data-topic]')).toHaveCount(6)
   // the header and contact buttons open the sheet
   await page.goto('/en/help')

@@ -22,7 +22,7 @@ import { DESCRIPTION_MAX, DESCRIPTION_MIN, MAX_FILE_BYTES, MAX_FILES, TICKET_CHA
 import { useErrorText, useHelpActions, useHelpFormat, useTicketOverlay } from './use-help'
 
 const FIELD_OF = {
-  topicNotFound: 'topic', descriptionInvalid: 'problem', orderRefInvalid: 'order', attachmentInvalid: 'files', channelsInvalid: 'channels', notSent: 'channels',
+  topicNotFound: 'topic', descriptionInvalid: 'problem', orderRefInvalid: 'order', attachmentInvalid: 'files', channelsInvalid: 'channels', ticketNotSent: 'channels',
 }
 
 /** Mount once per page; it opens itself from the URL. form = helpHome().ticketForm. */

@@ -88,6 +88,7 @@ async function sellingBranch(branchId) {
   const b = (org.branches ?? []).find((x) => x.id === branchId)
   if (!b) throw new ActionError('branchNotFound', 404)
   if (b.sell === false) throw new ActionError('branchDoesNotSell', 409)
+  if (b.modules?.listings === false) throw new ActionError('moduleOff', 409)
 }
 
 /**

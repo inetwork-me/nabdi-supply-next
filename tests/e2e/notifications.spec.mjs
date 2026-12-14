@@ -72,7 +72,7 @@ test('Stock (EN): count, New badges, targets', async ({ page }) => {
   const card = listCard(page, 'en', 'stock')
   await expect(card.getByRole('link')).toHaveCount(3)
   await expect(card.getByRole('link', { name: /A batch is nearing expiry/ })).toHaveAttribute('href', '/en/stock/near-expiry?q=B-2609-0233')
-  await expect(card.getByRole('link', { name: /The assistant suggests a reorder/ })).toHaveAttribute('href', '/en/assistant?rec=rec-066')
+  await expect(card.getByRole('link', { name: /The assistant suggests a reorder/ })).toHaveAttribute('href', '/en/assistant?rec=rec-066&open=math')
   await expect(card.getByRole('link', { name: /Low stock at Al Olaya/ })).toContainText('enough for 2 days')
 })
 
@@ -145,7 +145,7 @@ test.describe('writes (desktop, serial, from the seed)', () => {
       [/New sales order .*SO-1448-074/, /\/en\/sales-orders\/SO-1448-074$/],
       [/A batch is nearing expiry/, /\/en\/stock\/near-expiry\?q=B-2609-0233$/],
       [/Payment received/, /\/en\/invoices\/INV-1448-0312$/],
-      [/The assistant suggests a reorder/, /\/en\/assistant\?rec=rec-066$/],
+      [/The assistant suggests a reorder/, /\/en\/assistant\?rec=rec-066&open=math$/],
       [/New quote on .*RFQ-1448-031/, /\/en\/compare\/RFQ-1448-031$/],
       [/Invoice 10 days overdue/, /\/en\/invoices\/INV-1448-0297$/],
       [/Low stock at Al Olaya/, /\/en\/stock\/products\/prd-gauze$/],

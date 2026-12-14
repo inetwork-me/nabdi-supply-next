@@ -43,7 +43,7 @@ export function BranchesView({ data }) {
     return t('branches.modules.offLine.other_proposed', { module: t(`branches.modulesCard.${g}_proposed`) })
   }
   const modulesCount = (s) => (s.on === s.total ? t('branches.modules.count', { count: s.total }) : t('branches.modules.onOf', { on: s.on, total: s.total }))
-  const statusText = (st) => t(`branches.status.${st === 'sellingOnly' ? 'sellingOnly_proposed' : st}`)
+  const statusText = (st) => t(`branches.status.${st === 'sellingOnly' || st === 'paused' ? `${st}_proposed` : st}`)
 
   const columns = [
     { key: 'branch', header: t('branches.cols.branch'), mobile: 'title', cell: (r) => <TwoLine value={f.pick(r.shortName)} caption={f.pick(r.area)} /> },

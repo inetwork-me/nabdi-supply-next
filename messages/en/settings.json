@@ -91,7 +91,8 @@
       "main": "Main branch",
       "active": "Active",
       "buyingOnly": "Buying only",
-      "sellingOnly_proposed": "Selling only"
+      "sellingOnly_proposed": "Selling only",
+      "paused_proposed": "Paused"
     },
     "modules": {
       "allOn": "All modules on",
@@ -307,5 +308,6 @@
   "roleDialog_proposed": {
     "description": "{name}’s new role applies from their next sign-in.",
     "save": "Save role"
-  }
+  },
+  "errors": {}
 }

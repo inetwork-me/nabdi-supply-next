@@ -29,7 +29,7 @@ describe('notifications domain', () => {
     }
     const t = Object.fromEntries(rows.map((n) => [n.id, N.notificationTarget(n)]))
     expect(t).toMatchObject({
-      'ntf-009': '/purchase-orders/PO-1448-125', 'ntf-006': '/invoices/INV-1448-0312', 'ntf-005': '/assistant?rec=rec-066',
+      'ntf-009': '/purchase-orders/PO-1448-125', 'ntf-006': '/invoices/INV-1448-0312', 'ntf-005': '/assistant?rec=rec-066&open=math',
       'ntf-004': '/compare/RFQ-1448-031', 'ntf-007': '/stock/near-expiry?q=B-2609-0233', 'ntf-002': '/stock/products/prd-gauze',
     })
   })
@@ -116,5 +116,32 @@ describe('notification writer', () => {
     const now = (await read('purchaseOrders')).find((p) => p.id === po.id)
     if (now.status !== 'shipped') return
     expect((await read('notifications')).some((n) => n.kind === 'po-shipped' && n.ref.id === po.id)).toBe(true)
+  })
+})
+
+describe('Wave 6 review fixes', () => {
+  it('expiry alerts switch reads both shapes; a missing role sees no notifications', () => {
+    expect(core.expiryAlertsOn({ inApp: false, email: false, whatsapp: false })).toBe(false)
+    expect(core.expiryAlertsOn({ inApp: true })).toBe(true)
+    expect(core.expiryAlertsOn(false)).toBe(false)
+    expect(core.expiryAlertsOn(undefined)).toBe(true)
+    expect(N.unreadCount(seed('notifications'), { user: user('u-reem'), role: null })).toBe(0)
+    expect(N.notificationTarget({ kind: 'reorder', ref: { id: 'rec-066' } })).toBe('/assistant?rec=rec-066&open=math')
+  })
+  it('one buying module off keeps the branch buying; both groups off reads paused', async () => {
+    const V = await import('@/lib/domain/settings-view')
+    const b = { id: 'x', buy: true, sell: true, modules: {} }
+    const r = V.applyBranchModules(b, { modules: { rfq: false } })
+    expect(r.branch.buy).toBe(true)
+    const off = V.applyBranchModules(b, { groups: { buying: false, selling: false } })
+    expect(V.branchDisplayStatus(off.branch)).toBe('paused')
+  })
+  it('notification channels default to the company contacts; a new branch joins its manager', async () => {
+    const prefs = core.notificationPrefs({ notifications: { sms: { on: true } } }, { mobile: '055 111 2222', purchasingEmail: 'a@b.example' })
+    expect(prefs.sms.number).toBe('055 111 2222')
+    expect(prefs.email.address).toBe('a@b.example')
+    const settings = await import('@/lib/server/settings')
+    await lock(() => settings.addBranchLocked({ name: { ar: 'فرع الملقا', en: 'Al Malqa' }, city: 'riyadh', managerId: 'u-saad' }))
+    expect((await read('users')).find((u) => u.id === 'u-saad').branchIds).toContain('br-al-malqa')
   })
 })

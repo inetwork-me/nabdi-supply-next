@@ -41,7 +41,7 @@ export function notificationTarget(n) {
     case 'rfq-offer': return `/compare/${enc(p.rfqId ?? id)}`
     case 'batch-expiring': return `/stock/near-expiry?q=${enc(id)}`
     case 'low-stock': return `/stock/products/${enc(id)}`
-    case 'reorder': return `/assistant?rec=${enc(id)}`
+    case 'reorder': return `/assistant?rec=${enc(id)}&open=math`
     case 'payment-received':
     case 'payment-confirmed': return p.invoiceId ? `/invoices/${enc(p.invoiceId)}` : '/invoices/payments'
     case 'invoice-overdue':
@@ -50,7 +50,12 @@ export function notificationTarget(n) {
   }
 }
 
-const roleHas = (role, module) => role == null || role.modules === '*' || (Array.isArray(role.modules) && role.modules.includes(module))
+// no role given (undefined) = no restriction (pure checks); a missing role (null) fails closed, like isModuleVisible
+const roleHas = (role, module) => {
+  if (role === undefined) return true
+  if (role === null) return false
+  return role.modules === '*' || (Array.isArray(role.modules) && role.modules.includes(module))
+}
 
 /**
  * Decision 63: listed when the user's ROLE has the kind's module (a module off only for the branch doesn't hide it)

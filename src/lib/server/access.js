@@ -10,6 +10,18 @@ export const canUseBranch = (user, branchId) =>
  * Branch access on writes (decision 6.52): 403 'notAllowed' when the acting user isn't on the record's branch.
  * userId null = an internal call (assistant rules, reconcile) and passes.
  */
+/**
+ * New work in a module switched off for the branch (decision 61): 409 'moduleOff'. Open records never call this, so
+ * switching a module off doesn't break them. Unknown branch → 404 branchNotFound.
+ */
+export async function assertModuleOnForBranch(branchId, module) {
+  const org = await readCollection('org')
+  const b = (org.branches ?? []).find((x) => x.id === branchId)
+  if (!b) throw new ActionError('branchNotFound', 404)
+  if (b.modules?.[module] === false) throw new ActionError('moduleOff', 409)
+  return b
+}
+
 export async function assertBranchAccess(userId, branchId) {
   if (!userId) return
   const users = await readCollection('users')

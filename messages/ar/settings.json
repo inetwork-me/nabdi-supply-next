@@ -91,7 +91,8 @@
       "main": "الفرع الرئيسي",
       "active": "نشط",
       "buyingOnly": "شراء فقط",
-      "sellingOnly_proposed": "بيع فقط"
+      "sellingOnly_proposed": "بيع فقط",
+      "paused_proposed": "موقّف"
     },
     "modules": {
       "allOn": "كل الوحدات شغالة",
@@ -305,5 +306,6 @@
   "roleDialog_proposed": {
     "description": "دور {name} الجديد يطبّق من دخوله الجاي.",
     "save": "احفظ الدور"
-  }
+  },
+  "errors": {}
 }

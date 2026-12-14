@@ -55,13 +55,14 @@ export function branchModulesSummary(branch) {
 export function branchDisplayStatus(branch) {
   if (branch?.isMain) return 'main'
   const g = branchGroups(branch)
+  if (!g.selling && !g.buying) return 'paused'
   if (!g.selling && g.buying) return 'buyingOnly'
   if (!g.buying && g.selling) return 'sellingOnly'
   return 'active'
 }
-export const STATUS_TONE = { main: 'primary', active: 'success', buyingOnly: 'warning', sellingOnly: 'warning' }
+export const STATUS_TONE = { main: 'primary', active: 'success', buyingOnly: 'warning', sellingOnly: 'warning', paused: 'secondary' }
 /** The stored legacy `branch.status`, kept in step with the derived one. */
-export const STORED_STATUS = { main: 'main', active: 'active', buyingOnly: 'buying-only', sellingOnly: 'selling-only' }
+export const STORED_STATUS = { main: 'main', active: 'active', buyingOnly: 'buying-only', sellingOnly: 'selling-only', paused: 'paused' }
 
 /**
  * Apply a modules-card change to a branch (pure). groups / modules: { key: boolean }.
@@ -84,8 +85,9 @@ export function applyBranchModules(branch, { groups = {}, modules = {} } = {}) {
     if (LOCKED_MODULES.includes(k)) return { error: 'moduleLocked' }
     if (!SWITCHABLE.includes(k) || typeof v !== 'boolean') return { error: 'invalidBody' }
     set(k, v)
-    if (MODULE_GROUPS.buying.includes(k)) next.buy = MODULE_GROUPS.buying.every((m) => isOn(next, m))
-    if (MODULE_GROUPS.selling.includes(k)) next.sell = MODULE_GROUPS.selling.every((m) => isOn(next, m))
+    // the buy / sell flags mean "the branch buys / sells at all": one module off doesn't stop the others (review M1)
+    if (MODULE_GROUPS.buying.includes(k)) next.buy = MODULE_GROUPS.buying.some((m) => isOn(next, m))
+    if (MODULE_GROUPS.selling.includes(k)) next.sell = MODULE_GROUPS.selling.some((m) => isOn(next, m))
   }
   next.status = STORED_STATUS[branchDisplayStatus(next)]
   return { branch: next }

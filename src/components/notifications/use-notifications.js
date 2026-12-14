@@ -47,11 +47,10 @@ export function useNtfActions() {
        * load; refresh afterwards so the sidebar badge drops.
        */
       read: (id) => {
-        fetch('/api/actions/notifications/read', {
-          method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id }),
-        }).then(
+        // either way the page re-reads the server's state, so a refused read (403 / 404) doesn't stay shown as read
+        postAction('/api/actions/notifications/read', { id }, { keepalive: true }).then(
           () => router.refresh(),
-          () => {},
+          () => router.refresh(),
         )
       },
       markAll: async (tab) => {

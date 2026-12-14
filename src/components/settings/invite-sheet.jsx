@@ -23,7 +23,7 @@ import { useErrorText, useSettingsAction, useSettingsFormat, useToast } from './
 const INVITE_CHANNELS = ['whatsapp', 'sms', 'email']
 const FIELD_OF = {
   nameInvalid: 'name', mobileInvalid: 'mobile', emailInvalid: 'email', channelsInvalid: 'channels', userExists: 'mobile',
-  branchNotFound: 'branch', roleNotFound: 'role', notSent: 'channels',
+  branchNotFound: 'branch', roleNotFound: 'role', inviteNotSent: 'channels',
 }
 
 export function InviteSheet({ open, onOpenChange, data }) {

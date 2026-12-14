@@ -1,4 +1,5 @@
 import 'server-only'
+import { assertModuleOnForBranch } from './access'
 import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
 import { allocateDocNoLocked, businessNow } from './procurement'
@@ -399,6 +400,7 @@ export function sendRfq({ draftId = null, form, userId }) {
     const f = cleanForm(form)
     f.lines = f.lines.filter((l) => l.productId || l.qty)
     const productsById = await checkForm(f, 'send', today)
+    if (f.branchId) await assertModuleOnForBranch(f.branchId, 'rfq')
     const prev = await existingDraft(draftId)
     const id = prev?.id ?? (await allocateDocNoLocked('rfqs', 'RFQ', { today }))
     const row = {

@@ -11,6 +11,9 @@ import { invoiceBalance, daysToDue } from '@/lib/domain/invoices'
  *   the kind's type must be on; WhatsApp "urgent only" and quiet hours let only urgent kinds through.
  */
 
+/** Settings › Assistant thresholds «تنبيهات الانتهاء»: a boolean, or {inApp, email, whatsapp} (any on = on). */
+export const expiryAlertsOn = (a) => (a == null ? true : typeof a === 'boolean' ? a : !!(a.inApp || a.email || a.whatsapp))
+
 /** Days before expiry at which a batch alert goes out once each. */
 export const EXPIRY_MILESTONES = [7, 15, 30]
 
@@ -20,13 +23,16 @@ const DEFAULT_PREFS = {
 }
 
 /** settings.notifications with defaults; old seed shapes (sms: false) read as off. */
-export function notificationPrefs(settings) {
+export function notificationPrefs(settings, org = null) {
   const p = settings?.notifications ?? {}
   const obj = (v) => (v && typeof v === 'object' ? v : { on: !!v })
   return {
     ...DEFAULT_PREFS, ...p,
     types: { ...DEFAULT_PREFS.types, ...(p.types ?? {}) },
-    whatsapp: obj(p.whatsapp), sms: obj(p.sms), email: obj(p.email),
+    // numbers / address default to the company contacts (Settings › Company)
+    whatsapp: { number: org?.whatsapp ?? org?.mobile, ...obj(p.whatsapp) },
+    sms: { number: org?.mobile, ...obj(p.sms) },
+    email: { address: org?.purchasingEmail, ...obj(p.email) },
     quietHours: { ...DEFAULT_PREFS.quietHours, ...(p.quietHours ?? {}) },
   }
 }
@@ -69,10 +75,10 @@ export async function notifyLocked({ kind, ref, params = {}, at, branchId = null
     readBy: [], ...(branchId ? { branchId } : {}), ...(dedupeKey ? { dedupeKey } : {}),
   }
   const [settings, org] = await Promise.all([readCollection('settings'), readCollection('org')])
-  const prefs = notificationPrefs(settings)
+  const prefs = notificationPrefs(settings, org)
   const channels = outboundChannels(kind, at, prefs)
   if (channels.length) {
-    const to = { whatsapp: prefs.whatsapp.number, sms: prefs.sms.number ?? org?.mobile, email: prefs.email.address ?? org?.purchasingEmail }
+    const to = { whatsapp: prefs.whatsapp.number, sms: prefs.sms.number, email: prefs.email.address }
     const { sentVia } = await sendToAddressLocked({ to, channels, template: `notification.${kind}`, params, ref, at })
     row.sentVia = sentVia
   }
@@ -121,7 +127,7 @@ export async function sweepNotificationsLocked({ today, at }) {
     }
   }
   const gap = settings.notificationsSweptOn ? Math.max(1, Math.round((Date.parse(today) - Date.parse(settings.notificationsSweptOn)) / 86400000)) : 1
-  if (settings.thresholds?.nearExpiryAlerts !== false) {
+  if (expiryAlertsOn(settings.thresholds?.nearExpiryAlerts)) {
     for (const b of batches) {
       if (!b.expiry || !(b.qtyOnHand > 0) || ['expired', 'written-off', 'sold-out'].includes(b.status)) continue
       const days = Math.round((Date.parse(b.expiry) - Date.parse(today)) / 86400000)

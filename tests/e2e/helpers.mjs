@@ -43,7 +43,9 @@ export async function expectModulePage(page, item, locale, { breadcrumb = true }
   await expect(page.getByRole('heading', { level: 1, name: item.label[locale], exact: true })).toBeVisible()
   if (breadcrumb) {
     const crumbs = page.getByRole('navigation', { name: 'breadcrumb' })
-    await expect(crumbs.locator('[aria-current="page"]')).toHaveText(item.label[locale])
+    // Settings ends on its section (Home › Settings › Company): the module crumb is the one before it
+    if (item.module === 'settings') await expect(crumbs.getByRole('link', { name: item.label[locale], exact: true })).toBeVisible()
+    else await expect(crumbs.locator('[aria-current="page"]')).toHaveText(item.label[locale])
   }
 }
 

@@ -64,12 +64,12 @@ describe('POST help/ticket', () => {
     const b = await (await post(ticketRoute, { ...BODY, orderRef: 'RFQ-1448-058' })).json()
     expect(b.ticket.orderRef).toEqual({ type: 'rfq', id: 'RFQ-1448-058' })
   })
-  it('409 notSent when no chosen channel has an address (never app-only)', async () => {
+  it('409 ticketNotSent when no chosen channel has an address (never app-only)', async () => {
     await store.updateCollection('users', (rows) => rows.map((u) => (u.id === 'u-reem' ? { ...u, mobile: null, email: null } : u)))
     await store.updateCollection('org', (o) => ({ ...o, mobile: null, purchasingEmail: null }))
     const res = await post(ticketRoute, BODY)
     expect(res.status).toBe(409)
-    expect((await res.json()).error).toBe('notSent')
+    expect((await res.json()).error).toBe('ticketNotSent')
     expect((await read('tickets')).length).toBe(2)
   })
 })

@@ -106,7 +106,7 @@ export async function helpTopic(id) {
 /**
  * Open a support ticket (map §4.6, decision 66). body = {topicId|'other', orderRef?, description, attachments?, channels}.
  * Sends the confirmation first (never app-only: sendToAddressLocked on the chosen channels, template 'ticket-received');
- * when every channel is skipped → 409 notSent and nothing is written. Returns {ticket, sentVia, skipped}.
+ * when every channel is skipped → 409 ticketNotSent and nothing is written. Returns {ticket, sentVia, skipped}.
  */
 export async function createTicketLocked(body, { user, org, branchId }) {
   const [topics, tickets] = await Promise.all([readCollection('helpTopics'), readCollection('tickets')])
@@ -124,7 +124,7 @@ export async function createTicketLocked(body, { user, org, branchId }) {
   const { sentVia, skipped } = await sendToAddressLocked({
     to: { whatsapp: mobile, sms: mobile, email }, channels: v.channels, template: 'ticket-received', params: { id }, ref: { type: 'ticket', id }, at,
   })
-  if (!TICKET_CHANNELS.some((c) => sentVia[c])) throw new ActionError('notSent', 409)
+  if (!TICKET_CHANNELS.some((c) => sentVia[c])) throw new ActionError('ticketNotSent', 409)
   const subject = ticketSubject(v.description)
   const ticket = {
     id, subject: { ar: subject, en: subject }, topicId: v.topicId, orderRef: v.orderRef, description: v.description, attachments: v.attachments,
