@@ -301,7 +301,8 @@
     "returnQty_proposed": "{qty} {unit} from {batch}",
     "newReturn": "Return request",
     "viewPo": "View purchase order",
-    "held_proposed": "Held until the provider collects: {qty}"
+    "held_proposed": "Held until the provider collects: {qty}",
+    "invoice_proposed": "Provider's invoice"
   },
   "cancelReturn_proposed": {
     "title": "Cancel return request {id}?",

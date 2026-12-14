@@ -4,7 +4,7 @@
 // (?grn=<id> on Receipts, ?ret=<id> on Returns) so rows and the toast «افتحه» have a target. Composed of DS parts only.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { useRouter } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
@@ -50,7 +50,16 @@ export function ReceiptDetailSheet({ open, onOpenChange, detail, branches }) {
               { key: 'b', label: t('detail.branch'), value: f.branchFull(d.branchId) },
               { key: 'u', label: t('detail.receivedBy'), value: f.pick(d.byName) },
               { key: 'time', label: t('table.receivedOn'), value: `${f.hijri(d.receivedAt)} · ${f.time(d.receivedAt)}` },
-            ]}
+              d.invoiceId && {
+                key: 'inv',
+                label: t('detail.invoice_proposed'),
+                value: (
+                  <Link href={`/invoices/${encodeURIComponent(d.invoiceId)}`} className="text-primary underline-offset-4 hover:underline">
+                    <bdi dir="ltr">{d.invoiceId}</bdi>
+                  </Link>
+                ),
+              },
+            ].filter(Boolean)}
           >
             <div className="flex items-baseline justify-between gap-4">
               <dt className="type-body-sm text-muted-foreground">{t('detail.status')}</dt>

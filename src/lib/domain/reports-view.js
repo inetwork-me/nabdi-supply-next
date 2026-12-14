@@ -73,7 +73,7 @@ export function shortLabel(name) {
 export const pctChange = (cur, prev) => (prev ? Math.round(((cur - prev) / Math.abs(prev)) * 1000) / 10 : null)
 
 function ledgerOf(c, window, branchIds) {
-  const events = pnlEvents({ salesOrders: c.salesOrders, batches: c.batches, movements: c.movements, stockDocs: c.stockDocs, listings: c.listings, window, branchIds })
+  const events = pnlEvents({ salesOrders: c.salesOrders, batches: c.batches, movements: c.movements, stockDocs: c.stockDocs, listings: c.listings, window, branchIds, pricesIncludeVat: c.pricesIncludeVat ?? false })
   return { events, rows: ledgerRows(events, c.batches) }
 }
 

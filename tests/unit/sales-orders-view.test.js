@@ -120,8 +120,13 @@ describe('detail', () => {
     expect(declineReasonOf(so('SO-1448-058'))).toEqual({ label: { ar: 'الكمية ما تكفي', en: 'Not enough stock' } })
     expect(declineReasonOf({ declineReason: { key: 'other', text: 'x' } })).toEqual({ text: 'x' })
     expect(declineReasonOf({ declineReason: { key: 'outOfArea' } })).toEqual({ key: 'outOfArea' })
-    expect(invoiceState(so('SO-1448-071'), [{ id: 'INV-1448-0318', status: 'sent' }])).toBe('sent')
-    expect(invoiceState(so('SO-1448-071'), [{ id: 'INV-1448-0318', status: 'paid' }])).toBe('paid')
+    const i318 = { id: 'INV-1448-0318', kind: 'sales', total: 1000, dueAt: '2027-01-07', sentVia: { email: { at: '2026-12-09' } } }
+    const opts = { today: '2026-12-10' }
+    expect(invoiceState(so('SO-1448-071'), [i318], opts)).toBe('sent')
+    expect(invoiceState(so('SO-1448-071'), [{ ...i318, sentVia: {} }], opts)).toBe('issued')
+    expect(invoiceState(so('SO-1448-071'), [i318], { ...opts, payments: [{ invoiceId: i318.id, amount: 400 }] })).toBe('partlyPaid')
+    expect(invoiceState(so('SO-1448-071'), [i318], { ...opts, payments: [{ invoiceId: i318.id, amount: 1000 }] })).toBe('paid')
+    expect(invoiceState(so('SO-1448-071'), [{ ...i318, dueAt: '2026-12-01' }], opts)).toBe('overdue')
     expect(invoiceState(so('SO-1448-074'), [])).toBe('pending')
     expect(timeline(so('SO-1448-068')).map((e) => e.kind)).toEqual(['received', 'accepted', 'shipped'])
     expect(timeline(so('SO-1448-068'))[2].tracking).toBe('SHP-88190')

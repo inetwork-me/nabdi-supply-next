@@ -83,6 +83,9 @@
     "invoicePaid": "انصرفت الفاتورة",
     "invoiceSent_proposed": "الفاتورة انرسلت",
     "invoicePending_proposed": "الفاتورة ما طلعت للحين",
+    "invoiceIssued_proposed": "الفاتورة طلعت وما انرسلت",
+    "invoicePartlyPaid_proposed": "الفاتورة مدفوعة جزئياً",
+    "invoiceOverdue_proposed": "الفاتورة متأخرة",
     "ago": {
       "hours_proposed": "{n, plural, one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} other {قبل # ساعة}}",
       "days": "{n, plural, one {أمس} two {قبل يومين} few {قبل # أيام} other {قبل # يوم}}"
@@ -155,7 +158,8 @@
       "payment": "الدفع",
       "terms": "آجل 30 يوم",
       "sentVia_proposed": "انرسل رقم الشحنة",
-      "cartons_proposed": "الكراتين"
+      "cartons_proposed": "الكراتين",
+      "invoice_proposed": "الفاتورة الضريبية"
     },
     "totals": {
       "title": "المبلغ والربح",
@@ -236,7 +240,7 @@
     "preparing_proposed": "بدأ تجهيز طلب {buyer}",
     "ready_proposed": "طلب {buyer} جاهز للشحن",
     "delivered_proposed": "انسلّم طلب {buyer}",
-    "deliveredBody_proposed": "الفاتورة تطلع من صفحة الفواتير",
+    "deliveredBody_proposed": "طلعت الفاتورة الضريبية، أرسلها للمشتري من الفواتير",
     "notEnough_proposed": "الكمية ما تكفي في التشغيلات، ما قدرنا نحجز الطلب",
     "failed_proposed": "ما قدرنا نحفظ، جرّب مرة ثانية.",
     "cancelled_proposed": "ألغيت طلب {buyer}",

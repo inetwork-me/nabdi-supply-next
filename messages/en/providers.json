@@ -271,6 +271,7 @@
     "overdue": "{days, plural, one {1 day overdue} other {# days overdue}}",
     "awaiting": "Awaiting payment",
     "dueIn": "{days, plural, one {Due tomorrow} other {Due in # days}}",
+    "dueToday_proposed": "Due today",
     "transferring": "Transfer in progress",
     "partlyPaid_proposed": "Partly paid",
     "notSent_proposed": "Not sent"

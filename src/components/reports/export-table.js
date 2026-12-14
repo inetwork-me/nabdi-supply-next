@@ -62,8 +62,8 @@ export function exportTable(data, { t, locale, mode = 'csv' }) {
     }
     return {
       head: [t('table.month_proposed'), ...pnlHead, c('expiryLoss'), c('net')],
-      rows: rows.map((x) => [month(x.period), ...pnlCols(x), money(x.writeOffLoss), money(x.profit)]),
-      total: [...tot([t('export.total_proposed')]), money(sum(rows, 'writeOffLoss')), money(sum(rows, 'profit'))],
+      rows: rows.map((x) => [month(x.period), ...pnlCols(x), money(x.expiryLoss), money(x.profit)]),
+      total: [...tot([t('export.total_proposed')]), money(sum(rows, 'expiryLoss')), money(sum(rows, 'profit'))],
     }
   }
   if (r === 'pnlBatch') {

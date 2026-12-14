@@ -6,7 +6,7 @@ import { nextShipmentNo, picksOf } from '@/lib/domain/sales-orders'
 import { whatsappHref } from '@/lib/domain/purchase-orders'
 import {
   TAB_STATUSES, TAB_STORED, buyerHistory, businessAt, declineReasonOf, detailLines, detailTotals, endAt, filterRows,
-  invoiceState, productsSummary, soActions, soKpis, soTotals, soViewStatus, sortRows, timeline,
+  invoiceOfSo, invoiceState, productsSummary, soActions, soKpis, soTotals, soViewStatus, sortRows, timeline,
 } from '@/lib/domain/sales-orders-view'
 
 /**
@@ -15,7 +15,7 @@ import {
  */
 
 async function base() {
-  const [session, sos, providers, products, batches, listings, invoices] = await Promise.all([
+  const [session, sos, providers, products, batches, listings, invoices, payments] = await Promise.all([
     getSession(),
     readCollection('salesOrders'),
     readCollection('providers'),
@@ -23,6 +23,7 @@ async function base() {
     readCollection('batches'),
     readCollection('listings'),
     readCollection('invoices'),
+    readCollection('payments'),
   ])
   const { org, user, settings } = session
   const ids = user?.branchIds
@@ -32,7 +33,7 @@ async function base() {
   const byId = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]))
   const today = settings.today
   return {
-    session, sos, providers, products, batches, listings, invoices, org, settings, today,
+    session, sos, providers, products, batches, listings, invoices, payments, org, settings, today,
     at: businessAt(settings),
     replyHours: settings.thresholds?.soReplyHours ?? 4,
     branchIds,
@@ -57,7 +58,7 @@ function toRow(so, b) {
     shippedAt: so.shippedAt ?? null, expectedAt: so.shipping?.expectedAt ?? null, endAt: endAt(so),
     deliveredAt: so.deliveredAt ?? null, declinedAt: so.declinedAt ?? null, cancelledAt: so.cancelledAt ?? null,
     replyBy: so.replyBy ?? null, paymentTerms: so.paymentTerms ?? null,
-    invoice: so.status === 'delivered' ? invoiceState(so, b.invoices) : null,
+    invoice: so.status === 'delivered' ? invoiceState(so, b.invoices, { payments: b.payments, today: b.today }) : null,
     declineReason: declineReasonOf(so),
     trackingNo: so.shipping?.trackingNo ?? null,
     whatsapp: whatsappHref(buyer?.orderContact?.whatsapp ?? buyer?.contact?.whatsapp ?? buyer?.contact?.phone),
@@ -131,5 +132,6 @@ export async function getSoDetail(id) {
     today: b.today,
     at: b.at,
     ship: shipForm(so, b),
+    invoice: (() => { const inv = invoiceOfSo(so, b.invoices); return inv && { id: inv.id, state: row.invoice } })(),
   }
 }

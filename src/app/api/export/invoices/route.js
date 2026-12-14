@@ -39,7 +39,11 @@ export const GET = action(async (request) => {
       ]
     })
   } else {
-    const status = (d) => (['overdue', 'dueSoon'].includes(d.key) ? t(d.key === 'overdue' ? 'status.overdue' : 'status.dueIn', { days: d.days }) : t(`filters.statuses_proposed.${d.key}`))
+    const status = (d) => {
+      if (d.key === 'overdue') return t('status.overdue', { days: d.days })
+      if (d.key === 'dueSoon') return d.days <= 0 ? t('status.dueToday_proposed') : t('status.dueIn', { days: d.days })
+      return t(`filters.statuses_proposed.${d.key}`)
+    }
     header = [
       t(tab === 'sales' ? 'table.buyerInvoice' : 'table.providerInvoice'), t('export_proposed.number'), t(tab === 'sales' ? 'table.order' : 'table.po'),
       ...twin(t('detail.issueDate')), ...twin(t('detail.dueDate')), t('table.status'), t('table.total'), t('pay.balance'),

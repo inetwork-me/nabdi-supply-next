@@ -83,6 +83,9 @@
     "invoicePaid": "Invoice paid",
     "invoiceSent_proposed": "Invoice sent",
     "invoicePending_proposed": "Invoice not issued yet",
+    "invoiceIssued_proposed": "Invoice issued, not sent yet",
+    "invoicePartlyPaid_proposed": "Invoice partly paid",
+    "invoiceOverdue_proposed": "Invoice overdue",
     "ago": {
       "hours_proposed": "{n, plural, one {1 hour ago} other {# hours ago}}",
       "days": "{n, plural, one {yesterday} other {# days ago}}"
@@ -155,7 +158,8 @@
       "payment": "Payment",
       "terms": "30-day terms",
       "sentVia_proposed": "Shipment number sent",
-      "cartons_proposed": "Cartons"
+      "cartons_proposed": "Cartons",
+      "invoice_proposed": "Tax invoice"
     },
     "totals": {
       "title": "Amount and profit",
@@ -236,7 +240,7 @@
     "preparing_proposed": "Started preparing the order for {buyer}",
     "ready_proposed": "The order for {buyer} is ready to ship",
     "delivered_proposed": "The order for {buyer} was delivered",
-    "deliveredBody_proposed": "Issue the invoice from the Invoices page",
+    "deliveredBody_proposed": "The tax invoice is issued. Send it to the buyer from Invoices",
     "notEnough_proposed": "Not enough stock in the batches, so we couldn't reserve the order",
     "failed_proposed": "We couldn't save. Try again.",
     "cancelled_proposed": "You cancelled the order from {buyer}",

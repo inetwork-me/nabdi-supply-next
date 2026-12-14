@@ -271,6 +271,7 @@
     "overdue": "{days, plural, one {متأخرة يوم} two {متأخرة يومين} few {متأخرة {days} أيام} other {متأخرة {days} يوم}}",
     "awaiting": "بانتظار السداد",
     "dueIn": "{days, plural, one {تستحق بكرة} two {تستحق بعد يومين} few {تستحق بعد {days} أيام} other {تستحق بعد {days} يوم}}",
+    "dueToday_proposed": "تستحق اليوم",
     "transferring": "قيد التحويل",
     "partlyPaid_proposed": "مدفوعة جزئياً",
     "notSent_proposed": "ما انرسلت"

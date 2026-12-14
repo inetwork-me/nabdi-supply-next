@@ -72,7 +72,7 @@ export async function PurchasingView({ data, locale }) {
           caption={arrivesText}
         />
         <KpiLink
-          href={LINKS.reports}
+          href={LINKS.invoicesPurchases}
           label={t('purchasing.kpi.purchasesMonth')}
           icon="bag-2"
           value={<KpiMoney value={kpis.purchases.value} locale={locale} />}

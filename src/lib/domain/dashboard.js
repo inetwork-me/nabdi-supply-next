@@ -94,15 +94,16 @@ const inScope = (branchIds) => (row) => !branchIds || !row.branchId || branchIds
 export function monthTotals(periodStats = [], branchIds) {
   const out = {}
   for (const r of periodStats.filter(inScope(branchIds))) {
-    const m = (out[r.month] ??= { sales: 0, cogs: 0, fees: 0, expiryLoss: 0, purchases: 0, stockValue: 0 })
+    const m = (out[r.month] ??= { sales: 0, cogs: 0, fees: 0, expiryLoss: 0, otherLoss: 0, purchases: 0, stockValue: 0 })
     m.sales += r.salesHalalas ?? 0
     m.cogs += r.cogsHalalas ?? 0
     m.fees += r.feesHalalas ?? 0
     m.expiryLoss += r.expiryLossHalalas ?? 0
+    m.otherLoss += r.otherLossHalalas ?? 0
     m.purchases += r.purchasesHalalas ?? 0
     m.stockValue += r.stockValueHalalas ?? 0
   }
-  for (const m of Object.values(out)) m.profit = m.sales - m.cogs - m.fees - m.expiryLoss
+  for (const m of Object.values(out)) m.profit = m.sales - m.cogs - m.fees - m.expiryLoss - m.otherLoss
   return out
 }
 

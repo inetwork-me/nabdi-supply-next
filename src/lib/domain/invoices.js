@@ -9,8 +9,23 @@ const DAY = 86400000
 const dateOf = (iso) => String(iso ?? '').slice(0, 10)
 const daysBetween = (a, b) => Math.round((parseISO(b) - parseISO(a)) / DAY)
 
-/** Payment status: stored `status` ('pending' | 'settled'); old rows without one are settled (decision 55). */
-export const paymentStatus = (p) => p.status ?? 'settled'
+/** The next Saudi business day after an ISO date (Friday and Saturday off). */
+export function nextBusinessDay(iso) {
+  let t = parseISO(dateOf(iso)).getTime() + DAY
+  while ([5, 6].includes(new Date(t).getUTCDay())) t += DAY
+  return new Date(t).toISOString().slice(0, 10)
+}
+
+/**
+ * Payment status (decision 55): stored 'pending' | 'settled' (old rows without one are settled). A transfer out still
+ * pending once its next business day has come (on `today`) counts as settled: the bank has delivered it even if the
+ * provider's confirmation never reached us. settlePendingTransfersLocked writes that down.
+ */
+export function paymentStatus(p, today = null) {
+  const s = p.status ?? 'settled'
+  if (s === 'pending' && today && p.at && nextBusinessDay(p.at) <= today) return 'settled'
+  return s
+}
 
 /** Payments of an invoice, oldest first. */
 export const paymentsOf = (inv, payments = []) =>
@@ -20,11 +35,11 @@ export const paymentsOf = (inv, payments = []) =>
  * { total, paid, pending, balance, lastPaidAt }: paid = settled payments, pending = unconfirmed transfers out,
  * balance = total − paid (what is still owed; a pending transfer does not lower it).
  */
-export function invoiceBalance(inv, payments = []) {
+export function invoiceBalance(inv, payments = [], { today = null } = {}) {
   const mine = paymentsOf(inv, payments)
-  const settled = mine.filter((p) => paymentStatus(p) === 'settled')
+  const settled = mine.filter((p) => paymentStatus(p, today) === 'settled')
   const paid = settled.reduce((s, p) => s + (p.amount ?? 0), 0)
-  const pending = mine.filter((p) => paymentStatus(p) === 'pending').reduce((s, p) => s + (p.amount ?? 0), 0)
+  const pending = mine.filter((p) => paymentStatus(p, today) === 'pending').reduce((s, p) => s + (p.amount ?? 0), 0)
   const total = inv.total ?? 0
   return { total, paid, pending, balance: Math.max(0, total - paid), lastPaidAt: settled.at(-1)?.at ?? null }
 }
@@ -48,7 +63,7 @@ export const DUE_SOON_DAYS = 7
  * @returns {{key:string, days?:number}}
  */
 export function invoiceDisplayStatus(inv, payments = [], { today } = {}) {
-  const { paid, pending, balance } = invoiceBalance(inv, payments)
+  const { paid, pending, balance } = invoiceBalance(inv, payments, { today })
   if (balance <= 0) return { key: 'paid' }
   if (inv.kind === 'purchase') {
     if (pending > 0 && pending >= balance) return { key: 'transferring' }
@@ -66,8 +81,8 @@ export function invoiceDisplayStatus(inv, payments = [], { today } = {}) {
 }
 
 /** The stored status that matches the balance (kept in step on every write, decision 53). */
-export function storedStatusFor(inv, payments = []) {
-  const { paid, balance } = invoiceBalance(inv, payments)
+export function storedStatusFor(inv, payments = [], { today = null } = {}) {
+  const { paid, balance } = invoiceBalance(inv, payments, { today })
   if (balance <= 0) return 'paid'
   if (paid > 0) return 'partly-paid'
   return inv.kind === 'sales' ? (wasSent(inv) ? 'sent' : 'issued') : 'awaiting-payment'
@@ -84,7 +99,7 @@ export function invoicesKpis(invoices = [], payments = [], { today, days = 30, b
   const scope = invoices.filter((i) => !branchIds || !i.branchId || branchIds.includes(i.branchId))
   const out = { owedToYou: 0, owedCount: 0, overdue: 0, overdueCount: 0, youOwe: 0, oweCount: 0, dueSoon: 0, dueSoonCount: 0, received: 0, receivedCount: 0, oldestLateDays: null, nearestDueDays: null }
   for (const inv of scope) {
-    const b = invoiceBalance(inv, payments)
+    const b = invoiceBalance(inv, payments, { today })
     if (b.balance <= 0) continue
     if (inv.kind === 'sales') {
       out.owedToYou += b.balance
@@ -104,7 +119,7 @@ export function invoicesKpis(invoices = [], payments = [], { today, days = 30, b
   const ids = new Set(scope.map((i) => i.id))
   const from = parseISO(today).getTime() - (days - 1) * DAY
   for (const p of payments) {
-    if (p.direction !== 'in' || paymentStatus(p) !== 'settled' || !ids.has(p.invoiceId)) continue
+    if (p.direction !== 'in' || paymentStatus(p, today) !== 'settled' || !ids.has(p.invoiceId)) continue
     const t = parseISO(dateOf(p.at)).getTime()
     if (t >= from && dateOf(p.at) <= today) { out.received += p.amount ?? 0; out.receivedCount += 1 }
   }
@@ -131,7 +146,10 @@ export function invoiceTotalsOf(lines, { pricesIncludeVat = false, vatRatePct = 
  * The tax invoice of a delivered sales order: issued at delivery (supplyDate = delivery date), due after the org's
  * terms, reported to ZATCA (mocked) at issue. Lines carry the batches they were picked from.
  */
-export function buildSalesInvoice(so, { id, at, termsDays = 30, pricesIncludeVat = false, vatRatePct = 15, picksOf = (l) => (l.batchId ? [{ batchId: l.batchId }] : []) }) {
+/** Days of credit in payment terms like 'net-30' (else the fallback). */
+export const termsDaysOf = (terms, fallback = 30) => Number(String(terms ?? '').match(/^net-(\d+)$/)?.[1] ?? fallback)
+
+export function buildSalesInvoice(so, { id, at, termsDays = termsDaysOf(so.paymentTerms), pricesIncludeVat = so.pricesIncludeVat ?? false, vatRatePct = 15, picksOf = (l) => (l.batchId ? [{ batchId: l.batchId }] : []) }) {
   const issuedAt = so.deliveredAt ?? at
   const lines = (so.lines ?? []).map((l) => ({ productId: l.productId, qty: l.qty, priceHalalas: l.priceHalalas, batchIds: [...new Set(picksOf(l).map((p) => p.batchId))] }))
   return {

@@ -168,7 +168,7 @@ test('purchasing: KPI, decision, alert and order links land on their routes', as
 
   await follow(page, from, link(t.purchasing.kpi.inPricing), lands(L, '/rfq'))
   await follow(page, from, link(t.purchasing.kpi.inShipping), lands(L, '/purchase-orders'))
-  await follow(page, from, link(t.purchasing.kpi.purchasesMonth), lands(L, '/reports'))
+  await follow(page, from, link(t.purchasing.kpi.purchasesMonth), lands(L, '/invoices/purchases'))
   await follow(page, from, link(t.purchasing.kpi.savings), lands(L, '/reports'))
   await follow(page, from, main.getByRole('link', { name: t.actions.repeatOrder, exact: true }), lands(L, '/purchase-orders/completed'))
   await follow(page, from, main.getByRole('link', { name: t.purchasing.decisions.compare, exact: true }), lands(L, '/compare/RFQ-1448-031'))

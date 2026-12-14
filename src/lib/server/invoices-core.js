@@ -7,15 +7,16 @@ import { sendToPartyLocked } from './outbound'
 import { assertBranchAccess } from './access'
 import { picksOf } from '@/lib/domain/sales-orders'
 import {
-  buildSalesInvoice, buildPurchaseInvoice, nextProviderInvoiceNo, invoiceBalance, storedStatusFor, paymentStatus,
+  buildSalesInvoice, buildPurchaseInvoice, nextProviderInvoiceNo, invoiceBalance, storedStatusFor, paymentStatus, termsDaysOf,
 } from '@/lib/domain/invoices'
 
 /**
  * Shared invoice and payment writes (Invoices, Sales orders, Receiving, Providers). Lead-owned. Every `…Locked`
  * function runs inside withStoreLock (all-or-nothing). Decisions 53–55: display status is derived (domain/invoices.js);
  * stored `status` is kept in step after every write. Money in halalas; ids INV-/PAY- from the collections.
- * Credit (Wave 4 Q14, Q18): a purchase invoice on net terms uses org.creditAvailableHalalas; a settled payment out
- * gives it back.
+ * Credit (Wave 4 Q14, Q18): a purchase invoice on net terms takes org.creditAvailableHalalas and remembers it in
+ * invoice.creditTakenHalalas; a settled payment out gives back at most what that invoice took (seed invoices took none).
+ * Prepaid market POs (card / bank, Wave 4 Q11) get their invoice already paid: a settled payment out, no credit.
  */
 
 export const PAYMENT_METHODS_IN = ['bank-transfer', 'mada', 'cash']
@@ -23,6 +24,7 @@ export const PAYMENT_METHODS_OUT = ['bank-transfer', 'mada']
 const MAX_AMOUNT = 100_000_000
 const isAmount = (v) => Number.isInteger(v) && v > 0 && v <= MAX_AMOUNT
 const onTerms = (po) => String(po?.paymentTerms ?? '').startsWith('net')
+const PREPAID = { card: 'mada', bank: 'bank-transfer' }
 
 async function loadInvoice(id, userId) {
   if (typeof id !== 'string' || !id) throw new ActionError('invoiceNotFound', 404)
@@ -57,8 +59,8 @@ export async function issueSalesInvoiceLocked(soId, { at } = {}) {
   const [org, today] = [await readCollection('org'), (await businessNow()).today]
   const id = await allocateDocNoLocked('invoices', 'INV', { today })
   const invoice = buildSalesInvoice({ ...so, deliveredAt: so.deliveredAt ?? now }, {
-    id, at: now, termsDays: org.paymentMethods?.termsDays ?? 30, pricesIncludeVat: org.paymentMethods?.pricesIncludeVat ?? false,
-    vatRatePct: org.vatRatePct ?? 15, picksOf,
+    id, at: now, termsDays: termsDaysOf(so.paymentTerms, org.paymentMethods?.termsDays ?? 30),
+    pricesIncludeVat: so.pricesIncludeVat ?? org.paymentMethods?.pricesIncludeVat ?? false, vatRatePct: org.vatRatePct ?? 15, picksOf,
   })
   await updateCollection('invoices', (rows) => [...rows, invoice])
   await updateCollection('salesOrders', (rows) => rows.map((s) => (s.id === soId ? { ...s, invoiceId: id } : s)))
@@ -84,12 +86,23 @@ export async function recordPurchaseInvoiceLocked(poId, { at } = {}) {
   const provider = providers.find((p) => p.id === po.providerId)
   const code = String(po.providerId).replace(/^prv-/, '').split('-').map((w) => w[0]).join('').toUpperCase().slice(0, 3) || 'PRV'
   const number = nextProviderInvoiceNo(invoices, po.providerId, code)
-  const invoice = buildPurchaseInvoice(po, mine, { number, at: now, payDays: provider?.payDays ?? 30, vatRatePct: org.vatRatePct ?? 15 })
-  if (!invoice.lines.length) return { invoice: null }
+  const built = buildPurchaseInvoice(po, mine, { number, at: now, payDays: provider?.payDays ?? 30, vatRatePct: org.vatRatePct ?? 15 })
+  if (!built.lines.length) return { invoice: null }
+  const invoice = { ...built, creditTakenHalalas: onTerms(po) ? built.total : 0 }
   await updateCollection('invoices', (rows) => [...rows, invoice])
   await updateCollection('purchaseOrders', (rows) => rows.map((p) => (p.id === poId ? { ...p, invoiceId: number } : p)))
   await updateCollection('receipts', (rows) => rows.map((r) => (r.poId === poId && r.status !== 'draft' ? { ...r, invoiceId: number } : r)))
-  if (onTerms(po)) await adjustCredit(-invoice.total)
+  if (invoice.creditTakenHalalas) await adjustCredit(-invoice.creditTakenHalalas)
+  if (PREPAID[po.paymentTerms]) {
+    // paid at checkout (card) / before dispatch (bank): the invoice arrives already settled
+    const { today } = await businessNow()
+    const id = await allocateDocNoLocked('payments', 'PAY', { today })
+    await updateCollection('payments', (rows) => [...rows, {
+      id, invoiceId: number, direction: 'out', method: PREPAID[po.paymentTerms], at: po.createdAt ?? now, ref: null, amount: invoice.total,
+      status: 'settled', byUserId: po.createdBy ?? null, note: null, prepaid: true,
+    }])
+    return { invoice: await syncStatus(number) }
+  }
   return { invoice }
 }
 
@@ -130,6 +143,7 @@ function checkDate(date, inv, today) {
 /** Money in for a sales invoice (Record payment dialog). Partial payments allowed; full → paid. */
 export async function recordPaymentLocked({ invoiceId, amountHalalas, date, method, ref = null, note = null, userId }) {
   const { at, today } = await businessNow()
+  await settlePendingTransfersLocked()
   const inv = await loadInvoice(invoiceId, userId)
   if (inv.kind !== 'sales') throw new ActionError('notSalesInvoice')
   const { balance } = invoiceBalance(inv, await readCollection('payments'))
@@ -148,6 +162,7 @@ export async function recordPaymentLocked({ invoiceId, amountHalalas, date, meth
   }
   await updateCollection('payments', (rows) => [...rows, payment])
   const invoice = await syncStatus(inv.id)
+  await notify({ kind: 'payment-received', type: 'payments', ref: { type: 'invoice', id: inv.id }, at, params: { providerId: inv.counterpartyId, branchId: inv.branchId ?? null, amountHalalas, paymentId: id } })
   return { payment, invoice, balanceHalalas: balance - amountHalalas }
 }
 
@@ -158,10 +173,11 @@ export async function recordPaymentLocked({ invoiceId, amountHalalas, date, meth
  */
 export async function payPurchaseInvoiceLocked({ invoiceId, amountHalalas, method, date = null, fromAccount = null, userId }) {
   const { at, today } = await businessNow()
+  await settlePendingTransfersLocked()
   const inv = await loadInvoice(invoiceId, userId)
   if (inv.kind !== 'purchase') throw new ActionError('notPurchaseInvoice')
   const payments = await readCollection('payments')
-  const { balance, pending } = invoiceBalance(inv, payments)
+  const { balance, pending } = invoiceBalance(inv, payments, { today })
   if (balance <= 0) throw new ActionError('alreadyPaid', 409)
   if (pending > 0) throw new ActionError('paymentPending', 409)
   if (!isAmount(amountHalalas)) throw new ActionError('amountInvalid')
@@ -181,14 +197,39 @@ export async function payPurchaseInvoiceLocked({ invoiceId, amountHalalas, metho
     params: { invoice: inv.number ?? inv.id, amount: amountHalalas, ref: payment.ref }, ref: { type: 'payment', id }, at, kind: 'general',
   })
   await updateCollection('payments', (rows) => rows.map((p) => (p.id === id ? { ...p, sentVia: notice.sentVia } : p)))
-  if (status === 'settled') await afterSettledOut(inv, amountHalalas)
+  if (status === 'settled') await giveBackCredit(inv.id, amountHalalas)
   const invoice = await syncStatus(inv.id)
   return { payment: { ...payment, sentVia: notice.sentVia }, invoice }
 }
 
-async function afterSettledOut(inv, amount) {
-  const po = (await readCollection('purchaseOrders')).find((p) => p.id === inv.orderRef?.id)
-  if (onTerms(po)) await adjustCredit(amount)
+/** Give back credit for a settled payment out: at most what the invoice still holds (creditTakenHalalas). */
+async function giveBackCredit(invoiceId, amount) {
+  const inv = (await readCollection('invoices')).find((i) => i.id === invoiceId)
+  const back = Math.min(amount, inv?.creditTakenHalalas ?? 0)
+  if (back <= 0) return
+  await updateCollection('invoices', (rows) => rows.map((i) => (i.id === invoiceId ? { ...i, creditTakenHalalas: i.creditTakenHalalas - back } : i)))
+  await adjustCredit(back)
+}
+
+async function notify({ kind, type, ref, at, params }) {
+  const rows = await readCollection('notifications')
+  const n = rows.reduce((m, r) => Math.max(m, Number(String(r.id).replace(/\D/g, '')) || 0), 0) + 1
+  await updateCollection('notifications', (all) => [...all, { id: `ntf-${String(n).padStart(3, '0')}`, at, type, kind, ref, params, read: false }])
+}
+
+/**
+ * Write down transfers out whose next business day has come (decision 55): pending → settled, credit back, invoice
+ * status re-stored. Runs at the start of payment writes (reads already treat them as settled via paymentStatus).
+ */
+export async function settlePendingTransfersLocked() {
+  const { today, at } = await businessNow()
+  const due = (await readCollection('payments')).filter((p) => p.direction === 'out' && p.status === 'pending' && paymentStatus(p, today) === 'settled')
+  for (const p of due) {
+    await updateCollection('payments', (rows) => rows.map((x) => (x.id === p.id ? { ...x, status: 'settled', confirmedAt: at, confirmedBy: 'bank' } : x)))
+    await giveBackCredit(p.invoiceId, p.amount)
+    await syncStatus(p.invoiceId)
+  }
+  return { settled: due.map((p) => p.id) }
 }
 
 /** Mock of the provider confirming a transfer: pending → settled; the invoice closes when nothing is left. */
@@ -199,7 +240,8 @@ export async function confirmPaymentOutLocked(paymentId, { userId } = {}) {
   if (p.direction !== 'out' || paymentStatus(p) !== 'pending') throw new ActionError('paymentTransition', 409)
   const inv = await loadInvoice(p.invoiceId, userId)
   await updateCollection('payments', (rows) => rows.map((x) => (x.id === paymentId ? { ...x, status: 'settled', confirmedAt: at } : x)))
-  await afterSettledOut(inv, p.amount)
+  await giveBackCredit(inv.id, p.amount)
   const invoice = await syncStatus(inv.id)
+  await notify({ kind: 'payment-confirmed', type: 'payments', ref: { type: 'invoice', id: inv.id }, at, params: { providerId: inv.counterpartyId, branchId: inv.branchId ?? null, amountHalalas: p.amount, paymentId } })
   return { payment: { ...p, status: 'settled', confirmedAt: at }, invoice }
 }

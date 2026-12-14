@@ -306,3 +306,17 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
     - **Stock ageing:** live batches only. A product is «راكد» after 60 days without a sale and «بطيء» when it sold < 10% of on hand in 60 days.
     - **Margin badge:** < 0 destructive, < 10 warning, < 14 secondary, ≥ 14 success.
     - **Exports:** CSV with a UTF-8 BOM ("Excel"), and a print page for PDF.
+59. **Wave 5 review fixes:**
+    - **Transfers out settle by themselves:** a pending transfer counts as settled from its next business day (Friday and Saturday skipped). Reads use `paymentStatus(p, today)`. Writes on invoices first run `settlePendingTransfersLocked()`, which stores the new status, gives back credit and notifies.
+    - **Credit:** a purchase invoice on terms takes `org.creditAvailableHalalas` and stores `creditTakenHalalas`. A settled payment out gives back at most what that invoice still holds. Seed invoices took none, so absent = 0.
+    - **Prepaid market POs** (card / bank at checkout) get their invoice with a settled `prepaid: true` payment out, so the invoice is paid from the start.
+    - **Terms and VAT:** sales invoice terms come from the SO (`net-N`, `termsDaysOf`). The "prices include VAT" flag is read from the SO first, then the org. Reports and periodStats use the org flag.
+    - **Losses:** `batchPnl` rows split `writeOffLoss` into `expiryLoss` (expired or no kind) and `otherLoss`. periodStats store `expiryLossHalalas` (expired only) and `otherLossHalalas`; Dashboard profit subtracts both.
+    - **Stored invoice status:** the seed re-stores status with `storedStatusFor`, so overdue / due soon are never stored. Sales invoices the fixtures mark sent went by WhatsApp and email on their issue day, as INV-1448-0318 in Figma.
+    - **Order pages derive the invoice state too:**
+      - SO list: issued, sent, partly paid, overdue or paid;
+      - PO detail: the stored status is re-derived;
+      - SO detail and the receipt sheet link to the invoice;
+      - Dashboard «المشتريات» KPI → `/invoices/purchases`.
+    - **Ratings:** providers keep `ratingExact` / `criteriaExact` (unrounded running means) next to the one-decimal values shown.
+    - **CSV:** a text cell that starts with `= + - @`, a tab or a CR gets a leading apostrophe; numbers are left alone.

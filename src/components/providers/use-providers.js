@@ -65,7 +65,7 @@ export function useProvidersFormat() {
       invoiceStatus: (d) => {
         if (!d) return ''
         if (d.key === 'overdue') return t('invoiceStatus.overdue', { days: d.days })
-        if (d.key === 'dueSoon') return t('invoiceStatus.dueIn', { days: Math.max(1, d.days) })
+        if (d.key === 'dueSoon') return d.days <= 0 ? t('invoiceStatus.dueToday_proposed') : t('invoiceStatus.dueIn', { days: d.days })
         if (d.key === 'partlyPaid' || d.key === 'notSent') return t(`invoiceStatus.${d.key}_proposed`)
         return t(`invoiceStatus.${d.key}`)
       },

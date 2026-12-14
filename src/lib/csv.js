@@ -5,7 +5,9 @@
  */
 const cell = (v) => {
   if (v == null) return ''
-  const s = String(v)
+  let s = String(v)
+  // Formula injection: text that Excel would run (= + - @, tab, CR) gets a leading apostrophe; numbers are left alone.
+  if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s) && !/^[-+]?\d+(\.\d+)?$/.test(s)) s = `'${s}`
   return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s
 }
 

@@ -60,7 +60,17 @@
     "subtotal": 100800,
     "vat": 15120,
     "total": 115920,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-12-08T10:30:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-12-08T10:30:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0312",
@@ -86,7 +96,17 @@
     "subtotal": 55200,
     "vat": 8280,
     "total": 63480,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-12-05T09:50:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-12-05T09:50:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0305",
@@ -112,7 +132,17 @@
     "subtotal": 36800,
     "vat": 5520,
     "total": 42320,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-12-02T11:10:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-12-02T11:10:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0297",
@@ -124,7 +154,7 @@
     },
     "issuedAt": "2026-10-31T10:00:00+03:00",
     "dueAt": "2026-11-30",
-    "status": "overdue",
+    "status": "sent",
     "supplyDate": "2026-10-30",
     "zatcaReportedAt": "2026-10-31T10:01:00+03:00",
     "pricesIncludeVat": true,
@@ -139,7 +169,17 @@
     "subtotal": 45043,
     "vat": 6757,
     "total": 51800,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-31T10:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-31T10:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0288",
@@ -170,7 +210,17 @@
     "subtotal": 97400,
     "vat": 14610,
     "total": 112010,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-11-24T11:10:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-11-24T11:10:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "WH-INV-20931",
@@ -1427,7 +1477,17 @@
     "subtotal": 317000,
     "vat": 47550,
     "total": 364550,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-06-29T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-06-29T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0251",
@@ -1454,7 +1514,17 @@
     "subtotal": 57000,
     "vat": 8550,
     "total": 65550,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-07-10T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-07-10T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0252",
@@ -1486,7 +1556,17 @@
     "subtotal": 174000,
     "vat": 26100,
     "total": 200100,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-07-10T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-07-10T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0253",
@@ -1518,7 +1598,17 @@
     "subtotal": 173000,
     "vat": 25950,
     "total": 198950,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-07-11T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-07-11T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0254",
@@ -1555,7 +1645,17 @@
     "subtotal": 50550,
     "vat": 7583,
     "total": 58133,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-07-12T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-07-12T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0255",
@@ -1587,7 +1687,17 @@
     "subtotal": 121000,
     "vat": 18150,
     "total": 139150,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-07-23T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-07-23T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0256",
@@ -1624,7 +1734,17 @@
     "subtotal": 309750,
     "vat": 46463,
     "total": 356213,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-07-26T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-07-26T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0257",
@@ -1651,7 +1771,17 @@
     "subtotal": 27000,
     "vat": 4050,
     "total": 31050,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-03T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-03T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0258",
@@ -1678,7 +1808,17 @@
     "subtotal": 60000,
     "vat": 9000,
     "total": 69000,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-04T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-04T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0259",
@@ -1710,7 +1850,17 @@
     "subtotal": 94500,
     "vat": 14175,
     "total": 108675,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-05T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-05T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0260",
@@ -1747,7 +1897,17 @@
     "subtotal": 260000,
     "vat": 39000,
     "total": 299000,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-08T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-08T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0261",
@@ -1774,7 +1934,17 @@
     "subtotal": 52000,
     "vat": 7800,
     "total": 59800,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-11T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-11T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0262",
@@ -1811,7 +1981,17 @@
     "subtotal": 100050,
     "vat": 15008,
     "total": 115058,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-16T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-16T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0263",
@@ -1848,7 +2028,17 @@
     "subtotal": 102500,
     "vat": 15375,
     "total": 117875,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-19T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-19T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0264",
@@ -1875,7 +2065,17 @@
     "subtotal": 72500,
     "vat": 10875,
     "total": 83375,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-21T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-21T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0265",
@@ -1912,7 +2112,17 @@
     "subtotal": 156000,
     "vat": 23400,
     "total": 179400,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-21T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-21T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0266",
@@ -1939,7 +2149,17 @@
     "subtotal": 13500,
     "vat": 2025,
     "total": 15525,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-22T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-22T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0267",
@@ -1966,7 +2186,17 @@
     "subtotal": 58000,
     "vat": 8700,
     "total": 66700,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-23T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-23T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0268",
@@ -2003,7 +2233,17 @@
     "subtotal": 184500,
     "vat": 27675,
     "total": 212175,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-08-25T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-08-25T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0269",
@@ -2040,7 +2280,17 @@
     "subtotal": 99500,
     "vat": 14925,
     "total": 114425,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-09-03T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-09-03T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0270",
@@ -2067,7 +2317,17 @@
     "subtotal": 20000,
     "vat": 3000,
     "total": 23000,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-09-09T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-09-09T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0271",
@@ -2094,7 +2354,17 @@
     "subtotal": 90000,
     "vat": 13500,
     "total": 103500,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-09-14T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-09-14T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0272",
@@ -2121,7 +2391,17 @@
     "subtotal": 20000,
     "vat": 3000,
     "total": 23000,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-09-26T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-09-26T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0273",
@@ -2148,7 +2428,17 @@
     "subtotal": 330000,
     "vat": 49500,
     "total": 379500,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-09-26T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-09-26T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0274",
@@ -2180,7 +2470,17 @@
     "subtotal": 134500,
     "vat": 20175,
     "total": 154675,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-01T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-01T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0275",
@@ -2212,7 +2512,17 @@
     "subtotal": 166000,
     "vat": 24900,
     "total": 190900,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-03T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-03T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0276",
@@ -2244,7 +2554,17 @@
     "subtotal": 113000,
     "vat": 16950,
     "total": 129950,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-07T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-07T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0277",
@@ -2281,7 +2601,17 @@
     "subtotal": 238250,
     "vat": 35738,
     "total": 273988,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-15T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-15T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0278",
@@ -2308,7 +2638,17 @@
     "subtotal": 9500,
     "vat": 1425,
     "total": 10925,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-16T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-16T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0279",
@@ -2335,7 +2675,17 @@
     "subtotal": 115000,
     "vat": 17250,
     "total": 132250,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-18T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-18T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0280",
@@ -2367,7 +2717,17 @@
     "subtotal": 203000,
     "vat": 30450,
     "total": 233450,
-    "branchId": "br-nakheel"
+    "branchId": "br-nakheel",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-18T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-18T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0281",
@@ -2399,7 +2759,17 @@
     "subtotal": 41500,
     "vat": 6225,
     "total": 47725,
-    "branchId": "br-olaya"
+    "branchId": "br-olaya",
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-10-22T13:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-10-22T13:00:00+03:00"
+      },
+      "printed": false
+    }
   },
   {
     "id": "INV-1448-0319",

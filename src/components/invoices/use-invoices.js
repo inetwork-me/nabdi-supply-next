@@ -65,7 +65,7 @@ export function useInvFormat() {
       /** Display status → badge text. */
       status: (d) => {
         if (d.key === 'overdue') return t('status.overdue', { days: d.days })
-        if (d.key === 'dueSoon') return t('status.dueIn', { days: d.days })
+        if (d.key === 'dueSoon') return d.days <= 0 ? t('status.dueToday_proposed') : t('status.dueIn', { days: d.days })
         if (d.key === 'partlyPaid' || d.key === 'notSent') return t(`status.${d.key}_proposed`)
         return t(`status.${d.key}`)
       },

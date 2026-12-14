@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import os from 'node:os'
 import path from 'node:path'
 import * as R from '@/lib/domain/reports'
-import { invoiceDisplayStatus, invoicesKpis, invoiceBalance, nextProviderInvoiceNo } from '@/lib/domain/invoices'
+import { invoiceDisplayStatus, invoicesKpis, invoiceBalance, nextProviderInvoiceNo, nextBusinessDay, paymentStatus, termsDaysOf } from '@/lib/domain/invoices'
 import { rollUp } from '@/lib/domain/pnl'
 
 vi.mock('server-only', () => ({}))
@@ -77,6 +77,16 @@ describe('invoice display status and stats', () => {
     expect(invoiceDisplayStatus(p, [{ invoiceId: 'I', amount: 1000, status: 'pending' }], { today: TODAY })).toEqual({ key: 'transferring' })
     expect(invoiceBalance(p, [{ invoiceId: 'I', amount: 1000, status: 'pending' }])).toMatchObject({ balance: 1000, pending: 1000 })
   })
+  it('a transfer out counts as settled from the next business day (Fri/Sat skipped); terms from the order', () => {
+    expect(nextBusinessDay('2026-12-10T12:00:00+03:00')).toBe('2026-12-13') // Thu → Sun
+    expect(nextBusinessDay('2026-12-13')).toBe('2026-12-14')
+    const t = { status: 'pending', at: '2026-12-10T12:00:00+03:00' }
+    expect(paymentStatus(t, '2026-12-12')).toBe('pending')
+    expect(paymentStatus(t, '2026-12-13')).toBe('settled')
+    expect(paymentStatus({ status: 'pending' }, TODAY)).toBe('pending')
+    expect(termsDaysOf('net-60')).toBe(60)
+    expect(termsDaysOf('card', 30)).toBe(30)
+  })
   it('the seed stats (map §2.0): owed 2,523.60 before backfill + INV-0319; overdue 518; collected 2,178.10', () => {
     const k = invoicesKpis(seed('invoices'), seed('payments'), { today: TODAY })
     expect(k).toMatchObject({ overdue: 51800, overdueCount: 1, oldestLateDays: 10, received: 217810, receivedCount: 3, nearestDueDays: 3 })
@@ -135,6 +145,8 @@ describe('invoice writes', () => {
   })
 
   it('pay by transfer: pending until confirmed, then paid and credit back; mada settles at once', async () => {
+    // WH-INV-20931 as if it had been issued on terms (it took the credit); seed invoices took none
+    await lock(() => store.updateCollection('invoices', (rows) => rows.map((i) => (i.id === 'WH-INV-20931' ? { ...i, creditTakenHalalas: 845250 } : i))))
     const credit0 = (await read('org')).creditAvailableHalalas
     const p = await lock(() => inv.payPurchaseInvoiceLocked({ invoiceId: 'WH-INV-20931', amountHalalas: 845250, method: 'bank-transfer', userId: 'u-reem' }))
     expect(p.payment).toMatchObject({ status: 'pending', direction: 'out' })
@@ -147,6 +159,9 @@ describe('invoice writes', () => {
     const m = await lock(() => inv.payPurchaseInvoiceLocked({ invoiceId: 'NV-77804', amountHalalas: 218500, method: 'mada', userId: 'u-reem' }))
     expect(m.payment.status).toBe('settled')
     expect(m.invoice.status).toBe('paid')
+    // NV-77804 took no credit, so none comes back
+    expect((await read('org')).creditAvailableHalalas).toBe(credit0 + 845250)
+    expect((await find('invoices', 'WH-INV-20931')).creditTakenHalalas).toBe(0)
   })
 
   it('send: merges channels and counts reminders; a paid invoice gets no reminder', async () => {
@@ -189,5 +204,22 @@ describe('ratings and invites (decision 57)', () => {
     await expect(lock(() => prov.inviteProviderLocked({ name: 'Again', mobile: '055 000 9999', channels: ['sms'], userId: 'u-reem' }))).rejects.toMatchObject({ code: 'alreadyInvited' })
     await expect(lock(() => prov.inviteProviderLocked({ name: 'Al Waha', email: 'sales@alwaha-supplies.example', channels: ['email'], userId: 'u-reem' }))).rejects.toMatchObject({ code: 'alreadyOnNabdi' })
     await expect(lock(() => prov.inviteProviderLocked({ name: 'X', mobile: '123', channels: ['sms'], userId: 'u-reem' }))).rejects.toMatchObject({ code: 'nameInvalid' })
+  })
+})
+
+describe('review fixes', () => {
+  it('CSV: text Excel would run gets an apostrophe; numbers and amounts do not', async () => {
+    const { toCsv } = await import('@/lib/csv')
+    const csv = toCsv(['a', 'b', 'c', 'd'], [['=HYPERLINK("x")', '-12.50', -3, '@me']])
+    expect(csv.split('\r\n')[1]).toBe(`"'=HYPERLINK(""x"")",-12.50,-3,'@me`)
+  })
+  it('periodStats keep expiry and other write-offs apart (dashboard profit subtracts both)', () => {
+    const rows = seed('periodStats')
+    expect(rows.every((r) => typeof r.otherLossHalalas === 'number')).toBe(true)
+    const w = R.windowOf('m6', TODAY)
+    const ev = R.pnlEvents({ salesOrders: seed('salesOrders'), batches: seed('batches'), movements: seed('movements'), stockDocs: seed('stockDocs'), window: w })
+    const months = new Set(w.months)
+    const expiry = rows.filter((r) => months.has(r.month)).reduce((s, r) => s + r.expiryLossHalalas, 0)
+    expect(expiry).toBe(R.lossesOf(ev, seed('batches')).expiry)
   })
 })

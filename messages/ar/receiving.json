@@ -301,7 +301,8 @@
     "returnQty_proposed": "{qty} {unit} من {batch}",
     "newReturn": "طلب إرجاع",
     "viewPo": "شوف أمر الشراء",
-    "held_proposed": "محجوزة لين يستلمها المزوّد: {qty}"
+    "held_proposed": "محجوزة لين يستلمها المزوّد: {qty}",
+    "invoice_proposed": "فاتورة المورّد"
   },
   "cancelReturn_proposed": {
     "title": "تلغي طلب الإرجاع {id}؟",

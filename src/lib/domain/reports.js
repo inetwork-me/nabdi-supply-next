@@ -309,21 +309,22 @@ export function donutShares(values) {
 // ── seed: periodStats from the records (decision 56) ────────────────────────
 
 /**
- * Month × branch rows of sales / cogs / fees / expiryLoss (all write-offs) / purchases from the records, for the
+ * Month × branch rows of sales / cogs / fees / expiryLoss (expired write-offs) / otherLoss (other write-offs) / purchases
+ * from the records, for the
  * given Hijri months. purchases = purchase invoice subtotals by issuedAt and the PO's branch.
  */
-export function periodStatsFromRecords({ months, branchIds, salesOrders, batches, movements, stockDocs, invoices = [], purchaseOrders = [] }) {
+export function periodStatsFromRecords({ months, branchIds, salesOrders, batches, movements, stockDocs, invoices = [], purchaseOrders = [], pricesIncludeVat = false }) {
   const out = []
   const poBranch = new Map(purchaseOrders.map((p) => [p.id, p.branchId]))
   for (const month of months) {
     const w = { from: monthStart(month), to: monthEnd(month) }
     for (const branchId of branchIds) {
-      const ev = pnlEvents({ salesOrders, batches, movements, stockDocs, window: w, branchIds: [branchId] })
+      const ev = pnlEvents({ salesOrders, batches, movements, stockDocs, window: w, branchIds: [branchId], pricesIncludeVat })
       const all = rollUp(ledgerRows(ev, batches), 'overall')
       const purchases = invoices
         .filter((i) => i.kind === 'purchase' && inWindow(i.issuedAt, w) && poBranch.get(i.orderRef?.id) === branchId)
         .reduce((s, i) => s + (i.subtotal ?? 0), 0)
-      out.push({ month, branchId, salesHalalas: all.revenue, cogsHalalas: all.cost, feesHalalas: all.fees, expiryLossHalalas: all.writeOffLoss, purchasesHalalas: purchases })
+      out.push({ month, branchId, salesHalalas: all.revenue, cogsHalalas: all.cost, feesHalalas: all.fees, expiryLossHalalas: all.expiryLoss, otherLossHalalas: all.otherLoss, purchasesHalalas: purchases })
     }
   }
   return out

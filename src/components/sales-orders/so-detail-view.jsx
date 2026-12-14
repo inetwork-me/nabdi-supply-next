@@ -4,7 +4,7 @@
 // Header (status-driven actions) → reply Alert (new) → Items → [Buyer · Delivery & payment · Totals] → Order history
 // (proposal, after accepting). Overlays in the URL: ?decline=1, ?cancel=1, ?ship=1; ?print=1 prints the waybill.
 import * as React from 'react'
-import { useRouter } from '@/i18n/navigation'
+import { Link, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
@@ -288,6 +288,16 @@ function DeliveryCard({ data, f }) {
         {s.cartons != null && so.status !== 'new' && <KeyValue label={t('detail.delivery.cartons_proposed')} value={f.n(s.cartons)} />}
         {sent && <KeyValue label={t('detail.delivery.sentVia_proposed')} value={sent} />}
         <KeyValue label={t('detail.delivery.payment')} value={so.paymentTerms === 'net-30' ? t('detail.delivery.terms') : '—'} />
+        {data.invoice && (
+          <KeyValue
+            label={t('detail.delivery.invoice_proposed')}
+            value={
+              <Link href={`/invoices/${encodeURIComponent(data.invoice.id)}`} className="text-primary underline-offset-4 hover:underline">
+                <bdi dir="ltr">{data.invoice.id}</bdi>
+              </Link>
+            }
+          />
+        )}
       </dl>
     </Card>
   )

@@ -27,7 +27,8 @@ export async function rateOrderLocked({ poId, scores, note = null, isPublic = tr
   if (!scores || typeof scores !== 'object' || CRITERIA.some((k) => !Number.isInteger(scores[k]) || scores[k] < 1 || scores[k] > 5)) throw new ActionError('scoresInvalid')
   if (note != null && !(typeof note === 'string' && note.length <= 500)) throw new ActionError('invalidBody')
   const org = await readCollection('org')
-  const overall = round1(CRITERIA.reduce((s, k) => s + scores[k], 0) / CRITERIA.length)
+  const exact = CRITERIA.reduce((s, k) => s + scores[k], 0) / CRITERIA.length
+  const overall = round1(exact)
   const id = `RAT-${String(ratings.reduce((m, r) => Math.max(m, Number(String(r.id).slice(4)) || 0), 0) + 1).padStart(4, '0')}`
   const rating = {
     id, poId, providerId: po.providerId, byOrgId: org.id, scores: Object.fromEntries(CRITERIA.map((k) => [k, scores[k]])), overall,
@@ -39,9 +40,13 @@ export async function rateOrderLocked({ poId, scores, note = null, isPublic = tr
   await updateCollection('providers', (rows) => rows.map((p) => {
     if (p.id !== po.providerId) return p
     const n = p.ratingsCount ?? 0
+    // Running means are kept unrounded (ratingExact / criteriaExact) so repeated ratings don't drift; the shown
+    // rating / criteria stay at one decimal.
     const mean = (old, v) => (old == null ? v : (old * n + v) / (n + 1))
-    const criteria = Object.fromEntries(CRITERIA.map((k) => [k, round1(mean(p.criteria?.[k], scores[k]))]))
-    provider = { ...p, rating: round1(mean(p.rating, overall)), ratingsCount: n + 1, criteria }
+    const criteriaExact = Object.fromEntries(CRITERIA.map((k) => [k, mean(p.criteriaExact?.[k] ?? p.criteria?.[k], scores[k])]))
+    const ratingExact = mean(p.ratingExact ?? p.rating, exact)
+    const criteria = Object.fromEntries(CRITERIA.map((k) => [k, round1(criteriaExact[k])]))
+    provider = { ...p, rating: round1(ratingExact), ratingExact, ratingsCount: n + 1, criteria, criteriaExact }
     return provider
   }))
   return { rating, provider: { id: provider.id, rating: provider.rating, ratingsCount: provider.ratingsCount, criteria: provider.criteria } }

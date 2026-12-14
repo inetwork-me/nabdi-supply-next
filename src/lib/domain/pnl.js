@@ -12,7 +12,7 @@ export function marginPct(profit, revenue) {
 }
 
 function emptyRow(extra) {
-  return { qty: 0, revenue: 0, cost: 0, fees: 0, writeOffQty: 0, writeOffLoss: 0, profit: 0, marginPct: null, ...extra }
+  return { qty: 0, revenue: 0, cost: 0, fees: 0, writeOffQty: 0, writeOffLoss: 0, expiryLoss: 0, otherLoss: 0, profit: 0, marginPct: null, ...extra }
 }
 function finish(row) {
   row.profit = row.revenue - row.cost - row.fees - row.writeOffLoss
@@ -25,7 +25,8 @@ function finish(row) {
  * - sale line: revenue = round(qty × priceHalalas), cost = round(qty × batch.costHalalas), fees = feesHalalas (line total).
  *   With line.pricesIncludeVat (or the pricesIncludeVat option as the default for every line) the price is gross:
  *   revenue = netFromGross(round(qty × priceHalalas)), so VAT never counts as revenue or profit.
- * - write-off: loss = round(qty × batch.costHalalas), qty not counted as sold.
+ * - write-off: loss = round(qty × batch.costHalalas), qty not counted as sold. The loss is also split by kind:
+ *   expiryLoss (kind 'expired' or no kind) and otherLoss (damaged, recalled, count shortage); writeOffLoss = both.
  * - profit = revenue − cost − fees − writeOffLoss; marginPct = profit / revenue (1 decimal, null without revenue).
  * With `periodOf(at)` the rows are split per batch and period (row.period), ready for rollUp(…, 'period').
  * Throws when a sale or write-off names an unknown batch.
@@ -52,13 +53,16 @@ export function batchPnl({ sales = [], batches = [], writeOffs = [], periodOf, p
   }
   for (const w of writeOffs) {
     const { row, cost } = rowFor(w.batchId, w.productId, w.at)
+    const loss = Math.round(w.qty * cost)
     row.writeOffQty += w.qty
-    row.writeOffLoss += Math.round(w.qty * cost)
+    row.writeOffLoss += loss
+    if (!w.kind || w.kind === 'expired') row.expiryLoss += loss
+    else row.otherLoss += loss
   }
   return [...rows.values()].map(finish)
 }
 
-const SUM = ['qty', 'revenue', 'cost', 'fees', 'writeOffQty', 'writeOffLoss']
+const SUM = ['qty', 'revenue', 'cost', 'fees', 'writeOffQty', 'writeOffLoss', 'expiryLoss', 'otherLoss']
 
 /**
  * Roll batch rows up. by: 'product' → [{productId, …}], 'period' → [{period, …}], 'overall' → one row object.

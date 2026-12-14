@@ -28,7 +28,7 @@ import { buildMovements } from './generate/movements.mjs'
 import { buildPeriodStats } from './generate/period-stats.mjs'
 
 const { recommend } = await import('../../src/lib/domain/assistant.js') // after the "@/" hooks are registered
-const { buildSalesInvoice, buildPurchaseInvoice, nextProviderInvoiceNo } = await import('../../src/lib/domain/invoices.js')
+const { buildSalesInvoice, buildPurchaseInvoice, nextProviderInvoiceNo, storedStatusFor, termsDaysOf } = await import('../../src/lib/domain/invoices.js')
 const { periodStatsFromRecords } = await import('../../src/lib/domain/reports.js')
 const { picksOf } = await import('../../src/lib/domain/sales-orders.js')
 
@@ -112,7 +112,7 @@ const invoices = [...clone(salesInvoices), ...clone(purchaseInvoices), ...ph.inv
   let next = Math.max(...invoices.filter((i) => i.id.startsWith('INV-1448-')).map((i) => Number(i.id.slice(-4)))) + 1
   for (const so of salesOrders.filter((x) => x.status === 'delivered' && !x.invoiceId).sort((a, b) => a.deliveredAt.localeCompare(b.deliveredAt))) {
     const id = `INV-1448-${String(next++).padStart(4, '0')}`
-    invoices.push(buildSalesInvoice(so, { id, at: so.deliveredAt, termsDays: org.paymentMethods.termsDays, pricesIncludeVat: org.paymentMethods.pricesIncludeVat, vatRatePct: org.vatRatePct, picksOf }))
+    invoices.push(buildSalesInvoice(so, { id, at: so.deliveredAt, termsDays: termsDaysOf(so.paymentTerms, org.paymentMethods.termsDays), pricesIncludeVat: so.pricesIncludeVat ?? org.paymentMethods.pricesIncludeVat, vatRatePct: org.vatRatePct, picksOf }))
     so.invoiceId = id
   }
   org.nextInvoiceNo = String(next).padStart(4, '0')
@@ -128,6 +128,12 @@ const invoices = [...clone(salesInvoices), ...clone(purchaseInvoices), ...ph.inv
 // every invoice knows its branch (the order's), for branch filters
 for (const inv of invoices) inv.branchId ??= orderById.get(inv.orderRef.id)?.branchId ?? null
 const payments = fillPayments({ invoices, handPayments: clone(handPayments), pos: purchaseOrders }).map((p) => ({ status: 'settled', ...p }))
+// A sales invoice the fixtures mark sent / overdue / paid went out by email on its issue day; then the stored status is
+// re-derived from the payments (decision 53: overdue / due soon are never stored).
+for (const inv of invoices) {
+  if (inv.kind === 'sales' && inv.status !== 'issued' && !inv.sentVia) inv.sentVia = { whatsapp: { at: inv.issuedAt }, sms: null, email: { at: inv.issuedAt }, printed: false }
+  inv.status = storedStatusFor(inv, payments, { today: TODAY })
+}
 
 // ── assistant ────────────────────────────────────────────────────────────────
 const ctx = engineContext({ purchaseOrders, marketStats })
@@ -180,7 +186,7 @@ const periodStats = buildPeriodStats({ stockTargets: BRANCH_TARGETS })
 {
   const months = [...new Set(periodStats.map((r) => r.month))]
   const branchIds = [...new Set(periodStats.map((r) => r.branchId))]
-  const derived = periodStatsFromRecords({ months, branchIds, salesOrders, batches, movements, stockDocs, invoices, purchaseOrders })
+  const derived = periodStatsFromRecords({ months, branchIds, salesOrders, batches, movements, stockDocs, invoices, purchaseOrders, pricesIncludeVat: !!org.paymentMethods.pricesIncludeVat })
   const key = (r) => `${r.month}|${r.branchId}`
   const byKey = new Map(derived.map((r) => [key(r), r]))
   for (const r of periodStats) Object.assign(r, { ...byKey.get(key(r)), month: r.month, branchId: r.branchId })

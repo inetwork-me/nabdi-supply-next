@@ -9,6 +9,7 @@ import { netFromGross, withVat } from '@/lib/money'
 import { compareFefo, isExpired } from './fefo'
 import { normalize } from './stock-views'
 import { picksOf, planSoPicks, replyWindow, salesSummary, soNet } from './sales-orders'
+import { invoiceDisplayStatus } from './invoices'
 
 export const SO_TABS = [
   { key: 'new', href: '/sales-orders' },
@@ -158,11 +159,19 @@ export function productsSummary(so, productsById = {}) {
   }
 }
 
-/** Invoice state of a delivered SO (Wave 5 creates invoices): paid | sent | pending. */
-export function invoiceState(so, invoices = []) {
-  const inv = invoices.find((i) => (so.invoiceId && i.id === so.invoiceId) || (i.orderRef?.type === 'salesOrder' && i.orderRef.id === so.id))
+/** The tax invoice of an SO, or null. */
+export const invoiceOfSo = (so, invoices = []) =>
+  invoices.find((i) => (so.invoiceId && i.id === so.invoiceId) || (i.orderRef?.type === 'salesOrder' && i.orderRef.id === so.id)) ?? null
+
+/**
+ * Invoice state of a delivered SO, derived like the Invoices page (decision 53):
+ * pending (no invoice) | issued (not sent) | sent | partlyPaid | overdue | paid.
+ */
+export function invoiceState(so, invoices = [], { payments = [], today = null } = {}) {
+  const inv = invoiceOfSo(so, invoices)
   if (!inv) return 'pending'
-  return inv.status === 'paid' ? 'paid' : 'sent'
+  const key = invoiceDisplayStatus(inv, payments, { today: today ?? '9999-12-31' }).key
+  return { paid: 'paid', overdue: 'overdue', partlyPaid: 'partlyPaid', notSent: 'issued' }[key] ?? 'sent'
 }
 
 /** Decline reason for display: { key } (module keys), { text } (free text) or a seed {ar,en} label. */

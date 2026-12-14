@@ -20,6 +20,7 @@ export const LINKS = {
   reportsAgeing: '/reports/ageing',
   reportsExpiry: '/reports/expiry',
   invoices: '/invoices',
+  invoicesPurchases: '/invoices/purchases',
   invoice: (id) => `/invoices/${encodeURIComponent(id)}`,
   provider: (id) => `/providers/${encodeURIComponent(id)}`,
   rfq: '/rfq',

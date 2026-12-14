@@ -90,7 +90,7 @@ export function SoListView({ data }) {
       return <TwoLine value={l1} caption={t('cells.arrives', { date: f.hijri(r.dueAt) })} className="[&>span:first-child]:type-body-sm" />
     }
     if (r.status === 'delivered') {
-      const inv = { paid: 'cells.invoicePaid', sent: 'cells.invoiceSent_proposed', pending: 'cells.invoicePending_proposed' }[r.invoice]
+      const inv = { paid: 'cells.invoicePaid', sent: 'cells.invoiceSent_proposed', pending: 'cells.invoicePending_proposed', issued: 'cells.invoiceIssued_proposed', partlyPaid: 'cells.invoicePartlyPaid_proposed', overdue: 'cells.invoiceOverdue_proposed' }[r.invoice]
       const terms = r.paymentTerms === 'net-30' ? `${t('cells.paidTerms')} | ` : ''
       return <TwoLine value={t('cells.deliveredOn', { date: f.short(r.deliveredAt) })} caption={`${terms}${t(inv)}`} className="[&>span:first-child]:type-body-sm" />
     }

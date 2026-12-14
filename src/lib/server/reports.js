@@ -17,6 +17,7 @@ async function base() {
   const [session, ...rows] = await Promise.all([getSession(), ...COLLECTIONS.map((c) => readCollection(c))])
   const c = Object.fromEntries(COLLECTIONS.map((k, i) => [k, rows[i]]))
   const { org, user, settings } = session
+  c.pricesIncludeVat = !!org.paymentMethods?.pricesIncludeVat
   const ids = user?.branchIds
   const mine = (org.branches ?? []).filter((b) => !Array.isArray(ids) || ids.includes(b.id))
   return {

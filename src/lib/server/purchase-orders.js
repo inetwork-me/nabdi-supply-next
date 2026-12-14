@@ -9,6 +9,7 @@ import {
   lineStatus, outcome, poStage, productsSummary, TAB_STORED, TAB_STATUSES, endDate, day, whatsappHref,
 } from '@/lib/domain/purchase-orders'
 import { daysBetween } from '@/lib/format'
+import { storedStatusFor } from '@/lib/domain/invoices'
 
 /**
  * Purchase orders reads (WAVE3_SCREEN_MAP §4). Plain, serialisable data for the client views; copy and formatting
@@ -46,7 +47,7 @@ export async function getActor({ session: given } = {}) {
 }
 
 async function base() {
-  const [actor, pos, providers, products, receipts, invoices, org] = await Promise.all([
+  const [actor, pos, providers, products, receipts, invoices, org, payments, settings] = await Promise.all([
     getActor(),
     readCollection('purchaseOrders'),
     readCollection('providers'),
@@ -54,6 +55,8 @@ async function base() {
     readCollection('receipts'),
     readCollection('invoices'),
     readCollection('org'),
+    readCollection('payments'),
+    readCollection('settings'),
   ])
   const byId = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]))
   const receiptsByPo = {}
@@ -63,7 +66,8 @@ async function base() {
     actor, pos, org,
     providersById: byId(providers),
     productsById: byId(products),
-    invoicesById: byId(invoices),
+    // stored status re-derived (a bank transfer settles on the next business day, decision 55)
+    invoicesById: byId(invoices.map((i) => ({ ...i, status: storedStatusFor(i, payments, { today: settings.today }) }))),
     usersById: byId(actor.users),
     receiptsByPo,
     branches: (org.branches ?? []).map((b) => ({ id: b.id, name: b.name, shortName: b.shortName ?? b.name })),

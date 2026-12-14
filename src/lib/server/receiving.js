@@ -130,7 +130,7 @@ function receiptDetail(s, id) {
   const po = s.posById[r.poId]
   const price = Object.fromEntries((po?.lines ?? []).map((l) => [l.productId, l.priceHalalas]))
   return {
-    ...receiptRow(s, r), note: r.note ?? null,
+    ...receiptRow(s, r), note: r.note ?? null, invoiceId: r.invoiceId ?? s.posById[r.poId]?.invoiceId ?? null,
     lines: r.lines.map((l) => ({
       productId: l.productId, product: leanProduct(s.productsById[l.productId]), qtyOrdered: l.qtyOrdered, qtyReceived: l.qtyReceived,
       qtyDamaged: l.qtyDamaged ?? 0, qtyShort: Math.max(0, (l.qtyOrdered ?? 0) - (l.qtyReceived ?? 0) - (l.qtyDamaged ?? 0)),
@@ -386,7 +386,7 @@ export function confirmReceipt(body, userId) {
     }
     await updateCollection('receipts', (rows) => [...rows.filter((r) => !(r.status === 'draft' && r.poId === po.id)), receipt])
     // The provider's invoice for what arrived good (decision 54); a PO billed on dispatch keeps its invoice.
-    if (!po.invoiceId) await recordPurchaseInvoiceLocked(po.id, { at })
+    if (!po.invoiceId) await recordPurchaseInvoiceLocked(po.id, { at: receivedAt })
 
     if (returnId) {
       await updateCollection('returns', (rows) => [

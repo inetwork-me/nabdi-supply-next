@@ -8,7 +8,8 @@
     "purchasesHalalas": 12842881,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 58733205
+    "stockValueHalalas": 58733205,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-01-br-olaya",
@@ -19,7 +20,8 @@
     "purchasesHalalas": 9040680,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 42034549
+    "stockValueHalalas": 42034549,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-01-br-malaz",
@@ -30,7 +32,8 @@
     "purchasesHalalas": 9561013,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 22456814
+    "stockValueHalalas": 22456814,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-02-br-nakheel",
@@ -41,7 +44,8 @@
     "purchasesHalalas": 40054520,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 59210526
+    "stockValueHalalas": 59210526,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-02-br-olaya",
@@ -52,7 +56,8 @@
     "purchasesHalalas": 29963804,
     "feesHalalas": 0,
     "expiryLossHalalas": 42000,
-    "stockValueHalalas": 42376161
+    "stockValueHalalas": 42376161,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-02-br-malaz",
@@ -63,7 +68,8 @@
     "purchasesHalalas": 9455800,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 22639319
+    "stockValueHalalas": 22639319,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-03-br-nakheel",
@@ -74,7 +80,8 @@
     "purchasesHalalas": 14487740,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 59695669
+    "stockValueHalalas": 59695669,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-03-br-olaya",
@@ -85,7 +92,8 @@
     "purchasesHalalas": 7938420,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 42723371
+    "stockValueHalalas": 42723371,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-03-br-malaz",
@@ -96,7 +104,8 @@
     "purchasesHalalas": 6076980,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 22824815
+    "stockValueHalalas": 22824815,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-04-br-nakheel",
@@ -107,7 +116,8 @@
     "purchasesHalalas": 402100,
     "feesHalalas": 0,
     "expiryLossHalalas": 98000,
-    "stockValueHalalas": 60188828
+    "stockValueHalalas": 60188828,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-04-br-olaya",
@@ -118,7 +128,8 @@
     "purchasesHalalas": 0,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 43076318
+    "stockValueHalalas": 43076318,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-04-br-malaz",
@@ -129,7 +140,8 @@
     "purchasesHalalas": 0,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 23013375
+    "stockValueHalalas": 23013375,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-05-br-nakheel",
@@ -140,7 +152,8 @@
     "purchasesHalalas": 740000,
     "feesHalalas": 0,
     "expiryLossHalalas": 46000,
-    "stockValueHalalas": 60690202
+    "stockValueHalalas": 60690202,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-05-br-olaya",
@@ -151,7 +164,8 @@
     "purchasesHalalas": 0,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 43435145
+    "stockValueHalalas": 43435145,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-05-br-malaz",
@@ -162,7 +176,8 @@
     "purchasesHalalas": 0,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 23205077
+    "stockValueHalalas": 23205077,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-06-br-nakheel",
@@ -173,7 +188,8 @@
     "purchasesHalalas": 3815400,
     "feesHalalas": 0,
     "expiryLossHalalas": 33000,
-    "stockValueHalalas": 61200000
+    "stockValueHalalas": 61200000,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-06-br-olaya",
@@ -184,7 +200,8 @@
     "purchasesHalalas": 2809530,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 43800000
+    "stockValueHalalas": 43800000,
+    "otherLossHalalas": 0
   },
   {
     "id": "1448-06-br-malaz",
@@ -195,6 +212,7 @@
     "purchasesHalalas": 2271000,
     "feesHalalas": 0,
     "expiryLossHalalas": 0,
-    "stockValueHalalas": 23400000
+    "stockValueHalalas": 23400000,
+    "otherLossHalalas": 0
   }
 ]
