@@ -1,6 +1,5 @@
 {
   "title": "Smart assistant",
-  "subtitle": "Reads your sales, stock and the market, then suggests what to list, reorder and sell first. Every number shows its math.",
   "actions": { "refresh": "Refresh", "settings": "Assistant settings" },
   "tabs": { "label": "Assistant sections", "recommendations": "Recommendations", "analysis": "Product analysis", "history": "History" },
   "stats": {

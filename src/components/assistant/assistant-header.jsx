@@ -20,8 +20,8 @@ export function activeTab(pathname) {
 }
 
 /**
- * Page top shared by the three tabs and the states (map 4.1): Page Header (Refresh primary, Assistant settings Outline)
- * + Segmented tabs. Refresh re-reads the recommendations (the engine runs at seed time; see report) and confirms with a toast.
+ * Page top shared by the three tabs and the states (map 4.1): compact page top (sr-only title; Segmented tabs at the start,
+ * «Page actions» Assistant settings Outline + Refresh primary at the end). Refresh re-reads the recommendations (the engine runs at seed time; see report) and confirms with a toast.
  */
 export function AssistantHeader() {
   const t = useTranslations('assistant')
@@ -36,7 +36,6 @@ export function AssistantHeader() {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       primary={{ label: t('actions.refresh'), icon: 'refresh', onClick: refresh, disabled: pending }}
       secondary={{ label: t('actions.settings'), icon: 'setting-2', href: '/settings/assistant' }}
       tabs={
