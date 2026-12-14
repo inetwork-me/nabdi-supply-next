@@ -19,7 +19,8 @@
     "poNotFound": "We couldn't find that purchase order.",
     "poTransition": "This purchase order has changed. Refresh and try again.",
     "storeBusy": "The system is busy. Try again in a few seconds.",
-    "notAllowed": "You don't have access to this section. Ask your admin."
+    "notAllowed": "You don't have access to this section. Ask your admin.",
+    "ownOrder": "You can't approve an order you created. The finance manager approves it."
   },
   "comingSoon": "This step arrives in a later wave."
 }

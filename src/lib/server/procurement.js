@@ -60,7 +60,7 @@ export async function createPurchaseOrderLocked({ providerId, rfqId = null, offe
   const po = {
     ...draft,
     status,
-    approvals: status === 'approved' ? [{ userId: null, at, decision: 'auto-approved' }] : firstStep(thresholds),
+    approvals: status === 'approved' ? [{ userId: null, at, decision: 'auto-approved' }] : firstStep(thresholds, userId),
     history: [...draft.history, { status, at, byUserId: status === 'approved' ? null : userId }],
     totalHalalas: poTotalWithVat(draft),
   }
@@ -68,9 +68,19 @@ export async function createPurchaseOrderLocked({ providerId, rfqId = null, offe
   return po
 }
 
-/** The pending step-1 approval a PO gets when it waits for approval (settings.thresholds.approverUserId). */
-function firstStep(thresholds) {
-  return thresholds.approverUserId ? [{ userId: thresholds.approverUserId, at: null, decision: 'pending', step: 1 }] : []
+/**
+ * The pending approval a PO gets when it waits for approval: step 1 by settings.thresholds.approverUserId.
+ * Separation of duties (lead decision, user OK 2026-12-14): whoever created the PO (awarded the RFQ, ordered from the
+ * market) never approves it. When the creator is the step-1 approver, the PO goes straight to the second approver
+ * (step 2, no limit), marked reason 'ownOrder'.
+ */
+function firstStep(thresholds, createdBy) {
+  const first = thresholds.approverUserId
+  const second = thresholds.secondApproverUserId
+  if (first && createdBy && first === createdBy && second && second !== createdBy) {
+    return [{ userId: second, at: null, decision: 'pending', step: 2, reason: 'ownOrder' }]
+  }
+  return first ? [{ userId: first, at: null, decision: 'pending', step: 1 }] : []
 }
 
 export function createPurchaseOrder(args) {
@@ -91,6 +101,8 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
   const pos = await readCollection('purchaseOrders')
   const po = pos.find((p) => p.id === poId)
   if (!po) throw new ActionError('poNotFound', 404)
+  // Separation of duties: the PO's creator can't approve it (send back stays allowed).
+  if (event === 'approve' && userId && userId === po.createdBy) throw new ActionError('ownOrder', 403)
   let status
   let approvalsPatch = null
   try {
@@ -109,7 +121,7 @@ export async function advancePoLocked(poId, event, { userId, patch = {}, note } 
     } else {
       status = nextPoStatus(po, event, { thresholds })
       // A (re)submitted PO that needs approval starts a fresh approval round with the step-1 approver (history keeps the old round).
-      if (event === 'submit' && status === 'pending-approval') approvalsPatch = firstStep(thresholds)
+      if (event === 'submit' && status === 'pending-approval') approvalsPatch = firstStep(thresholds, po.createdBy)
     }
   } catch {
     throw new ActionError('poTransition', 409)

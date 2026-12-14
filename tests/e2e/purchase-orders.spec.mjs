@@ -191,7 +191,12 @@ test.describe('approvals', () => {
     const { poId, status } = await award.json()
     expect(status).toBe('pending-approval') // RFQ-048 is over the auto-approve limit
     expect(poId).toBeTruthy()
-    const back = await request.post('/api/actions/purchase-orders/reject', { data: { poId } })
+    // Separation of duties: Reem awarded it, so it waits for the finance manager, and Reem can't approve it.
+    const po = await (await request.get(`/api/purchaseOrders/${poId}`)).json()
+    expect(po.approvals).toEqual([expect.objectContaining({ userId: 'u-fahad-q', decision: 'pending', step: 2, reason: 'ownOrder' })])
+    const own = await request.post('/api/actions/purchase-orders/approve', { data: { poId }, headers: { cookie: 'nabdi-dev-act-as=u-reem' } })
+    expect(own.status()).toBe(403)
+    const back = await request.post('/api/actions/purchase-orders/reject', { data: { poId }, headers: { cookie: 'nabdi-dev-act-as=u-fahad-q' } })
     expect(back.status()).toBe(200)
     await page.goto(`/en/purchase-orders/${poId}`)
     const dialog = page.getByRole('dialog', { name: /Cancel/ })
