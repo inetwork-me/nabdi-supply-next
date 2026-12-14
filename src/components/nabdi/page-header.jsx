@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
 import { SimpleTooltip } from '@/components/ui/tooltip'
+import { Skeleton } from '@/components/ui/skeleton'
 
 /**
  * Button group with the Nabdi order: the PRIMARY is the visually rightmost button in both languages.
@@ -61,7 +62,7 @@ export function RoundPrimary({ action }) {
 /**
  * Compact page top (v1.1, Figma «Tabs row» / «Page actions» / «Greeting»; DS Page Header 42:240 no longer draws a title).
  * - Always: one sr-only <h1> with the page name (= last breadcrumb).
- * - `greeting = { text, date }` (Dashboard only): one line, sentence `type-title` + Hijri date `type-body-sm` muted.
+ * - `greeting = { text, date }` (Dashboard only; `{ loading: true }` = one skeleton line while it streams): one line, sentence `type-title` + Hijri date `type-body-sm` muted.
  * - One row: `tabs` at the logical start, the «Page actions» group at the logical end. No tabs → actions-only row
  *   justified to the end. No tabs and no buttons → nothing.
  * - Group order left→right in both languages: extra… · secondary (Outline) · primary (Default), so the Arabic primary
@@ -83,7 +84,7 @@ export function PageHeader({ title, greeting, tabs, primary, secondary, extra, a
       ].filter(Boolean)
   const items = [
     ...extras.map((x, i) =>
-      isValidElement(x) ? <Fragment key={x.key ?? `x${i}`}>{x}</Fragment> : <ActionButton key={`x${i}`} action={x} variant="outline" />,
+      isValidElement(x) ? <Fragment key={x.key ?? `x${i}`}>{x}</Fragment> : <ActionButton key={`x${i}`} action={x} variant="outline" size="sm" />,
     ),
     ...deskItems.map((n, i) => (
       <span key={`d${i}`} className={desk}>
@@ -96,26 +97,52 @@ export function PageHeader({ title, greeting, tabs, primary, secondary, extra, a
       </span>
     ),
   ].filter(Boolean)
-  const hasRow = tabs || items.length > 0
+  // The row exists only where something in it shows: an all-desktop row is display:none below lg (and vice versa),
+  // so an empty row never takes a gap slot in the page column. The sr-only h1 is absolutely positioned: no slot either.
+  const onDesk = extras.length + deskItems.length > 0
+  const onMob = extras.length > 0 || !!primary
+  const rowShow =
+    tabs || (onDesk && onMob)
+      ? 'flex'
+      : variant === 'desktop'
+        ? onDesk && 'flex'
+        : variant === 'mobile'
+          ? onMob && 'flex'
+          : onDesk
+            ? 'hidden lg:flex'
+            : onMob && 'flex lg:hidden'
+  const row = rowShow && (
+    <div data-slot="page-top-row" className={cn(rowShow, 'flex-wrap items-center justify-between gap-3')}>
+      {tabs && <div className="min-w-0">{tabs}</div>}
+      {items.length > 0 && (
+        <ActionGroup className="ms-auto" data-slot="page-actions">
+          {items}
+        </ActionGroup>
+      )}
+    </div>
+  )
+  const h1 = <H className="sr-only">{title}</H>
+  if (!greeting)
+    return (
+      <>
+        {h1}
+        {row && <div data-slot="page-header" className={cn('contents', className)}>{row}</div>}
+      </>
+    )
   return (
     <div data-slot="page-header" className={cn('flex flex-col gap-6', className)}>
-      <H className="sr-only">{title}</H>
-      {greeting && (
-        <div data-slot="page-greeting" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <p className="type-title text-foreground">{greeting.text}</p>
-          {greeting.date && <p className="type-body-sm text-muted-foreground">{greeting.date}</p>}
-        </div>
-      )}
-      {hasRow && (
-        <div data-slot="page-top-row" className="flex flex-wrap items-center justify-between gap-3">
-          {tabs && <div className="min-w-0">{tabs}</div>}
-          {items.length > 0 && (
-            <ActionGroup className="ms-auto" data-slot="page-actions">
-              {items}
-            </ActionGroup>
-          )}
-        </div>
-      )}
+      {h1}
+      <div data-slot="page-greeting" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        {greeting.loading ? (
+          <Skeleton className="h-7.5 w-96 max-w-full" />
+        ) : (
+          <>
+            <p className="type-title text-foreground">{greeting.text}</p>
+            {greeting.date && <p className="type-body-sm text-muted-foreground">{greeting.date}</p>}
+          </>
+        )}
+      </div>
+      {row}
     </div>
   )
 }

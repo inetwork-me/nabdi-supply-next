@@ -29,7 +29,7 @@ export async function DashboardTop({ tab, locale, top, hour, short = false }) {
         }),
         date: t('greeting.date', { date: formatHijri(top.today, locale) }),
       }
-    : null
+    : { loading: true }
   const action = TAB_ACTION[tab]
   return (
     <PageHeader
