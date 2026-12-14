@@ -1,6 +1,5 @@
 {
   "title": "My listings",
-  "subtitle": "What you sell to other providers: quantity, price, views and units sold. Batches go out earliest expiry first.",
   "crumbs": {
     "home": "Home",
     "listings": "My listings"
@@ -103,9 +102,6 @@
   },
   "pager": "Showing {from} to {to} of {total, plural, one {1 listing} other {# listings}}",
   "detail": {
-    "subtitleDeal": "Near-expiry deal at {pct}% off · listed since {date} · {code}",
-    "subtitle_proposed": "Listed since {date} · {code}",
-    "subtitleDraft_proposed": "Draft · {code}",
     "kpi": {
       "listed": "Listed",
       "fromBatches": "{count, plural, one {from 1 batch} other {from # batches}}",

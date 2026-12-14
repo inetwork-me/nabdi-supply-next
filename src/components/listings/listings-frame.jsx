@@ -38,7 +38,6 @@ export function ListingsPageTop({ tab, onNew }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       primary={primary}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">

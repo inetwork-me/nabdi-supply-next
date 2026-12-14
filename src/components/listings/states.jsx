@@ -86,8 +86,6 @@ export function ListingDetailLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-4 lg:gap-6">
       <span className="sr-only">{t('states.loading')}</span>
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[560px] max-w-full" />
       <StatSkeletons />
       <Skeleton className="h-[260px] rounded-xl" />
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-6">

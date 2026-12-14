@@ -16,7 +16,7 @@ import { PageHeader } from '@/components/nabdi/page-header'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { ActionRow } from '@/components/supply/action-row'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
-import { SO_TONE, dealPct } from '@/lib/domain/listings-view'
+import { SO_TONE } from '@/lib/domain/listings-view'
 import { KeyValue, RowMenu } from './parts'
 import { EndDialog, PauseDialog } from './listing-dialogs'
 import { ListingSheet } from './listing-sheet'
@@ -46,14 +46,6 @@ export function ListingDetailView({ data }) {
   const publish = () => run(() => actions.publish(row))
   const resume = () => run(() => actions.resume(row))
   const relistHref = row.relistBatchId ? `/listings?sheet=new&product=${encodeURIComponent(row.productId)}&batch=${encodeURIComponent(row.relistBatchId)}` : null
-
-  // Subtitle (map §3.4 Page Header).
-  const pct = dealPct(row.priceHalalas, row.wasPriceHalalas)
-  const code = row.code ?? '—'
-  let subtitle
-  if (row.status === 'draft') subtitle = t('detail.subtitleDraft_proposed', { code })
-  else if (row.isDeal && pct) subtitle = t('detail.subtitleDeal', { pct, date: f.hijri(row.startedAt), code })
-  else subtitle = t('detail.subtitle_proposed', { date: f.hijri(row.startedAt), code })
 
   // Header actions per status. Arabic: primary rightmost (ActionGroup).
   const more = (items) => <RowMenu key="m" title={name} items={items} />
@@ -100,7 +92,6 @@ export function ListingDetailView({ data }) {
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.listings'), href: '/listings' }, { label: name }]} />
       <PageHeader
         title={name}
-        description={subtitle}
         actions={headerActions.length ? headerActions : undefined}
         primary={primary ?? undefined}
       />

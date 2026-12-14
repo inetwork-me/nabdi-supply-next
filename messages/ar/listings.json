@@ -1,6 +1,5 @@
 {
   "title": "منتجاتي المعروضة",
-  "subtitle": "اللي تعرضه للمزوّدين الثانيين: الكمية والسعر والمشاهدات واللي انباع. التشغيلات تنعرض الأقرب انتهاءً أول.",
   "crumbs": {
     "home": "الرئيسية",
     "listings": "منتجاتي المعروضة"
@@ -103,9 +102,6 @@
   },
   "pager": "عرض {from} إلى {to} من {total, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}",
   "detail": {
-    "subtitleDeal": "عرض قرب الانتهاء بخصم {pct}% · معروض من {date} · {code}",
-    "subtitle_proposed": "معروض من {date} · {code}",
-    "subtitleDraft_proposed": "مسودة · {code}",
     "kpi": {
       "listed": "المعروض",
       "fromBatches": "{count, plural, one {من تشغيلة وحدة} two {من تشغيلتين} few {من # تشغيلات} other {من # تشغيلة}}",
