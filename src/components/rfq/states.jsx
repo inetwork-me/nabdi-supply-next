@@ -88,12 +88,10 @@ export function RfqError({ tab = 'mine', top = true }) {
   )
 }
 
-/** Detail / New loading (proposed): header + the page's card grid in skeletons. */
+/** Detail / New loading (proposed): the page's card grid in skeletons. */
 export function RfqDetailLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-6">
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[480px] max-w-full" />
       <Skeleton className="h-[188px] rounded-xl" />
       <Skeleton className="h-[524px] rounded-xl" />
       <div className="grid gap-6 lg:grid-cols-2">
@@ -107,8 +105,6 @@ export function RfqDetailLoading() {
 export function RfqNewLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-6">
-      <Skeleton className="h-9 w-80 max-w-full" />
-      <Skeleton className="h-5 w-96 max-w-full" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex flex-col gap-6">
           <Skeleton className="h-[340px] rounded-xl" />

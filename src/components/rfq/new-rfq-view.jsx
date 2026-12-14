@@ -166,7 +166,7 @@ export function NewRfqView({ data }) {
   return (
     <>
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.rfqs'), href: '/rfq' }, { label: t('crumbs.new') }]} />
-      <PageHeader title={t('new.title')} description={t('new.subtitle')} />
+      <PageHeader title={t('new.title')} />
 
       <div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">

@@ -75,7 +75,6 @@ export function RfqDetailView({ data }) {
 
   const compareHref = `/compare/${encodeURIComponent(r.id)}`
   const title = `${f.locale === 'ar' ? RLM : ''}${t('detail.title', { id: ltr(r.id), title: f.pick(r.title) })}`
-  const subtitle = t('detail.subtitle', { name: f.pick(data.sender) || '—', date: f.hijri(r.sentAt), deadline: f.hijri(r.closesAt) })
   const offersText = f.offers(data.offers.length)
   const summary = !hasOffers
     ? t('detail.statusSummaryNone_proposed', { viewers: f.n(r.viewedBy) })
@@ -132,7 +131,6 @@ export function RfqDetailView({ data }) {
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.rfqs'), href: '/rfq' }, { label: r.id }]} />
       <PageHeader
         title={title}
-        description={subtitle}
         actions={[canClose && <React.Fragment key="c">{closeBtn()}</React.Fragment>, <React.Fragment key="p">{compareBtn()}</React.Fragment>].filter(Boolean)}
         primary={hasOffers ? { label: t('actions.compareOffers'), icon: 'arrow-swap-horizontal', href: compareHref } : undefined}
       />

@@ -1,6 +1,5 @@
 {
   "title": "RFQs",
-  "subtitle": "Ask chosen providers or the whole market for prices on products and quantities. Offers arrive here.",
   "crumbs": {
     "home": "Home",
     "rfqs": "RFQs",
@@ -121,7 +120,6 @@
   },
   "detail": {
     "title": "{id} · {title}",
-    "subtitle": "Sent by {name} on {date} · Offers close {deadline}",
     "statusTitle": "RFQ status",
     "statusSummary": "{offers} from {viewers} providers who saw it. {days} until the deadline.",
     "steps": {
@@ -170,7 +168,6 @@
   },
   "new": {
     "title": "New RFQ",
-    "subtitle": "Pick products and quantities, then choose who can send offers",
     "assistantTitle": "From an assistant recommendation",
     "assistantBody": "We filled in {products} from the {month} reorder recommendation. Check quantities and prices before sending.",
     "itemsTitle": "Products",

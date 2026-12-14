@@ -1,7 +1,7 @@
 'use client'
 
-// RFQ page top (map §2.0): Page Header (From assistant tips Outline + New RFQ primary) and the tabs row with Export at
-// the logical end. Tabs are routes: Segmented Tabs (manual activation) push the locale-aware route.
+// RFQ page top (v1.1 compact): sr-only title; tabs at the start, «Page actions» at the end (Export list · From
+// assistant tips Outline · New RFQ primary). Tabs are routes: Segmented Tabs (manual activation) push the locale-aware route.
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
@@ -41,14 +41,9 @@ export function RfqPageTop({ tab, onExport, showExport = true }) {
     router.push(s.href)
   }
   return (
-    <>
-      <PageHeader
-        title={t('title')}
-        description={t('subtitle')}
-        secondary={{ label: t('actions.fromAssistant'), href: '/assistant?type=reorder' }}
-        primary={{ label: t('actions.newRfq'), icon: 'add', href: '/rfq/new' }}
-      />
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <PageHeader
+      title={t('title')}
+      tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('title')}>
             {RFQ_TABS.map((s) => (
@@ -58,14 +53,11 @@ export function RfqPageTop({ tab, onExport, showExport = true }) {
             ))}
           </TabsList>
         </Tabs>
-        {showExport && (
-          <Button variant="outline" size="sm" onClick={onExport} disabled={!onExport}>
-            <Icon name="document-download" size={16} />
-            {t('actions.exportList')}
-          </Button>
-        )}
-      </div>
-    </>
+      }
+      extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport }] : undefined}
+      secondary={{ label: t('actions.fromAssistant'), href: '/assistant?type=reorder' }}
+      primary={{ label: t('actions.newRfq'), icon: 'add', href: '/rfq/new' }}
+    />
   )
 }
 
