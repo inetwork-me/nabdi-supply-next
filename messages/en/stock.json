@@ -1,6 +1,5 @@
 {
   "title": "Stock",
-  "subtitle": "All your products and batches across branches. Nearest expiry sells first.",
   "crumbs": {
     "home": "Home",
     "products": "Products"
@@ -167,8 +166,6 @@
     }
   },
   "product": {
-    "subtitle": "SKU {code} · {category} · Main supplier: {provider}",
-    "subtitleNoProvider": "SKU {code} · {category}",
     "kpi": {
       "available": "Available now",
       "availableCaption": "{unit} in {batches}",

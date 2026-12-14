@@ -35,14 +35,12 @@ export function StockLoading({ tab = 'products', kpis = true }) {
   )
 }
 
-/** Product page fallback: header, stats, chart + assistant, batches. */
+/** Product page fallback: stats, chart + assistant, batches. */
 export function ProductLoading() {
   const t = useTranslations('stock')
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-4 lg:gap-6">
       <span className="sr-only">{t('loading')}</span>
-      <Skeleton className="h-9 w-80 max-w-full" />
-      <Skeleton className="h-5 w-96 max-w-full" />
       <StatSkeletons />
       <div className="grid gap-4 lg:grid-cols-[1fr_440px] lg:gap-6">
         <Skeleton className="h-[568px] rounded-xl max-lg:h-96" />

@@ -42,10 +42,6 @@ function ProductInner({ data }) {
   const u = (q) => f.unit(p.unit, q)
   const whole = (h) => formatAmount(h, { decimals: false })
 
-  const subtitle = data.provider
-    ? t('product.subtitle', { code: p.code, category: f.pick(p.category), provider: f.pick(data.provider.name) })
-    : t('product.subtitleNoProvider', { code: p.code, category: f.pick(p.category) })
-
   const chartData = data.chart.map((m) => ({ label: t(`product.chart.months.${m.month}`), value: m.qty, month: m.month, year: m.year }))
   const last = data.chart.at(-1)
 
@@ -110,7 +106,6 @@ function ProductInner({ data }) {
       />
       <PageHeader
         title={f.pick(p.name)}
-        description={subtitle}
         secondary={{ label: t('actions.editProduct'), icon: 'edit-2', onClick: actions.comingSoon }}
         primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(p.id) }}
       />

@@ -6,8 +6,6 @@ import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { usePathname, useRouter } from '@/i18n/navigation'
-import { Icon } from '@/components/icons'
-import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { notify } from '@/components/nabdi/notify'
@@ -73,7 +71,7 @@ export function StockActionsProvider({ form, children }) {
   )
 }
 
-/** Page Header (title, subtitle, Upload Excel + Add batch) and the tabs row with Export at the logical end. */
+/** Compact page top: sr-only title; tabs at the start, «Page actions» at the end (Export list · Upload Excel · Add batch). */
 export function StockPageTop({ tab, onExport, showExport = true }) {
   const t = useTranslations('stock')
   const tc = useTranslations('common')
@@ -99,14 +97,9 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
     router.push(s.href)
   }
   return (
-    <>
-      <PageHeader
-        title={t('title')}
-        description={t('subtitle')}
-        secondary={{ label: t('actions.uploadExcel'), icon: 'document-upload', onClick: () => notify.info(tc('comingSoon')) }}
-        primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch() }}
-      />
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <PageHeader
+      title={t('title')}
+      tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {STOCK_TABS.map((s) => (
@@ -116,13 +109,10 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
             ))}
           </TabsList>
         </Tabs>
-        {showExport && (
-          <Button variant="outline" size="sm" onClick={onExport} disabled={!onExport}>
-            <Icon name="document-download" size={16} />
-            {t('actions.exportList')}
-          </Button>
-        )}
-      </div>
-    </>
+      }
+      extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport }] : undefined}
+      secondary={{ label: t('actions.uploadExcel'), icon: 'document-upload', onClick: () => notify.info(tc('comingSoon')) }}
+      primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch() }}
+    />
   )
 }

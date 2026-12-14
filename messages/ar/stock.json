@@ -1,6 +1,5 @@
 {
   "title": "المخزون",
-  "subtitle": "كل منتجاتك وتشغيلاتها في كل الفروع. الأقرب انتهاءً يُباع أول.",
   "crumbs": {
     "home": "الرئيسية",
     "products": "المنتجات"
@@ -167,8 +166,6 @@
     }
   },
   "product": {
-    "subtitle": "SKU {code} · {category} · المورد الأساسي: {provider}",
-    "subtitleNoProvider": "SKU {code} · {category}",
     "kpi": {
       "available": "المتاح الحين",
       "availableCaption": "{unit} في {batches}",
