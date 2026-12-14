@@ -52,7 +52,6 @@ export function InvDetailView({ data }) {
   const query = useInvQuery(NO_DEFAULTS)
   const { invoice: inv } = data
   const sales = inv.kind === 'sales'
-  const party = f.pick(data.partyName)
   const bal = data.balance
   const canRecord = sales && bal.balance > 0
   const canPay = !sales && bal.balance > 0 && !bal.pending
@@ -94,7 +93,6 @@ export function InvDetailView({ data }) {
     : canPay ? { label: t('actions.payInvoice_proposed'), icon: 'wallet-money', onClick: () => query.set({ pay: 1 }) } : undefined
 
   const title = sales ? t('detail.title', { id: f.ltr(inv.id) }) : t('detail.titlePurchase_proposed', { number: f.ltr(inv.number) })
-  const subtitleText = t(sales ? 'detail.subtitle' : 'detail.subtitlePurchase_proposed', { party, order: MARK, due: f.hijri(inv.dueAt) })
 
   return (
     <>
@@ -108,7 +106,6 @@ export function InvDetailView({ data }) {
       <div className="flex flex-col gap-4 print:hidden lg:gap-6">
         <PageHeader
           title={title}
-          description={<WithOrderLink text={subtitleText} order={inv.orderId} kind={inv.kind} />}
           actions={buttons.length ? buttons : undefined}
           primary={primary}
         />

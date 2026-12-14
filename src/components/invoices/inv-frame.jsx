@@ -50,7 +50,6 @@ export function InvPageTop({ tab, exportHref, onExport, onRecord }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       actions={[
         exportBtn,
         <Button key="r" onClick={onRecord} disabled={!onRecord}>

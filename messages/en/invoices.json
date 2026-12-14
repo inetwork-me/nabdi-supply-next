@@ -1,6 +1,5 @@
 {
   "title": "Invoices & payments",
-  "subtitle": "Your tax invoices to buyers, providers’ invoices to you, and every payment in or out.",
   "crumbs": {
     "home": "Home",
     "invoices": "Invoices & payments"
@@ -130,7 +129,6 @@
   "detail": {
     "title": "Tax invoice {id}",
     "titlePurchase_proposed": "Provider invoice {number}",
-    "subtitle": "{party} · Order {order} · Due {due}",
     "zatcaTitle": "Approved e-invoice",
     "zatcaBody": "Reported to ZATCA on {date} at {time}; the QR code is printed on the PDF copy.",
     "seller": "Seller",
@@ -145,7 +143,6 @@
     "supplyDate": "Supply date",
     "dueDate": "Due date",
     "paymentTerms": "Payment terms",
-    "subtitlePurchase_proposed": "{party} · PO {order} · Due {due}",
     "backToList_proposed": "Back to invoices"
   },
   "lines": {

@@ -1,6 +1,5 @@
 {
   "title": "الفواتير والمدفوعات",
-  "subtitle": "فواتيرك الضريبية للمشترين، وفواتير المزوّدين عليك، وكل دفعة دخلت أو طلعت.",
   "crumbs": {
     "home": "الرئيسية",
     "invoices": "الفواتير والمدفوعات"
@@ -130,7 +129,6 @@
   "detail": {
     "title": "فاتورة ضريبية {id}",
     "titlePurchase_proposed": "فاتورة مزوّد {number}",
-    "subtitle": "{party} · طلب {order} · تستحق {due}",
     "zatcaTitle": "فاتورة إلكترونية معتمدة",
     "zatcaBody": "انرفعت لهيئة الزكاة والضريبة والجمارك {date} الساعة {time}، ورمز QR مطبوع على نسخة PDF.",
     "seller": "البائع",
@@ -145,7 +143,6 @@
     "supplyDate": "تاريخ التوريد",
     "dueDate": "الاستحقاق",
     "paymentTerms": "شروط الدفع",
-    "subtitlePurchase_proposed": "{party} · أمر {order} · تستحق {due}",
     "backToList_proposed": "ارجع للفواتير"
   },
   "lines": {
