@@ -1,1 +1,270 @@
-{}
+{
+  "title": "Sales orders",
+  "subtitle": "Orders other providers placed on your listings: accept them, prepare them from the earliest-expiring batches, and ship them.",
+  "crumbs": {
+    "home": "Home",
+    "salesOrders": "Sales orders"
+  },
+  "actions": {
+    "exportOrders": "Export orders",
+    "accept": "Accept order",
+    "decline": "Decline order",
+    "markPreparing_proposed": "Start preparing",
+    "markReady_proposed": "Ready to ship",
+    "ship": "Ship order",
+    "confirmShip": "Confirm shipment",
+    "markDelivered_proposed": "Delivered to buyer",
+    "cancelOrder_proposed": "Cancel order",
+    "printWaybill_proposed": "Print waybill",
+    "messageBuyer": "Message buyer",
+    "viewOrder": "View order",
+    "viewListings": "View my listings",
+    "cancel": "Cancel",
+    "close": "Close",
+    "clearFilters": "Clear filters",
+    "tryAgain": "Try again",
+    "filters": "Filters",
+    "more": "More options",
+    "backToList_proposed": "Back to sales orders"
+  },
+  "tabs": {
+    "label": "Sales order sections",
+    "new": "New",
+    "inProgress": "In progress",
+    "completed": "Completed"
+  },
+  "kpi": {
+    "new": "New orders",
+    "urgent": "{count, plural, =0 {Nothing urgent} one {1 has 2 hours left} other {# have 2 hours left}}",
+    "urgentHours_proposed": "{count, plural, one {1 has} other {# have}} {hours, plural, one {1 hour} other {# hours}} left",
+    "inProgress": "In progress",
+    "ready": "{count, plural, =0 {Nothing ready to ship} one {1 ready to ship} other {# ready to ship}}",
+    "sales30": "Sales, last 30 days",
+    "vsPrev": "vs the month before",
+    "acceptTime": "Average time to accept",
+    "hours": "{value} hours",
+    "target": "Target under {hours} hours"
+  },
+  "filters": {
+    "search": "Search order number or buyer",
+    "allBranches": "All branches",
+    "period": {
+      "label": "Period",
+      "last30": "Last 30 days",
+      "last90_proposed": "Last 90 days",
+      "all_proposed": "All time"
+    },
+    "allStatuses": "All statuses",
+    "results": "{count, plural, =0 {No orders} one {1 order} other {# orders}}"
+  },
+  "cols": {
+    "buyer": "Buyer and order",
+    "products": "Products",
+    "date": "Date",
+    "status": "Order status",
+    "total": "Total with VAT",
+    "actions": "Options"
+  },
+  "cells": {
+    "products": "{count, plural, one {1 product} other {# products}} · {qty} {unit}",
+    "names": "{first} and {second}",
+    "namesMore": "{first} and {count, plural, one {1 more} other {# more}}",
+    "receivedToday": "Today {time}",
+    "receivedOn": "{date} {time}",
+    "dueBy": "Due {date}",
+    "acceptedYesterday": "Accepted yesterday {time}",
+    "acceptedOn": "Accepted {date} {time}",
+    "arrives": "Arrives {date}",
+    "shippedAgo": "Shipped {ago}",
+    "arrivesToday": "Arrives today, {date}",
+    "deliveredOn": "Delivered {date}",
+    "declinedOn": "Declined {date}",
+    "paidTerms": "30-day terms",
+    "invoicePaid": "Invoice paid",
+    "invoiceSent_proposed": "Invoice sent",
+    "invoicePending_proposed": "Invoice not issued yet",
+    "ago": {
+      "hours_proposed": "{n, plural, one {1 hour ago} other {# hours ago}}",
+      "days": "{n, plural, one {yesterday} other {# days ago}}"
+    }
+  },
+  "status": {
+    "awaiting": "Awaiting your reply",
+    "replyLeft": "{hours, plural, one {1 hour left to reply} other {# hours left to reply}}",
+    "replyLate_proposed": "Reply time passed",
+    "accepted_proposed": "Accepted",
+    "preparing": "Preparing",
+    "ready": "Ready to ship",
+    "shipped": "On the way",
+    "late_proposed": "Late",
+    "delivered": "Delivered",
+    "declined": "Declined",
+    "cancelled_proposed": "Cancelled",
+    "autoCancelled_proposed": "Cancelled automatically"
+  },
+  "pager": "Showing {from} to {to} of {total, plural, one {1 order} other {# orders}}",
+  "detail": {
+    "title": "Sales order {id}",
+    "subtitle": "{buyer} · received {when} · due {date}",
+    "today": "today {time}",
+    "replyTitle": "Reply before {time} today",
+    "replyBody": "If you don't reply within {hours} hours of receiving the order, it's cancelled automatically and the buyer can order from someone else.",
+    "items": {
+      "title": "Products and batches",
+      "captionReserved": "Reserved automatically from the earliest-expiring batches",
+      "captionPlan_proposed": "Reserved from the earliest-expiring batches as soon as you accept",
+      "cols": {
+        "product": "Product",
+        "qty": "Quantity",
+        "batch": "Reserved batch",
+        "order": "Sell order",
+        "amount": "Amount before VAT"
+      },
+      "qty": "{qty} {unit}",
+      "ofListed": "of {qty} listed",
+      "lastOfBatch": "last {qty} of the first batch",
+      "qtyCode": "{qty} {unit} · {code}",
+      "expires": "Expires {date}",
+      "available": "Available",
+      "sellsFirst": "Sells first",
+      "short_proposed": "Not enough stock",
+      "shortHint_proposed": "The batches don't hold enough stock for this order"
+    },
+    "buyer": {
+      "title": "Buyer",
+      "meta": "★ {rating} · {count} orders fulfilled",
+      "newBuyer_proposed": "New buyer",
+      "city": "City",
+      "cityValue": "{city} · {area}",
+      "orderedBefore": "Ordered from you before",
+      "times": "{count, plural, =0 {First time} one {Once} other {# times}}",
+      "lastOrder": "Last order",
+      "lastDelivered": "Delivered {date}"
+    },
+    "delivery": {
+      "title": "Delivery and payment",
+      "to": "Deliver to",
+      "by": "By",
+      "from": "From your branch",
+      "shipping": "Shipping",
+      "ownDriver": "Your driver",
+      "courier_proposed": "Courier",
+      "pickup_proposed": "Buyer picks up",
+      "tracking_proposed": "Shipment number",
+      "payment": "Payment",
+      "terms": "30-day terms",
+      "sentVia_proposed": "Shipment number sent",
+      "cartons_proposed": "Cartons"
+    },
+    "totals": {
+      "title": "Amount and profit",
+      "subtotal": "Subtotal",
+      "vat": "VAT 15%",
+      "total": "Total with VAT",
+      "cost": "Cost of batches",
+      "profit": "Expected profit",
+      "profitDone_proposed": "Your profit"
+    },
+    "timeline_proposed": {
+      "title": "Order history",
+      "received": "Order received",
+      "accepted": "Accepted",
+      "preparing": "Preparation started",
+      "ready": "Ready to ship",
+      "shipped": "Shipped as {tracking}",
+      "delivered": "Delivered to the buyer",
+      "declined": "Declined: {reason}",
+      "cancelled": "Cancelled"
+    }
+  },
+  "declineDialog": {
+    "title": "Decline this order?",
+    "description": "The buyer gets a notification with the reason, and the reserved quantity goes back to the listing.",
+    "descriptionNew_proposed": "The buyer gets a notification with the reason, and the quantity stays listed for others.",
+    "buyer": "Buyer",
+    "order": "Order number",
+    "total": "Amount with VAT",
+    "reason": "Reason",
+    "reasonHelp": "The buyer sees this",
+    "reasons": {
+      "notEnough": "Not enough stock for this quantity",
+      "cantDeliverByDate_proposed": "We can't deliver by the due date",
+      "outOfArea_proposed": "Outside our delivery area",
+      "priceChanged_proposed": "The price changed",
+      "other_proposed": "Another reason"
+    },
+    "otherLabel_proposed": "Write the reason",
+    "confirm": "Decline order"
+  },
+  "shipSheet": {
+    "title": "Ship order {id}",
+    "description": "{buyer} · arrives {date}",
+    "product": "Product",
+    "productsMore_proposed": "{first} +{count}",
+    "batch": "Batch",
+    "expires": "Expires",
+    "shipmentNo": "Shipment number",
+    "method": "Shipping method",
+    "methodOwnDriver": "Your driver · {driver}",
+    "methodCourier_proposed": "Courier",
+    "methodPickup_proposed": "Buyer picks up",
+    "shipDate": "Ship date",
+    "arrives": "Arrives",
+    "cartons": "Cartons",
+    "note": "Note for the buyer (optional)",
+    "sendTitle": "The buyer gets the shipment number",
+    "sendBody": "By SMS, WhatsApp and email, and they confirm receipt on their side.",
+    "channelsLegend_proposed": "Where to send the shipment number",
+    "errors": {
+      "shipmentRequired_proposed": "Enter the shipment number",
+      "methodRequired_proposed": "Choose a shipping method",
+      "arrivesBeforeShip_proposed": "The arrival date must be after the ship date",
+      "channelRequired_proposed": "Choose at least one channel",
+      "carrierRequired_proposed": "Enter the courier company name",
+      "cartonsInvalid_proposed": "Enter a whole number from 1 to 999"
+    },
+    "carrier_proposed": "Courier company name"
+  },
+  "toasts": {
+    "accepted": "You accepted the order from {buyer}",
+    "acceptedBody": "The batches are reserved; prepare it before {date}",
+    "shipped": "The order for {buyer} has shipped",
+    "shippedBody": "They got the shipment number; it reaches them {date}",
+    "declined_proposed": "You declined the order from {buyer}",
+    "declinedBody_proposed": "They got a notification with the reason",
+    "preparing_proposed": "Started preparing the order for {buyer}",
+    "ready_proposed": "The order for {buyer} is ready to ship",
+    "delivered_proposed": "The order for {buyer} was delivered",
+    "deliveredBody_proposed": "Issue the invoice from the Invoices page",
+    "notEnough_proposed": "Not enough stock in the batches, so we couldn't reserve the order",
+    "failed_proposed": "We couldn't save. Try again.",
+    "cancelled_proposed": "You cancelled the order from {buyer}",
+    "cancelledBody_proposed": "The reserved quantity is free again, and the buyer was notified"
+  },
+  "states": {
+    "loading": "Loading orders",
+    "emptyTitle": "No new orders",
+    "emptyBody": "When a provider orders from your listings, the order shows up here and you can accept or decline it.",
+    "errorTitle": "We couldn't load the orders",
+    "errorBody_proposed": "Something went wrong with the connection. Try again in a moment.",
+    "noProgressTitle_proposed": "No orders in progress",
+    "noCompletedTitle_proposed": "No completed orders yet",
+    "noResultsTitle_proposed": "No orders match your search",
+    "notFound_proposed": "We couldn't find this order"
+  },
+  "units": {
+    "box": "{count, plural, one {box} other {boxes}}"
+  },
+  "cancelDialog_proposed": {
+    "title": "Cancel this order?",
+    "body": "The reserved quantity goes back to the listing or to stock, and the buyer gets a cancellation notice.",
+    "keep": "Keep order",
+    "confirm": "Cancel order"
+  },
+  "waybill_proposed": {
+    "title": "Waybill",
+    "from": "From",
+    "to": "To",
+    "receivedBy": "Received by (signature)"
+  }
+}

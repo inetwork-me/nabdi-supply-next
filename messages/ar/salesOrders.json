@@ -1,1 +1,270 @@
-{}
+{
+  "title": "طلبات البيع",
+  "subtitle": "الطلبات اللي جتك من مزوّدين ثانيين على عروضك: اقبلها، جهّزها من التشغيلات الأقرب انتهاءً، واشحنها.",
+  "crumbs": {
+    "home": "الرئيسية",
+    "salesOrders": "طلبات البيع"
+  },
+  "actions": {
+    "exportOrders": "صدّر الطلبات",
+    "accept": "اقبل الطلب",
+    "decline": "ارفض الطلب",
+    "markPreparing_proposed": "ابدأ التجهيز",
+    "markReady_proposed": "جاهز للشحن",
+    "ship": "اشحن الطلب",
+    "confirmShip": "أكّد الشحن",
+    "markDelivered_proposed": "انسلّم للمشتري",
+    "cancelOrder_proposed": "ألغِ الطلب",
+    "printWaybill_proposed": "اطبع بوليصة الشحن",
+    "messageBuyer": "راسل المشتري",
+    "viewOrder": "شوف الطلب",
+    "viewListings": "شوف عروضي",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "clearFilters": "مسح الفلاتر",
+    "tryAgain": "جرّب مرة ثانية",
+    "filters": "الفلاتر",
+    "more": "خيارات أكثر",
+    "backToList_proposed": "ارجع لطلبات البيع"
+  },
+  "tabs": {
+    "label": "أقسام طلبات البيع",
+    "new": "جديدة",
+    "inProgress": "قيد التنفيذ",
+    "completed": "مكتملة"
+  },
+  "kpi": {
+    "new": "طلبات جديدة",
+    "urgent": "{count, plural, =0 {ما فيه طلب مستعجل} one {وحدة باقي لها ساعتين} two {ثنتين باقي لها ساعتين} few {# باقي لها ساعتين} other {# باقي لها ساعتين}}",
+    "urgentHours_proposed": "{count, plural, one {وحدة} two {ثنتين} few {#} other {#}} باقي لها {hours, plural, one {ساعة} two {ساعتين} few {# ساعات} other {# ساعة}}",
+    "inProgress": "قيد التنفيذ",
+    "ready": "{count, plural, =0 {ما فيه شي جاهز للشحن} one {وحدة جاهزة للشحن} two {ثنتين جاهزة للشحن} few {# جاهزة للشحن} other {# جاهزة للشحن}}",
+    "sales30": "مبيعات آخر 30 يوم",
+    "vsPrev": "عن الشهر اللي قبله",
+    "acceptTime": "متوسط وقت القبول",
+    "hours": "{value} ساعة",
+    "target": "الهدف أقل من {hours} ساعات"
+  },
+  "filters": {
+    "search": "دوّر برقم الطلب أو المشتري",
+    "allBranches": "كل الفروع",
+    "period": {
+      "label": "الفترة",
+      "last30": "آخر 30 يوم",
+      "last90_proposed": "آخر 90 يوم",
+      "all_proposed": "كل الفترات"
+    },
+    "allStatuses": "كل الحالات",
+    "results": "{count, plural, =0 {ولا طلب} one {طلب واحد} two {طلبين} few {# طلبات} other {# طلب}}"
+  },
+  "cols": {
+    "buyer": "المشتري والطلب",
+    "products": "المنتجات",
+    "date": "التاريخ",
+    "status": "حالة الطلب",
+    "total": "الإجمالي مع الضريبة",
+    "actions": "خيارات"
+  },
+  "cells": {
+    "products": "{count, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}} · {qty} {unit}",
+    "names": "{first} و{second}",
+    "namesMore": "{first} و{count, plural, one {منتج ثاني} two {منتجين ثانيين} few {# منتجات ثانية} other {# منتج ثاني}}",
+    "receivedToday": "وصل اليوم {time}",
+    "receivedOn": "وصل {date} {time}",
+    "dueBy": "يبيه قبل {date}",
+    "acceptedYesterday": "قبلته أمس {time}",
+    "acceptedOn": "قبلته {date} {time}",
+    "arrives": "يوصل {date}",
+    "shippedAgo": "شحنته {ago}",
+    "arrivesToday": "يوصل اليوم {date}",
+    "deliveredOn": "انسلّم {date}",
+    "declinedOn": "رفضته {date}",
+    "paidTerms": "الدفع آجل 30 يوم",
+    "invoicePaid": "انصرفت الفاتورة",
+    "invoiceSent_proposed": "الفاتورة انرسلت",
+    "invoicePending_proposed": "الفاتورة ما طلعت للحين",
+    "ago": {
+      "hours_proposed": "{n, plural, one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} other {قبل # ساعة}}",
+      "days": "{n, plural, one {أمس} two {قبل يومين} few {قبل # أيام} other {قبل # يوم}}"
+    }
+  },
+  "status": {
+    "awaiting": "بانتظار قبولك",
+    "replyLeft": "{hours, plural, one {باقي ساعة للرد} two {باقي ساعتين للرد} few {باقي # ساعات للرد} other {باقي # ساعة للرد}}",
+    "replyLate_proposed": "فات وقت الرد",
+    "accepted_proposed": "مقبول",
+    "preparing": "قيد التجهيز",
+    "ready": "جاهز للشحن",
+    "shipped": "في الطريق",
+    "late_proposed": "متأخر",
+    "delivered": "انسلّم",
+    "declined": "مرفوض",
+    "cancelled_proposed": "ملغى",
+    "autoCancelled_proposed": "انلغى تلقائي"
+  },
+  "pager": "عرض {from} إلى {to} من {total, plural, one {طلب واحد} two {طلبين} few {# طلبات} other {# طلب}}",
+  "detail": {
+    "title": "طلب بيع {id}",
+    "subtitle": "{buyer} · وصل {when} · يبيه قبل {date}",
+    "today": "اليوم {time}",
+    "replyTitle": "رد قبل الساعة {time} اليوم",
+    "replyBody": "لو ما رديت خلال {hours} ساعات من وصول الطلب، ينلغى تلقائي ويقدر المشتري يطلب من غيرك.",
+    "items": {
+      "title": "المنتجات والتشغيلات",
+      "captionReserved": "انحجزت تلقائي من التشغيلات الأقرب انتهاءً",
+      "captionPlan_proposed": "تنحجز من التشغيلات الأقرب انتهاءً أول ما تقبل الطلب",
+      "cols": {
+        "product": "المنتج",
+        "qty": "الكمية",
+        "batch": "التشغيلة المحجوزة",
+        "order": "ترتيب البيع",
+        "amount": "المبلغ قبل الضريبة"
+      },
+      "qty": "{qty} {unit}",
+      "ofListed": "من {qty} معروضة",
+      "lastOfBatch": "آخر {qty} من التشغيلة الأولى",
+      "qtyCode": "{qty} {unit} · {code}",
+      "expires": "تنتهي {date}",
+      "available": "متوفر",
+      "sellsFirst": "تنباع أول",
+      "short_proposed": "الكمية ما تكفي",
+      "shortHint_proposed": "الكمية في التشغيلات ما تكفي هذا الطلب"
+    },
+    "buyer": {
+      "title": "المشتري",
+      "meta": "★ {rating} · {count} طلب منفّذ",
+      "newBuyer_proposed": "مشتري جديد",
+      "city": "المدينة",
+      "cityValue": "{city} · حي {area}",
+      "orderedBefore": "طلب منك قبل",
+      "times": "{count, plural, =0 {أول مرة} one {مرة وحدة} two {مرتين} few {# مرات} other {# مرة}}",
+      "lastOrder": "آخر طلب",
+      "lastDelivered": "انسلّم {date}"
+    },
+    "delivery": {
+      "title": "التوصيل والدفع",
+      "to": "يوصل لـ",
+      "by": "قبل",
+      "from": "من فرعك",
+      "shipping": "الشحن",
+      "ownDriver": "مندوبك",
+      "courier_proposed": "شركة شحن",
+      "pickup_proposed": "يستلمه المشتري",
+      "tracking_proposed": "رقم الشحنة",
+      "payment": "الدفع",
+      "terms": "آجل 30 يوم",
+      "sentVia_proposed": "انرسل رقم الشحنة",
+      "cartons_proposed": "الكراتين"
+    },
+    "totals": {
+      "title": "المبلغ والربح",
+      "subtotal": "المجموع",
+      "vat": "ضريبة القيمة المضافة 15%",
+      "total": "الإجمالي مع الضريبة",
+      "cost": "تكلفة التشغيلات",
+      "profit": "ربحك المتوقع",
+      "profitDone_proposed": "ربحك"
+    },
+    "timeline_proposed": {
+      "title": "مسار الطلب",
+      "received": "وصل الطلب",
+      "accepted": "قبلته",
+      "preparing": "بدأ التجهيز",
+      "ready": "جاهز للشحن",
+      "shipped": "انشحن برقم {tracking}",
+      "delivered": "انسلّم للمشتري",
+      "declined": "رفضته: {reason}",
+      "cancelled": "انلغى"
+    }
+  },
+  "declineDialog": {
+    "title": "ترفض هذا الطلب؟",
+    "description": "المشتري يوصله إشعار بالسبب، والكمية المحجوزة ترجع للعرض.",
+    "descriptionNew_proposed": "المشتري يوصله إشعار بالسبب، والكمية تبقى معروضة لغيره.",
+    "buyer": "المشتري",
+    "order": "رقم الطلب",
+    "total": "المبلغ مع الضريبة",
+    "reason": "سبب الرفض",
+    "reasonHelp": "يشوفه المشتري",
+    "reasons": {
+      "notEnough": "الكمية المطلوبة ما تكفي",
+      "cantDeliverByDate_proposed": "ما نقدر نوصله قبل الموعد",
+      "outOfArea_proposed": "خارج منطقة التوصيل",
+      "priceChanged_proposed": "السعر تغيّر",
+      "other_proposed": "سبب ثاني"
+    },
+    "otherLabel_proposed": "اكتب السبب",
+    "confirm": "ارفض الطلب"
+  },
+  "shipSheet": {
+    "title": "اشحن الطلب {id}",
+    "description": "{buyer} · يوصل {date}",
+    "product": "المنتج",
+    "productsMore_proposed": "{first} +{count}",
+    "batch": "التشغيلة",
+    "expires": "تنتهي",
+    "shipmentNo": "رقم الشحنة",
+    "method": "طريقة الشحن",
+    "methodOwnDriver": "مندوبك · {driver}",
+    "methodCourier_proposed": "شركة شحن",
+    "methodPickup_proposed": "يستلمه المشتري",
+    "shipDate": "تاريخ الشحن",
+    "arrives": "يوصل",
+    "cartons": "عدد الكراتين",
+    "note": "ملاحظة للمشتري (اختياري)",
+    "sendTitle": "المشتري يوصله رقم الشحنة",
+    "sendBody": "برسالة SMS وواتساب وبالإيميل، ويأكد الاستلام من عنده.",
+    "channelsLegend_proposed": "وين نرسل رقم الشحنة",
+    "errors": {
+      "shipmentRequired_proposed": "اكتب رقم الشحنة",
+      "methodRequired_proposed": "اختر طريقة الشحن",
+      "arrivesBeforeShip_proposed": "تاريخ الوصول لازم يكون بعد تاريخ الشحن",
+      "channelRequired_proposed": "اختر طريقة وحدة على الأقل",
+      "carrierRequired_proposed": "اكتب اسم شركة الشحن",
+      "cartonsInvalid_proposed": "اكتب عدد صحيح من 1 إلى 999"
+    },
+    "carrier_proposed": "اسم شركة الشحن"
+  },
+  "toasts": {
+    "accepted": "قبلت طلب {buyer}",
+    "acceptedBody": "التشغيلات انحجزت، جهّزه قبل {date}",
+    "shipped": "انشحن طلب {buyer}",
+    "shippedBody": "وصلهم رقم الشحنة، ويوصلهم {date}",
+    "declined_proposed": "رفضت طلب {buyer}",
+    "declinedBody_proposed": "وصله إشعار بالسبب",
+    "preparing_proposed": "بدأ تجهيز طلب {buyer}",
+    "ready_proposed": "طلب {buyer} جاهز للشحن",
+    "delivered_proposed": "انسلّم طلب {buyer}",
+    "deliveredBody_proposed": "الفاتورة تطلع من صفحة الفواتير",
+    "notEnough_proposed": "الكمية ما تكفي في التشغيلات، ما قدرنا نحجز الطلب",
+    "failed_proposed": "ما قدرنا نحفظ، جرّب مرة ثانية.",
+    "cancelled_proposed": "ألغيت طلب {buyer}",
+    "cancelledBody_proposed": "الكمية المحجوزة رجعت، ووصل المشتري إشعار"
+  },
+  "states": {
+    "loading": "جاري تحميل الطلبات",
+    "emptyTitle": "ما وصلك طلب جديد",
+    "emptyBody": "أول ما يطلب مزوّد من عروضك، يوصلك الطلب هنا وتقدر تقبله أو ترفضه.",
+    "errorTitle": "ما قدرنا نحمّل الطلبات",
+    "errorBody_proposed": "صار خلل في الاتصال. جرّب مرة ثانية بعد شوي.",
+    "noProgressTitle_proposed": "ما فيه طلبات قيد التنفيذ",
+    "noCompletedTitle_proposed": "ما فيه طلبات مكتملة للحين",
+    "noResultsTitle_proposed": "ما لقينا طلبات تطابق بحثك",
+    "notFound_proposed": "ما لقينا هذا الطلب"
+  },
+  "units": {
+    "box": "{count, plural, one {علبة} two {علبتين} few {علب} other {علبة}}"
+  },
+  "cancelDialog_proposed": {
+    "title": "تلغي هذا الطلب؟",
+    "body": "الكمية المحجوزة ترجع للعرض أو للمخزون، ويوصل المشتري إشعار بالإلغاء.",
+    "keep": "لا، خلّه",
+    "confirm": "ألغِ الطلب"
+  },
+  "waybill_proposed": {
+    "title": "بوليصة الشحن",
+    "from": "من",
+    "to": "إلى",
+    "receivedBy": "توقيع المستلم"
+  }
+}
