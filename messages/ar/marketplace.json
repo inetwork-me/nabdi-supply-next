@@ -1,1 +1,270 @@
-{}
+{
+  "title": "السوق",
+  "subtitle": "اشترِ من مزوّدين نبضي مباشرة: قارن الأسعار والصلاحية والتوصيل، وأضف للسلة.",
+  "crumbs": {
+    "home": "الرئيسية",
+    "marketplace": "السوق",
+    "cart": "السلة",
+    "checkout": "إتمام الطلب",
+    "placed": "طلبك انرسل"
+  },
+  "actions": {
+    "requestPrices": "اطلب تسعير",
+    "cart": "السلة · {count}",
+    "cartAria": "السلة، فيها {count, plural, =0 {ولا منتج} one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}}",
+    "addToCart": "أضف للسلة",
+    "continueShopping": "كمّل التسوق",
+    "continueToCheckout": "كمّل الطلب",
+    "placeOrder": "أكّد الطلب وأنشئ أوامر الشراء",
+    "trackPos": "تابع أوامر الشراء",
+    "requestPricesLarger": "اطلب تسعير لكمية أكبر",
+    "clearFilters": "مسح الفلاتر",
+    "clearAll": "مسح الكل",
+    "tryAgain": "جرّب مرة ثانية",
+    "filters": "الفلاتر",
+    "more": "خيارات أكثر",
+    "remove": "شيل من السلة",
+    "increase": "زوّد الكمية",
+    "decrease": "نقّص الكمية",
+    "close": "إغلاق",
+    "chooseOffer": "اختر هذا العرض",
+    "viewProduct_proposed": "شوف المنتج",
+    "viewProvider_proposed": "شوف المزوّد",
+    "viewOffers_proposed": "شوف العروض",
+    "buyAgain_proposed": "اطلبه مرة ثانية"
+  },
+  "tabs": {
+    "label": "أقسام السوق",
+    "all": "كل المنتجات",
+    "deals": "عروض قرب الانتهاء",
+    "boughtBefore": "اشتريتها قبل"
+  },
+  "tip": {
+    "title": "المساعد: {product} {days, plural, one {تكفيك يوم واحد بس} two {تكفيك يومين بس} few {تكفيك # أيام بس} other {تكفيك # يوم بس}}",
+    "body": "أرخص عرض الحين {price} من {provider}، أقل من آخر شراء بـ {saving} للعلبة. ننصحك تطلب {qty}.",
+    "bodyNoHistory_proposed": "أرخص عرض الحين {price} من {provider}. ننصحك تطلب {qty}.",
+    "dismiss_proposed": "إخفاء"
+  },
+  "dealsAlert": {
+    "title": "تشغيلات قرب انتهاء صلاحيتها بسعر أقل",
+    "body": "كل عرض يوضح تاريخ انتهاء التشغيلة. اشترِ الكمية اللي تقدر تصرفها قبل التاريخ، والمساعد ينبهك لو تجاوزت استهلاكك."
+  },
+  "filters": {
+    "search": "دوّر على منتج أو رمز أو مزوّد",
+    "allProviders": "كل المزوّدين",
+    "allCategories": "كل الفئات",
+    "delivery": {
+      "label": "التوصيل",
+      "any_proposed": "أي موعد توصيل",
+      "within": "{days, plural, one {يوصل خلال يوم} two {يوصل خلال يومين} few {يوصل خلال # أيام} other {يوصل خلال # يوم}}"
+    },
+    "expiry": {
+      "label": "الصلاحية",
+      "any_proposed": "أي تاريخ انتهاء",
+      "after": "تنتهي بعد {days} يوم أو أكثر"
+    },
+    "period": {
+      "label": "الفترة",
+      "last90": "آخر 90 يوم",
+      "last30_proposed": "آخر 30 يوم",
+      "last365_proposed": "آخر سنة"
+    },
+    "results": {
+      "products": "{count, plural, =0 {ولا منتج} one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}}",
+      "deals": "{count, plural, =0 {ولا عرض} one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}"
+    }
+  },
+  "card": {
+    "providers": "{count, plural, one {من مزوّد واحد} two {من مزوّدين} few {من # مزوّدين} other {من # مزوّد}}",
+    "topRating": "★ {rating} أعلى تقييم",
+    "deliversIn": "{days, plural, =0 {اليوم} one {خلال يوم} two {خلال يومين} few {خلال # أيام} other {خلال # يوم}}",
+    "available": "{qty} {unit}",
+    "from": "يبدأ من {price}",
+    "fromAria": "السعر يبدأ من {price}"
+  },
+  "deal": {
+    "badge": "عرض",
+    "discount": "−{pct}%",
+    "providerQty": "{provider} · {qty} {unit}",
+    "expires": "التشغيلة تنتهي {date} · {left}",
+    "left": "{months, plural, =0 {هالشهر} one {بعد شهر} two {بعد شهرين} few {بعد # أشهر} other {بعد # شهر}}",
+    "wasNow": "كان {was}، الحين {now}"
+  },
+  "bought": {
+    "cols": {
+      "product": "المنتج",
+      "lastOrder": "آخر طلب",
+      "lastPrice": "آخر سعر",
+      "versusNow": "مقارنة بالحين",
+      "bestNow": "أفضل سعر الحين",
+      "actions": "خيارات"
+    },
+    "lastOrder": "{qty} {unit} · {po}",
+    "lastPrice": "آخر سعر {price}",
+    "compare": {
+      "cheaper": "أرخص الحين",
+      "same": "نفس السعر",
+      "pricier": "أغلى الحين",
+      "unavailable_proposed": "ما فيه عرض الحين"
+    }
+  },
+  "pager": {
+    "products": "عرض {from} إلى {to} من {total, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}}",
+    "deals": "عرض {from} إلى {to} من {total, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}"
+  },
+  "product": {
+    "subtitle": "{code} · {category} · {count, plural, one {مزوّد واحد يبيعه الحين} two {مزوّدين يبيعونه الحين} few {# مزوّدين يبيعونه الحين} other {# مزوّد يبيعونه الحين}}",
+    "offers": {
+      "title": "عروض المزوّدين",
+      "caption": "{count, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}} · مرتبة بالسعر · السعر للعلبة قبل الضريبة",
+      "cols": {
+        "provider": "المزوّد",
+        "batch": "التشغيلة",
+        "delivery": "التوصيل",
+        "highlight": "ميزة",
+        "price": "سعر العلبة",
+        "actions": "خيارات"
+      },
+      "providerMeta": "★ {rating} · {count} طلب منفّذ",
+      "providerMetaMobile": "★ {rating} · يوصل {days}",
+      "newProvider_proposed": "مزوّد جديد",
+      "expires": "تنتهي {date}",
+      "days": "{days, plural, =0 {اليوم} one {يوم} two {يومين} few {# أيام} other {# يوم}}",
+      "highlight": {
+        "cheapest": "أرخص سعر",
+        "longestShelfLife": "أطول صلاحية",
+        "fastest": "أسرع توصيل",
+        "inStock": "متوفر"
+      }
+    },
+    "market": {
+      "title": "السوق ومخزونك",
+      "caption": "أرقام آخر 30 يوم عشان تقرر الكمية",
+      "onHand": "مخزونك الحين",
+      "dailyUse": "تصرف باليوم",
+      "cover": "يكفيك",
+      "coverDays": "{days, plural, =0 {أقل من يوم} one {يوم واحد} two {يومين} few {# أيام} other {# يوم}}",
+      "median": "متوسط سعر السوق",
+      "sold30": "انباع في السوق",
+      "available": "متوفر عند المزوّدين",
+      "adviceTitle": "المساعد ينصحك تطلب {qty}",
+      "adviceBody": "تكفيك لين {date} مع مخزون الأمان، والعرض الأرخص يوفر عليك {saving} عن آخر شراء.",
+      "adviceNone_proposed": "مخزونك يكفي الحين، ما يحتاج تطلب منه."
+    },
+    "buy": {
+      "title": "اشترِ من العرض المختار",
+      "offerMeta": "★ {rating} · {batch} · تنتهي {date}",
+      "qtyLabel": "الكمية ({unit})",
+      "qtyHelp": "أقل طلب {min} · المتوفر {available}",
+      "lineTotal": "{qty} × {price}",
+      "vat": "ضريبة القيمة المضافة 15%",
+      "total": "الإجمالي مع الضريبة",
+      "errors": {
+        "belowMin_proposed": "أقل طلب من هذا العرض {min}",
+        "aboveAvailable_proposed": "المتوفر عند المزوّد {available} بس",
+        "required_proposed": "اكتب الكمية"
+      }
+    }
+  },
+  "cart": {
+    "title": "السلة",
+    "subtitle": "{products, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}} من {providers, plural, one {مزوّد واحد} two {مزوّدين اثنين} few {# مزوّدين} other {# مزوّد}} · كل مزوّد له أمر شراء لحاله",
+    "splitTitle": "طلبك بيطلع في {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}}",
+    "splitBody": "كل مزوّد يجهّز ويوصّل طلبه لحاله، وتتابع كل أمر من صفحة أوامر الشراء.",
+    "providerMeta": "★ {rating} · يوصل {days} · {date}",
+    "line": "{qty} {unit} × {price} · تنتهي {date}",
+    "providerTotal": "مجموع المزوّد قبل الضريبة",
+    "summary": {
+      "title": "ملخص الطلب",
+      "subtotal": "المجموع ({count, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}})",
+      "delivery": "التوصيل",
+      "free": "مجاني",
+      "vat": "ضريبة القيمة المضافة 15%",
+      "total": "الإجمالي مع الضريبة",
+      "note": "الدفع آجل 30 يوم أو مدى أو تحويل بنكي"
+    },
+    "empty": {
+      "title_proposed": "سلتك فاضية",
+      "body_proposed": "تصفّح السوق وأضف المنتجات اللي تحتاجها، وكل مزوّد يطلع له أمر شراء لحاله."
+    },
+    "offerGone_proposed": "هالعرض ما عاد متوفر، شيله من السلة أو اختر عرض ثاني.",
+    "qtyClamped_proposed": "المتوفر عند المزوّد {available} بس، عدّلنا الكمية."
+  },
+  "checkout": {
+    "title": "إتمام الطلب",
+    "subtitle": "حدد وين يوصل الطلب ومتى، وطريقة الدفع",
+    "delivery": {
+      "title": "التوصيل",
+      "caption": "{count, plural, one {الطلب يوصل للفرع اللي تختاره} two {الطلبين يوصلون لنفس الفرع} other {الطلبات توصل لنفس الفرع}}",
+      "branch": "فرع التوصيل",
+      "deliverBy": "يوصل قبل",
+      "earliest": "أقرب موعد عند المزوّدين {date}",
+      "note": "ملاحظة للمزوّدين (اختياري)",
+      "notePlaceholder_proposed": "مثلاً: الاستلام من باب المستودع الخلفي"
+    },
+    "payment": {
+      "title": "طريقة الدفع",
+      "terms": "آجل 30 يوم",
+      "termsHelp": "من حد الائتمان · المتاح لك {amount}",
+      "card": "مدى أو بطاقة ائتمانية",
+      "cardHelp": "تدفع الحين وينرسل الطلب للمزوّدين على طول",
+      "bank": "تحويل بنكي",
+      "bankHelp": "الطلب يتأكد بعد ما يوصلنا التحويل",
+      "overLimit_proposed": "الإجمالي أكبر من المتاح لك على الآجل ({amount})، اختر طريقة دفع ثانية."
+    },
+    "approval": {
+      "autoTitle": "الطلب ينعتمد تلقائي",
+      "autoBody": "لأن الإجمالي أقل من {limit} حسب سياسة الشراء عندكم. الطلبات الأكبر تروح لمدير المشتريات يعتمدها.",
+      "neededTitle_proposed": "الطلب يحتاج اعتماد",
+      "neededBody_proposed": "طلبات السوق تروح لـ{approver} يعتمدها قبل ما توصل للمزوّدين، ويوصلك إشعار أول ما يعتمدها."
+    },
+    "summary": {
+      "providerLine": "{provider} · {count, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}}",
+      "note": "بيطلع {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}} · ينخصم من حد الائتمان بعد الاستلام"
+    },
+    "errors": {
+      "branchRequired_proposed": "اختر فرع التوصيل",
+      "dateRequired_proposed": "اختر تاريخ التوصيل",
+      "dateTooEarly_proposed": "أقرب موعد يقدر المزوّدين يوصلون فيه {date}",
+      "cartChanged_proposed": "السلة تغيرت، راجعها وأكّد مرة ثانية.",
+      "failed_proposed": "ما قدرنا ننشئ أوامر الشراء، جرّب مرة ثانية."
+    }
+  },
+  "placed": {
+    "title": "طلبك وصل للمزوّدين",
+    "subtitleApproved": "انعتمد تلقائي وطلع منه {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}}",
+    "subtitlePending_proposed": "طلع منه {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}} بانتظار اعتماد {approver}",
+    "cardTitle": "أرسلنا الطلب للمزوّدين",
+    "cardBody": "كل مزوّد بيأكد التجهيز خلال ساعتين، ويوصلك إشعار مع كل خطوة.",
+    "cardTitlePending_proposed": "أرسلنا الطلب للاعتماد",
+    "cardBodyPending_proposed": "أول ما يعتمده {approver} ينرسل للمزوّدين، ويوصلك إشعار مع كل خطوة.",
+    "poMeta": "{count, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}} · يوصل {date}",
+    "total": "الإجمالي مع الضريبة · {method}",
+    "method": {
+      "terms-30": "آجل 30 يوم",
+      "card": "مدى أو بطاقة",
+      "bank": "تحويل بنكي"
+    }
+  },
+  "states": {
+    "loading": "جاري تحميل المنتجات",
+    "emptyTitle": "ما لقينا منتجات تطابق بحثك",
+    "emptyBody": "جرّب كلمة ثانية أو امسح الفلاتر، أو اطلب تسعير والمزوّدين يردون عليك بعروضهم.",
+    "errorTitle": "ما قدرنا نحمّل المنتجات",
+    "errorBody_proposed": "صار خلل في الاتصال. جرّب مرة ثانية بعد شوي.",
+    "noDealsTitle_proposed": "ما فيه عروض قرب الانتهاء الحين",
+    "noDealsBody_proposed": "أول ما يعرض مزوّد تشغيلة قريبة من الانتهاء تلقاها هنا.",
+    "noHistoryTitle_proposed": "ما اشتريت من السوق للحين",
+    "noHistoryBody_proposed": "اللي تشتريه من السوق يطلع هنا عشان تطلبه مرة ثانية بسرعة.",
+    "productNotFound_proposed": "ما لقينا هالمنتج في السوق"
+  },
+  "toasts": {
+    "added_proposed": "انضاف للسلة: {qty} {unit} {product}",
+    "addedAction_proposed": "شوف السلة",
+    "removed_proposed": "شلنا {product} من السلة",
+    "failed_proposed": "ما قدرنا نحدّث السلة، جرّب مرة ثانية."
+  },
+  "units": {
+    "box": "{count, plural, one {علبة} two {علبتين} few {علب} other {علبة}}"
+  }
+}

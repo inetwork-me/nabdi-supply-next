@@ -1,8 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
-import { ModulePlaceholder } from '@/components/supply/module-placeholder'
+import { MarketTabPage } from './_shared'
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ModulePlaceholder module="marketplace" />
+  return <MarketTabPage tab="all" searchParams={searchParams} />
 }

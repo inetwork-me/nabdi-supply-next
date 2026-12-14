@@ -1,1 +1,270 @@
-{}
+{
+  "title": "Marketplace",
+  "subtitle": "Buy straight from Nabdi providers: compare price, shelf life and delivery, then add to cart.",
+  "crumbs": {
+    "home": "Home",
+    "marketplace": "Marketplace",
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "placed": "Order sent"
+  },
+  "actions": {
+    "requestPrices": "Request prices",
+    "cart": "Cart · {count}",
+    "cartAria": "Cart, {count, plural, =0 {no products} one {1 product} other {# products}}",
+    "addToCart": "Add to cart",
+    "continueShopping": "Continue shopping",
+    "continueToCheckout": "Continue to checkout",
+    "placeOrder": "Confirm and create purchase orders",
+    "trackPos": "Track purchase orders",
+    "requestPricesLarger": "Request prices for a larger quantity",
+    "clearFilters": "Clear filters",
+    "clearAll": "Clear all",
+    "tryAgain": "Try again",
+    "filters": "Filters",
+    "more": "More options",
+    "remove": "Remove from cart",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "close": "Close",
+    "chooseOffer": "Choose this offer",
+    "viewProduct_proposed": "View product",
+    "viewProvider_proposed": "View provider",
+    "viewOffers_proposed": "View offers",
+    "buyAgain_proposed": "Order again"
+  },
+  "tabs": {
+    "label": "Marketplace sections",
+    "all": "All products",
+    "deals": "Near-expiry deals",
+    "boughtBefore": "Bought before"
+  },
+  "tip": {
+    "title": "Assistant: your {product} {days, plural, one {last only 1 more day} other {last only # more days}}",
+    "body": "The cheapest offer now is {price} from {provider}, {saving} a box below your last purchase. We suggest ordering {qty}.",
+    "bodyNoHistory_proposed": "The cheapest offer now is {price} from {provider}. We suggest ordering {qty}.",
+    "dismiss_proposed": "Hide"
+  },
+  "dealsAlert": {
+    "title": "Batches close to expiry, at a lower price",
+    "body": "Each deal shows the batch expiry date. Buy only what you can use before then; the assistant warns you if you go over your usage."
+  },
+  "filters": {
+    "search": "Search a product, code or provider",
+    "allProviders": "All providers",
+    "allCategories": "All categories",
+    "delivery": {
+      "label": "Delivery",
+      "any_proposed": "Any delivery time",
+      "within": "{days, plural, one {Delivers within 1 day} other {Delivers within # days}}"
+    },
+    "expiry": {
+      "label": "Shelf life",
+      "any_proposed": "Any expiry date",
+      "after": "Expires in {days}+ days"
+    },
+    "period": {
+      "label": "Period",
+      "last90": "Last 90 days",
+      "last30_proposed": "Last 30 days",
+      "last365_proposed": "Last year"
+    },
+    "results": {
+      "products": "{count, plural, =0 {No products} one {1 product} other {# products}}",
+      "deals": "{count, plural, =0 {No deals} one {1 deal} other {# deals}}"
+    }
+  },
+  "card": {
+    "providers": "{count, plural, one {1 provider} other {# providers}}",
+    "topRating": "top rating ★ {rating}",
+    "deliversIn": "{days, plural, =0 {Today} one {In 1 day} other {In # days}}",
+    "available": "{qty} {unit}",
+    "from": "From {price}",
+    "fromAria": "Prices from {price}"
+  },
+  "deal": {
+    "badge": "Offer",
+    "discount": "−{pct}%",
+    "providerQty": "{provider} · {qty} {unit}",
+    "expires": "Batch expires {date} · {left}",
+    "left": "{months, plural, =0 {this month} one {in 1 month} other {in # months}}",
+    "wasNow": "Was {was}, now {now}"
+  },
+  "bought": {
+    "cols": {
+      "product": "Product",
+      "lastOrder": "Last order",
+      "lastPrice": "Last price",
+      "versusNow": "Versus now",
+      "bestNow": "Best price now",
+      "actions": "Options"
+    },
+    "lastOrder": "{qty} {unit} · {po}",
+    "lastPrice": "Last price {price}",
+    "compare": {
+      "cheaper": "Cheaper now",
+      "same": "Same price",
+      "pricier": "Pricier now",
+      "unavailable_proposed": "No offer now"
+    }
+  },
+  "pager": {
+    "products": "Showing {from} to {to} of {total, plural, one {1 product} other {# products}}",
+    "deals": "Showing {from} to {to} of {total, plural, one {1 deal} other {# deals}}"
+  },
+  "product": {
+    "subtitle": "{code} · {category} · {count, plural, one {1 provider selling it now} other {# providers selling it now}}",
+    "offers": {
+      "title": "Provider offers",
+      "caption": "{count, plural, one {1 offer} other {# offers}} · sorted by price · price per box before VAT",
+      "cols": {
+        "provider": "Provider",
+        "batch": "Batch",
+        "delivery": "Delivery",
+        "highlight": "Highlight",
+        "price": "Price per box",
+        "actions": "Options"
+      },
+      "providerMeta": "★ {rating} · {count} orders fulfilled",
+      "providerMetaMobile": "★ {rating} · delivers {days}",
+      "newProvider_proposed": "New provider",
+      "expires": "Expires {date}",
+      "days": "{days, plural, =0 {today} one {1 day} other {# days}}",
+      "highlight": {
+        "cheapest": "Lowest price",
+        "longestShelfLife": "Longest shelf life",
+        "fastest": "Fastest delivery",
+        "inStock": "In stock"
+      }
+    },
+    "market": {
+      "title": "Market and your stock",
+      "caption": "Last 30 days, to help you decide the quantity",
+      "onHand": "Your stock now",
+      "dailyUse": "Used per day",
+      "cover": "Lasts",
+      "coverDays": "{days, plural, =0 {less than a day} one {1 day} other {# days}}",
+      "median": "Market median price",
+      "sold30": "Sold on the market",
+      "available": "Available from providers",
+      "adviceTitle": "The assistant suggests ordering {qty}",
+      "adviceBody": "That lasts you until {date} with safety stock, and the cheapest offer saves you {saving} on your last purchase.",
+      "adviceNone_proposed": "Your stock is enough for now; no need to order."
+    },
+    "buy": {
+      "title": "Buy the chosen offer",
+      "offerMeta": "★ {rating} · {batch} · expires {date}",
+      "qtyLabel": "Quantity ({unit})",
+      "qtyHelp": "Minimum {min} · {available} available",
+      "lineTotal": "{qty} × {price}",
+      "vat": "VAT 15%",
+      "total": "Total with VAT",
+      "errors": {
+        "belowMin_proposed": "This offer's minimum order is {min}",
+        "aboveAvailable_proposed": "The provider has only {available}",
+        "required_proposed": "Enter a quantity"
+      }
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "subtitle": "{products, plural, one {1 product} other {# products}} from {providers, plural, one {1 provider} other {# providers}} · each provider gets its own purchase order",
+    "splitTitle": "Your order becomes {count, plural, one {1 purchase order} other {# purchase orders}}",
+    "splitBody": "Each provider prepares and delivers its own part, and you track each order on the Purchase orders page.",
+    "providerMeta": "★ {rating} · delivers in {days} · {date}",
+    "line": "{qty} {unit} × {price} · expires {date}",
+    "providerTotal": "Provider subtotal before VAT",
+    "summary": {
+      "title": "Order summary",
+      "subtotal": "Subtotal ({count, plural, one {1 product} other {# products}})",
+      "delivery": "Delivery",
+      "free": "Free",
+      "vat": "VAT 15%",
+      "total": "Total with VAT",
+      "note": "Pay on 30-day terms, mada or bank transfer"
+    },
+    "empty": {
+      "title_proposed": "Your cart is empty",
+      "body_proposed": "Browse the marketplace and add what you need; each provider gets its own purchase order."
+    },
+    "offerGone_proposed": "This offer is no longer available. Remove it or choose another offer.",
+    "qtyClamped_proposed": "The provider has only {available}, so we changed the quantity."
+  },
+  "checkout": {
+    "title": "Checkout",
+    "subtitle": "Choose where and when the order arrives, and how you pay",
+    "delivery": {
+      "title": "Delivery",
+      "caption": "{count, plural, one {The order goes to the branch you choose} other {All orders go to the same branch}}",
+      "branch": "Delivery branch",
+      "deliverBy": "Deliver by",
+      "earliest": "Earliest provider date {date}",
+      "note": "Note for providers (optional)",
+      "notePlaceholder_proposed": "For example: receiving at the back warehouse door"
+    },
+    "payment": {
+      "title": "Payment method",
+      "terms": "30-day terms",
+      "termsHelp": "From your credit limit · {amount} available",
+      "card": "mada or credit card",
+      "cardHelp": "Pay now and the order goes to the providers right away",
+      "bank": "Bank transfer",
+      "bankHelp": "The order is confirmed once the transfer reaches us",
+      "overLimit_proposed": "The total is more than your available credit ({amount}). Choose another payment method."
+    },
+    "approval": {
+      "autoTitle": "This order is approved automatically",
+      "autoBody": "Because the total is under {limit}, per your purchasing policy. Larger orders go to the purchasing manager for approval.",
+      "neededTitle_proposed": "This order needs approval",
+      "neededBody_proposed": "Marketplace orders go to {approver} for approval before they reach the providers. You get a notification as soon as it's approved."
+    },
+    "summary": {
+      "providerLine": "{provider} · {count, plural, one {1 product} other {# products}}",
+      "note": "Creates {count, plural, one {1 purchase order} other {# purchase orders}} · charged to your credit limit after receipt"
+    },
+    "errors": {
+      "branchRequired_proposed": "Choose a delivery branch",
+      "dateRequired_proposed": "Choose a delivery date",
+      "dateTooEarly_proposed": "The earliest the providers can deliver is {date}",
+      "cartChanged_proposed": "Your cart changed. Review it and confirm again.",
+      "failed_proposed": "We couldn't create the purchase orders. Try again."
+    }
+  },
+  "placed": {
+    "title": "Your order reached the providers",
+    "subtitleApproved": "Approved automatically and split into {count, plural, one {1 purchase order} other {# purchase orders}}",
+    "subtitlePending_proposed": "Split into {count, plural, one {1 purchase order} other {# purchase orders}} awaiting approval by {approver}",
+    "cardTitle": "We sent the order to the providers",
+    "cardBody": "Each provider confirms preparation within 2 hours, and you get a notification at every step.",
+    "cardTitlePending_proposed": "We sent the order for approval",
+    "cardBodyPending_proposed": "Once {approver} approves it, it goes to the providers, and you get a notification at every step.",
+    "poMeta": "{count, plural, one {1 product} other {# products}} · arrives {date}",
+    "total": "Total with VAT · {method}",
+    "method": {
+      "terms-30": "30-day terms",
+      "card": "mada or card",
+      "bank": "Bank transfer"
+    }
+  },
+  "states": {
+    "loading": "Loading products",
+    "emptyTitle": "No products match your search",
+    "emptyBody": "Try another word or clear the filters, or request prices and providers reply with their offers.",
+    "errorTitle": "We couldn't load the products",
+    "errorBody_proposed": "Something went wrong with the connection. Try again in a moment.",
+    "noDealsTitle_proposed": "No near-expiry deals right now",
+    "noDealsBody_proposed": "When a provider lists a batch close to expiry, you'll find it here.",
+    "noHistoryTitle_proposed": "You haven't bought from the marketplace yet",
+    "noHistoryBody_proposed": "What you buy on the marketplace shows here so you can order it again quickly.",
+    "productNotFound_proposed": "We couldn't find this product on the marketplace"
+  },
+  "toasts": {
+    "added_proposed": "Added to cart: {qty} {unit} of {product}",
+    "addedAction_proposed": "View cart",
+    "removed_proposed": "Removed {product} from the cart",
+    "failed_proposed": "We couldn't update the cart. Try again."
+  },
+  "units": {
+    "box": "{count, plural, one {box} other {boxes}}"
+  }
+}
