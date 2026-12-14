@@ -1,1 +1,106 @@
-{}
+{
+  "title": "المساعدة",
+  "subtitle": "أجوبة سريعة، وشروحات خطوة بخطوة، وفريق نبضي جاهز يساعدك.",
+  "crumbs": { "home": "الرئيسية", "help": "المساعدة" },
+  "actions": {
+    "openTicket": "افتح تذكرة",
+    "openSupportTicket": "افتح تذكرة دعم",
+    "seeAllQuestions": "شوف كل الأسئلة",
+    "readArticle_proposed": "اقرأ المقالة كاملة",
+    "sendTicket": "أرسل التذكرة",
+    "cancel": "إلغاء",
+    "close_proposed": "إغلاق",
+    "attach": "أرفق صورة أو ملف",
+    "removeFile_proposed": "شيل الملف",
+    "clearSearch_proposed": "امسح البحث",
+    "backToHelp_proposed": "ارجع للمساعدة",
+    "tryAgain": "جرّب مرة ثانية"
+  },
+  "search": {
+    "title": "وش تبي تعرف؟",
+    "placeholder": "دوّر في المساعدة… مثلًا: كيف أستلم شحنة",
+    "label_proposed": "دوّر في المساعدة",
+    "popular": "الأكثر بحثًا:",
+    "resultsTitle_proposed": "{count, plural, one {نتيجة وحدة} two {نتيجتين} few {# نتايج} many {# نتيجة} other {# نتيجة}} لـ «{q}»",
+    "allTitle_proposed": "كل المقالات",
+    "noResultsTitle": "ما لقينا نتايج لـ «{q}»",
+    "noResultsBody": "جرّب كلمة ثانية، أو افتح تذكرة ويرد عليك فريق نبضي خلال ساعتين."
+  },
+  "topics": {
+    "title": "تصفّح حسب الموضوع",
+    "count": "{count, plural, one {مقالة وحدة} two {مقالتين} few {# مقالات} many {# مقالة} other {# مقالة}}",
+    "other_proposed": "شي ثاني"
+  },
+  "faq": {
+    "title": "أكثر الأسئلة",
+    "description": "اللي يسأل عنه أغلب المستخدمين هالشهر"
+  },
+  "contact": {
+    "title": "كلّم فريق نبضي",
+    "hours": "من {fromDay} إلى {toDay}، من {from} إلى {to}",
+    "days": { "sun": "الأحد", "mon": "الاثنين", "tue": "الثلاثاء", "wed": "الأربعاء", "thu": "الخميس", "fri": "الجمعة", "sat": "السبت" },
+    "whatsapp": "واتساب",
+    "whatsappDetail": "{number} · نرد خلال {min} دقايق",
+    "phone": "اتصال",
+    "email": "الإيميل",
+    "messageUs": "راسلنا",
+    "call": "اتصل",
+    "send": "أرسل"
+  },
+  "tickets": {
+    "title": "تذاكري",
+    "open": "{count, plural, =0 {ما عندك تذاكر مفتوحة} one {تذكرة مفتوحة وحدة} two {تذكرتين مفتوحة} few {# تذاكر مفتوحة} many {# تذكرة مفتوحة} other {# تذكرة مفتوحة}}",
+    "lastReply": "{id} · آخر رد {when}",
+    "closed": "{id} · انقفلت {when}",
+    "opened_proposed": "{id} · انفتحت {when}",
+    "when": {
+      "justNow_proposed": "الحين",
+      "minutes_proposed": "قبل {n} دقيقة",
+      "hours": "{n, plural, one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} many {قبل # ساعة} other {قبل # ساعة}}",
+      "yesterday": "أمس",
+      "date_proposed": "{date}"
+    },
+    "status": {
+      "open_proposed": "مفتوحة",
+      "in-progress": "قيد المعالجة",
+      "resolved": "انحلّت"
+    },
+    "empty_proposed": "ما فتحت أي تذكرة للحين"
+  },
+  "article": {
+    "meta": "آخر تحديث {date} · تقرأها في {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} many {# دقيقة} other {# دقيقة}}",
+    "example": "مثال",
+    "feedbackQuestion": "أفادتك المقالة؟",
+    "feedbackYes": "إيه، أفادتني",
+    "feedbackNo": "لا",
+    "feedbackThanks_proposed": "شكرًا، وصلنا رأيك",
+    "feedbackNoTicket_proposed": "تبي تكلمنا؟ افتح تذكرة",
+    "related": "مقالات قريبة",
+    "helpBarTitle": "ما لقيت جوابك؟",
+    "helpBarBody": "كلّم فريق نبضي أو افتح تذكرة دعم"
+  },
+  "ticket": {
+    "title": "افتح تذكرة دعم",
+    "description": "نرد عليك خلال ساعتين في أوقات العمل.",
+    "topic": "الموضوع",
+    "topicPlaceholder_proposed": "اختر الموضوع",
+    "order": "رقم الطلب",
+    "orderHint_proposed": "اختياري · أمر شراء أو طلب بيع أو فاتورة",
+    "orderPlaceholder_proposed": "PO-1448-…",
+    "problem": "وش المشكلة؟",
+    "problemPlaceholder_proposed": "اكتب اللي صار بالتفصيل…",
+    "filesHint_proposed": "لين 3 ملفات، كل ملف أقل من 5 ميغا",
+    "channelsLegend": "كيف نرد عليك؟"
+  },
+  "toast": {
+    "ticketSentTitle": "انرسلت التذكرة {id}",
+    "ticketSentBody": "بنرد عليك على {channels} خلال ساعتين.",
+    "ok": "تمام"
+  },
+  "states": {
+    "loading_proposed": "نحمّل المساعدة…",
+    "errorTitle_proposed": "ما قدرنا نحمّل المساعدة",
+    "errorBody_proposed": "صار خلل في الاتصال. جرّب مرة ثانية، ولو تكرر الخطأ كلّم الدعم.",
+    "errorContact_proposed": "تقدر تكلمنا على {phone}"
+  }
+}

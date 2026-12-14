@@ -1,1 +1,106 @@
-{}
+{
+  "title": "Help",
+  "subtitle": "Quick answers, step-by-step guides, and the Nabdi team ready to help.",
+  "crumbs": { "home": "Home", "help": "Help" },
+  "actions": {
+    "openTicket": "Open a ticket",
+    "openSupportTicket": "Open a support ticket",
+    "seeAllQuestions": "See all questions",
+    "readArticle_proposed": "Read the full article",
+    "sendTicket": "Send ticket",
+    "cancel": "Cancel",
+    "close_proposed": "Close",
+    "attach": "Attach a photo or file",
+    "removeFile_proposed": "Remove file",
+    "clearSearch_proposed": "Clear search",
+    "backToHelp_proposed": "Back to Help",
+    "tryAgain": "Try again"
+  },
+  "search": {
+    "title": "What do you need help with?",
+    "placeholder": "Search help… e.g. how to receive a shipment",
+    "label_proposed": "Search help",
+    "popular": "Popular:",
+    "resultsTitle_proposed": "{count, plural, one {# result} other {# results}} for “{q}”",
+    "allTitle_proposed": "All articles",
+    "noResultsTitle": "No results for “{q}”",
+    "noResultsBody": "Try another word, or open a ticket and the Nabdi team will reply within 2 hours."
+  },
+  "topics": {
+    "title": "Browse by topic",
+    "count": "{count, plural, one {# article} other {# articles}}",
+    "other_proposed": "Something else"
+  },
+  "faq": {
+    "title": "Top questions",
+    "description": "What most users asked about this month"
+  },
+  "contact": {
+    "title": "Talk to the Nabdi team",
+    "hours": "{fromDay} to {toDay}, {from} to {to}",
+    "days": { "sun": "Sunday", "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday" },
+    "whatsapp": "WhatsApp",
+    "whatsappDetail": "{number} · replies within {min} min",
+    "phone": "Phone",
+    "email": "Email",
+    "messageUs": "Message us",
+    "call": "Call",
+    "send": "Send"
+  },
+  "tickets": {
+    "title": "My tickets",
+    "open": "{count, plural, =0 {No open tickets} one {# open ticket} other {# open tickets}}",
+    "lastReply": "{id} · last reply {when}",
+    "closed": "{id} · closed {when}",
+    "opened_proposed": "{id} · opened {when}",
+    "when": {
+      "justNow_proposed": "just now",
+      "minutes_proposed": "{n} min ago",
+      "hours": "{n, plural, one {1 hour ago} other {# hours ago}}",
+      "yesterday": "yesterday",
+      "date_proposed": "{date}"
+    },
+    "status": {
+      "open_proposed": "Open",
+      "in-progress": "In progress",
+      "resolved": "Resolved"
+    },
+    "empty_proposed": "You haven’t opened any tickets yet"
+  },
+  "article": {
+    "meta": "Updated {date} · {min}-minute read",
+    "example": "An example",
+    "feedbackQuestion": "Was this article helpful?",
+    "feedbackYes": "Yes, it helped",
+    "feedbackNo": "No",
+    "feedbackThanks_proposed": "Thanks for your feedback",
+    "feedbackNoTicket_proposed": "Want to talk to us? Open a ticket",
+    "related": "Related articles",
+    "helpBarTitle": "Didn’t find your answer?",
+    "helpBarBody": "Talk to the Nabdi team or open a ticket"
+  },
+  "ticket": {
+    "title": "Open a support ticket",
+    "description": "We reply within 2 hours during working hours.",
+    "topic": "Topic",
+    "topicPlaceholder_proposed": "Choose a topic",
+    "order": "Order number",
+    "orderHint_proposed": "Optional · a PO, sales order or invoice",
+    "orderPlaceholder_proposed": "PO-1448-…",
+    "problem": "What’s the problem?",
+    "problemPlaceholder_proposed": "Tell us what happened…",
+    "filesHint_proposed": "Up to 3 files, under 5 MB each",
+    "channelsLegend": "How should we reply?"
+  },
+  "toast": {
+    "ticketSentTitle": "Ticket {id} sent",
+    "ticketSentBody": "We’ll reply by {channels} within 2 hours.",
+    "ok": "OK"
+  },
+  "states": {
+    "loading_proposed": "Loading Help…",
+    "errorTitle_proposed": "We couldn’t load Help",
+    "errorBody_proposed": "Something went wrong with the connection. Try again, and contact support if it keeps happening.",
+    "errorContact_proposed": "You can call us on {phone}"
+  }
+}

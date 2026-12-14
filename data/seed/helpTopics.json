@@ -2,10 +2,14 @@
   {
     "id": "topic-start",
     "title": {
-      "ar": "البداية",
+      "ar": "البداية مع نبضي سبلاي",
       "en": "Getting started"
     },
-    "icon": "rocket",
+    "description": {
+      "ar": "أنشئ حسابك وأضف فروعك ومستخدميك.",
+      "en": "Set up your account, branches and users."
+    },
+    "icon": "info-circle",
     "articleIds": [
       "art-001",
       "art-002",
@@ -20,6 +24,10 @@
     "title": {
       "ar": "الشراء وطلبات التسعير",
       "en": "Buying and RFQs"
+    },
+    "description": {
+      "ar": "اطلب أسعار، قارن، وأصدر أوامر شراء.",
+      "en": "Request prices, compare and issue POs."
     },
     "icon": "shopping-cart",
     "articleIds": [
@@ -40,7 +48,11 @@
       "ar": "الاستلام والمرتجعات",
       "en": "Receiving and returns"
     },
-    "icon": "box-tick",
+    "description": {
+      "ar": "طابق الشحنات وسجّل النقص والتلف.",
+      "en": "Match shipments and log shortages."
+    },
+    "icon": "truck-fast",
     "articleIds": [
       "art-016",
       "art-017",
@@ -56,6 +68,10 @@
     "title": {
       "ar": "البيع والعروض",
       "en": "Selling and listings"
+    },
+    "description": {
+      "ar": "اعرض فائضك واستقبل طلبات البيع.",
+      "en": "List your surplus and take sales orders."
     },
     "icon": "shop",
     "articleIds": [
@@ -74,6 +90,10 @@
     "title": {
       "ar": "المخزون والمساعد الذكي",
       "en": "Stock and the smart assistant"
+    },
+    "description": {
+      "ar": "التشغيلات، أيام التغطية، وكيف يحسب المساعد.",
+      "en": "Batches, days of cover and how the assistant works."
     },
     "icon": "magic-star",
     "articleIds": [
@@ -96,7 +116,11 @@
       "ar": "الفواتير والمدفوعات",
       "en": "Invoices and payments"
     },
-    "icon": "receipt",
+    "description": {
+      "ar": "الضريبة، التحصيل، والدفع الآجل.",
+      "en": "VAT, collection and payment terms."
+    },
+    "icon": "receipt-2",
     "articleIds": [
       "art-042",
       "art-043",

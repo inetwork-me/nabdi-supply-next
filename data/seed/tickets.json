@@ -10,6 +10,27 @@
       "type": "purchaseOrder",
       "id": "PO-1448-116"
     },
+    "description": {
+      "ar": "وصلتنا شحنة أمر الشراء PO-1448-116 من الواحة ناقصة 2 كرتون شاش معقّم، وأبي أعرف كيف أسجّل النقص.",
+      "en": "The PO-1448-116 shipment from Al Waha arrived 2 cartons of sterile gauze short, and I want to know how to log it."
+    },
+    "attachments": [],
+    "channels": [
+      "whatsapp",
+      "email"
+    ],
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-12-04T12:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-12-04T12:00:00+03:00"
+      },
+      "printed": false
+    },
+    "byUserId": null,
+    "branchId": "br-nakheel",
     "status": "in-progress",
     "createdAt": "2026-12-04T12:00:00+03:00",
     "lastReplyAt": "2026-12-10T08:40:00+03:00",
@@ -26,6 +47,27 @@
     },
     "topicId": "topic-invoices",
     "orderRef": null,
+    "description": {
+      "ar": "أبي أغيّر الآيبان اللي تنزل عليه فلوسنا.",
+      "en": "I want to change the IBAN we get paid on."
+    },
+    "attachments": [],
+    "channels": [
+      "whatsapp",
+      "email"
+    ],
+    "sentVia": {
+      "whatsapp": {
+        "at": "2026-11-30T10:00:00+03:00"
+      },
+      "sms": null,
+      "email": {
+        "at": "2026-11-30T10:00:00+03:00"
+      },
+      "printed": false
+    },
+    "byUserId": null,
+    "branchId": "br-nakheel",
     "status": "resolved",
     "createdAt": "2026-11-30T10:00:00+03:00",
     "lastReplyAt": "2026-12-09T13:00:00+03:00",
