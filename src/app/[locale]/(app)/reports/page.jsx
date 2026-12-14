@@ -1,8 +1,9 @@
 import { setRequestLocale } from 'next-intl/server'
-import { ModulePlaceholder } from '@/components/supply/module-placeholder'
+import { ReportTabPage } from './_shared'
 
-export default async function Page({ params }) {
+// /reports = Profit & loss (map §3.1). ?print=1 renders the formal print view of an export (§3.5).
+export default async function Page({ params, searchParams }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ModulePlaceholder module="reports" />
+  return <ReportTabPage tab="pnl" searchParams={searchParams} />
 }
