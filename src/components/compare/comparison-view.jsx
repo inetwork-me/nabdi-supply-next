@@ -56,8 +56,6 @@ export function ComparisonView({ data }) {
   const exportSoon = () => notify.info(tc('comingSoon'))
 
   const title = t('detail.title', { id: ltr(r.id) })
-  const subtitle = t('detail.subtitle', { title: f.pick(r.title), products: r.productsCount, offers: data.offersCount, date: f.hijri(r.closesAt) })
-
   const pickAlert = () => {
     const p = data.pick
     if (!p) return data.offersCount ? <Alert variant="info" icon="info-circle"><AlertDescription>{t('detail.pickNone_proposed')}</AlertDescription></Alert> : null
@@ -147,7 +145,6 @@ export function ComparisonView({ data }) {
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.compare'), href: '/compare' }, { label: r.id, href: `/rfq/${r.id}` }]} />
       <PageHeader
         title={title}
-        description={subtitle}
         secondary={{ label: t('actions.exportComparison'), icon: 'export', onClick: exportSoon }}
         primary={!awarded && data.pick ? { label: t('actions.awardBest'), icon: 'tick-circle', onClick: () => setAward(data.pick.id) } : undefined}
         actions={awarded || !data.pick ? [

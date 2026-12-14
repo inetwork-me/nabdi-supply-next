@@ -1,6 +1,5 @@
 {
   "title": "Compare prices",
-  "subtitle": "Compare offers side by side on price, shelf life, delivery and rating, then award the best in one click.",
   "crumbs": {
     "home": "Home",
     "compare": "Compare prices"
@@ -103,7 +102,6 @@
   },
   "detail": {
     "title": "Compare offers · {id}",
-    "subtitle": "{title} · {products, plural, one {# product} other {# products}} · {offers, plural, one {# offer} other {# offers}} · Offers close {date}",
     "pickTitle": "The assistant suggests awarding {provider}",
     "pickDesc": "Lowest total among full offers ({total} with VAT), {saving} below your last purchase, delivers in {days, plural, one {# day} other {# days}}, and the longest shelf life (to {expiry}).",
     "pickNone_proposed": "No offer covers every product. Compare the partial offers below.",

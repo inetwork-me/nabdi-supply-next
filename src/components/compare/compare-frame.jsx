@@ -1,6 +1,6 @@
 'use client'
 
-// Compare prices page top (map §3.0): Page Header (no actions) + Segmented tabs (routes) + Export at the logical end,
+// Compare prices page top (v1.1 compact): sr-only title; Segmented tabs (routes) at the start, Export list at the end;
 // the shared formatters, and the module states (§3.6: Loading 68:5866, Empty 68:6010, Error 68:6152).
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -78,9 +78,9 @@ export function ComparePageTop({ tab, onExport, showExport = true }) {
     router.push(s.href)
   }
   return (
-    <>
-      <PageHeader title={t('title')} description={t('subtitle')} />
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <PageHeader
+      title={t('title')}
+      tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('title')}>
             {COMPARE_TABS.map((s) => (
@@ -90,14 +90,9 @@ export function ComparePageTop({ tab, onExport, showExport = true }) {
             ))}
           </TabsList>
         </Tabs>
-        {showExport && (
-          <Button variant="outline" size="sm" onClick={onExport} disabled={!onExport}>
-            <Icon name="export" size={16} />
-            {t('actions.exportList')}
-          </Button>
-        )}
-      </div>
-    </>
+      }
+      extra={showExport ? [{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport }] : undefined}
+    />
   )
 }
 
@@ -193,8 +188,6 @@ export function CompareError({ tab = 'awaiting', top = true }) {
 export function ComparisonLoading() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-6">
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[480px] max-w-full" />
       <Skeleton className="h-[78px] rounded-xl" />
       <div className="grid gap-6 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
