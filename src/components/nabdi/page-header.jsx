@@ -1,6 +1,6 @@
 'use client'
 
-import { Children } from 'react'
+import { Children, Fragment, isValidElement } from 'react'
 import { useLocale } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -14,14 +14,14 @@ import { SimpleTooltip } from '@/components/ui/tooltip'
  * English: DOM order as given (primary last = right). Arabic: DOM order reversed (primary first = right in RTL),
  * so keyboard order also follows the reading direction.
  */
-export function ActionGroup({ className, children }) {
+export function ActionGroup({ className, children, ...props }) {
   const rtl = useLocale() === 'ar'
   const items = Children.toArray(children)
-  return <div className={cn('flex flex-wrap items-center gap-2', className)}>{rtl ? items.reverse() : items}</div>
+  return <div {...props} className={cn('flex flex-wrap items-center gap-2', className)}>{rtl ? items.reverse() : items}</div>
 }
 
 /** action = { label, icon, onClick, href, linkAs, disabled } */
-function ActionButton({ action, variant, size }) {
+function ActionButton({ action, variant, size, className }) {
   const { label, icon, onClick, href, linkAs: L = Link, disabled } = action
   const content = (
     <>
@@ -31,18 +31,18 @@ function ActionButton({ action, variant, size }) {
   )
   if (href)
     return (
-      <Button variant={variant} size={size} asChild>
+      <Button variant={variant} size={size} asChild className={className}>
         <L href={href}>{content}</L>
       </Button>
     )
   return (
-    <Button variant={variant} size={size} onClick={onClick} disabled={disabled}>
+    <Button variant={variant} size={size} onClick={onClick} disabled={disabled} className={className}>
       {content}
     </Button>
   )
 }
 
-function RoundPrimary({ action }) {
+export function RoundPrimary({ action }) {
   const { label, icon = 'add', onClick, href, disabled = false, linkAs: L = Link } = action
   const btn = href ? (
     <Button size="icon" shape="round" asChild aria-label={label} className="max-md:size-11">
@@ -59,43 +59,63 @@ function RoundPrimary({ action }) {
 }
 
 /**
- * Page Header (Figma 42:240) as Supply uses it (no breadcrumb: that lives in the Dashboard Header).
- * Desktop (lg+): title Heading 2 + description Body muted; actions [secondary Outline, primary Default with icon], primary rightmost.
- * Mobile (<lg, i.e. Supply 768 frames): title Heading 3 + description + ONE round primary Icon Button (aria-label + tooltip);
- * the secondary action disappears (put it in an action row at the page end).
- * primary / secondary = { label, icon, onClick | href, linkAs }. `actions` overrides the desktop action row.
- * variant: 'responsive' (default) | 'desktop' | 'mobile' (forced, e.g. for demos).
- * `tabs` renders a row under the header at the logical start (Segmented Tabs).
+ * Compact page top (v1.1, Figma «Tabs row» / «Page actions» / «Greeting»; DS Page Header 42:240 no longer draws a title).
+ * - Always: one sr-only <h1> with the page name (= last breadcrumb).
+ * - `greeting = { text, date }` (Dashboard only): one line, sentence `type-title` + Hijri date `type-body-sm` muted.
+ * - One row: `tabs` at the logical start, the «Page actions» group at the logical end. No tabs → actions-only row
+ *   justified to the end. No tabs and no buttons → nothing.
+ * - Group order left→right in both languages: extra… · secondary (Outline) · primary (Default), so the Arabic primary
+ *   is the rightmost button and the English primary is last.
+ * - Below lg: extra… · round primary Icon Button (aria-label + tooltip); the secondary isn't in the row.
+ * primary / secondary = { label, icon, onClick | href, linkAs, disabled }. `extra` = action objects (rendered Outline)
+ * or ready nodes, in logical order. `actions` = ready nodes [secondary…, primary] replacing secondary+primary on lg+.
+ * variant: 'responsive' (default) | 'desktop' | 'mobile' (forced, for the /ds showcase).
  */
-export function PageHeader({ title, description, primary, secondary, actions, tabs, variant = 'responsive', className, titleAs: H = 'h1' }) {
-  const desk = variant === 'desktop' ? 'flex' : variant === 'mobile' ? 'hidden' : 'hidden lg:flex'
-  const mob = variant === 'desktop' ? 'hidden' : variant === 'mobile' ? 'flex' : 'flex lg:hidden'
+export function PageHeader({ title, greeting, tabs, primary, secondary, extra, actions, variant = 'responsive', className, titleAs: H = 'h1' }) {
+  const desk = variant === 'desktop' ? 'contents' : variant === 'mobile' ? 'hidden' : 'hidden lg:contents'
+  const mob = variant === 'desktop' ? 'hidden' : variant === 'mobile' ? 'inline-flex' : 'inline-flex lg:hidden'
+  const extras = (Array.isArray(extra) ? extra : extra ? [extra] : []).filter(Boolean)
+  const deskItems = actions
+    ? Children.toArray(actions).filter(Boolean)
+    : [
+        secondary && <ActionButton key="s" action={secondary} variant="outline" />,
+        primary && <ActionButton key="p" action={primary} variant="default" />,
+      ].filter(Boolean)
+  const items = [
+    ...extras.map((x, i) =>
+      isValidElement(x) ? <Fragment key={x.key ?? `x${i}`}>{x}</Fragment> : <ActionButton key={`x${i}`} action={x} variant="outline" />,
+    ),
+    ...deskItems.map((n, i) => (
+      <span key={`d${i}`} className={desk}>
+        {n}
+      </span>
+    )),
+    primary && (
+      <span key="r" className={mob}>
+        <RoundPrimary action={primary} />
+      </span>
+    ),
+  ].filter(Boolean)
+  const hasRow = tabs || items.length > 0
   return (
-    <div data-slot="page-header" className={cn('flex flex-col gap-4 lg:gap-6', className)}>
-      {/* Desktop */}
-      <div className={cn(desk, 'flex-wrap items-end justify-between gap-x-6 gap-y-4')}>
-        <div className="flex min-w-0 flex-1 basis-80 flex-col gap-2">
-          <H className="type-h2 text-foreground">{title}</H>
-          {description && <p className="type-body text-muted-foreground">{description}</p>}
+    <div data-slot="page-header" className={cn('flex flex-col gap-6', className)}>
+      <H className="sr-only">{title}</H>
+      {greeting && (
+        <div data-slot="page-greeting" className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="type-title text-foreground">{greeting.text}</p>
+          {greeting.date && <p className="type-body-sm text-muted-foreground">{greeting.date}</p>}
         </div>
-        {(actions || primary || secondary) && (
-          <ActionGroup className="shrink-0">
-            {actions ?? [
-              secondary && <ActionButton key="s" action={secondary} variant="outline" />,
-              primary && <ActionButton key="p" action={primary} variant="default" />,
-            ]}
-          </ActionGroup>
-        )}
-      </div>
-      {/* Mobile */}
-      <div className={cn(mob, 'items-center justify-between gap-4')}>
-        <div className="flex min-w-0 flex-col gap-1">
-          <H className="type-h3 text-foreground">{title}</H>
-          {description && <p className="type-body text-muted-foreground">{description}</p>}
+      )}
+      {hasRow && (
+        <div data-slot="page-top-row" className="flex flex-wrap items-center justify-between gap-3">
+          {tabs && <div className="min-w-0">{tabs}</div>}
+          {items.length > 0 && (
+            <ActionGroup className="ms-auto" data-slot="page-actions">
+              {items}
+            </ActionGroup>
+          )}
         </div>
-        {primary && <RoundPrimary action={primary} />}
-      </div>
-      {tabs && <div className="flex justify-start">{tabs}</div>}
+      )}
     </div>
   )
 }

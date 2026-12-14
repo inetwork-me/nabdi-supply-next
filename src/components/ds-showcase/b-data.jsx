@@ -318,8 +318,9 @@ export function PageHeaderSection() {
   const L = useL()
   const props = {
     title: L({ ar: 'المخزون', en: 'Stock' }),
-    description: L({ ar: 'كل منتجاتك وتشغيلاتها في فروعك', en: 'All your products and batches across your branches' }),
-    secondary: { label: L({ ar: 'صدّر', en: 'Export' }), icon: 'export' },
+    titleAs: 'h3',
+    extra: [{ label: L({ ar: 'صدّر القائمة', en: 'Export list' }), icon: 'document-download' }],
+    secondary: { label: L({ ar: 'ارفع ملف Excel', en: 'Upload Excel' }), icon: 'document-upload' },
     primary: { label: L({ ar: 'أضف تشغيلة', en: 'Add batch' }), icon: 'add' },
   }
   const tabs = (
@@ -332,16 +333,30 @@ export function PageHeaderSection() {
       </TabsList>
     </Tabs>
   )
+  const greeting = {
+    text: L({ ar: 'صباح الخير يا ريم، عندك 3 قرارات تنتظرك اليوم', en: 'Good morning, Reem. You have 3 decisions waiting today' }),
+    date: L({ ar: '1 رجب 1448 هـ', en: '1 Rajab 1448 AH' }),
+  }
   return (
-    <Section id="page-header" title={L({ ar: 'رأس الصفحة', en: 'Page Header' })} figma="42:240" code="nabdi/page-header.jsx">
-      <Demo label="Desktop (lg+) · primary rightmost in both languages · tabs row at the logical start" className="block">
+    <Section id="page-header" title={L({ ar: 'أعلى الصفحة', en: 'Page top' })} figma="42:240 · Supply «Tabs row» / «Page actions»" code="nabdi/page-header.jsx">
+      <Demo label="Desktop (lg+) · tabs at the start · extra · secondary · primary (primary rightmost in AR, last in EN) · title sr-only" className="block">
         <div className="rounded-xl bg-background p-6">
-          <PageHeader variant="desktop" {...props} titleAs="h3" tabs={tabs} />
+          <PageHeader variant="desktop" {...props} tabs={tabs} />
         </div>
       </Demo>
-      <Demo label="Mobile (<lg) · one round primary icon button" className="block">
+      <Demo label="Mobile (<lg) · extra + round primary Icon Button on the tabs row" className="block">
         <div className="max-w-[704px] rounded-xl bg-background p-6">
-          <PageHeader variant="mobile" {...props} titleAs="h3" />
+          <PageHeader variant="mobile" {...props} tabs={tabs} />
+        </div>
+      </Demo>
+      <Demo label="No tabs · actions-only row at the logical end" className="block">
+        <div className="rounded-xl bg-background p-6">
+          <PageHeader variant="desktop" {...props} extra={undefined} />
+        </div>
+      </Demo>
+      <Demo label="Dashboard · one-line greeting (type-title + type-body-sm muted) above the tabs row" className="block">
+        <div className="rounded-xl bg-background p-6">
+          <PageHeader variant="desktop" {...props} extra={undefined} greeting={greeting} tabs={tabs} />
         </div>
       </Demo>
     </Section>
