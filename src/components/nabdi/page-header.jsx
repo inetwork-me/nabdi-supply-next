@@ -43,7 +43,7 @@ function ActionButton({ action, variant, size }) {
 }
 
 function RoundPrimary({ action }) {
-  const { label, icon = 'add', onClick, href, linkAs: L = Link } = action
+  const { label, icon = 'add', onClick, href, disabled = false, linkAs: L = Link } = action
   const btn = href ? (
     <Button size="icon" shape="round" asChild aria-label={label} className="max-md:size-11">
       <L href={href}>
@@ -51,7 +51,7 @@ function RoundPrimary({ action }) {
       </L>
     </Button>
   ) : (
-    <Button size="icon" shape="round" aria-label={label} onClick={onClick} className="max-md:size-11">
+    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} className="max-md:size-11">
       <Icon name={icon} size={16} />
     </Button>
   )
