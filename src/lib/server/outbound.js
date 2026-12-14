@@ -38,3 +38,20 @@ export async function sendToPartyLocked({ partyId, channels, template, params = 
   }
   return { sentVia, skipped }
 }
+
+/**
+ * Send (mocked) to an address that isn't a provider yet (invites, report copies). to = { whatsapp?, sms?, email? };
+ * 'print' is not offered. Same return shape as sendToPartyLocked; a channel without an address is skipped.
+ */
+export async function sendToAddressLocked({ to = {}, channels, template, params = {}, ref, at }) {
+  if (!Array.isArray(channels) || channels.length === 0 || channels.some((c) => !CHANNELS.includes(c) || c === 'print')) throw new ActionError('channelsInvalid')
+  const address = { whatsapp: to.whatsapp ?? to.sms, sms: to.sms, email: to.email }
+  const sentVia = { whatsapp: null, sms: null, email: null, printed: false }
+  const skipped = []
+  for (const ch of channels) {
+    if (!address[ch]) { skipped.push(ch); continue }
+    sentVia[ch] = { at }
+    console.info('[outbound]', ch, '→', address[ch], template, ref?.type, ref?.id, JSON.stringify(params))
+  }
+  return { sentVia, skipped }
+}

@@ -1,5 +1,6 @@
 [
   {
+    "status": "settled",
     "id": "PAY-1448-0072",
     "invoiceId": "INV-1448-0250",
     "direction": "in",
@@ -9,6 +10,7 @@
     "amount": 364550
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0073",
     "invoiceId": "NRC-INV-4100",
     "direction": "out",
@@ -18,6 +20,7 @@
     "amount": 8025160
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0074",
     "invoiceId": "INV-1448-0252",
     "direction": "in",
@@ -27,6 +30,7 @@
     "amount": 200100
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0075",
     "invoiceId": "MNR-INV-4114",
     "direction": "out",
@@ -36,6 +40,7 @@
     "amount": 4786729
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0076",
     "invoiceId": "RIF-INV-4107",
     "direction": "out",
@@ -45,6 +50,7 @@
     "amount": 12666607
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0077",
     "invoiceId": "INV-1448-0251",
     "direction": "in",
@@ -54,6 +60,7 @@
     "amount": 65550
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0078",
     "invoiceId": "INV-1448-0253",
     "direction": "in",
@@ -63,6 +70,7 @@
     "amount": 198950
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0079",
     "invoiceId": "INV-1448-0254",
     "direction": "in",
@@ -72,6 +80,7 @@
     "amount": 58133
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0080",
     "invoiceId": "MNR-INV-4135",
     "direction": "out",
@@ -81,6 +90,7 @@
     "amount": 2325507
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0081",
     "invoiceId": "INV-1448-0255",
     "direction": "in",
@@ -90,6 +100,7 @@
     "amount": 139150
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0082",
     "invoiceId": "INV-1448-0256",
     "direction": "in",
@@ -99,6 +110,7 @@
     "amount": 356213
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0083",
     "invoiceId": "RWB-INV-4121",
     "direction": "out",
@@ -108,6 +120,7 @@
     "amount": 3882929
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0084",
     "invoiceId": "RWB-INV-4128",
     "direction": "out",
@@ -117,6 +130,7 @@
     "amount": 2102706
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0085",
     "invoiceId": "MNR-INV-4149",
     "direction": "out",
@@ -126,6 +140,7 @@
     "amount": 18081225
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0086",
     "invoiceId": "INV-1448-0259",
     "direction": "in",
@@ -135,6 +150,7 @@
     "amount": 108675
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0087",
     "invoiceId": "RWB-INV-4142",
     "direction": "out",
@@ -144,6 +160,7 @@
     "amount": 2371622
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0088",
     "invoiceId": "INV-1448-0257",
     "direction": "in",
@@ -153,6 +170,7 @@
     "amount": 31050
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0089",
     "invoiceId": "INV-1448-0260",
     "direction": "in",
@@ -162,6 +180,7 @@
     "amount": 299000
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0090",
     "invoiceId": "INV-1448-0261",
     "direction": "in",
@@ -171,6 +190,7 @@
     "amount": 59800
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0091",
     "invoiceId": "MNR-INV-4156",
     "direction": "out",
@@ -180,6 +200,7 @@
     "amount": 11370050
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0092",
     "invoiceId": "INV-1448-0258",
     "direction": "in",
@@ -189,6 +210,7 @@
     "amount": 69000
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0093",
     "invoiceId": "RIF-INV-4170",
     "direction": "out",
@@ -198,6 +220,7 @@
     "amount": 4991230
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0094",
     "invoiceId": "MNR-INV-4163",
     "direction": "out",
@@ -207,6 +230,7 @@
     "amount": 7155645
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0095",
     "invoiceId": "RIF-INV-4184",
     "direction": "out",
@@ -216,6 +240,7 @@
     "amount": 7579650
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0096",
     "invoiceId": "RIF-INV-4191",
     "direction": "out",
@@ -225,6 +250,7 @@
     "amount": 5882940
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0097",
     "invoiceId": "INV-1448-0262",
     "direction": "in",
@@ -234,6 +260,7 @@
     "amount": 115058
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0098",
     "invoiceId": "INV-1448-0264",
     "direction": "in",
@@ -243,6 +270,7 @@
     "amount": 83375
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0099",
     "invoiceId": "INV-1448-0265",
     "direction": "in",
@@ -252,6 +280,7 @@
     "amount": 179400
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0100",
     "invoiceId": "RWB-INV-4177",
     "direction": "out",
@@ -261,6 +290,7 @@
     "amount": 27537003
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0101",
     "invoiceId": "INV-1448-0263",
     "direction": "in",
@@ -270,6 +300,7 @@
     "amount": 117875
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0102",
     "invoiceId": "INV-1448-0266",
     "direction": "in",
@@ -279,6 +310,7 @@
     "amount": 15525
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0103",
     "invoiceId": "SFW-INV-4198",
     "direction": "out",
@@ -288,6 +320,7 @@
     "amount": 8797500
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0104",
     "invoiceId": "INV-1448-0268",
     "direction": "in",
@@ -297,6 +330,7 @@
     "amount": 212175
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0105",
     "invoiceId": "INV-1448-0267",
     "direction": "in",
@@ -306,6 +340,7 @@
     "amount": 66700
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0106",
     "invoiceId": "SFW-INV-4212",
     "direction": "out",
@@ -315,6 +350,7 @@
     "amount": 6572227
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0107",
     "invoiceId": "INV-1448-0269",
     "direction": "in",
@@ -324,6 +360,7 @@
     "amount": 114425
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0108",
     "invoiceId": "NRC-INV-4205",
     "direction": "out",
@@ -333,6 +370,7 @@
     "amount": 1139374
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0109",
     "invoiceId": "RIF-INV-4240",
     "direction": "out",
@@ -342,6 +380,7 @@
     "amount": 4006830
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0110",
     "invoiceId": "INV-1448-0270",
     "direction": "in",
@@ -351,6 +390,7 @@
     "amount": 23000
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0111",
     "invoiceId": "RWB-INV-4226",
     "direction": "out",
@@ -360,6 +400,7 @@
     "amount": 2981697
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0112",
     "invoiceId": "INV-1448-0271",
     "direction": "in",
@@ -369,6 +410,7 @@
     "amount": 103500
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0113",
     "invoiceId": "SFW-INV-4219",
     "direction": "out",
@@ -378,6 +420,7 @@
     "amount": 12093515
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0114",
     "invoiceId": "RIF-INV-4233",
     "direction": "out",
@@ -387,6 +430,7 @@
     "amount": 2556956
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0115",
     "invoiceId": "SFW-INV-4254",
     "direction": "out",
@@ -396,6 +440,7 @@
     "amount": 773375
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0116",
     "invoiceId": "SFW-INV-4247",
     "direction": "out",
@@ -405,6 +450,7 @@
     "amount": 2654637
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0117",
     "invoiceId": "INV-1448-0272",
     "direction": "in",
@@ -414,6 +460,7 @@
     "amount": 23000
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0118",
     "invoiceId": "INV-1448-0275",
     "direction": "in",
@@ -423,6 +470,7 @@
     "amount": 190900
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0119",
     "invoiceId": "INV-1448-0273",
     "direction": "in",
@@ -432,6 +480,7 @@
     "amount": 379500
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0120",
     "invoiceId": "INV-1448-0274",
     "direction": "in",
@@ -441,6 +490,7 @@
     "amount": 154675
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0121",
     "invoiceId": "WH-INV-19980",
     "direction": "out",
@@ -450,6 +500,7 @@
     "amount": 297988
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0122",
     "invoiceId": "INV-1448-0276",
     "direction": "in",
@@ -459,6 +510,7 @@
     "amount": 129950
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0123",
     "invoiceId": "INV-1448-0281",
     "direction": "in",
@@ -468,6 +520,7 @@
     "amount": 47725
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0124",
     "invoiceId": "INV-1448-0277",
     "direction": "in",
@@ -477,6 +530,7 @@
     "amount": 273988
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0125",
     "invoiceId": "INV-1448-0278",
     "direction": "in",
@@ -486,6 +540,7 @@
     "amount": 10925
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0126",
     "invoiceId": "INV-1448-0279",
     "direction": "in",
@@ -495,6 +550,7 @@
     "amount": 132250
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0127",
     "invoiceId": "INV-1448-0280",
     "direction": "in",
@@ -504,6 +560,7 @@
     "amount": 233450
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0128",
     "invoiceId": "WH-INV-20217",
     "direction": "out",
@@ -513,6 +570,7 @@
     "amount": 164427
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0129",
     "invoiceId": "WH-INV-20544",
     "direction": "out",
@@ -522,6 +580,7 @@
     "amount": 506000
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0130",
     "invoiceId": "ASH-INV-5466",
     "direction": "out",
@@ -531,6 +590,7 @@
     "amount": 248400
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0131",
     "invoiceId": "INV-1448-0288",
     "direction": "in",
@@ -540,6 +600,7 @@
     "amount": 112010
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0132",
     "invoiceId": "GMD-INV-48542",
     "direction": "out",
@@ -549,6 +610,7 @@
     "amount": 270480
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0133",
     "invoiceId": "YSM-INV-1187",
     "direction": "out",
@@ -558,6 +620,7 @@
     "amount": 265650
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0134",
     "invoiceId": "ASH-INV-5490",
     "direction": "out",
@@ -567,6 +630,7 @@
     "amount": 1047650
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0135",
     "invoiceId": "GMD-INV-48577",
     "direction": "out",
@@ -576,6 +640,7 @@
     "amount": 1697400
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0136",
     "invoiceId": "RM-3318",
     "direction": "out",
@@ -585,6 +650,7 @@
     "amount": 345000
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0138",
     "invoiceId": "INV-1448-0305",
     "direction": "in",
@@ -594,6 +660,7 @@
     "amount": 42320
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0139",
     "invoiceId": "GMD-INV-48610",
     "direction": "out",
@@ -603,6 +670,7 @@
     "amount": 386400
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0140",
     "invoiceId": "ASH-INV-5521",
     "direction": "out",
@@ -612,6 +680,7 @@
     "amount": 921576
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0142",
     "invoiceId": "NKB-INV-2290",
     "direction": "out",
@@ -621,6 +690,7 @@
     "amount": 611984
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0143",
     "invoiceId": "WH-INV-20702",
     "direction": "out",
@@ -630,6 +700,7 @@
     "amount": 2225250
   },
   {
+    "status": "settled",
     "id": "PAY-1448-0141",
     "invoiceId": "INV-1448-0312",
     "direction": "in",

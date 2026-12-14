@@ -427,7 +427,7 @@
     "status": "delivered",
     "paymentTerms": "net-30",
     "rfqId": null,
-    "invoiceId": null,
+    "invoiceId": "INV-1448-0319",
     "acceptedAt": "2026-12-08T09:00:00+03:00",
     "readyAt": null,
     "shippedAt": "2026-12-09T13:05:00+03:00",

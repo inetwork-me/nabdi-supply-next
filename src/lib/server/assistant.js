@@ -182,7 +182,7 @@ async function acceptLocked({ id, edits = null, userId }) {
     await updateCollection('rfqs', (rows) => [...rows, row])
     result = { rfqId, href: `/rfq/new?draft=${rfqId}` }
   } else if (rec.type === 'write-off') {
-    const out = await writeOffBatchLocked({ batchId: rec.batchId, qty: v.qty, reason: writeOffReason('expired'), userId })
+    const out = await writeOffBatchLocked({ batchId: rec.batchId, qty: v.qty, reason: writeOffReason('expired'), reasonKey: 'expired', userId })
     result = { docId: out.docId, lossHalalas: out.lossHalalas, batchId: rec.batchId }
   } else {
     throw new ActionError('recTypeUnknown')

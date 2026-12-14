@@ -3,7 +3,7 @@
 import './alias-hooks.mjs'
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
-import { TODAY } from './lib.mjs'
+import { TODAY, prng, DT } from './lib.mjs'
 import { org, roles, users, settings } from './fixtures/org.mjs'
 import { suppliers, moreSuppliers, buyers, directory, rfqBuyers } from './fixtures/providers.mjs'
 import { products as productFixtures } from './fixtures/products.mjs'
@@ -28,6 +28,9 @@ import { buildMovements } from './generate/movements.mjs'
 import { buildPeriodStats } from './generate/period-stats.mjs'
 
 const { recommend } = await import('../../src/lib/domain/assistant.js') // after the "@/" hooks are registered
+const { buildSalesInvoice, buildPurchaseInvoice, nextProviderInvoiceNo } = await import('../../src/lib/domain/invoices.js')
+const { periodStatsFromRecords } = await import('../../src/lib/domain/reports.js')
+const { picksOf } = await import('../../src/lib/domain/sales-orders.js')
 
 const OUT = path.resolve(import.meta.dirname, '../../data/seed')
 const clone = (x) => structuredClone(x)
@@ -103,7 +106,28 @@ for (const b of batches) {
 const orderById = new Map([...salesOrders, ...purchaseOrders].map((o) => [o.id, o]))
 const invoices = [...clone(salesInvoices), ...clone(purchaseInvoices), ...ph.invoices, ...sh.invoices]
   .map((inv) => invoiceTotals(inv, orderById.get(inv.orderRef.id)))
-const payments = fillPayments({ invoices, handPayments: clone(handPayments), pos: purchaseOrders })
+
+// Backfill (decision 54): a delivered SO always has its tax invoice; a received PO has the provider's invoice.
+{
+  let next = Math.max(...invoices.filter((i) => i.id.startsWith('INV-1448-')).map((i) => Number(i.id.slice(-4)))) + 1
+  for (const so of salesOrders.filter((x) => x.status === 'delivered' && !x.invoiceId).sort((a, b) => a.deliveredAt.localeCompare(b.deliveredAt))) {
+    const id = `INV-1448-${String(next++).padStart(4, '0')}`
+    invoices.push(buildSalesInvoice(so, { id, at: so.deliveredAt, termsDays: org.paymentMethods.termsDays, pricesIncludeVat: org.paymentMethods.pricesIncludeVat, vatRatePct: org.vatRatePct, picksOf }))
+    so.invoiceId = id
+  }
+  org.nextInvoiceNo = String(next).padStart(4, '0')
+  const provById = new Map([...suppliers, ...moreSuppliers, ...buyers].map((x) => [x.id, x]))
+  for (const po of purchaseOrders.filter((x) => ['delivered', 'closed'].includes(x.status) && !x.invoiceId).sort((a, b) => a.deliveredAt.localeCompare(b.deliveredAt))) {
+    const mine = receipts.filter((r) => r.poId === po.id)
+    const number = nextProviderInvoiceNo(invoices, po.providerId)
+    invoices.push(buildPurchaseInvoice(po, mine, { number, at: mine.at(-1)?.receivedAt ?? po.deliveredAt, payDays: provById.get(po.providerId)?.payDays ?? 30, vatRatePct: org.vatRatePct }))
+    po.invoiceId = number
+    for (const r of mine) r.invoiceId = number
+  }
+}
+// every invoice knows its branch (the order's), for branch filters
+for (const inv of invoices) inv.branchId ??= orderById.get(inv.orderRef.id)?.branchId ?? null
+const payments = fillPayments({ invoices, handPayments: clone(handPayments), pos: purchaseOrders }).map((p) => ({ status: 'settled', ...p }))
 
 // ── assistant ────────────────────────────────────────────────────────────────
 const ctx = engineContext({ purchaseOrders, marketStats })
@@ -113,7 +137,54 @@ const recommendations = [...buildHistory({ visible: historyVisible, products, ba
 // ── providers, movements, stats, help ────────────────────────────────────────
 const providers = [...suppliers, ...moreSuppliers, ...buyers, ...directory, ...directoryProviders(), ...rfqBuyers]
 const movements = buildMovements({ receipts, salesOrders, returns, stockDocs })
+
+// Ratings we gave (decision 57): every delivered / closed PO except the two newest (PO-116 is the "rate now" demo path);
+// Figma's three Al Waha ratings kept (poRatings). Criteria scores sit around the overall score.
+const ratings = []
+{
+  const rnd = prng(5757)
+  const ratable = purchaseOrders.filter((p) => ['delivered', 'closed'].includes(p.status)).sort((a, b) => a.deliveredAt.localeCompare(b.deliveredAt))
+  for (const po of ratable.slice(0, -2)) {
+    const overall = poRatings[po.id] ?? rnd.pick([4, 4, 4, 5, 5])
+    const near = () => Math.max(1, Math.min(5, overall + rnd.pick([-1, 0, 0, 0, 1])))
+    const scores = { onTime: near(), quality: near(), prices: near(), response: near() }
+    const id = `RAT-${String(ratings.length + 1).padStart(4, '0')}`
+    ratings.push({ id, poId: po.id, providerId: po.providerId, byOrgId: org.id, scores, overall: Math.round(((scores.onTime + scores.quality + scores.prices + scores.response) / 4) * 10) / 10, note: null, public: true, at: DT(po.deliveredAt.slice(0, 10), '18:00'), byUserId: po.createdBy ?? settings.currentUserId })
+    po.ratingId = id
+  }
+}
+const invites = []
+
+// Provider directory fields (decision 57): joinedAt (Hijri year shown), a short "sells" text from the categories they
+// supply or offer, and listedCount (their Nabdi listings: offers here, else their Nabdi rating count as a stand-in).
+{
+  const productById = new Map(products.map((x) => [x.id, x]))
+  const supplied = new Map()
+  const add = (pid, productId) => { const c = productById.get(productId)?.category; if (!c) return; const m = supplied.get(pid) ?? new Map(); m.set(c.en, { c, n: (m.get(c.en)?.n ?? 0) + 1 }); supplied.set(pid, m) }
+  for (const po of purchaseOrders) for (const l of po.lines) add(po.providerId, l.productId)
+  for (const o of marketOffers) add(o.providerId, o.productId)
+  const join = (parts, and) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(and === 'و' ? ' و' : ', ')}${and === 'و' ? ' و' : ' and '}${parts.at(-1)}`)
+  const rnd = prng(4545)
+  for (const pv of providers) {
+    const cats = [...(supplied.get(pv.id)?.values() ?? [])].sort((a, b) => b.n - a.n || a.c.en.localeCompare(b.c.en)).slice(0, 3).map((x) => x.c)
+    pv.sells = cats.length ? { ar: join(cats.map((c) => c.ar), 'و'), en: join(cats.map((c) => c.en), 'and') } : pv.type ?? null
+    // one date inside each Hijri year 1443–1447; Al Waha joined in 1445 (Figma's provider detail)
+    pv.joinedAt = DT(pv.id === 'prv-al-waha' ? '2023-07-20' : ['2021-09-01', '2022-08-01', '2023-07-20', '2024-07-08', '2025-06-27'][rnd.int(0, 4)], '10:00')
+    pv.listedCount = marketOffers.filter((o) => o.providerId === pv.id).length || (pv.ratingsCount ?? 0)
+  }
+}
+
+// periodStats (decision 56): sales / cost / fees / expiry / purchases come from the records through the Reports
+// functions, so Dashboard and Reports tie; stock value stays as generated.
 const periodStats = buildPeriodStats({ stockTargets: BRANCH_TARGETS })
+{
+  const months = [...new Set(periodStats.map((r) => r.month))]
+  const branchIds = [...new Set(periodStats.map((r) => r.branchId))]
+  const derived = periodStatsFromRecords({ months, branchIds, salesOrders, batches, movements, stockDocs, invoices, purchaseOrders })
+  const key = (r) => `${r.month}|${r.branchId}`
+  const byKey = new Map(derived.map((r) => [key(r), r]))
+  for (const r of periodStats) Object.assign(r, { ...byKey.get(key(r)), month: r.month, branchId: r.branchId })
+}
 const topics = helpTopics.map((tp) => ({ ...tp, articleIds: articles.filter((a) => a.topicId === tp.id).map((a) => a.id) }))
 
 // ── write ────────────────────────────────────────────────────────────────────
@@ -121,7 +192,7 @@ const strip = (x) => JSON.parse(JSON.stringify(x, (k, v) => (k.startsWith('_') |
 const collections = {
   org, users, roles, settings, providers, products, batches, movements, stockDocs, listings, marketOffers, marketStats, cart,
   rfqs, rfqOffers, purchaseOrders, receipts, returns, salesOrders, invoices, payments, recommendations, notifications,
-  helpTopics: topics, articles, tickets, helpContact, periodStats,
+  helpTopics: topics, articles, tickets, helpContact, periodStats, ratings, invites,
 }
 await fs.mkdir(OUT, { recursive: true })
 for (const [name, data] of Object.entries(collections)) {

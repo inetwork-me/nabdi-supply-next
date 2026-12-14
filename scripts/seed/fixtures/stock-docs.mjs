@@ -6,7 +6,8 @@ import { t, HT, DT, TODAY } from '../lib.mjs'
 const N = 'br-nakheel'
 const O = 'br-olaya'
 
-const doc = (id, type, branchId, at, byUserId, reason, lines, f = {}) => ({ id, type, branchId, at, byUserId, reason, lines, ...f })
+// write-offs carry reasonKey (the Stock dialog's key) so Reports can tell expiry from other losses (decision 58)
+const doc = (id, type, branchId, at, byUserId, reason, lines, f = {}) => ({ id, type, branchId, at, byUserId, reason, ...(type === 'write-off' ? { reasonKey: 'expired' } : {}), lines, ...f })
 const EXPIRED = t('Expired', 'منتهية')
 
 // frame: Stock › Movements 43:20038 / 36:2163 · Write-off 43:27926 · Reports › Expiry losses 134:27935

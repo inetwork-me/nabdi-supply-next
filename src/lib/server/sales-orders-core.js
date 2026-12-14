@@ -6,6 +6,7 @@ import { reserveForSoLocked, releaseSoReservationLocked, shipSoStockLocked, isRe
 import { reconcileListingsLocked } from './listings-core'
 import { sendToPartyLocked } from './outbound'
 import { assertBranchAccess } from './access'
+import { issueSalesInvoiceLocked } from './invoices-core'
 import { nextSo } from '@/lib/domain/po-status'
 import { HOLDING } from '@/lib/domain/listings'
 import { planSoPicks, picksOf, nextShipmentNo as nextShipmentNoOf } from '@/lib/domain/sales-orders'
@@ -186,9 +187,11 @@ export async function shipSoLocked(soId, { trackingNo, method, driverId = null, 
   return res
 }
 
-/** Delivered (marked by the seller in v1). No stock change; the sales invoice is Wave 5 (so.invoiceId stays null). */
+/** Delivered (marked by the seller in v1). No stock change; the tax invoice is issued now (decision 54). */
 export async function deliverSoLocked(soId, { userId, deliveredAt = null } = {}) {
   const so = await loadSo(soId, userId)
   if (so.status !== 'shipped') throw new ActionError('soTransition', 409)
-  return advanceSoLocked(soId, 'deliver', { userId, patch: deliveredAt ? { deliveredAt } : {} })
+  await advanceSoLocked(soId, 'deliver', { userId, patch: deliveredAt ? { deliveredAt } : {} })
+  const { invoice } = await issueSalesInvoiceLocked(soId)
+  return { so: (await readCollection('salesOrders')).find((s) => s.id === soId), invoice }
 }

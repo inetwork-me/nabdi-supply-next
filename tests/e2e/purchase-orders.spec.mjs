@@ -79,7 +79,7 @@ test('a row opens the PO detail with its links', async ({ page }) => {
   if ((page.viewportSize()?.width ?? 0) >= 1024) {
     await expect(page.getByRole('link', { name: 'Receive shipment' })).toHaveAttribute('href', '/en/receiving/PO-1448-125')
   }
-  await expect(page.getByRole('link', { name: 'WH-INV-20931' })).toHaveAttribute('href', '/en/invoices')
+  await expect(page.getByRole('link', { name: 'WH-INV-20931' })).toHaveAttribute('href', '/en/invoices/WH-INV-20931')
   expect(errors).toEqual([])
 })
 

@@ -9,6 +9,7 @@
       "ar": "منتهية",
       "en": "Expired"
     },
+    "reasonKey": "expired",
     "lines": [
       {
         "productId": "prd-gauze",
@@ -27,6 +28,7 @@
       "ar": "منتهية",
       "en": "Expired"
     },
+    "reasonKey": "expired",
     "lines": [
       {
         "productId": "prd-latex-s",
@@ -45,6 +47,7 @@
       "ar": "منتهية",
       "en": "Expired"
     },
+    "reasonKey": "expired",
     "lines": [
       {
         "productId": "prd-steri-bags",
@@ -63,6 +66,7 @@
       "ar": "منتهية",
       "en": "Expired"
     },
+    "reasonKey": "expired",
     "lines": [
       {
         "productId": "prd-saline-500",
@@ -81,6 +85,7 @@
       "ar": "منتهية",
       "en": "Expired"
     },
+    "reasonKey": "expired",
     "lines": [
       {
         "productId": "prd-latex-m",

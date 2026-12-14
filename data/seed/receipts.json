@@ -60,7 +60,8 @@
     ],
     "status": "matched",
     "durationMin": 22,
-    "note": null
+    "note": null,
+    "invoiceId": "GMD-INV-48611"
   },
   {
     "id": "GRN-1448-089",
@@ -106,7 +107,8 @@
     ],
     "status": "discrepancy",
     "durationMin": 41,
-    "note": null
+    "note": null,
+    "invoiceId": "WH-INV-20932"
   },
   {
     "id": "GRN-1448-088",

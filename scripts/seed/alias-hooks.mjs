@@ -13,6 +13,10 @@ registerHooks({
       const file = path.join(SRC, path.extname(rel) ? rel : `${rel}.js`)
       return nextResolve(pathToFileURL(file).href, context)
     }
+    // extensionless relative imports inside src (Next resolves them; plain Node needs the .js)
+    if (specifier.startsWith('.') && !path.extname(specifier) && context.parentURL?.includes('/src/')) {
+      return nextResolve(`${specifier}.js`, context)
+    }
     return nextResolve(specifier, context)
   },
 })

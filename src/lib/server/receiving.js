@@ -3,6 +3,7 @@ import { readCollection, updateCollection, withStoreLock } from './store'
 import { ActionError } from './http'
 import { receiveIntoBatchLocked, holdForReturnLocked, releaseReturnHoldLocked, collectReturnLocked } from './stock-actions'
 import { advancePoLocked, allocateDocNoLocked, businessNow } from './procurement'
+import { recordPurchaseInvoiceLocked } from './invoices-core'
 import { matches } from '@/lib/domain/stock-views'
 import { listedByBatch } from '@/lib/domain/assistant'
 import { poTotalWithVat } from '@/lib/domain/po-status'
@@ -384,6 +385,8 @@ export function confirmReceipt(body, userId) {
       invoiceId: po.invoiceId ?? null, returnId, confirmedAt: at,
     }
     await updateCollection('receipts', (rows) => [...rows.filter((r) => !(r.status === 'draft' && r.poId === po.id)), receipt])
+    // The provider's invoice for what arrived good (decision 54); a PO billed on dispatch keeps its invoice.
+    if (!po.invoiceId) await recordPurchaseInvoiceLocked(po.id, { at })
 
     if (returnId) {
       await updateCollection('returns', (rows) => [

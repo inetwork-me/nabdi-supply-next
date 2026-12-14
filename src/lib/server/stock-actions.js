@@ -54,7 +54,7 @@ export function writeOffBatch(args) {
 }
 
 /** Same as writeOffBatch, for callers already inside withStoreLock (e.g. accepting a write-off recommendation). */
-export async function writeOffBatchLocked({ batchId, qty, reason, userId }) {
+export async function writeOffBatchLocked({ batchId, qty, reason, reasonKey = null, userId }) {
   const { today, at } = await nowIso()
   const batches = await readCollection('batches')
   const batch = batches.find((b) => b.id === batchId)
@@ -69,7 +69,7 @@ export async function writeOffBatchLocked({ batchId, qty, reason, userId }) {
   const year = toHijri(today).year
   const docs = await readCollection('stockDocs')
   const docId = nextDocNo(docs.filter((d) => d.type === 'write-off').map((d) => d.id), 'WO', year)
-  await updateCollection('stockDocs', (rows) => [...rows, { id: docId, type: 'write-off', branchId: batch.branchId, at, byUserId: userId, reason, lines: [{ productId: batch.productId, batchId, qty: q }] }])
+  await updateCollection('stockDocs', (rows) => [...rows, { id: docId, type: 'write-off', branchId: batch.branchId, at, byUserId: userId, reason, ...(reasonKey ? { reasonKey } : {}), lines: [{ productId: batch.productId, batchId, qty: q }] }])
 
   let updated
   await updateCollection('batches', (rows) => rows.map((b) => {

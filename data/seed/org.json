@@ -46,7 +46,7 @@
     }
   },
   "invoicePrefix": "INV-1448-",
-  "nextInvoiceNo": "0319",
+  "nextInvoiceNo": "0320",
   "paymentMethods": {
     "bankTransfer": true,
     "card": true,

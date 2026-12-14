@@ -60,7 +60,13 @@
       "quality": 4.7,
       "prices": 4.4,
       "response": 4.9
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات ووقاية وضمادات",
+      "en": "Consumables, Protection and Dressings"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 15
   },
   {
     "id": "prv-gulf",
@@ -108,7 +114,13 @@
       "quality": 4.6,
       "prices": 4.8,
       "response": 4.5
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وضمادات ومحاليل",
+      "en": "Consumables, Dressings and Solutions"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 18
   },
   {
     "id": "prv-nova",
@@ -156,7 +168,13 @@
       "quality": 4.4,
       "prices": 4.3,
       "response": 4.1
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وأجهزة ومطهرات",
+      "en": "Consumables, Devices and Antiseptics"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 16
   },
   {
     "id": "prv-al-riaya-trading",
@@ -204,7 +222,13 @@
       "quality": 4.1,
       "prices": 4,
       "response": 3.8
-    }
+    },
+    "sells": {
+      "ar": "ضمادات",
+      "en": "Dressings"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 22
   },
   {
     "id": "prv-al-rawabi",
@@ -252,7 +276,13 @@
       "quality": 4.2,
       "prices": 4,
       "response": 4.3
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات ووقاية وتنفّس",
+      "en": "Consumables, Protection and Respiratory"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 11
   },
   {
     "id": "prv-al-manar",
@@ -300,7 +330,13 @@
       "quality": 4.4,
       "prices": 4.2,
       "response": 4.5
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وضمادات ووقاية",
+      "en": "Consumables, Dressings and Protection"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 17
   },
   {
     "id": "prv-al-safwa",
@@ -348,7 +384,13 @@
       "quality": 4,
       "prices": 3.8,
       "response": 4.1
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات ووقاية ومطهرات",
+      "en": "Consumables, Protection and Antiseptics"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 9
   },
   {
     "id": "prv-al-noor-central",
@@ -396,7 +438,13 @@
       "quality": 4.3,
       "prices": 4.1,
       "response": 4.3999999999999995
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وتنفّس",
+      "en": "Consumables and Respiratory"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 31
   },
   {
     "id": "prv-al-reef",
@@ -444,7 +492,13 @@
       "quality": 4.1,
       "prices": 3.8999999999999995,
       "response": 4.199999999999999
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وضمادات ووقاية",
+      "en": "Consumables, Dressings and Protection"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 14
   },
   {
     "id": "prv-al-shifa",
@@ -497,7 +551,13 @@
       "quality": 4.6,
       "prices": 4.3,
       "response": 4.4
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات ووقاية وضمادات",
+      "en": "Consumables, Protection and Dressings"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 15
   },
   {
     "id": "prv-al-nukhba",
@@ -546,7 +606,13 @@
       "quality": 4.3,
       "prices": 4.4,
       "response": 4.2
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وضمادات ومطهرات",
+      "en": "Consumables, Dressings and Antiseptics"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 18
   },
   {
     "id": "prv-al-basma",
@@ -589,7 +655,13 @@
       "email": "purchasing@albasma-clinics.example",
       "whatsapp": "054 000 1301"
     },
-    "criteria": null
+    "criteria": null,
+    "sells": {
+      "ar": "عيادات أسنان",
+      "en": "Dental clinics"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-riaya-dispensary",
@@ -632,7 +704,13 @@
       "email": "admin@alriaya-dispensary.example",
       "whatsapp": "059 000 1401"
     },
-    "criteria": null
+    "criteria": null,
+    "sells": {
+      "ar": "مستوصف",
+      "en": "Dispensary"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-yasmeen",
@@ -681,7 +759,13 @@
       "quality": 4.9,
       "prices": 4.7,
       "response": 4.9
-    }
+    },
+    "sells": {
+      "ar": "مستهلكات وأجهزة وضمادات",
+      "en": "Consumables, Devices and Dressings"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 2
   },
   {
     "id": "prv-al-mada",
@@ -707,7 +791,13 @@
     "deliveryDays": 2,
     "coversMyProducts": 18,
     "cr": "1000000021",
-    "vatNo": "300000000000021"
+    "vatNo": "300000000000021",
+    "sells": {
+      "ar": "مستودع مستلزمات",
+      "en": "Supplies depot"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 126
   },
   {
     "id": "prv-al-murjan",
@@ -733,7 +823,13 @@
     "deliveryDays": 3,
     "coversMyProducts": 11,
     "cr": "1000000022",
-    "vatNo": "300000000000022"
+    "vatNo": "300000000000022",
+    "sells": {
+      "ar": "موزّع أدوية",
+      "en": "Pharma distributor"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 342
   },
   {
     "id": "prv-al-salam",
@@ -759,7 +855,13 @@
     "deliveryDays": 1,
     "coversMyProducts": 7,
     "cr": "1000000023",
-    "vatNo": "300000000000023"
+    "vatNo": "300000000000023",
+    "sells": {
+      "ar": "مستشفى (يبيع الفائض)",
+      "en": "Hospital (sells surplus)"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 58
   },
   {
     "id": "prv-al-aman",
@@ -785,7 +887,13 @@
     "deliveryDays": 4,
     "coversMyProducts": 5,
     "cr": "1000000024",
-    "vatNo": "300000000000024"
+    "vatNo": "300000000000024",
+    "sells": {
+      "ar": "أجهزة طبية",
+      "en": "Medical devices"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 87
   },
   {
     "id": "prv-al-fajr",
@@ -825,7 +933,13 @@
       "phone": "054 000 5000",
       "email": "sales@al-fajr-medical.example",
       "whatsapp": "054 000 5000"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 206
   },
   {
     "id": "prv-al-wadi",
@@ -865,7 +979,13 @@
       "phone": "054 000 5001",
       "email": "sales@al-wadi-medical.example",
       "whatsapp": "054 000 5001"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 17
   },
   {
     "id": "prv-al-bayan",
@@ -905,7 +1025,13 @@
       "phone": "054 000 5002",
       "email": "sales@al-bayan-medical.example",
       "whatsapp": "054 000 5002"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 211
   },
   {
     "id": "prv-al-nahda",
@@ -945,7 +1071,13 @@
       "phone": "054 000 5003",
       "email": "sales@al-nahda-medical.example",
       "whatsapp": "054 000 5003"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 44
   },
   {
     "id": "prv-al-saqr",
@@ -985,7 +1117,13 @@
       "phone": "054 000 5004",
       "email": "sales@al-saqr-medical.example",
       "whatsapp": "054 000 5004"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 185
   },
   {
     "id": "prv-al-qamar",
@@ -1025,7 +1163,13 @@
       "phone": "054 000 5005",
       "email": "sales@al-qamar-medical.example",
       "whatsapp": "054 000 5005"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 94
   },
   {
     "id": "prv-al-zahra",
@@ -1065,7 +1209,13 @@
       "phone": "054 000 5006",
       "email": "sales@al-zahra-medical.example",
       "whatsapp": "054 000 5006"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 145
   },
   {
     "id": "prv-al-ufuq",
@@ -1105,7 +1255,13 @@
       "phone": "054 000 5007",
       "email": "sales@al-ufuq-medical.example",
       "whatsapp": "054 000 5007"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 60
   },
   {
     "id": "prv-al-muntaza",
@@ -1145,7 +1301,13 @@
       "phone": "054 000 5008",
       "email": "sales@al-muntaza-medical.example",
       "whatsapp": "054 000 5008"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 147
   },
   {
     "id": "prv-al-diyar",
@@ -1185,7 +1347,13 @@
       "phone": "054 000 5009",
       "email": "sales@al-diyar-medical.example",
       "whatsapp": "054 000 5009"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 159
   },
   {
     "id": "prv-al-shuruq",
@@ -1225,7 +1393,13 @@
       "phone": "054 000 5010",
       "email": "sales@al-shuruq-medical.example",
       "whatsapp": "054 000 5010"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 92
   },
   {
     "id": "prv-al-sahra",
@@ -1265,7 +1439,13 @@
       "phone": "054 000 5011",
       "email": "sales@al-sahra-medical.example",
       "whatsapp": "054 000 5011"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 147
   },
   {
     "id": "prv-al-marwa",
@@ -1305,7 +1485,13 @@
       "phone": "054 000 5012",
       "email": "sales@al-marwa-medical.example",
       "whatsapp": "054 000 5012"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 66
   },
   {
     "id": "prv-al-burj",
@@ -1345,7 +1531,13 @@
       "phone": "054 000 5013",
       "email": "sales@al-burj-medical.example",
       "whatsapp": "054 000 5013"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 46
   },
   {
     "id": "prv-al-rimal",
@@ -1385,7 +1577,13 @@
       "phone": "054 000 5014",
       "email": "sales@al-rimal-medical.example",
       "whatsapp": "054 000 5014"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 88
   },
   {
     "id": "prv-al-nakhla",
@@ -1425,7 +1623,13 @@
       "phone": "054 000 5015",
       "email": "sales@al-nakhla-medical.example",
       "whatsapp": "054 000 5015"
-    }
+    },
+    "sells": {
+      "ar": "مستلزمات طبية",
+      "en": "Medical supplies"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 199
   },
   {
     "id": "prv-al-wurud",
@@ -1464,7 +1668,13 @@
       "phone": "053 000 3101",
       "email": "purchasing@al-wurud.example",
       "whatsapp": "053 000 3101"
-    }
+    },
+    "sells": {
+      "ar": "مستشفى",
+      "en": "Hospital"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-nada-clinics",
@@ -1503,7 +1713,13 @@
       "phone": "053 000 3102",
       "email": "purchasing@al-nada-clinics.example",
       "whatsapp": "053 000 3102"
-    }
+    },
+    "sells": {
+      "ar": "مجمع عيادات",
+      "en": "Clinics complex"
+    },
+    "joinedAt": "2023-07-20T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-khuzama",
@@ -1542,7 +1758,13 @@
       "phone": "053 000 3103",
       "email": "purchasing@al-khuzama.example",
       "whatsapp": "053 000 3103"
-    }
+    },
+    "sells": {
+      "ar": "مستوصف",
+      "en": "Clinic"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-amal-hospital",
@@ -1581,7 +1803,13 @@
       "phone": "053 000 3104",
       "email": "purchasing@al-amal-hospital.example",
       "whatsapp": "053 000 3104"
-    }
+    },
+    "sells": {
+      "ar": "مستشفى",
+      "en": "Hospital"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-dar-al-afiya",
@@ -1620,7 +1848,13 @@
       "phone": "053 000 3105",
       "email": "purchasing@dar-al-afiya.example",
       "whatsapp": "053 000 3105"
-    }
+    },
+    "sells": {
+      "ar": "عيادات",
+      "en": "Clinics"
+    },
+    "joinedAt": "2024-07-08T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-nukhba-complex",
@@ -1659,7 +1893,13 @@
       "phone": "053 000 3106",
       "email": "purchasing@al-nukhba-complex.example",
       "whatsapp": "053 000 3106"
-    }
+    },
+    "sells": {
+      "ar": "مجمع طبي",
+      "en": "Medical complex"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-sanabel",
@@ -1698,7 +1938,13 @@
       "phone": "053 000 3107",
       "email": "purchasing@al-sanabel.example",
       "whatsapp": "053 000 3107"
-    }
+    },
+    "sells": {
+      "ar": "مستشفى",
+      "en": "Hospital"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-masar",
@@ -1737,7 +1983,13 @@
       "phone": "053 000 3108",
       "email": "purchasing@al-masar.example",
       "whatsapp": "053 000 3108"
-    }
+    },
+    "sells": {
+      "ar": "مركز طبي",
+      "en": "Medical center"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-riyadh-smile",
@@ -1776,7 +2028,13 @@
       "phone": "053 000 3109",
       "email": "purchasing@riyadh-smile.example",
       "whatsapp": "053 000 3109"
-    }
+    },
+    "sells": {
+      "ar": "عيادة أسنان",
+      "en": "Dental clinic"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-amal-dispensary",
@@ -1815,7 +2073,13 @@
       "phone": "053 000 3110",
       "email": "purchasing@al-amal-dispensary.example",
       "whatsapp": "053 000 3110"
-    }
+    },
+    "sells": {
+      "ar": "مستوصف",
+      "en": "Dispensary"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-hayah-clinic",
@@ -1854,7 +2118,13 @@
       "phone": "053 000 3111",
       "email": "purchasing@al-hayah-clinic.example",
       "whatsapp": "053 000 3111"
-    }
+    },
+    "sells": {
+      "ar": "عيادة",
+      "en": "Clinic"
+    },
+    "joinedAt": "2021-09-01T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-majd-pharmacy",
@@ -1893,7 +2163,13 @@
       "phone": "053 000 3112",
       "email": "purchasing@al-majd-pharmacy.example",
       "whatsapp": "053 000 3112"
-    }
+    },
+    "sells": {
+      "ar": "صيدلية",
+      "en": "Pharmacy"
+    },
+    "joinedAt": "2025-06-27T10:00:00+03:00",
+    "listedCount": 0
   },
   {
     "id": "prv-al-rawdah-center",
@@ -1932,6 +2208,12 @@
       "phone": "053 000 3113",
       "email": "purchasing@al-rawdah-center.example",
       "whatsapp": "053 000 3113"
-    }
+    },
+    "sells": {
+      "ar": "مركز طبي",
+      "en": "Medical center"
+    },
+    "joinedAt": "2022-08-01T10:00:00+03:00",
+    "listedCount": 0
   }
 ]

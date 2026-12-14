@@ -18,6 +18,7 @@ export const POST = action(async (request) => {
     batchId: body.batchId,
     qty: body.qty,
     reason: { ar: ar.writeOff.reasons[key], en: en.writeOff.reasons[key] },
+    reasonKey: key,
     userId: user?.id ?? null,
   })
   return ok({ docId: res.docId, lossHalalas: res.lossHalalas, batchId: res.batch?.id })

@@ -33,7 +33,8 @@
     ],
     "subtotal": 73600,
     "vat": 11040,
-    "total": 84640
+    "total": 84640,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0315",
@@ -58,7 +59,8 @@
     ],
     "subtotal": 100800,
     "vat": 15120,
-    "total": 115920
+    "total": 115920,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0312",
@@ -83,7 +85,8 @@
     ],
     "subtotal": 55200,
     "vat": 8280,
-    "total": 63480
+    "total": 63480,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0305",
@@ -108,7 +111,8 @@
     ],
     "subtotal": 36800,
     "vat": 5520,
-    "total": 42320
+    "total": 42320,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0297",
@@ -134,7 +138,8 @@
     ],
     "subtotal": 45043,
     "vat": 6757,
-    "total": 51800
+    "total": 51800,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0288",
@@ -164,7 +169,8 @@
     ],
     "subtotal": 97400,
     "vat": 14610,
-    "total": 112010
+    "total": 112010,
+    "branchId": "br-nakheel"
   },
   {
     "id": "WH-INV-20931",
@@ -197,7 +203,8 @@
     ],
     "subtotal": 735000,
     "vat": 110250,
-    "total": 845250
+    "total": 845250,
+    "branchId": "br-nakheel"
   },
   {
     "id": "NV-77804",
@@ -220,7 +227,8 @@
     ],
     "subtotal": 190000,
     "vat": 28500,
-    "total": 218500
+    "total": 218500,
+    "branchId": "br-nakheel"
   },
   {
     "id": "RM-3318",
@@ -243,7 +251,8 @@
     ],
     "subtotal": 300000,
     "vat": 45000,
-    "total": 345000
+    "total": 345000,
+    "branchId": "br-nakheel"
   },
   {
     "id": "WH-INV-20544",
@@ -266,7 +275,8 @@
     ],
     "subtotal": 440000,
     "vat": 66000,
-    "total": 506000
+    "total": 506000,
+    "branchId": "br-nakheel"
   },
   {
     "id": "WH-INV-20217",
@@ -289,7 +299,8 @@
     ],
     "subtotal": 142980,
     "vat": 21447,
-    "total": 164427
+    "total": 164427,
+    "branchId": "br-nakheel"
   },
   {
     "id": "WH-INV-19980",
@@ -312,7 +323,8 @@
     ],
     "subtotal": 259120,
     "vat": 38868,
-    "total": 297988
+    "total": 297988,
+    "branchId": "br-nakheel"
   },
   {
     "id": "WH-INV-20702",
@@ -345,7 +357,8 @@
     ],
     "subtotal": 1935000,
     "vat": 290250,
-    "total": 2225250
+    "total": 2225250,
+    "branchId": "br-malaz"
   },
   {
     "id": "ASH-INV-5521",
@@ -383,7 +396,8 @@
     ],
     "subtotal": 801370,
     "vat": 120206,
-    "total": 921576
+    "total": 921576,
+    "branchId": "br-olaya"
   },
   {
     "id": "NKB-INV-2290",
@@ -416,7 +430,8 @@
     ],
     "subtotal": 532160,
     "vat": 79824,
-    "total": 611984
+    "total": 611984,
+    "branchId": "br-olaya"
   },
   {
     "id": "GMD-INV-48610",
@@ -444,7 +459,8 @@
     ],
     "subtotal": 336000,
     "vat": 50400,
-    "total": 386400
+    "total": 386400,
+    "branchId": "br-malaz"
   },
   {
     "id": "GMD-INV-48577",
@@ -467,7 +483,8 @@
     ],
     "subtotal": 1476000,
     "vat": 221400,
-    "total": 1697400
+    "total": 1697400,
+    "branchId": "br-olaya"
   },
   {
     "id": "YSM-INV-1187",
@@ -490,7 +507,8 @@
     ],
     "subtotal": 231000,
     "vat": 34650,
-    "total": 265650
+    "total": 265650,
+    "branchId": "br-nakheel"
   },
   {
     "id": "GMD-INV-48542",
@@ -513,7 +531,8 @@
     ],
     "subtotal": 235200,
     "vat": 35280,
-    "total": 270480
+    "total": 270480,
+    "branchId": "br-nakheel"
   },
   {
     "id": "ASH-INV-5490",
@@ -551,7 +570,8 @@
     ],
     "subtotal": 911000,
     "vat": 136650,
-    "total": 1047650
+    "total": 1047650,
+    "branchId": "br-nakheel"
   },
   {
     "id": "ASH-INV-5466",
@@ -574,7 +594,8 @@
     ],
     "subtotal": 216000,
     "vat": 32400,
-    "total": 248400
+    "total": 248400,
+    "branchId": "br-nakheel"
   },
   {
     "id": "NRC-INV-4100",
@@ -608,7 +629,8 @@
     ],
     "subtotal": 6978400,
     "vat": 1046760,
-    "total": 8025160
+    "total": 8025160,
+    "branchId": "br-olaya"
   },
   {
     "id": "RIF-INV-4107",
@@ -642,7 +664,8 @@
     ],
     "subtotal": 11014441,
     "vat": 1652166,
-    "total": 12666607
+    "total": 12666607,
+    "branchId": "br-nakheel"
   },
   {
     "id": "MNR-INV-4114",
@@ -676,7 +699,8 @@
     ],
     "subtotal": 4162373,
     "vat": 624356,
-    "total": 4786729
+    "total": 4786729,
+    "branchId": "br-malaz"
   },
   {
     "id": "RWB-INV-4121",
@@ -710,7 +734,8 @@
     ],
     "subtotal": 3376460,
     "vat": 506469,
-    "total": 3882929
+    "total": 3882929,
+    "branchId": "br-malaz"
   },
   {
     "id": "RWB-INV-4128",
@@ -744,7 +769,8 @@
     ],
     "subtotal": 1828440,
     "vat": 274266,
-    "total": 2102706
+    "total": 2102706,
+    "branchId": "br-nakheel"
   },
   {
     "id": "MNR-INV-4135",
@@ -778,7 +804,8 @@
     ],
     "subtotal": 2022180,
     "vat": 303327,
-    "total": 2325507
+    "total": 2325507,
+    "branchId": "br-malaz"
   },
   {
     "id": "RWB-INV-4142",
@@ -812,7 +839,8 @@
     ],
     "subtotal": 2062280,
     "vat": 309342,
-    "total": 2371622
+    "total": 2371622,
+    "branchId": "br-olaya"
   },
   {
     "id": "MNR-INV-4149",
@@ -846,7 +874,8 @@
     ],
     "subtotal": 15722804,
     "vat": 2358421,
-    "total": 18081225
+    "total": 18081225,
+    "branchId": "br-olaya"
   },
   {
     "id": "MNR-INV-4156",
@@ -880,7 +909,8 @@
     ],
     "subtotal": 9887000,
     "vat": 1483050,
-    "total": 11370050
+    "total": 11370050,
+    "branchId": "br-nakheel"
   },
   {
     "id": "MNR-INV-4163",
@@ -914,7 +944,8 @@
     ],
     "subtotal": 6222300,
     "vat": 933345,
-    "total": 7155645
+    "total": 7155645,
+    "branchId": "br-nakheel"
   },
   {
     "id": "RIF-INV-4170",
@@ -948,7 +979,8 @@
     ],
     "subtotal": 4340200,
     "vat": 651030,
-    "total": 4991230
+    "total": 4991230,
+    "branchId": "br-malaz"
   },
   {
     "id": "RWB-INV-4177",
@@ -982,7 +1014,8 @@
     ],
     "subtotal": 23945220,
     "vat": 3591783,
-    "total": 27537003
+    "total": 27537003,
+    "branchId": "br-nakheel"
   },
   {
     "id": "RIF-INV-4184",
@@ -1016,7 +1049,8 @@
     ],
     "subtotal": 6591000,
     "vat": 988650,
-    "total": 7579650
+    "total": 7579650,
+    "branchId": "br-olaya"
   },
   {
     "id": "RIF-INV-4191",
@@ -1050,7 +1084,8 @@
     ],
     "subtotal": 5115600,
     "vat": 767340,
-    "total": 5882940
+    "total": 5882940,
+    "branchId": "br-malaz"
   },
   {
     "id": "SFW-INV-4198",
@@ -1084,7 +1119,8 @@
     ],
     "subtotal": 7650000,
     "vat": 1147500,
-    "total": 8797500
+    "total": 8797500,
+    "branchId": "br-olaya"
   },
   {
     "id": "NRC-INV-4205",
@@ -1118,7 +1154,8 @@
     ],
     "subtotal": 990760,
     "vat": 148614,
-    "total": 1139374
+    "total": 1139374,
+    "branchId": "br-nakheel"
   },
   {
     "id": "SFW-INV-4212",
@@ -1152,7 +1189,8 @@
     ],
     "subtotal": 5714980,
     "vat": 857247,
-    "total": 6572227
+    "total": 6572227,
+    "branchId": "br-olaya"
   },
   {
     "id": "SFW-INV-4219",
@@ -1186,7 +1224,8 @@
     ],
     "subtotal": 10516100,
     "vat": 1577415,
-    "total": 12093515
+    "total": 12093515,
+    "branchId": "br-nakheel"
   },
   {
     "id": "RWB-INV-4226",
@@ -1220,7 +1259,8 @@
     ],
     "subtotal": 2592780,
     "vat": 388917,
-    "total": 2981697
+    "total": 2981697,
+    "branchId": "br-malaz"
   },
   {
     "id": "RIF-INV-4233",
@@ -1254,7 +1294,8 @@
     ],
     "subtotal": 2223440,
     "vat": 333516,
-    "total": 2556956
+    "total": 2556956,
+    "branchId": "br-olaya"
   },
   {
     "id": "RIF-INV-4240",
@@ -1288,7 +1329,8 @@
     ],
     "subtotal": 3484200,
     "vat": 522630,
-    "total": 4006830
+    "total": 4006830,
+    "branchId": "br-malaz"
   },
   {
     "id": "SFW-INV-4247",
@@ -1322,7 +1364,8 @@
     ],
     "subtotal": 2308380,
     "vat": 346257,
-    "total": 2654637
+    "total": 2654637,
+    "branchId": "br-nakheel"
   },
   {
     "id": "SFW-INV-4254",
@@ -1351,7 +1394,8 @@
     ],
     "subtotal": 672500,
     "vat": 100875,
-    "total": 773375
+    "total": 773375,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0250",
@@ -1382,7 +1426,8 @@
     ],
     "subtotal": 317000,
     "vat": 47550,
-    "total": 364550
+    "total": 364550,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0251",
@@ -1408,7 +1453,8 @@
     ],
     "subtotal": 57000,
     "vat": 8550,
-    "total": 65550
+    "total": 65550,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0252",
@@ -1439,7 +1485,8 @@
     ],
     "subtotal": 174000,
     "vat": 26100,
-    "total": 200100
+    "total": 200100,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0253",
@@ -1470,7 +1517,8 @@
     ],
     "subtotal": 173000,
     "vat": 25950,
-    "total": 198950
+    "total": 198950,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0254",
@@ -1506,7 +1554,8 @@
     ],
     "subtotal": 50550,
     "vat": 7583,
-    "total": 58133
+    "total": 58133,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0255",
@@ -1537,7 +1586,8 @@
     ],
     "subtotal": 121000,
     "vat": 18150,
-    "total": 139150
+    "total": 139150,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0256",
@@ -1573,7 +1623,8 @@
     ],
     "subtotal": 309750,
     "vat": 46463,
-    "total": 356213
+    "total": 356213,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0257",
@@ -1599,7 +1650,8 @@
     ],
     "subtotal": 27000,
     "vat": 4050,
-    "total": 31050
+    "total": 31050,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0258",
@@ -1625,7 +1677,8 @@
     ],
     "subtotal": 60000,
     "vat": 9000,
-    "total": 69000
+    "total": 69000,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0259",
@@ -1656,7 +1709,8 @@
     ],
     "subtotal": 94500,
     "vat": 14175,
-    "total": 108675
+    "total": 108675,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0260",
@@ -1692,7 +1746,8 @@
     ],
     "subtotal": 260000,
     "vat": 39000,
-    "total": 299000
+    "total": 299000,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0261",
@@ -1718,7 +1773,8 @@
     ],
     "subtotal": 52000,
     "vat": 7800,
-    "total": 59800
+    "total": 59800,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0262",
@@ -1754,7 +1810,8 @@
     ],
     "subtotal": 100050,
     "vat": 15008,
-    "total": 115058
+    "total": 115058,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0263",
@@ -1790,7 +1847,8 @@
     ],
     "subtotal": 102500,
     "vat": 15375,
-    "total": 117875
+    "total": 117875,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0264",
@@ -1816,7 +1874,8 @@
     ],
     "subtotal": 72500,
     "vat": 10875,
-    "total": 83375
+    "total": 83375,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0265",
@@ -1852,7 +1911,8 @@
     ],
     "subtotal": 156000,
     "vat": 23400,
-    "total": 179400
+    "total": 179400,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0266",
@@ -1878,7 +1938,8 @@
     ],
     "subtotal": 13500,
     "vat": 2025,
-    "total": 15525
+    "total": 15525,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0267",
@@ -1904,7 +1965,8 @@
     ],
     "subtotal": 58000,
     "vat": 8700,
-    "total": 66700
+    "total": 66700,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0268",
@@ -1940,7 +2002,8 @@
     ],
     "subtotal": 184500,
     "vat": 27675,
-    "total": 212175
+    "total": 212175,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0269",
@@ -1976,7 +2039,8 @@
     ],
     "subtotal": 99500,
     "vat": 14925,
-    "total": 114425
+    "total": 114425,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0270",
@@ -2002,7 +2066,8 @@
     ],
     "subtotal": 20000,
     "vat": 3000,
-    "total": 23000
+    "total": 23000,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0271",
@@ -2028,7 +2093,8 @@
     ],
     "subtotal": 90000,
     "vat": 13500,
-    "total": 103500
+    "total": 103500,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0272",
@@ -2054,7 +2120,8 @@
     ],
     "subtotal": 20000,
     "vat": 3000,
-    "total": 23000
+    "total": 23000,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0273",
@@ -2080,7 +2147,8 @@
     ],
     "subtotal": 330000,
     "vat": 49500,
-    "total": 379500
+    "total": 379500,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0274",
@@ -2111,7 +2179,8 @@
     ],
     "subtotal": 134500,
     "vat": 20175,
-    "total": 154675
+    "total": 154675,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0275",
@@ -2142,7 +2211,8 @@
     ],
     "subtotal": 166000,
     "vat": 24900,
-    "total": 190900
+    "total": 190900,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0276",
@@ -2173,7 +2243,8 @@
     ],
     "subtotal": 113000,
     "vat": 16950,
-    "total": 129950
+    "total": 129950,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0277",
@@ -2209,7 +2280,8 @@
     ],
     "subtotal": 238250,
     "vat": 35738,
-    "total": 273988
+    "total": 273988,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0278",
@@ -2235,7 +2307,8 @@
     ],
     "subtotal": 9500,
     "vat": 1425,
-    "total": 10925
+    "total": 10925,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0279",
@@ -2261,7 +2334,8 @@
     ],
     "subtotal": 115000,
     "vat": 17250,
-    "total": 132250
+    "total": 132250,
+    "branchId": "br-olaya"
   },
   {
     "id": "INV-1448-0280",
@@ -2292,7 +2366,8 @@
     ],
     "subtotal": 203000,
     "vat": 30450,
-    "total": 233450
+    "total": 233450,
+    "branchId": "br-nakheel"
   },
   {
     "id": "INV-1448-0281",
@@ -2323,6 +2398,120 @@
     ],
     "subtotal": 41500,
     "vat": 6225,
-    "total": 47725
+    "total": 47725,
+    "branchId": "br-olaya"
+  },
+  {
+    "id": "INV-1448-0319",
+    "number": "INV-1448-0319",
+    "kind": "sales",
+    "orderRef": {
+      "type": "salesOrder",
+      "id": "SO-1448-065"
+    },
+    "issuedAt": "2026-12-10T09:10:00+03:00",
+    "dueAt": "2027-01-09",
+    "status": "issued",
+    "supplyDate": "2026-12-10",
+    "zatcaReportedAt": "2026-12-10T09:10:00+03:00",
+    "sentVia": {
+      "whatsapp": null,
+      "sms": null,
+      "email": null,
+      "printed": false
+    },
+    "counterpartyId": "prv-al-yasmeen",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-gloves-m",
+        "qty": 120,
+        "priceHalalas": 2750,
+        "batchIds": [
+          "B-2610-0156"
+        ]
+      }
+    ],
+    "subtotal": 330000,
+    "vat": 49500,
+    "total": 379500
+  },
+  {
+    "id": "WH-INV-20932",
+    "number": "WH-INV-20932",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-116"
+    },
+    "issuedAt": "2026-12-04T11:05:00+03:00",
+    "dueAt": "2027-01-03",
+    "status": "awaiting-payment",
+    "counterpartyId": "prv-al-waha",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-masks",
+        "qty": 280,
+        "priceHalalas": 390
+      },
+      {
+        "productId": "prd-gloves-l",
+        "qty": 200,
+        "priceHalalas": 2280
+      },
+      {
+        "productId": "prd-tongue-depressors",
+        "qty": 100,
+        "priceHalalas": 1070
+      }
+    ],
+    "subtotal": 672200,
+    "vat": 100830,
+    "total": 773030
+  },
+  {
+    "id": "GMD-INV-48611",
+    "number": "GMD-INV-48611",
+    "kind": "purchase",
+    "orderRef": {
+      "type": "purchaseOrder",
+      "id": "PO-1448-118"
+    },
+    "issuedAt": "2026-12-07T12:20:00+03:00",
+    "dueAt": "2027-01-06",
+    "status": "awaiting-payment",
+    "counterpartyId": "prv-gulf",
+    "branchId": "br-nakheel",
+    "lines": [
+      {
+        "productId": "prd-thermometer",
+        "qty": 120,
+        "priceHalalas": 3200
+      },
+      {
+        "productId": "prd-gauze",
+        "qty": 150,
+        "priceHalalas": 1820
+      },
+      {
+        "productId": "prd-n95",
+        "qty": 100,
+        "priceHalalas": 3600
+      },
+      {
+        "productId": "prd-urine-bag",
+        "qty": 230,
+        "priceHalalas": 980
+      },
+      {
+        "productId": "prd-ecg-electrodes",
+        "qty": 140,
+        "priceHalalas": 840
+      }
+    ],
+    "subtotal": 1360000,
+    "vat": 204000,
+    "total": 1564000
   }
 ]

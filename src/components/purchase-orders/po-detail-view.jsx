@@ -365,7 +365,7 @@ function DeliveryCard({ data, f, className }) {
           label={t('detail.delivery.invoice')}
           value={
             data.invoice ? (
-              <Link href="/invoices" className="text-primary underline-offset-4 hover:underline">
+              <Link href={`/invoices/${encodeURIComponent(data.invoice.id)}`} className="text-primary underline-offset-4 hover:underline">
                 <bdi dir="ltr">{data.invoice.id}</bdi>
               </Link>
             ) : (

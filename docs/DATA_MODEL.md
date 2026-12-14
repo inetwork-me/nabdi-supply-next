@@ -267,3 +267,42 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
     - **Ship:** a shipment number already used on another order returns 409 `trackingTaken`. The number must reach the buyer by at least one channel or be printed, else 409 `notSent`.
     - **Checkout credit:** the check adds each PO's own VAT.
     - **Sidebar badge:** the new sales-orders badge counts the branch in view.
+
+### Wave 5 decisions (lead; see docs/WAVE5_SCREEN_MAP.md §5)
+
+53. **Invoice status is derived.** What screens show comes from `domain/invoices.js` `invoiceDisplayStatus(inv, payments, {today})`, using payments, `dueAt` and the app's today.
+    - Sales: paid · overdue{days} · partlyPaid · notSent · due.
+    - Purchases: paid · transferring · overdue{days} · dueSoon{days} (≤ 7 days) · awaiting.
+    - The stored `invoices.status` is re-stored after every write (`storedStatusFor`) for old readers, but never trusted for display.
+54. **When invoices are created:**
+    - **Sales invoice:** issued when an SO is delivered (`deliverSoLocked` → `issueSalesInvoiceLocked`, idempotent). It's numbered `INV-1448-NNNN` from the invoices collection, and `org.nextInvoiceNo` follows.
+    - **Purchase invoice:** recorded when a receipt is confirmed (`confirmReceipt` → `recordPurchaseInvoiceLocked`). It covers good units × PO price, numbered in the provider's own series (mocked) and due after `provider.payDays`. A PO billed on dispatch (WH-INV-20931) keeps its invoice.
+    - **Backfill:** the seed build issues INV-1448-0319 for SO-1448-065, WH-INV-20932 for PO-1448-116 and GMD-INV-48611 for PO-1448-118.
+    - Every invoice stores `branchId` (its order's).
+    - **Credit:** a purchase invoice on net terms takes `org.creditAvailableHalalas`; a settled payment out gives it back.
+55. **Payment status:** payments gain `status: 'settled' | 'pending'`, plus `byUserId` and `note`.
+    - A bank transfer out stays `pending` (shown as «قيد التحويل») until the provider confirms (`confirmPaymentOutLocked`, mocked). mada settles at once.
+    - Pending payments out don't count in «عليك للمزوّدين», and only one pending payment per invoice is allowed (409 `paymentPending`).
+    - Payments out are dated today. Money in can be dated back, but not before the invoice.
+56. **periodStats from the records:** the seed build re-derives `periodStats` sales / cogs / fees / expiryLoss / purchases from the records with the Reports functions (`periodStatsFromRecords`), so Dashboard and Reports tie. This supersedes 6.12 for those fields; `stockValueHalalas` is unchanged.
+    - New 6-month totals: sales 43,719.43, cost 34,631.20, gross 9,088.23, expiry 2,190.00.
+    - Purchases are now the real invoice totals, much larger than before (seed realism note, data wins).
+57. **Ratings and invites:**
+    - **`ratings`** `{id RAT-NNNN, poId, providerId, byOrgId, scores{onTime,quality,prices,response}, overall, note, public, at, byUserId}`. There is one per delivered PO of ours. Rating adds a running mean into the provider's `rating`, `criteria` and `ratingsCount` ("ratings on Nabdi"). The seed rates 37 POs and leaves PO-116 / PO-118 as the "rate now" path.
+    - **`invites`** `{id INVT-NNNN, name, mobile, email, channels, message, sentVia, at, expiresAt (+14 d), status}`; `expired` is derived on read.
+    - **Providers gain:**
+      - `joinedAt` (Al Waha 1445);
+      - `sells {ar,en}` (their top categories);
+      - `listedCount` (offers on the marketplace, else their Nabdi rating count as a stand-in).
+    - **Write-off docs** carry `reasonKey` (expired / damaged / recalled / countShortage).
+58. **Reports definitions** (`domain/reports.js`):
+    - **Windows:** month presets are whole Hijri months (m3 / m6 = the last N closed months); day presets are rolling. "Before" is the same length just before.
+    - **Revenue** is recognised at `deliveredAt`, net of VAT, one event per batch pick.
+    - **Profit and losses:**
+      - Gross = revenue − batch cost; deal sales below cost stay inside gross.
+      - Expiry loss = expired write-offs at cost; other write-offs are `otherLoss`. Both sit outside gross.
+      - Net = gross − losses − fees = `rollUp(rows).profit` = Dashboard profit.
+    - **Near-expiry deals:** "saved" = Σ min(cost, revenue) over deal sales actually sold.
+    - **Stock ageing:** live batches only. A product is «راكد» after 60 days without a sale and «بطيء» when it sold < 10% of on hand in 60 days.
+    - **Margin badge:** < 0 destructive, < 10 warning, < 14 secondary, ≥ 14 success.
+    - **Exports:** CSV with a UTF-8 BOM ("Excel"), and a print page for PDF.
