@@ -1,6 +1,5 @@
 {
   "title": "Purchase orders",
-  "subtitle": "Track your orders from approval until they arrive, then receive them and check they match.",
   "crumbs": {
     "home": "Home",
     "purchaseOrders": "Purchase orders"
@@ -126,17 +125,6 @@
     "damaged_proposed": "{qty} damaged"
   },
   "detail": {
-    "subtitle": "{created} on {date} · {arrival}",
-    "createdFrom": {
-      "market": "Created by {name} from the marketplace",
-      "rfq": "Created by {name} from {id}",
-      "assistant": "Created by {name} from an assistant recommendation",
-      "manual": "Created by {name}"
-    },
-    "arrivesToday": "Arrives at {branch} today",
-    "arrivesTomorrow_proposed": "Arrives at {branch} tomorrow",
-    "arrivesOn_proposed": "Arrives at {branch} on {date}",
-    "arrivedOn_proposed": "Arrived at {branch} on {date}",
     "statusCard": {
       "title": "Order status",
       "shipped": "The provider shipped it on {date} (shipment {shipment}); it arrives today before {time}.",
@@ -213,8 +201,7 @@
       "beforeVat": "Before VAT",
       "vat": "VAT {pct}",
       "totalWithVat": "Total with VAT"
-    },
-    "subtitleNoArrival_proposed": "{created} on {date}"
+    }
   },
   "approve": {
     "title": "Approve this purchase order?",

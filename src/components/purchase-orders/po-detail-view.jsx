@@ -93,21 +93,6 @@ export function PoDetailView({ data }) {
       )),
   ].filter(Boolean)
 
-  // Subtitle: who created it, from where, when · where and when it arrives.
-  const name = f.pick(data.creator?.name) || '—'
-  const created = t(`detail.createdFrom.${['market', 'rfq', 'assistant'].includes(po.source) && (po.source !== 'rfq' || po.rfqId) ? po.source : 'manual'}`, { name, id: po.rfqId ?? '' })
-  const branchName = f.pick(data.branch?.name)
-  let arrival = null
-  if (po.deliveredAt) arrival = t('detail.arrivedOn_proposed', { branch: branchName, date: f.hijri(po.deliveredAt) })
-  else if (po.status !== 'cancelled' && po.expectedAt) {
-    if (row.relDays === 0) arrival = t('detail.arrivesToday', { branch: branchName })
-    else if (row.relDays === 1) arrival = t('detail.arrivesTomorrow_proposed', { branch: branchName })
-    else arrival = t('detail.arrivesOn_proposed', { branch: branchName, date: f.hijri(po.expectedAt) })
-  }
-  const subtitle = arrival
-    ? t('detail.subtitle', { created, date: f.hijri(po.createdAt), arrival })
-    : t('detail.subtitleNoArrival_proposed', { created, date: f.hijri(po.createdAt) })
-
   return (
     <>
       <PageCrumbs
@@ -123,7 +108,6 @@ export function PoDetailView({ data }) {
             <bdi dir="ltr">{po.id}</bdi> · {providerName}
           </>
         }
-        description={linkRfq(subtitle, po.rfqId)}
         actions={headerActions}
         primary={primary}
       />
@@ -390,18 +374,5 @@ function DeliveryCard({ data, f, className }) {
         </SummaryBox>
       </div>
     </Card>
-  )
-}
-
-/** The RFQ id inside the subtitle becomes a link to that RFQ (it stays LTR inside Arabic). */
-function linkRfq(text, rfqId) {
-  if (!rfqId || !text.includes(rfqId)) return text
-  const [before, ...rest] = text.split(rfqId)
-  return (
-    <>
-      {before}
-      <Link href={`/rfq/${encodeURIComponent(rfqId)}`} dir="ltr" className="text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm">{rfqId}</Link>
-      {rest.join(rfqId)}
-    </>
   )
 }

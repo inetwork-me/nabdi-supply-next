@@ -79,14 +79,12 @@ export function PoError({ tab = 'inProgress' }) {
   )
 }
 
-/** Detail fallback: header, status card, items, three cards. */
+/** Detail fallback: status card, items, three cards. */
 export function PoDetailLoading() {
   const t = useTranslations('purchaseOrders')
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-4 lg:gap-6">
       <span className="sr-only">{t('title')}</span>
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[560px] max-w-full" />
       <Skeleton className="h-[188px] rounded-xl" />
       <Skeleton className="h-[344px] rounded-xl" />
       <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">

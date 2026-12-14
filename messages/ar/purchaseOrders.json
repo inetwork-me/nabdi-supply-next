@@ -1,6 +1,5 @@
 {
   "title": "أوامر الشراء",
-  "subtitle": "تابع أوامرك من الاعتماد لين توصلك، واستلمها وتأكد إنها مطابقة.",
   "crumbs": {
     "home": "الرئيسية",
     "purchaseOrders": "أوامر الشراء"
@@ -126,17 +125,6 @@
     "damaged_proposed": "{qty} تالف"
   },
   "detail": {
-    "subtitle": "{created} {date} · {arrival}",
-    "createdFrom": {
-      "market": "أنشئ من السوق بواسطة {name}",
-      "rfq": "أنشئ من {id} بواسطة {name}",
-      "assistant": "أنشئ من توصية المساعد بواسطة {name}",
-      "manual": "أنشئ بواسطة {name}"
-    },
-    "arrivesToday": "يوصل {branch} اليوم",
-    "arrivesTomorrow_proposed": "يوصل {branch} بكرة",
-    "arrivesOn_proposed": "يوصل {branch} {date}",
-    "arrivedOn_proposed": "وصل {branch} {date}",
     "statusCard": {
       "title": "حالة الأمر",
       "shipped": "شحنه المزوّد {date} برقم شحنة {shipment}، ويوصل اليوم قبل الساعة {time}.",
@@ -213,8 +201,7 @@
       "beforeVat": "قبل الضريبة",
       "vat": "ضريبة القيمة المضافة {pct}",
       "totalWithVat": "الإجمالي مع الضريبة"
-    },
-    "subtitleNoArrival_proposed": "{created} {date}"
+    }
   },
   "approve": {
     "title": "تعتمد أمر الشراء هذا؟",

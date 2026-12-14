@@ -1,6 +1,7 @@
 'use client'
 
-// Purchase orders page top (map §4.0): Page Header (Export list + New purchase order) and the Segmented Tabs row.
+// Purchase orders page top (v1.1 compact): sr-only title; Segmented Tabs at the start, «Page actions» (Export list +
+// New purchase order) at the end.
 // Tabs are routes (router.push, locale kept). New purchase order has no designed flow → /rfq/new (lead decision).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -31,7 +32,6 @@ export function PoPageTop({ tab, onExport }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport }}
       primary={{ label: t('actions.newPo'), icon: 'add', href: NEW_PO_HREF }}
       tabs={
