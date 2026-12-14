@@ -93,7 +93,7 @@ export function CheckoutView({ data }) {
           { label: t('crumbs.checkout') },
         ]}
       />
-      <PageHeader title={t('checkout.title')} description={t('checkout.subtitle')} />
+      <PageHeader title={t('checkout.title')} />
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_380px] lg:gap-6">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
           <Card className="min-w-0 gap-4">

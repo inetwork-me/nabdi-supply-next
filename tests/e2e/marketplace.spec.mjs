@@ -62,7 +62,6 @@ for (const locale of ['ar', 'en']) {
     const errors = trackErrors(page)
     await page.goto(`/${locale}/marketplace/products/prd-gloves-m`)
     await expect(h1(page, GLOVES[locale])).toBeVisible()
-    await expect(txt(page, locale === 'ar' ? 'NS-GLV-M100 · مستهلكات · 5 مزوّدين يبيعونه الحين' : 'NS-GLV-M100 · Consumables · 5 providers selling it now')).toBeVisible()
     await expect(page.getByRole('heading', { name: locale === 'ar' ? 'اشترِ من العرض المختار' : 'Buy the chosen offer' })).toBeVisible()
     await expect(txt(page, locale === 'ar' ? '5,152.00 ر.س' : 'SAR 5,152.00')).toBeVisible()
 
@@ -106,7 +105,6 @@ test.describe('writes', () => {
     await page.getByRole('button', { name: T.en.place }).click()
     await expect(page).toHaveURL(/\/en\/marketplace\/placed\?pos=PO-1448-128,PO-1448-129$/)
     await expect(h1(page, T.en.placed)).toBeVisible()
-    await expect(txt(page, 'Split into 2 purchase orders awaiting approval by Fahad Al Qahtani')).toBeVisible()
     await expect(page.getByRole('link', { name: 'Gulf Medical Depot' })).toHaveAttribute('href', '/en/purchase-orders/PO-1448-128')
     await expect(page.getByRole('link', { name: 'Track purchase orders' })).toHaveAttribute('href', '/en/purchase-orders/approval')
 

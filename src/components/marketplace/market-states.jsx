@@ -21,19 +21,9 @@ function Busy({ children }) {
   )
 }
 
-function HeaderSkeleton() {
-  return (
-    <div className="flex flex-col gap-2">
-      <Skeleton className="h-9 w-96 max-w-full" />
-      <Skeleton className="h-5 w-[480px] max-w-full" />
-    </div>
-  )
-}
-
 export function ProductLoading() {
   return (
     <Busy>
-      <HeaderSkeleton />
       <Skeleton className="h-[440px] rounded-xl" />
       <div className="grid gap-4 lg:grid-cols-[1fr_360px] lg:gap-6">
         <Skeleton className="h-[540px] rounded-xl max-lg:h-72" />
@@ -47,7 +37,6 @@ export function ProductLoading() {
 export function CartLoading() {
   return (
     <Busy>
-      <HeaderSkeleton />
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_380px] lg:gap-6">
         <div className="flex flex-col gap-4 lg:gap-6">
           <Skeleton className="h-16 rounded-xl" />
@@ -63,7 +52,6 @@ export function CartLoading() {
 export function PlacedLoading() {
   return (
     <Busy>
-      <HeaderSkeleton />
       <Skeleton className="mx-auto h-[420px] w-full max-w-[560px] rounded-xl" />
     </Busy>
   )

@@ -66,7 +66,7 @@ export function CartView({ data }) {
   return (
     <>
       {crumbs}
-      <PageHeader title={t('cart.title')} description={t('cart.subtitle', { products: data.productCount, providers: data.providerCount })} secondary={shop} />
+      <PageHeader title={t('cart.title')} secondary={shop} />
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_380px] lg:gap-6">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
           <Alert variant="info">

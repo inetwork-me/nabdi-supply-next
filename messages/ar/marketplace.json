@@ -1,6 +1,5 @@
 {
   "title": "السوق",
-  "subtitle": "اشترِ من مزوّدين نبضي مباشرة: قارن الأسعار والصلاحية والتوصيل، وأضف للسلة.",
   "crumbs": {
     "home": "الرئيسية",
     "marketplace": "السوق",
@@ -113,7 +112,6 @@
     "deals": "عرض {from} إلى {to} من {total, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}"
   },
   "product": {
-    "subtitle": "{code} · {category} · {count, plural, one {مزوّد واحد يبيعه الحين} two {مزوّدين يبيعونه الحين} few {# مزوّدين يبيعونه الحين} other {# مزوّد يبيعونه الحين}}",
     "offers": {
       "title": "عروض المزوّدين",
       "caption": "{count, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}} · مرتبة بالسعر · السعر للعلبة قبل الضريبة",
@@ -168,7 +166,6 @@
   },
   "cart": {
     "title": "السلة",
-    "subtitle": "{products, plural, one {منتج واحد} two {منتجين} few {# منتجات} other {# منتج}} من {providers, plural, one {مزوّد واحد} two {مزوّدين اثنين} few {# مزوّدين} other {# مزوّد}} · كل مزوّد له أمر شراء لحاله",
     "splitTitle": "طلبك بيطلع في {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}}",
     "splitBody": "كل مزوّد يجهّز ويوصّل طلبه لحاله، وتتابع كل أمر من صفحة أوامر الشراء.",
     "providerMeta": "★ {rating} · يوصل {days} · {date}",
@@ -192,7 +189,6 @@
   },
   "checkout": {
     "title": "إتمام الطلب",
-    "subtitle": "حدد وين يوصل الطلب ومتى، وطريقة الدفع",
     "delivery": {
       "title": "التوصيل",
       "caption": "{count, plural, one {الطلب يوصل للفرع اللي تختاره} two {الطلبين يوصلون لنفس الفرع} other {الطلبات توصل لنفس الفرع}}",
@@ -232,8 +228,6 @@
   },
   "placed": {
     "title": "طلبك وصل للمزوّدين",
-    "subtitleApproved": "انعتمد تلقائي وطلع منه {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}}",
-    "subtitlePending_proposed": "طلع منه {count, plural, one {أمر شراء واحد} two {أمرين شراء} few {# أوامر شراء} other {# أمر شراء}} بانتظار اعتماد {approver}",
     "cardTitle": "أرسلنا الطلب للمزوّدين",
     "cardBody": "كل مزوّد بيأكد التجهيز خلال ساعتين، ويوصلك إشعار مع كل خطوة.",
     "cardTitlePending_proposed": "أرسلنا الطلب للاعتماد",

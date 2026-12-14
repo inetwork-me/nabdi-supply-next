@@ -43,15 +43,11 @@ export function PlacedView({ data }) {
       </>
     )
   }
-  const count = data.rows.length
   const approver = data.approver ? f.pick(data.approver.name) : ''
   return (
     <>
       {crumbs}
-      <PageHeader
-        title={t('placed.title')}
-        description={data.pending ? t('placed.subtitlePending_proposed', { count, approver }) : t('placed.subtitleApproved', { count })}
-      />
+      <PageHeader title={t('placed.title')} />
       <Card className="mx-auto w-full max-w-[560px] items-stretch gap-5 text-center md:p-8">
         <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-success-soft text-success" aria-hidden="true">
           <Icon name="tick-circle" size={28} />

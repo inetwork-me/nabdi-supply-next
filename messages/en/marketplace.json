@@ -1,6 +1,5 @@
 {
   "title": "Marketplace",
-  "subtitle": "Buy straight from Nabdi providers: compare price, shelf life and delivery, then add to cart.",
   "crumbs": {
     "home": "Home",
     "marketplace": "Marketplace",
@@ -113,7 +112,6 @@
     "deals": "Showing {from} to {to} of {total, plural, one {1 deal} other {# deals}}"
   },
   "product": {
-    "subtitle": "{code} · {category} · {count, plural, one {1 provider selling it now} other {# providers selling it now}}",
     "offers": {
       "title": "Provider offers",
       "caption": "{count, plural, one {1 offer} other {# offers}} · sorted by price · price per box before VAT",
@@ -168,7 +166,6 @@
   },
   "cart": {
     "title": "Cart",
-    "subtitle": "{products, plural, one {1 product} other {# products}} from {providers, plural, one {1 provider} other {# providers}} · each provider gets its own purchase order",
     "splitTitle": "Your order becomes {count, plural, one {1 purchase order} other {# purchase orders}}",
     "splitBody": "Each provider prepares and delivers its own part, and you track each order on the Purchase orders page.",
     "providerMeta": "★ {rating} · delivers in {days} · {date}",
@@ -192,7 +189,6 @@
   },
   "checkout": {
     "title": "Checkout",
-    "subtitle": "Choose where and when the order arrives, and how you pay",
     "delivery": {
       "title": "Delivery",
       "caption": "{count, plural, one {The order goes to the branch you choose} other {All orders go to the same branch}}",
@@ -232,8 +228,6 @@
   },
   "placed": {
     "title": "Your order reached the providers",
-    "subtitleApproved": "Approved automatically and split into {count, plural, one {1 purchase order} other {# purchase orders}}",
-    "subtitlePending_proposed": "Split into {count, plural, one {1 purchase order} other {# purchase orders}} awaiting approval by {approver}",
     "cardTitle": "We sent the order to the providers",
     "cardBody": "Each provider confirms preparation within 2 hours, and you get a notification at every step.",
     "cardTitlePending_proposed": "We sent the order for approval",

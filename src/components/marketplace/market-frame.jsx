@@ -44,7 +44,6 @@ export function MarketPageTop({ tab, cartCount = 0 }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       secondary={{ label: t('actions.requestPrices'), icon: 'document-text', href: RFQ_HREF }}
       primary={{ label: cartCount ? t('actions.cart', { count: cartCount }) : t('crumbs.cart'), icon: 'shopping-cart', href: CART_HREF }}
       tabs={

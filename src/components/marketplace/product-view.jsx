@@ -109,7 +109,6 @@ export function ProductView({ data }) {
       />
       <PageHeader
         title={name}
-        description={t('product.subtitle', { code: product.code, category: f.pick(product.category), count: data.providerCount })}
         secondary={{ label: t('actions.requestPrices'), icon: 'document-text', href: rfqHref }}
       />
 
