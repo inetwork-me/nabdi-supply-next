@@ -430,3 +430,17 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - The sidebar Notifications count showed the badge's default "Confirmed" after the Dir swap; set back to 5 on 10 frames.
   - Topic cards made equal height again per row in both languages, with the count pinned to the bottom.
 - Audit: no overlaps, no overflow, no Arabic in the English frames, no clipped frames.
+
+## Compact page top · all pages (2026-12-14, user request)
+- User: remove the page headlines everywhere and put the page CTAs on the same row as the segmented tabs; only the Dashboard home keeps a header, made smaller.
+- Done on all 15 module pages (3:3–3:17), AR + EN, 1440 + 768, every screen, dialog, sheet, toast and state frame. 488 «Page header» instances removed; none left.
+- Rule applied:
+  - The page name lives only in the header breadcrumb (last crumb); the breadcrumbs already carried it (detail pages show the record, e.g. `PO-1448-125`).
+  - Page CTAs move into a «Page actions» group at the end of the «Tabs row» (tabs at the start). Order left→right in both languages: other row buttons (Export, Repeat a past order, List a product…) · Secondary (Outline) · Primary. So the primary sits next to the tabs in Arabic (rightmost of the group) and last in English.
+  - No tabs → an actions-only «Page actions» row at the end side (left in AR, right in EN), 104 such rows (detail pages, Settings sections, Compare, dialogs over them).
+  - No tabs and no actions → nothing; the content starts right under the header.
+  - 768: the round primary icon button moves with the others (same row as the tabs).
+  - Dashboard (18 frames): the «لوحة التحكم» title + description block becomes a one-line «Greeting» row: greeting in AR/Title (EN/Title), date in Body sm muted, on the start side («صباح الخير يا ريم، عندك 3 قرارات تنتظرك اليوم» · «1 رجب 1448 هـ»). The CTAs (طلب تسعير جديد, رفع قائمة نواقص, Repeat a past order) sit on the tabs row like every other page.
+  - The page description lines (e.g. detail meta «أنشأته ريم العتيبي من السوق…») are dropped with the title.
+- Prototype links on the moved buttons kept (238 before = 238 after; buttons cloned with their reactions).
+- Script: `compact-top` text node 192:2 on _Scripts (`await eval(t.characters)(page,opts)`).
