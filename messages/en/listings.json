@@ -1,1 +1,289 @@
-{}
+{
+  "title": "My listings",
+  "subtitle": "What you sell to other providers: quantity, price, views and units sold. Batches go out earliest expiry first.",
+  "crumbs": {
+    "home": "Home",
+    "listings": "My listings"
+  },
+  "actions": {
+    "listProduct": "List a product",
+    "editListing": "Edit listing",
+    "pauseListing": "Pause listing",
+    "resumeListing_proposed": "Resume listing",
+    "endListing_proposed": "Remove listing",
+    "publishDraft_proposed": "List on the market",
+    "deleteDraft_proposed": "Delete draft",
+    "relist_proposed": "List again",
+    "saveDraft": "Save draft",
+    "publish": "List on the market",
+    "saveChanges": "Save changes",
+    "viewListing": "View listing",
+    "cancel": "Cancel",
+    "close": "Close",
+    "clearFilters": "Clear filters",
+    "tryAgain": "Try again",
+    "filters": "Filters",
+    "more": "More options",
+    "viewBatch_proposed": "View batch",
+    "viewOrder_proposed": "View order",
+    "backToList_proposed": "Back to my listings",
+    "editDraft_proposed": "Edit draft"
+  },
+  "tabs": {
+    "label": "Listing sections",
+    "active": "Active",
+    "pausedDrafts": "Paused & drafts",
+    "ended": "Ended"
+  },
+  "kpi": {
+    "listedValue": "Listed value now",
+    "activeCount": "{count, plural, =0 {No active listings} one {1 active listing} other {# active listings}}",
+    "listingsBadge": "{count, plural, one {1 listing} other {# listings}}",
+    "sales30": "Sales, last 30 days",
+    "vsPrev": "vs the month before",
+    "profit": "Profit on sales",
+    "afterDealLoss": "after deal losses",
+    "views": "Views",
+    "last30": "Last 30 days"
+  },
+  "filters": {
+    "search": "Search product or batch",
+    "allBranches": "All branches",
+    "period": {
+      "label": "Period",
+      "last30": "Last 30 days",
+      "last90_proposed": "Last 90 days",
+      "all_proposed": "All time"
+    },
+    "allStatuses": "All statuses",
+    "results": "{count, plural, =0 {No listings} one {1 listing} other {# listings}}"
+  },
+  "cols": {
+    "product": "Product and batch",
+    "sold": "Sold",
+    "views": "Views",
+    "status": "Listing status",
+    "price": "Price per box",
+    "actions": "Options"
+  },
+  "cells": {
+    "productMeta": "{code} · {batch}",
+    "moreBatches": "{batch} +{count}",
+    "soldOf": "{sold} of {listed} sold",
+    "listedToday": "Listed today",
+    "listedOn": "Listed since {date}",
+    "views": "{count, plural, =0 {No views} one {1 view} other {# views}}",
+    "noSalesYet": "No sales yet",
+    "lastSale": "Sold {date}",
+    "readyQty": "{qty} {unit} ready",
+    "assistantDraft": "Draft from the assistant",
+    "notListedYet": "Not listed yet",
+    "pausedByYou": "Paused by you",
+    "belowSafety": "Fell below safety stock",
+    "pausedOn": "Paused {date}",
+    "soldOut": "All sold",
+    "removedBeforeExpiry": "Removed before expiry",
+    "removedByYou": "Removed by you",
+    "endedOn": "Ended {date}",
+    "removedOn": "Removed {date}",
+    "perBox": "{price}",
+    "wasPrice": "Was {price}"
+  },
+  "status": {
+    "new": "New",
+    "deal": "Near-expiry deal",
+    "almostSoldOut": "Almost sold out",
+    "active": "Active",
+    "draft": "Draft",
+    "paused": "Paused",
+    "autoPaused": "Auto-paused",
+    "soldOut": "Sold out",
+    "expired": "Expired",
+    "removed": "Removed"
+  },
+  "pager": "Showing {from} to {to} of {total, plural, one {1 listing} other {# listings}}",
+  "detail": {
+    "subtitleDeal": "Near-expiry deal at {pct}% off · listed since {date} · {code}",
+    "subtitle_proposed": "Listed since {date} · {code}",
+    "subtitleDraft_proposed": "Draft · {code}",
+    "kpi": {
+      "listed": "Listed",
+      "fromBatches": "{count, plural, one {from 1 batch} other {from # batches}}",
+      "sold": "Sold",
+      "ofListed": "of the listed quantity",
+      "views": "Views",
+      "requestedBy": "{count, plural, =0 {No orders yet} one {1 provider ordered} other {# providers ordered}}",
+      "result": "Result so far",
+      "insteadOf": "instead of {amount} if it expired",
+      "qtyBadge": "{qty} {unit}"
+    },
+    "batches": {
+      "title": "Batches in this listing",
+      "caption": "Earliest expiry sells first, then the oldest",
+      "cols": {
+        "batch": "Batch",
+        "qty": "Quantity",
+        "expiry": "Expiry",
+        "order": "Sell order",
+        "value": "Remaining value at cost"
+      },
+      "cost": "Cost per box {price}",
+      "left": "{left} of {listed} left",
+      "soldFrom": "{qty} sold",
+      "expires": "Expires {date}",
+      "inDays": "{days, plural, =0 {today} one {in 1 day} other {in # days}}",
+      "sellsFirst": "Sells first",
+      "next": "Next",
+      "soldOut_proposed": "Sold out"
+    },
+    "result": {
+      "title": "Profit and loss",
+      "caption": "On {qty} {unit} sold",
+      "sales": "Sales ({qty} × {price})",
+      "cost": "Batch cost ({qty} × {price})",
+      "net": "Result",
+      "lossTitle": "A small loss beats losing the whole batch",
+      "lossBody": "If you didn't sell, {qty} {unit} would expire and you'd lose {amount}. With the discount you've lost only {loss} so far.",
+      "profitTitle_proposed": "This listing is making a profit",
+      "profitBody_proposed": "Your profit so far is {amount} on {qty} {unit}, a {pct}% margin.",
+      "noSales_proposed": "Nothing sold yet. The result shows once you get an order."
+    },
+    "market": {
+      "title": "Your price and the market",
+      "caption": "{count, plural, =0 {No one else sells this on the market} one {The same product from 1 other provider} other {The same product from # other providers}}",
+      "yourPrice": "Your price",
+      "median": "Market median",
+      "cheapestOther": "Cheapest other offer",
+      "floor": "Lowest allowed price (cost + minimum margin)",
+      "cheapestTitle": "Assistant: yours is the cheapest offer on the market",
+      "cheapestBody": "If {qty} {unit} of the first batch are still left in a week, it will suggest a bigger discount.",
+      "aboveTitle_proposed": "Assistant: your price is above the cheapest offer",
+      "aboveBody_proposed": "Lower it to {price} to be the cheapest offer and sell faster.",
+      "floorDeal_proposed": "Lowest allowed price (biggest discount {pct}%)"
+    },
+    "sales": {
+      "title": "Latest sales",
+      "caption": "{count, plural, =0 {No orders from this listing} one {1 order from this listing} other {# orders from this listing}}",
+      "captionOneBatch": "all from the first batch",
+      "cols": {
+        "buyer": "Buyer",
+        "qty": "Quantity",
+        "date": "Sale date",
+        "status": "Order status",
+        "amount": "Amount before VAT"
+      },
+      "empty_proposed": "When a provider orders from this listing, the order shows here.",
+      "status_proposed": {
+        "awaiting": "Awaiting your reply",
+        "preparing": "Preparing",
+        "ready": "Ready to ship",
+        "shipped": "On the way",
+        "delivered": "Delivered",
+        "declined": "Declined",
+        "cancelled": "Cancelled",
+        "late": "Late"
+      }
+    }
+  },
+  "sheet": {
+    "newTitle": "List a product on the market",
+    "newDescription": "Providers see the listing and order from it; batches go out earliest expiry first.",
+    "editTitle": "Edit listing",
+    "editDescription": "Changes apply to new orders only; orders already placed keep their price.",
+    "product": "Product",
+    "productPlaceholder_proposed": "Choose a product",
+    "productHelp": "You have {qty} {unit} at {branch}",
+    "productHelpEdit": "{qty} {unit} left in the listing",
+    "batch": "Batch",
+    "batchOption": "Expires {date} · {batch}",
+    "batchHelp": "Earliest expiry, sells first",
+    "batchHelpEdit": "Then the second batch",
+    "batchAll_proposed": "All batches (earliest expiry first)",
+    "qty": "Quantity listed",
+    "qtyHelp": "{qty} {unit} available",
+    "qtyHelpEdit": "Left in the listing",
+    "price": "Price per box",
+    "priceHelp": "Suggested {min} to {max}",
+    "minOrder": "Minimum order",
+    "minOrderValue": "{qty} {unit}",
+    "delivery": "Delivery",
+    "deliveryOption": "{days, plural, =0 {Same day} one {Within 1 day} other {Within # days}}",
+    "summary": {
+      "value": "Listing value ({qty} × {price})",
+      "valueLeft": "Remaining value ({qty} × {price})",
+      "cost": "Batch cost ({qty} × {price})",
+      "costLeft": "Its cost ({qty} × {price})",
+      "profit": "Expected profit if all sells",
+      "netLeft": "Result if all sells"
+    },
+    "suggestionTitle": "The assistant suggested this",
+    "suggestionBody": "You use {daily} a day and have {onHand}, and the market ordered {demand} in the last 30 days. What's left after listing lasts you {days} days.",
+    "belowCostTitle": "The price is {diff} a box below cost",
+    "belowCostBody": "That's on purpose: better than losing {amount} if the batch expires.",
+    "errors": {
+      "productRequired_proposed": "Choose a product",
+      "batchRequired_proposed": "Choose a batch",
+      "qtyRequired_proposed": "Enter a quantity",
+      "qtyAboveFree_proposed": "Only {qty} {unit} are free to list (after reserved and listed units)",
+      "belowSafety_proposed": "Listing this much takes your stock below safety stock ({qty} {unit})",
+      "priceRequired_proposed": "Enter a price",
+      "priceBelowFloor_proposed": "The lowest allowed price is {price} (cost + minimum margin {pct}%)",
+      "dealTooDeep_proposed": "The biggest discount allowed on near-expiry deals is {pct}%",
+      "priceAboveCeiling_proposed": "The price is far above the market median; providers won't order at it",
+      "minOrderAboveQty_proposed": "The minimum order must be less than the listed quantity",
+      "batchExpired_proposed": "This batch has expired and can't be listed"
+    }
+  },
+  "pause": {
+    "title": "Pause this listing?",
+    "description": "Buyers can't order from it, and orders already placed go ahead as normal. You can resume it any time.",
+    "listing": "Listing",
+    "left": "Left",
+    "leftValue": "{qty} {unit} {batches, plural, one {from 1 batch} other {from # batches}}",
+    "nearestExpiry": "Nearest expiry",
+    "nearestValue": "{date} · {left}",
+    "openOrders": "Open orders",
+    "none": "None",
+    "openCount_proposed": "{count, plural, one {1 order} other {# orders}}",
+    "warnTitle": "The first batch expires {left}",
+    "warnBody": "If it stays paused more than a week, the assistant reminds you so you don't lose the {qty} {unit} left of it.",
+    "confirm": "Pause listing"
+  },
+  "end_proposed": {
+    "title": "Remove this listing from the market?",
+    "description": "The listing moves to Ended and the units go back to your stock. Orders already placed go ahead as normal.",
+    "confirm": "Remove listing"
+  },
+  "toasts": {
+    "published": "{qty} {unit} of {product} listed on the market",
+    "publishedBody": "You'll find it at the top of Active listings",
+    "draftSaved_proposed": "Draft saved",
+    "draftSavedBody_proposed": "You'll find it under Paused & drafts",
+    "saved_proposed": "Changes saved",
+    "paused_proposed": "Paused the {product} listing",
+    "pausedBody_proposed": "Resume it any time from Paused & drafts",
+    "resumed_proposed": "The {product} listing is back on the market",
+    "ended_proposed": "Removed the {product} listing from the market",
+    "failed_proposed": "We couldn't save. Try again.",
+    "draftDeleted_proposed": "Draft deleted"
+  },
+  "states": {
+    "loading": "Loading your listings",
+    "emptyTitle": "You have no listings on the market yet",
+    "emptyBody": "List your surplus stock or batches close to expiry, and the assistant suggests the quantity and price.",
+    "errorTitle": "We couldn't load your listings",
+    "errorBody_proposed": "Something went wrong with the connection. Try again in a moment.",
+    "noPausedTitle_proposed": "No paused listings or drafts",
+    "noEndedTitle_proposed": "No ended listings yet",
+    "noResultsTitle_proposed": "No listings match your search",
+    "notFound_proposed": "We couldn't find this listing"
+  },
+  "units": {
+    "box": "{count, plural, one {box} other {boxes}}"
+  },
+  "deleteDraft_proposed": {
+    "title": "Delete this draft?",
+    "description": "The draft moves to Ended and never goes on the market. No units are held for it.",
+    "confirm": "Delete draft"
+  }
+}

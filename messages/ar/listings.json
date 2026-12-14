@@ -1,1 +1,289 @@
-{}
+{
+  "title": "منتجاتي المعروضة",
+  "subtitle": "اللي تعرضه للمزوّدين الثانيين: الكمية والسعر والمشاهدات واللي انباع. التشغيلات تنعرض الأقرب انتهاءً أول.",
+  "crumbs": {
+    "home": "الرئيسية",
+    "listings": "منتجاتي المعروضة"
+  },
+  "actions": {
+    "listProduct": "اعرض منتج",
+    "editListing": "عدّل العرض",
+    "pauseListing": "أوقف العرض",
+    "resumeListing_proposed": "رجّع العرض",
+    "endListing_proposed": "شيل العرض",
+    "publishDraft_proposed": "اعرضها بالسوق",
+    "deleteDraft_proposed": "احذف المسودة",
+    "relist_proposed": "اعرضه مرة ثانية",
+    "saveDraft": "احفظ مسودة",
+    "publish": "اعرض بالسوق",
+    "saveChanges": "احفظ التعديل",
+    "viewListing": "شوف العرض",
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "clearFilters": "مسح الفلاتر",
+    "tryAgain": "جرّب مرة ثانية",
+    "filters": "الفلاتر",
+    "more": "خيارات أكثر",
+    "viewBatch_proposed": "شوف التشغيلة",
+    "viewOrder_proposed": "شوف الطلب",
+    "backToList_proposed": "ارجع لعروضك",
+    "editDraft_proposed": "عدّل المسودة"
+  },
+  "tabs": {
+    "label": "أقسام العروض",
+    "active": "نشطة",
+    "pausedDrafts": "موقوفة ومسودات",
+    "ended": "انتهت"
+  },
+  "kpi": {
+    "listedValue": "قيمة المعروض الحين",
+    "activeCount": "{count, plural, =0 {ما فيه عرض نشط} one {عرض نشط واحد} two {عرضين نشطين} few {# عروض نشطة} other {# عرض نشط}}",
+    "listingsBadge": "{count, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}",
+    "sales30": "مبيعات آخر 30 يوم",
+    "vsPrev": "عن الشهر اللي قبله",
+    "profit": "ربح المبيعات",
+    "afterDealLoss": "بعد خسارة العروض",
+    "views": "المشاهدات",
+    "last30": "آخر 30 يوم"
+  },
+  "filters": {
+    "search": "دوّر بالمنتج أو التشغيلة",
+    "allBranches": "كل الفروع",
+    "period": {
+      "label": "الفترة",
+      "last30": "آخر 30 يوم",
+      "last90_proposed": "آخر 90 يوم",
+      "all_proposed": "كل الفترات"
+    },
+    "allStatuses": "كل الحالات",
+    "results": "{count, plural, =0 {ولا عرض} one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}"
+  },
+  "cols": {
+    "product": "المنتج والتشغيلة",
+    "sold": "انباع",
+    "views": "المشاهدات",
+    "status": "حالة العرض",
+    "price": "سعر العلبة",
+    "actions": "خيارات"
+  },
+  "cells": {
+    "productMeta": "{code} · {batch}",
+    "moreBatches": "{batch} +{count}",
+    "soldOf": "{sold} من {listed} انباعت",
+    "listedToday": "عرضتها اليوم",
+    "listedOn": "معروض من {date}",
+    "views": "{count, plural, =0 {ما فيه مشاهدات} one {مشاهدة وحدة} two {مشاهدتين} few {# مشاهدات} other {# مشاهدة}}",
+    "noSalesYet": "ما فيه بيع للحين",
+    "lastSale": "آخر بيع {date}",
+    "readyQty": "{qty} {unit} جاهزة",
+    "assistantDraft": "مسودة من المساعد",
+    "notListedYet": "ما انعرضت للحين",
+    "pausedByYou": "وقفتها أنت",
+    "belowSafety": "نزل تحت مخزون الأمان",
+    "pausedOn": "وقفت {date}",
+    "soldOut": "خلصت الكمية",
+    "removedBeforeExpiry": "شلناها قبل الانتهاء",
+    "removedByYou": "شلتها أنت",
+    "endedOn": "انتهت {date}",
+    "removedOn": "انشالت {date}",
+    "perBox": "{price}",
+    "wasPrice": "كان {price}"
+  },
+  "status": {
+    "new": "جديد",
+    "deal": "عرض قرب الانتهاء",
+    "almostSoldOut": "يخلص قريب",
+    "active": "نشط",
+    "draft": "مسودة",
+    "paused": "موقوف",
+    "autoPaused": "موقوف تلقائي",
+    "soldOut": "انباعت كلها",
+    "expired": "انتهت صلاحيتها",
+    "removed": "انشالت"
+  },
+  "pager": "عرض {from} إلى {to} من {total, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}",
+  "detail": {
+    "subtitleDeal": "عرض قرب الانتهاء بخصم {pct}% · معروض من {date} · {code}",
+    "subtitle_proposed": "معروض من {date} · {code}",
+    "subtitleDraft_proposed": "مسودة · {code}",
+    "kpi": {
+      "listed": "المعروض",
+      "fromBatches": "{count, plural, one {من تشغيلة وحدة} two {من تشغيلتين} few {من # تشغيلات} other {من # تشغيلة}}",
+      "sold": "انباع",
+      "ofListed": "من المعروض",
+      "views": "المشاهدات",
+      "requestedBy": "{count, plural, =0 {ما طلب منها أحد للحين} one {طلب منها مزوّد واحد} two {طلبوا منها مزوّدين} few {طلبوا منها # مزوّدين} other {طلبوا منها # مزوّد}}",
+      "result": "النتيجة للحين",
+      "insteadOf": "بدل {amount} لو انتهت",
+      "qtyBadge": "{qty} {unit}"
+    },
+    "batches": {
+      "title": "التشغيلات في العرض",
+      "caption": "الأقرب انتهاءً تنباع أول، وبعدها الأقدم",
+      "cols": {
+        "batch": "التشغيلة",
+        "qty": "الكمية",
+        "expiry": "الانتهاء",
+        "order": "ترتيب البيع",
+        "value": "قيمة الباقي بالتكلفة"
+      },
+      "cost": "تكلفة العلبة {price}",
+      "left": "{left} من {listed} باقية",
+      "soldFrom": "انباع منها {qty}",
+      "expires": "تنتهي {date}",
+      "inDays": "{days, plural, =0 {اليوم} one {بعد يوم} two {بعد يومين} few {بعد # أيام} other {بعد # يوم}}",
+      "sellsFirst": "تنباع أول",
+      "next": "بعدها",
+      "soldOut_proposed": "خلصت"
+    },
+    "result": {
+      "title": "الربح والخسارة",
+      "caption": "على {qty} {unit} انباعت",
+      "sales": "المبيعات ({qty} × {price})",
+      "cost": "تكلفة التشغيلة ({qty} × {price})",
+      "net": "النتيجة",
+      "lossTitle": "خسارة صغيرة أحسن من خسارة التشغيلة كلها",
+      "lossBody": "لو ما بعتها، {qty} {unit} تنتهي وتخسر {amount}. بالخصم خسارتك للحين {loss} بس.",
+      "profitTitle_proposed": "العرض يربح",
+      "profitBody_proposed": "ربحك للحين {amount} على {qty} {unit}، بهامش {pct}%.",
+      "noSales_proposed": "ما انباع شي للحين، النتيجة تطلع أول ما يوصلك طلب."
+    },
+    "market": {
+      "title": "سعرك والسوق",
+      "caption": "{count, plural, =0 {ما يبيعه أحد ثاني بالسوق} one {نفس المنتج عند مزوّد واحد ثاني} two {نفس المنتج عند مزوّدين ثانيين} few {نفس المنتج عند # مزوّدين ثانيين} other {نفس المنتج عند # مزوّد ثاني}}",
+      "yourPrice": "سعرك",
+      "median": "متوسط السوق",
+      "cheapestOther": "أرخص عرض ثاني",
+      "floor": "أقل سعر مسموح (التكلفة + أقل هامش)",
+      "cheapestTitle": "المساعد: سعرك أرخص عرض بالسوق",
+      "cheapestBody": "لو بقي {qty} {unit} من التشغيلة الأولى بعد أسبوع، بيقترح عليك خصم أكبر.",
+      "aboveTitle_proposed": "المساعد: سعرك أعلى من أرخص عرض",
+      "aboveBody_proposed": "لو نزلته لـ{price} تصير أرخص عرض بالسوق وتبيع أسرع.",
+      "floorDeal_proposed": "أقل سعر مسموح (أكبر خصم {pct}%)"
+    },
+    "sales": {
+      "title": "آخر المبيعات",
+      "caption": "{count, plural, =0 {ما فيه طلبات من هذا العرض} one {طلب واحد من هذا العرض} two {طلبين من هذا العرض} few {# طلبات من هذا العرض} other {# طلب من هذا العرض}}",
+      "captionOneBatch": "كلها من التشغيلة الأولى",
+      "cols": {
+        "buyer": "المشتري",
+        "qty": "الكمية",
+        "date": "تاريخ البيع",
+        "status": "حالة الطلب",
+        "amount": "المبلغ قبل الضريبة"
+      },
+      "empty_proposed": "أول ما يطلب مزوّد من هذا العرض، يطلع طلبه هنا.",
+      "status_proposed": {
+        "awaiting": "بانتظار قبولك",
+        "preparing": "قيد التجهيز",
+        "ready": "جاهز للشحن",
+        "shipped": "في الطريق",
+        "delivered": "انسلّم",
+        "declined": "مرفوض",
+        "cancelled": "ملغى",
+        "late": "متأخر"
+      }
+    }
+  },
+  "sheet": {
+    "newTitle": "اعرض منتج بالسوق",
+    "newDescription": "المزوّدين يشوفون العرض ويطلبون منه، والتشغيلات تطلع الأقرب انتهاءً أول.",
+    "editTitle": "عدّل العرض",
+    "editDescription": "التعديل يطبق على الطلبات الجاية بس، والطلبات اللي جت تكمل بسعرها.",
+    "product": "المنتج",
+    "productPlaceholder_proposed": "اختر منتج",
+    "productHelp": "عندك {qty} {unit} ب{branch}",
+    "productHelpEdit": "باقي منه {qty} {unit} بالعرض",
+    "batch": "التشغيلة",
+    "batchOption": "تنتهي {date} · {batch}",
+    "batchHelp": "الأقرب انتهاءً، تنباع أول",
+    "batchHelpEdit": "وبعدها التشغيلة الثانية",
+    "batchAll_proposed": "كل التشغيلات (الأقرب انتهاءً أول)",
+    "qty": "الكمية المعروضة",
+    "qtyHelp": "المتوفر {qty} {unit}",
+    "qtyHelpEdit": "الباقي بالعرض",
+    "price": "سعر العلبة",
+    "priceHelp": "المقترح من {min} إلى {max}",
+    "minOrder": "أقل طلب",
+    "minOrderValue": "{qty} {unit}",
+    "delivery": "التوصيل",
+    "deliveryOption": "{days, plural, =0 {نفس اليوم} one {خلال يوم} two {خلال يومين} few {خلال # أيام} other {خلال # يوم}}",
+    "summary": {
+      "value": "قيمة العرض ({qty} × {price})",
+      "valueLeft": "قيمة الباقي ({qty} × {price})",
+      "cost": "تكلفة التشغيلة ({qty} × {price})",
+      "costLeft": "تكلفته ({qty} × {price})",
+      "profit": "الربح المتوقع لو انباعت كلها",
+      "netLeft": "النتيجة لو انباع كله"
+    },
+    "suggestionTitle": "هذا اقتراح المساعد",
+    "suggestionBody": "تصرف {daily} باليوم وعندك {onHand}، والسوق طلب {demand} آخر 30 يوم. الباقي بعد العرض يكفيك {days} يوم.",
+    "belowCostTitle": "السعر تحت التكلفة بـ {diff} للعلبة",
+    "belowCostBody": "وهذا مقصود: أحسن من خسارة {amount} لو انتهت التشغيلة.",
+    "errors": {
+      "productRequired_proposed": "اختر المنتج",
+      "batchRequired_proposed": "اختر التشغيلة",
+      "qtyRequired_proposed": "اكتب الكمية",
+      "qtyAboveFree_proposed": "المتوفر للعرض {qty} {unit} بس (بعد المحجوز والمعروض)",
+      "belowSafety_proposed": "لو عرضت هالكمية ينزل مخزونك تحت مخزون الأمان ({qty} {unit})",
+      "priceRequired_proposed": "اكتب السعر",
+      "priceBelowFloor_proposed": "أقل سعر مسموح {price} (التكلفة + أقل هامش {pct}%)",
+      "dealTooDeep_proposed": "أكبر خصم مسموح على عروض قرب الانتهاء {pct}%",
+      "priceAboveCeiling_proposed": "السعر أعلى من متوسط السوق بكثير، المزوّدين ما بيطلبون منه",
+      "minOrderAboveQty_proposed": "أقل طلب لازم يكون أقل من الكمية المعروضة",
+      "batchExpired_proposed": "هالتشغيلة انتهت صلاحيتها وما تنعرض"
+    }
+  },
+  "pause": {
+    "title": "توقف هذا العرض؟",
+    "description": "المشترين ما يقدرون يطلبون منه، والطلبات اللي جت قبل تكمل عادي. ترجعه بأي وقت.",
+    "listing": "العرض",
+    "left": "الباقي",
+    "leftValue": "{qty} {unit} {batches, plural, one {من تشغيلة وحدة} two {من تشغيلتين} few {من # تشغيلات} other {من # تشغيلة}}",
+    "nearestExpiry": "أقرب انتهاء",
+    "nearestValue": "{date} · {left}",
+    "openOrders": "طلبات مفتوحة",
+    "none": "ما فيه",
+    "openCount_proposed": "{count, plural, one {طلب واحد} two {طلبين} few {# طلبات} other {# طلب}}",
+    "warnTitle": "التشغيلة الأولى تنتهي {left}",
+    "warnBody": "لو وقفته أكثر من أسبوع، المساعد بيذكرك عشان ما تخسر الـ{qty} {unit} الباقية منها.",
+    "confirm": "أوقف العرض"
+  },
+  "end_proposed": {
+    "title": "تشيل هذا العرض من السوق؟",
+    "description": "العرض ينتقل لـ«انتهت» والكمية ترجع لمخزونك. الطلبات اللي جت قبل تكمل عادي.",
+    "confirm": "شيل العرض"
+  },
+  "toasts": {
+    "published": "انعرضت {qty} {unit} {product} بالسوق",
+    "publishedBody": "تلقاها أول القائمة في العروض النشطة",
+    "draftSaved_proposed": "انحفظت المسودة",
+    "draftSavedBody_proposed": "تلقاها في «موقوفة ومسودات»",
+    "saved_proposed": "انحفظ التعديل",
+    "paused_proposed": "وقفنا عرض {product}",
+    "pausedBody_proposed": "ترجعه بأي وقت من «موقوفة ومسودات»",
+    "resumed_proposed": "رجع عرض {product} للسوق",
+    "ended_proposed": "شلنا عرض {product} من السوق",
+    "failed_proposed": "ما قدرنا نحفظ، جرّب مرة ثانية.",
+    "draftDeleted_proposed": "حذفنا المسودة"
+  },
+  "states": {
+    "loading": "جاري تحميل عروضك",
+    "emptyTitle": "ما عندك عروض بالسوق للحين",
+    "emptyBody": "اعرض الفايض من مخزونك أو التشغيلات القريبة من الانتهاء، والمساعد يقترح عليك الكمية والسعر.",
+    "errorTitle": "ما قدرنا نحمّل عروضك",
+    "errorBody_proposed": "صار خلل في الاتصال. جرّب مرة ثانية بعد شوي.",
+    "noPausedTitle_proposed": "ما فيه عروض موقوفة أو مسودات",
+    "noEndedTitle_proposed": "ما فيه عروض منتهية للحين",
+    "noResultsTitle_proposed": "ما لقينا عروض تطابق بحثك",
+    "notFound_proposed": "ما لقينا هذا العرض"
+  },
+  "units": {
+    "box": "{count, plural, one {علبة} two {علبتين} few {علب} other {علبة}}"
+  },
+  "deleteDraft_proposed": {
+    "title": "تحذف هذه المسودة؟",
+    "description": "المسودة تنتقل لـ«انتهت» وما تنعرض بالسوق. ما فيه أي كمية محجوزة لها.",
+    "confirm": "احذف المسودة"
+  }
+}
