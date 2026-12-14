@@ -84,7 +84,7 @@ export function useReportsFormat() {
   }, [locale, t])
 }
 
-/** The period label of the filter (and the by-batch subtitle). */
+/** The period label of the filter. */
 export function periodLabel(f, period, window) {
   if (period === 'custom') return f.t('filters.customRange_proposed', { from: f.short(window.from), to: f.short(window.to) })
   const key = { month: 'month_proposed', m3: 'm3_proposed', m6: 'm6', year: 'year_proposed' }[period] ?? 'm6'

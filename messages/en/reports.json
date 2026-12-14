@@ -1,6 +1,5 @@
 {
   "title": "Reports",
-  "subtitle": "See where you make and lose money: by batch, product and period, plus stock age and expiry losses.",
   "crumbs": {
     "home": "Home",
     "reports": "Reports"
@@ -173,7 +172,6 @@
   },
   "byBatch": {
     "title": "Profit & loss: {product}",
-    "subtitle": "By batch · {period} · {code}",
     "sold": "Sold",
     "soldValue": "{qty} boxes",
     "avgPer": "Average {price} per box",

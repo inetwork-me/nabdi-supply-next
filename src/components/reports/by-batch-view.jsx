@@ -16,7 +16,7 @@ import { BATCH_PAGE_SIZE, marginTone, paginate } from '@/lib/domain/reports-view
 import { ExportDialog } from './export-dialog'
 import { KeyValue, ProfitText, RowMenu, TableFooter } from './parts'
 import { useExportOverlay } from './pnl-view'
-import { periodLabel, useReportsFormat, useReportsQuery } from './use-reports'
+import { useReportsFormat, useReportsQuery } from './use-reports'
 
 const STATUS = {
   soldOut: { variant: 'success', key: 'badges.soldOut' },
@@ -36,7 +36,6 @@ export function ByBatchView({ data }) {
   const box = f.isBox(u)
   const s = data.summary
   const name = f.pick(prod.name)
-  const period = periodLabel(f, data.period, data.window)
   const pg = paginate(data.rows, query.get('page'), BATCH_PAGE_SIZE)
   const per = (h) => (s.qty ? Math.round(h / s.qty) : 0)
   const unit1 = f.unit(u, 1)
@@ -114,7 +113,6 @@ export function ByBatchView({ data }) {
       />
       <PageHeader
         title={t('byBatch.title', { product: name })}
-        description={<>{t('byBatch.subtitle', { period, code: '⁨' + prod.code + '⁩' })}</>}
         primary={{ label: t('actions.export'), icon: 'document-download', onClick: exp.show }}
       />
       <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">

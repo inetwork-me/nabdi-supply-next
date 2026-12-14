@@ -34,7 +34,6 @@ export function ReportsPageTop({ tab, onExport }) {
   return (
     <PageHeader
       title={t('title')}
-      description={t('subtitle')}
       primary={{ label: t('actions.export'), icon: 'document-download', onClick: onExport, disabled: !onExport }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
