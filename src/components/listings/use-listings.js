@@ -125,7 +125,7 @@ export function useListingActions() {
     pause: (row, opts) => run(row, 'paused', { ...opts, toast: () => notify.success(t('toasts.paused_proposed', { product: name(row) }), { description: t('toasts.pausedBody_proposed') }) }),
     resume: (row, opts) => run(row, 'active', { ...opts, toast: () => notify.success(t('toasts.resumed_proposed', { product: name(row) })) }),
     end: (row, opts) => run(row, 'ended', { ...opts, toast: () => notify.success(t('toasts.ended_proposed', { product: name(row) })) }),
-    deleteDraft: (row, opts) => run(row, 'ended', { ...opts, toast: () => notify.success(t('toasts.draftDeleted_proposed')) }),
+    deleteDraft: (row, opts) => run(row, 'deleted', { ...opts, toast: () => notify.success(t('toasts.draftDeleted_proposed')) }),
     publish: (row, opts) =>
       run(row, 'active', {
         ...opts,

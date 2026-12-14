@@ -39,8 +39,9 @@ async function base() {
   const branchIds = branches.map((b) => b.id)
   return {
     session, today, thresholds, branches, branchIds,
-    listings: listings.filter((l) => branchIds.includes(l.branchId)),
-    allListings: listings,
+    // A deleted draft shows nowhere (decision 52).
+    listings: listings.filter((l) => l.status !== 'deleted' && branchIds.includes(l.branchId)),
+    allListings: listings.filter((l) => l.status !== 'deleted'),
     products, productsById: byId(products), batches, batchesById: byId(batches), sos, providersById: byId(providers),
     marketStats, marketOffers, recs,
   }

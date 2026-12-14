@@ -148,7 +148,8 @@ function ReplyAlert({ data, f }) {
   return (
     <Alert variant={late ? 'destructive' : 'warning'} icon="danger">
       <AlertTitle>{title}</AlertTitle>
-      <AlertDescription>{t('detail.replyBody', { hours: data.replyHours })}</AlertDescription>
+      <AlertDescription>{/* Figma's replyBody says the order cancels itself; v1 has no auto-cancel (decision 49), so the true copy is used. */}
+      {t('detail.replyBody_proposed', { hours: data.replyHours })}</AlertDescription>
     </Alert>
   )
 }

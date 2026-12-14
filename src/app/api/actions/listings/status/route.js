@@ -7,9 +7,9 @@ import { setListingStatusLocked } from '@/lib/server/listings-core'
 /**
  * POST /api/actions/listings/status { id, status } → { ok, id, status, qty }
  *   'paused'  Pause dialog (reason user) · 'active' resume a paused listing or publish a draft (closes its assistant
- *   card) · 'ended' remove a listing / delete a draft (reason removed). Not designed except Pause (map §3.9).
+ *   card) · 'ended' remove a listing (reason removed) · 'deleted' delete a draft (hidden everywhere, decision 52). Not designed except Pause (map §3.9).
  */
-const REASON = { paused: 'user', ended: 'removed', active: null }
+const REASON = { paused: 'user', ended: 'removed', active: null, deleted: null }
 
 export const POST = action(async (request) => {
   await connection()

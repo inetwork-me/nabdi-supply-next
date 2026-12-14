@@ -71,9 +71,9 @@ test('New tab rows and the detail of SO-1448-074 (FEFO plan, totals)', async ({ 
   await expect(page).toHaveURL(/\/en\/sales-orders\/SO-1448-074$/)
   await expect(page.getByRole('heading', { level: 1, name: idRe('Sales order SO-1448-074') })).toBeVisible()
   await expect(page.getByText('Reply before 1:40 PM today')).toBeVisible()
-  // A new order shows the plan (nothing reserved yet): FEFO picks B-2611-0290 first.
+  // A new order shows the plan (nothing reserved yet): the line's batch B-2611-0457 first (as in Figma), then FEFO.
   await expect(page.getByText('Reserved from the earliest-expiring batches as soon as you accept')).toBeVisible()
-  await expect(page.getByRole('table')).toContainText('B-2611-0290')
+  await expect(page.getByRole('table')).toContainText('B-2611-0457')
   await expect(page.getByText('SAR 1,842.30').first()).toBeVisible()
   await expect(page.getByText('SAR 1,290.00')).toBeVisible()
   expect(errors).toEqual([])
@@ -92,21 +92,22 @@ test.describe('writes (desktop, serial, from the seed)', () => {
   test('accept SO-1448-074: reserve movements, In progress, sidebar count drops', async ({ page, request }) => {
     await page.goto('/ar/sales-orders/SO-1448-074')
     const nav = page.getByRole('navigation', { name: MAIN_NAV.ar })
-    await expect(nav.getByRole('link', { name: /^طلبات البيع\s*2$/ })).toBeVisible()
+    await expect(nav.getByRole('link', { name: /^طلبات البيع\s*1$/ })).toBeVisible()
     await page.getByRole('button', { name: 'اقبل الطلب' }).first().click()
     await expect(page.getByText('قبلت طلب مجمع الشفاء الطبي')).toBeVisible()
     await expect(page.getByRole('button', { name: 'شوف الطلب' })).toBeVisible()
     await expect(page).toHaveURL(/\/ar\/sales-orders\/in-progress$/)
-    await expect(nav.getByRole('link', { name: /^طلبات البيع\s*1$/ })).toBeVisible()
+    // The badge counts the branch in view (Al Nakheel): its one new order is now accepted, so the badge is gone.
+    await expect(nav.getByRole('link', { name: /^طلبات البيع$/ })).toBeVisible()
     await expect(rowLink(page, 'SO-1448-074')).toBeVisible()
 
     const so = await getJson(request, '/api/salesOrders/SO-1448-074')
     expect(so.status).toBe('accepted')
-    expect(so.lines[0].picks).toEqual([{ batchId: 'B-2611-0290', qty: 60 }])
+    expect(so.lines[0].picks).toEqual([{ batchId: 'B-2611-0457', qty: 60 }])
     const mv = await movementsOf(request, 'SO-1448-074')
-    expect(mv.filter((m) => m.type === 'reserve').map((m) => [m.batchId, m.qty])).toEqual(expect.arrayContaining([['B-2611-0290', 60]]))
+    expect(mv.filter((m) => m.type === 'reserve').map((m) => [m.batchId, m.qty])).toEqual(expect.arrayContaining([['B-2611-0457', 60]]))
     expect(mv.every((m) => m.type === 'reserve' && m.qty > 0)).toBe(true)
-    expect((await getJson(request, '/api/batches/B-2611-0290')).qtyReserved).toBe(60)
+    expect((await getJson(request, '/api/batches/B-2611-0457')).qtyReserved).toBe(60)
   })
 
   test('ship SO-1448-070: sale movement, shipment number, sent on the channels', async ({ page, request }) => {

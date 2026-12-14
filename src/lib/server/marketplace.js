@@ -184,7 +184,9 @@ export async function getMarketCart() {
 /** Order placed (map §2.7): the POs by id (only market POs the user created). Reload-safe. */
 export async function getPlacedOrders(poIds = []) {
   const b = await base()
-  const mine = poIds.map((id) => b.pos.find((p) => p.id === id)).filter((p) => p && p.source === 'market')
+  // Only the signed-in user's own market orders: another user's PO ids in the URL show nothing.
+  const me = b.session.user?.id ?? null
+  const mine = poIds.map((id) => b.pos.find((p) => p.id === id)).filter((p) => p && p.source === 'market' && p.createdBy === me)
   if (!mine.length) return null
   const pendingApprover = (po) => {
     const a = (po.approvals ?? []).find((x) => x.decision === 'pending')

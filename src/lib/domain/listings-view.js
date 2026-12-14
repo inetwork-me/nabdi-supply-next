@@ -68,7 +68,7 @@ export function listingBadge(l, { today } = {}) {
  * What was put on offer: held now + sold. Ended seed rows keep their original qtyListed (not the 0 they hold), while
  * a listing that ends through sales holds 0, so for ended listings it's the larger of the two.
  */
-export const listingTotal = (l) => (l.status === 'ended' ? Math.max(l.qtyListed ?? 0, l.soldQty ?? 0) : (l.qtyListed ?? 0) + (l.soldQty ?? 0))
+export const listingTotal = (l) => (l.status === 'ended' ? (l.qtyAtEnd ?? Math.max(l.qtyListed ?? 0, l.soldQty ?? 0)) : (l.qtyListed ?? 0) + (l.soldQty ?? 0))
 
 /** When a listing ended (stored endedAt, else its last event). */
 export const endedAt = (l) => l.endedAt ?? l.lastEventAt ?? null
