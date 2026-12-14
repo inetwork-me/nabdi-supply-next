@@ -71,8 +71,6 @@ export function useSoFormat(branches = NONE) {
         if (names.length === 2) return t('cells.names', { first: names[0], second: names[1] })
         return t('cells.namesMore', { first: names[0], count: names.length - 1 })
       },
-      /** «اليوم 9:40 ص» or «3 رجب 1448 9:40 ص» (subtitle `when`). */
-      when: (iso, today) => (riyadhDay(iso) === today ? t('detail.today', { time: formatTime(iso, locale) }) : `${hijri(iso)} ${formatTime(iso, locale)}`),
       isToday: (iso, today) => riyadhDay(iso) === today,
       isYesterday: (iso, today) => riyadhDay(iso) === addDays(today, -1),
     }

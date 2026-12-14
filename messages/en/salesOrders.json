@@ -1,6 +1,5 @@
 {
   "title": "Sales orders",
-  "subtitle": "Orders other providers placed on your listings: accept them, prepare them from the earliest-expiring batches, and ship them.",
   "crumbs": {
     "home": "Home",
     "salesOrders": "Sales orders"
@@ -108,8 +107,6 @@
   "pager": "Showing {from} to {to} of {total, plural, one {1 order} other {# orders}}",
   "detail": {
     "title": "Sales order {id}",
-    "subtitle": "{buyer} · received {when} · due {date}",
-    "today": "today {time}",
     "replyTitle": "Reply before {time} today",
     "replyBody": "If you don't reply within {hours} hours of receiving the order, it's cancelled automatically and the buyer can order from someone else.",
     "replyBody_proposed": "Reply within {hours} hours of receiving the order, so the buyer isn't left waiting and doesn't order from someone else.",

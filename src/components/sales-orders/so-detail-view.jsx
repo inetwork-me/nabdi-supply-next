@@ -92,9 +92,6 @@ export function SoDetailView({ data }) {
   }
   const primaryBtn = primary && btn(primary.key, { ...primary, variant: 'default' })
 
-  const when = f.when(so.createdAt, data.today)
-  const subtitle = t('detail.subtitle', { buyer, when, date: f.hijri(so.dueAt) })
-
   return (
     <>
       <PageCrumbs
@@ -107,7 +104,6 @@ export function SoDetailView({ data }) {
       <div className="flex flex-col gap-4 print:hidden lg:gap-6">
         <PageHeader
           title={t('detail.title', { id: ltr(so.id) })}
-          description={subtitle}
           actions={primaryBtn ? [...secondary, primaryBtn] : secondary.length ? secondary : undefined}
           primary={primary && !primary.disabled ? { label: primary.label, icon: primary.icon, onClick: primary.onClick } : undefined}
         />
