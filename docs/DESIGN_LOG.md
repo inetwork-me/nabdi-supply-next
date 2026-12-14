@@ -442,5 +442,5 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - 768: the round primary icon button moves with the others (same row as the tabs).
   - Dashboard (18 frames): the «لوحة التحكم» title + description block becomes a one-line «Greeting» row: greeting in AR/Title (EN/Title), date in Body sm muted, on the start side («صباح الخير يا ريم، عندك 3 قرارات تنتظرك اليوم» · «1 رجب 1448 هـ»). The CTAs (طلب تسعير جديد, رفع قائمة نواقص, Repeat a past order) sit on the tabs row like every other page.
   - The page description lines (e.g. detail meta «أنشأته ريم العتيبي من السوق…») are dropped with the title.
-- Prototype links on the moved buttons kept (238 before = 238 after; buttons cloned with their reactions).
+- Prototype links on the moved buttons kept (186 before = 186 after; buttons cloned with their reactions).
 - Script: `compact-top` text node 192:2 on _Scripts (`await eval(t.characters)(page,opts)`).
