@@ -1,6 +1,5 @@
 {
   "title": "المساعدة",
-  "subtitle": "أجوبة سريعة، وشروحات خطوة بخطوة، وفريق نبضي جاهز يساعدك.",
   "crumbs": { "home": "الرئيسية", "help": "المساعدة" },
   "actions": {
     "openTicket": "افتح تذكرة",
@@ -68,7 +67,6 @@
     "empty_proposed": "ما فتحت أي تذكرة للحين"
   },
   "article": {
-    "meta": "آخر تحديث {date} · تقرأها في {min, plural, one {دقيقة} two {دقيقتين} few {# دقايق} many {# دقيقة} other {# دقيقة}}",
     "example": "مثال",
     "feedbackQuestion": "أفادتك المقالة؟",
     "feedbackYes": "إيه، أفادتني",

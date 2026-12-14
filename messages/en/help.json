@@ -1,6 +1,5 @@
 {
   "title": "Help",
-  "subtitle": "Quick answers, step-by-step guides, and the Nabdi team ready to help.",
   "crumbs": { "home": "Home", "help": "Help" },
   "actions": {
     "openTicket": "Open a ticket",
@@ -68,7 +67,6 @@
     "empty_proposed": "You haven’t opened any tickets yet"
   },
   "article": {
-    "meta": "Updated {date} · {min}-minute read",
     "example": "An example",
     "feedbackQuestion": "Was this article helpful?",
     "feedbackYes": "Yes, it helped",

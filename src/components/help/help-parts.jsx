@@ -21,15 +21,14 @@ import { useHelpFormat, useTicketOverlay } from './use-help'
 export const articleHref = (id) => `/help/articles/${encodeURIComponent(id)}`
 export const topicHref = (id) => `/help/topics/${encodeURIComponent(id)}`
 
-/** Page Header: «المساعدة» + description, one Primary `ticket` «افتح تذكرة» → ?ticket=1. */
-export function HelpPageTop({ title, description, topic }) {
+/** Compact page top: sr-only «المساعدة», actions-only row with one Primary `ticket` «افتح تذكرة» → ?ticket=1. */
+export function HelpPageTop({ title, topic }) {
   const { t } = useHelpFormat()
   const overlay = useTicketOverlay()
   const open = () => overlay.open({ topic })
   return (
     <PageHeader
       title={title ?? t('title')}
-      description={description ?? t('subtitle')}
       primary={{ label: t('actions.openTicket'), icon: 'ticket', onClick: open }}
     />
   )

@@ -19,8 +19,6 @@ export function HelpLoading({ variant = 'home' }) {
       <span className="sr-only">{t('states.loading_proposed')}</span>
       {variant === 'home' ? (
         <>
-          <Skeleton className="h-9 w-64 max-w-full" />
-          <Skeleton className="h-5 w-[480px] max-w-full" />
           <Skeleton className="h-[180px] rounded-xl" />
           <div className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
             {[0, 1, 2, 3, 4, 5].map((i) => (
@@ -37,8 +35,6 @@ export function HelpLoading({ variant = 'home' }) {
         </>
       ) : (
         <>
-          <Skeleton className="h-9 w-96 max-w-full" />
-          <Skeleton className="h-5 w-72 max-w-full" />
           <div className="grid gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
             <Skeleton className="h-[560px] rounded-xl" />
             <div className="flex flex-col gap-4 lg:gap-6">

@@ -28,7 +28,6 @@ test('help centre from the seed · ar', async ({ page }) => {
   const errors = trackErrors(page)
   await page.goto('/ar/help')
   await expect(page.getByRole('heading', { level: 1, name: 'المساعدة', exact: true })).toBeVisible()
-  await expect(page.getByText('أجوبة سريعة، وشروحات خطوة بخطوة، وفريق نبضي جاهز يساعدك.').filter({ visible: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'وش تبي تعرف؟' })).toBeVisible()
   for (const chip of ['استلام شحنة', 'إضافة تشغيلة', 'فاتورة متأخرة', 'إضافة مستخدم']) await expect(page.getByRole('button', { name: chip, exact: true })).toBeVisible()
   // topics: 6 cards with counts
@@ -120,7 +119,6 @@ test('article art-034 · ar', async ({ page }) => {
   const errors = trackErrors(page)
   await page.goto('/ar/help/articles/art-034')
   await expect(page.getByRole('heading', { level: 1, name: 'كيف يحسب المساعد الكمية؟' })).toBeVisible()
-  await expect(page.getByText('آخر تحديث 3 جمادى الآخرة 1448 · تقرأها في 4 دقايق').filter({ visible: true })).toBeVisible()
   const crumbs = page.getByRole('navigation', { name: 'breadcrumb' })
   await expect(crumbs.locator('[aria-current="page"]')).toHaveText('المخزون والمساعد الذكي')
   await expect(page.getByRole('heading', { name: 'الخطوات اللي يمشي عليها' })).toBeVisible()

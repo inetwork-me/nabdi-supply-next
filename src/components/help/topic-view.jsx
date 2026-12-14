@@ -22,7 +22,7 @@ export function TopicView({ data }) {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.help'), href: '/help' }, { label: title }]} />
-      <PageHeader title={title} description={single?.description ? f.pick(single.description) : t('subtitle')} />
+      <PageHeader title={title} />
       <div className="grid items-start gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
           {data.groups.map((g) => (

@@ -36,7 +36,7 @@ export function ArticleView({ data }) {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <PageCrumbs items={crumbs} />
-      <PageHeader title={f.pick(a.title)} description={t('article.meta', { date: f.hijri(a.updatedAt), min: a.readMinutes ?? 2 })} />
+      <PageHeader title={f.pick(a.title)} />
       <div className="grid items-start gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Card className="min-w-0 gap-4 md:p-8" data-article={a.id}>
           <article className="flex flex-col gap-4 type-body text-foreground">
