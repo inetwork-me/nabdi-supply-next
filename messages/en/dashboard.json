@@ -1,10 +1,11 @@
 {
   "title": "Dashboard",
   "greeting": {
-    "morning": "Good morning {name}, {count, plural, one {# decision is} other {# decisions are}} waiting for you today · {date} AH",
-    "evening": "Good evening {name}, {count, plural, one {# decision is} other {# decisions are}} waiting for you today · {date} AH",
-    "morningNone": "Good morning {name} · {date} AH",
-    "eveningNone": "Good evening {name} · {date} AH"
+    "morning": "Good morning {name}, {count, plural, one {# decision is} other {# decisions are}} waiting for you today",
+    "evening": "Good evening {name}, {count, plural, one {# decision is} other {# decisions are}} waiting for you today",
+    "morningNone": "Good morning {name}",
+    "eveningNone": "Good evening {name}",
+    "date": "{date} AH"
   },
   "actions": {
     "uploadShortage": "Upload shortage list",

@@ -1,10 +1,11 @@
 {
   "title": "لوحة التحكم",
   "greeting": {
-    "morning": "صباح الخير يا {name}، عندك {count} قرارات تنتظرك اليوم · {date} هـ",
-    "evening": "مساء الخير يا {name}، عندك {count} قرارات تنتظرك اليوم · {date} هـ",
-    "morningNone": "صباح الخير يا {name} · {date} هـ",
-    "eveningNone": "مساء الخير يا {name} · {date} هـ"
+    "morning": "صباح الخير يا {name}، عندك {count} قرارات تنتظرك اليوم",
+    "evening": "مساء الخير يا {name}، عندك {count} قرارات تنتظرك اليوم",
+    "morningNone": "صباح الخير يا {name}",
+    "eveningNone": "مساء الخير يا {name}",
+    "date": "{date} هـ"
   },
   "actions": {
     "uploadShortage": "رفع قائمة نواقص",
