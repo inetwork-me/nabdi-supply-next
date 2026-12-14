@@ -54,7 +54,7 @@ export async function listingPriceBandFor({ productId, batchIds }) {
  */
 export async function publishListing(rec, {
   qty, priceHalalas, batchIds, deal = false, wasPriceHalalas = null, minPriceHalalas, at,
-  productId = rec?.productId, branchId = rec?.branchId, minOrderQty, deliveryDays = 2, createdBy = rec ? 'assistant' : null,
+  productId = rec?.productId, branchId = rec?.branchId, minOrderQty, deliveryDays, createdBy = rec ? 'assistant' : 'user', createdByUserId = null,
 }) {
   const listings = await readCollection('listings')
   const draft = rec ? listings.find((l) => l.recommendationId === rec.id && l.status === 'draft') : null
@@ -65,6 +65,7 @@ export async function publishListing(rec, {
     await updateCollection('listings', (rows) => rows.map((l) => (l.id !== draft.id ? l : {
       ...l, status: 'active', startedAt: at, lastEventAt: at, qtyListed: qty, priceHalalas,
       ...(minOrderQty ? { minOrderQty } : {}),
+      ...(deliveryDays ? { deliveryDays } : {}),
       ...(deal ? { isDeal: true, wasPriceHalalas: l.wasPriceHalalas ?? wasPriceHalalas } : {}),
     })))
     return draft.id
@@ -72,10 +73,10 @@ export async function publishListing(rec, {
   const id = await nextListingId()
   const row = {
     id, productId, batchIds: ids, branchId, qtyListed: qty, priceHalalas,
-    minPriceHalalas: minPriceHalalas ?? priceHalalas, minOrderQty: minOrderQty ?? rec?.inputs?.cartonSize ?? 1, deliveryDays,
+    minPriceHalalas: minPriceHalalas ?? priceHalalas, minOrderQty: minOrderQty ?? rec?.inputs?.cartonSize ?? 1, deliveryDays: deliveryDays ?? 2,
     isDeal: deal, wasPriceHalalas: deal ? wasPriceHalalas : null, channel: 'nabdi', status: 'active',
     pauseReason: null, endReason: null, startedAt: at, pausedAt: null, endedAt: null, lastEventAt: at,
-    soldQty: 0, views: 0, createdBy, recommendationId: rec?.id ?? null,
+    soldQty: 0, views: 0, views30: 0, views30Prev: 0, createdBy, createdByUserId, recommendationId: rec?.id ?? null,
   }
   await updateCollection('listings', (rows) => [...rows, row])
   return id
@@ -117,7 +118,7 @@ export async function createListingLocked({ productId, branchId, batchIds, qty, 
   if (publish) {
     id = await publishListing(null, {
       qty, priceHalalas, batchIds, deal: check.isDeal, wasPriceHalalas: band.wasPriceHalalas, minPriceHalalas: band.floor, at,
-      productId, branchId, minOrderQty, deliveryDays, createdBy: userId,
+      productId, branchId, minOrderQty, deliveryDays, createdBy: 'user', createdByUserId: userId ?? null,
     })
     if (recommendationId) {
       await updateCollection('listings', (rows) => rows.map((l) => (l.id === id ? { ...l, recommendationId } : l)))
@@ -130,7 +131,7 @@ export async function createListingLocked({ productId, branchId, batchIds, qty, 
       id, productId, batchIds, branchId, qtyListed: qty, priceHalalas, minPriceHalalas: band.floor, minOrderQty, deliveryDays,
       isDeal: check.isDeal, wasPriceHalalas: check.isDeal ? band.wasPriceHalalas : null, channel: 'nabdi', status: 'draft',
       pauseReason: null, endReason: null, startedAt: null, pausedAt: null, endedAt: null, lastEventAt: at,
-      soldQty: 0, views: 0, createdBy: userId, recommendationId,
+      soldQty: 0, views: 0, views30: 0, views30Prev: 0, createdBy: 'user', createdByUserId: userId ?? null, recommendationId,
     }])
   }
   const listing = (await readCollection('listings')).find((l) => l.id === id)
@@ -187,7 +188,7 @@ export async function setListingStatusLocked(id, status, { reason = null, userId
     listing = { ...l, status, lastEventAt: at }
     if (status === 'active') Object.assign(listing, { pauseReason: null, pausedAt: null, startedAt: l.startedAt ?? at })
     if (status === 'paused') Object.assign(listing, { pauseReason: reason ?? 'user', pausedAt: at })
-    if (status === 'ended') Object.assign(listing, { endReason: reason ?? 'removed', endedAt: at })
+    if (status === 'ended') Object.assign(listing, { endReason: reason ?? 'removed', endedAt: at, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) })
     return listing
   }))
   if (cur.status === 'draft' && status === 'active' && cur.recommendationId) {
@@ -228,7 +229,7 @@ export async function reconcileListingsLocked({ productId, branchId }) {
   for (const l of mine) {
     const bs = (l.batchIds ?? []).map((id) => byId.get(id)).filter(Boolean)
     const live = bs.filter((b) => isLive(b) && !isExpired(b, today))
-    if (live.length === 0) patch.set(l.id, { status: 'ended', endReason: bs.some((b) => isExpired(b, today)) ? 'expired' : 'sold-out', endedAt: at, lastEventAt: at })
+    if (live.length === 0) patch.set(l.id, { status: 'ended', endReason: bs.some((b) => isExpired(b, today)) ? 'expired' : 'sold-out', endedAt: at, lastEventAt: at, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) })
   }
   // Trim: give each listing what is left, oldest first; newer listings lose units first.
   const order = mine.filter((l) => !patch.has(l.id)).sort((a, b) => String(a.startedAt ?? a.lastEventAt).localeCompare(String(b.startedAt ?? b.lastEventAt)))
@@ -242,7 +243,7 @@ export async function reconcileListingsLocked({ productId, branchId }) {
       left -= take
       got += take
     }
-    if (got < (l.qtyListed ?? 0)) patch.set(l.id, got === 0 ? { status: 'ended', endReason: 'sold-out', endedAt: at, lastEventAt: at, qtyListed: 0 } : { qtyListed: got, lastEventAt: at })
+    if (got < (l.qtyListed ?? 0)) patch.set(l.id, got === 0 ? { status: 'ended', endReason: 'sold-out', endedAt: at, lastEventAt: at, qtyListed: 0, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) } : { qtyListed: got, lastEventAt: at })
   }
   if (patch.size) await updateCollection('listings', (rows) => rows.map((l) => (patch.has(l.id) ? { ...l, ...patch.get(l.id) } : l)))
 

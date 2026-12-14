@@ -78,7 +78,7 @@ export async function acceptSoLocked(soId, { userId, channels } = {}) {
       if (!sold.has(l.id)) return l
       const qty = sold.get(l.id)
       const left = Math.max(0, (l.qtyListed ?? 0) - qty)
-      return { ...l, qtyListed: left, soldQty: (l.soldQty ?? 0) + qty, lastEventAt: at, ...(left === 0 && HOLDING.includes(l.status) ? { status: 'ended', endReason: 'sold-out', endedAt: at } : {}) }
+      return { ...l, qtyListed: left, soldQty: (l.soldQty ?? 0) + qty, lastEventAt: at, ...(left === 0 && HOLDING.includes(l.status) ? { status: 'ended', endReason: 'sold-out', endedAt: at, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) } : {}) }
     }))
   }
   const lines = so.lines.map((line, i) => {
