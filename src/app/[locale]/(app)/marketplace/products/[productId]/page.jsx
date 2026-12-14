@@ -6,9 +6,8 @@ import { ProductView } from '@/components/marketplace/product-view'
 import { MarketError, ProductLoading, ProductNotFound } from '@/components/marketplace/market-states'
 import { one, previewState } from '../../_shared'
 
-export default async function Page({ params, searchParams }) {
-  const { locale } = await params
-  setRequestLocale(locale)
+// params are read inside the Suspense child only: the segment is dynamic (Next's instant-navigation check).
+export default function Page({ params, searchParams }) {
   return (
     <Suspense fallback={<ProductLoading />}>
       <Content params={params} searchParams={searchParams} />
@@ -18,6 +17,8 @@ export default async function Page({ params, searchParams }) {
 
 async function Content({ params, searchParams }) {
   await connection()
+  const { locale } = await params
+  setRequestLocale(locale)
   const [{ productId }, sp] = await Promise.all([params, searchParams])
   const preview = previewState(sp)
   if (preview === 'loading') return <ProductLoading />

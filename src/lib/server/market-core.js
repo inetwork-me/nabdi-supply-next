@@ -3,6 +3,7 @@ import { readCollection, updateCollection } from './store'
 import { ActionError } from './http'
 import { businessNow, createPurchaseOrderLocked } from './procurement'
 import { isRealIsoDate } from './stock-actions'
+import { assertBranchAccess } from './access'
 import { vat } from '@/lib/money'
 
 /**
@@ -54,6 +55,12 @@ export async function setCartDetailsLocked({ deliveryBranchId, deliverBy, paymen
   if (deliverBy != null && !isRealIsoDate(deliverBy)) throw new ActionError('invalidBody')
   if (paymentMethod != null && !PAYMENT_METHODS.includes(paymentMethod)) throw new ActionError('invalidBody')
   if (note != null && !(typeof note === 'string' && note.length <= 500)) throw new ActionError('invalidBody')
+  if (deliveryBranchId != null) {
+    if (typeof deliveryBranchId !== 'string') throw new ActionError('invalidBody')
+    const org = await readCollection('org')
+    if (!(org.branches ?? []).some((b) => b.id === deliveryBranchId)) throw new ActionError('branchNotFound', 404)
+    await assertBranchAccess(userId, deliveryBranchId)
+  }
   const cart = await writeCart(userId, (c) => ({
     ...c,
     ...(deliveryBranchId !== undefined ? { deliveryBranchId } : {}),
@@ -104,6 +111,7 @@ export async function checkoutLocked({ branchId, deliverBy, paymentMethod, note 
   if (!cart.lines.length) throw new ActionError('cartEmpty', 409)
   const branch = (org.branches ?? []).find((b) => b.id === branchId)
   if (!branch) throw new ActionError('branchNotFound', 404)
+  await assertBranchAccess(userId, branchId)
   if (branch.buy === false) throw new ActionError('branchDoesNotBuy', 409)
   if (!PAYMENT_METHODS.includes(paymentMethod)) throw new ActionError('invalidBody')
   const pm = org.paymentMethods ?? {}
@@ -117,8 +125,9 @@ export async function checkoutLocked({ branchId, deliverBy, paymentMethod, note 
   }
   const groups = groupCart(cart, offers)
   if (!isRealIsoDate(deliverBy) || deliverBy < earliestDeliverBy(groups, today)) throw new ActionError('deliverByTooEarly', 409)
-  const net = groups.reduce((s, g) => s + g.netHalalas, 0)
-  if (paymentMethod === 'terms-30' && net + vat(net) > (org.creditAvailableHalalas ?? 0)) throw new ActionError('overLimit', 409)
+  // Each PO carries its own VAT (rounded per PO), so the credit check sums the POs' totals.
+  const total = groups.reduce((s, g) => s + g.netHalalas + vat(g.netHalalas), 0)
+  if (paymentMethod === 'terms-30' && total > (org.creditAvailableHalalas ?? 0)) throw new ActionError('overLimit', 409)
 
   const pos = []
   for (const g of groups) {

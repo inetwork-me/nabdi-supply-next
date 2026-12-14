@@ -250,3 +250,20 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
     - `cart.userId`.
     - `thresholds.soReplyHours`.
     - Outbound messages go through `server/outbound.js` `sendToPartyLocked`: mocked, returning the `sentVia` shape that invoices use.
+52. **Wave 4 review fixes:**
+    - **Branch access on writes:** `server/access.js` `assertBranchAccess(userId, branchId)` returns 403 `notAllowed` when the user isn't on the record's branch. It applies to SO writes (`so.branchId`), listing create / edit / status (`listing.branchId`), the checkout branch and the cart's delivery branch. A null userId (assistant rules, reconcile) passes.
+    - **SO picks:** a line takes stock in this order, each step FEFO→FIFO:
+      1. the batches of the listing it was bought from;
+      2. the line's own batch;
+      3. any other stock.
+    - **Ended listings are history:** accepting or cancelling an SO leaves ended listings alone. The one exception is the sold-out revive on cancel.
+    - **Listing checks:** going active (publishing a draft or resuming) runs the full check: batches, free qty and price band. It then re-stores the floor, `isDeal` and was-price.
+      - Edits and resumes drop batches that have since sold out or expired; `batchNotListable` is raised only when none is left.
+      - Free qty never counts expired batches.
+    - **Listing statuses:**
+      - A draft can be **deleted** (`status: 'deleted'`, `deletedAt` / `deletedBy`). Deleted listings show nowhere.
+      - `minOrderQty` above the qty returns 409 `minAboveQty`.
+      - A listing made from an assistant card must match the card's product and branch, and the card must be open (409 `recMismatch`).
+    - **Ship:** a shipment number already used on another order returns 409 `trackingTaken`. The number must reach the buyer by at least one channel or be printed, else 409 `notSent`.
+    - **Checkout credit:** the check adds each PO's own VAT.
+    - **Sidebar badge:** the new sales-orders badge counts the branch in view.

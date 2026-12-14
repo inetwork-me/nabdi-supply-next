@@ -23,9 +23,25 @@ export function planSoPicks(so, { batches = [], listings = [], today }) {
     const held = listedByBatch(pool, others)
     // Express "held by other listings" and "taken by earlier lines" as extra reserved units, so allocate() skips them.
     const view = pool.map((b) => ({ ...b, qtyReserved: (b.qtyReserved ?? 0) + (held.get(b.id) ?? 0) + (taken.get(b.id) ?? 0) }))
-    const { picks, shortfall } = allocate(view, line.qty, { today, branchId: so.branchId })
+    // Order of preference: the batches of the listing the line was bought from, then the line's own batch, then any
+    // other stock FEFO→FIFO (decision 49).
+    const tiers = [own?.batchIds ?? [], line.batchId ? [line.batchId] : []]
+    const used = new Set()
+    const picks = []
+    let need = line.qty
+    const run = (rows) => {
+      if (need <= 0 || !rows.length) return
+      const r = allocate(rows, need, { today, branchId: so.branchId })
+      picks.push(...r.picks)
+      need = r.shortfall
+    }
+    for (const ids of tiers) {
+      run(view.filter((b) => ids.includes(b.id) && !used.has(b.id)))
+      ids.forEach((id) => used.add(id))
+    }
+    run(view.filter((b) => !used.has(b.id)))
     for (const p of picks) taken.set(p.batchId, (taken.get(p.batchId) ?? 0) + p.qty)
-    return { lineIndex, listingId: own?.id ?? null, picks, shortfall }
+    return { lineIndex, listingId: own?.id ?? null, picks, shortfall: Math.max(0, need) }
   })
   return { lines, shortfall: lines.reduce((s, l) => s + l.shortfall, 0) }
 }

@@ -6,18 +6,19 @@ import { getRfqDetail } from '@/lib/server/rfq'
 import { RfqDetailView } from '@/components/rfq/rfq-detail-view'
 import { RfqDetailLoading, RfqError, RfqNotFound } from '@/components/rfq/states'
 
-export default async function Page({ params }) {
-  const { locale } = await params
-  setRequestLocale(locale)
+// params are read inside the Suspense child only: the segment is dynamic (Next's instant-navigation check).
+export default function Page({ params }) {
   return (
     <Suspense fallback={<RfqDetailLoading />}>
-      <Content locale={locale} params={params} />
+      <Content params={params} />
     </Suspense>
   )
 }
 
-async function Content({ locale, params }) {
+async function Content({ params }) {
   await connection()
+  const { locale } = await params
+  setRequestLocale(locale)
   const { id } = await params
   let data
   let failed = false

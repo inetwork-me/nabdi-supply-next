@@ -98,9 +98,9 @@ describe('lists', () => {
 })
 
 describe('detail', () => {
-  it('a new order shows the FEFO plan (B-2611-0290 before the seed batch), cost 1,290 and profit 312', () => {
+  it('a new order shows its plan: the line batch first (B-2611-0457, as in Figma), then FEFO', () => {
     const lines = detailLines(so('SO-1448-074'), { batches, listings, today })
-    expect(lines[0].picks.map((p) => p.batchId)).toEqual(['B-2611-0290'])
+    expect(lines[0].picks.map((p) => p.batchId)).toEqual(['B-2611-0457'])
     expect(lines[0].order).toBe('available')
     expect(lines.every((l) => l.shortfall === 0)).toBe(true)
     const t = detailTotals(so('SO-1448-074'), lines)

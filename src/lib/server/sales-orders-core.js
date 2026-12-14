@@ -5,6 +5,7 @@ import { businessNow } from './procurement'
 import { reserveForSoLocked, releaseSoReservationLocked, shipSoStockLocked, isRealIsoDate } from './stock-actions'
 import { reconcileListingsLocked } from './listings-core'
 import { sendToPartyLocked } from './outbound'
+import { assertBranchAccess } from './access'
 import { nextSo } from '@/lib/domain/po-status'
 import { HOLDING } from '@/lib/domain/listings'
 import { planSoPicks, picksOf, nextShipmentNo as nextShipmentNoOf } from '@/lib/domain/sales-orders'
@@ -23,17 +24,19 @@ const STAMP = { accept: 'acceptedAt', decline: 'declinedAt', prepare: null, ship
 export const SHIP_METHODS = ['own-driver', 'courier', 'pickup']
 const DEFAULT_CHANNELS = ['whatsapp', 'sms', 'email']
 
-async function loadSo(soId) {
+/** The SO, after checking the acting user works in its branch (403 'notAllowed'; decision 52). */
+async function loadSo(soId, userId = null) {
   if (typeof soId !== 'string' || !soId) throw new ActionError('soNotFound', 404)
   const so = (await readCollection('salesOrders')).find((s) => s.id === soId)
   if (!so) throw new ActionError('soNotFound', 404)
+  await assertBranchAccess(userId, so.branchId)
   return so
 }
 
 /** Status move with the SO state machine (nextSo), its time stamp, a history entry and an optional patch. */
 export async function advanceSoLocked(soId, event, { userId, patch = {}, note } = {}) {
   const { at } = await businessNow()
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   let status
   try {
     status = nextSo(so, event)
@@ -62,7 +65,7 @@ async function tellBuyer(so, event, { channels = DEFAULT_CHANNELS, params = {}, 
 /** Accept a new order: plan, reserve, take the units off its listings, notify the buyer. */
 export async function acceptSoLocked(soId, { userId, channels } = {}) {
   const { at, today } = await businessNow()
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   if (so.status !== 'new') throw new ActionError('soTransition', 409)
   const [batches, listings] = await Promise.all([readCollection('batches'), readCollection('listings')])
   const plan = planSoPicks(so, { batches, listings, today })
@@ -75,10 +78,11 @@ export async function acceptSoLocked(soId, { userId, channels } = {}) {
   plan.lines.forEach((l) => { if (l.listingId) sold.set(l.listingId, (sold.get(l.listingId) ?? 0) + so.lines[l.lineIndex].qty) })
   if (sold.size) {
     await updateCollection('listings', (rows) => rows.map((l) => {
-      if (!sold.has(l.id)) return l
+      // An ended listing gave its hold back when it ended: its numbers stay as they were (qtyAtEnd).
+      if (!sold.has(l.id) || !HOLDING.includes(l.status)) return l
       const qty = sold.get(l.id)
       const left = Math.max(0, (l.qtyListed ?? 0) - qty)
-      return { ...l, qtyListed: left, soldQty: (l.soldQty ?? 0) + qty, lastEventAt: at, ...(left === 0 && HOLDING.includes(l.status) ? { status: 'ended', endReason: 'sold-out', endedAt: at, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) } : {}) }
+      return { ...l, qtyListed: left, soldQty: (l.soldQty ?? 0) + qty, lastEventAt: at, ...(left === 0 ? { status: 'ended', endReason: 'sold-out', endedAt: at, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) } : {}) }
     }))
   }
   const lines = so.lines.map((line, i) => {
@@ -94,7 +98,7 @@ export async function acceptSoLocked(soId, { userId, channels } = {}) {
 /** Decline a new order (nothing was reserved). reason: free text or a reason key from the module. */
 export async function declineSoLocked(soId, { reason = null, userId, channels } = {}) {
   const { at } = await businessNow()
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   if (so.status !== 'new') throw new ActionError('soTransition', 409)
   const notice = await tellBuyer(so, 'declined', { channels, params: { reason }, at })
   return advanceSoLocked(soId, 'decline', { userId, patch: { declineReason: reason, notices: [...(so.notices ?? []), notice] } })
@@ -103,7 +107,7 @@ export async function declineSoLocked(soId, { reason = null, userId, channels } 
 /** Cancel an accepted / preparing order: release the reservation and give the listing holds back. */
 export async function cancelSoLocked(soId, { reason = null, userId, channels } = {}) {
   const { at } = await businessNow()
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   if (!['accepted', 'preparing'].includes(so.status)) throw new ActionError('soTransition', 409)
   const picks = so.lines.flatMap(picksOf)
   if (picks.length) await releaseSoReservationLocked({ soId, picks, partyId: so.buyerProviderId, userId, at })
@@ -115,7 +119,7 @@ export async function cancelSoLocked(soId, { reason = null, userId, channels } =
       const qty = back.get(l.id)
       // An emptied listing that ended sold-out comes back paused, so the seller decides whether to show it again.
       const revive = l.status === 'ended' && l.endReason === 'sold-out'
-      if (!HOLDING.includes(l.status) && !revive) return { ...l, soldQty: Math.max(0, (l.soldQty ?? 0) - qty) }
+      if (!HOLDING.includes(l.status) && !revive) return l
       return { ...l, qtyListed: (l.qtyListed ?? 0) + qty, soldQty: Math.max(0, (l.soldQty ?? 0) - qty), lastEventAt: at, ...(revive ? { status: 'paused', pauseReason: 'user', pausedAt: at, endReason: null, endedAt: null } : {}) }
     }))
   }
@@ -128,7 +132,7 @@ export async function cancelSoLocked(soId, { reason = null, userId, channels } =
 /** Mark an accepted order as being prepared and/or ready to ship (readyAt, decision 6.10). No stock change. */
 export async function markReadyLocked(soId, { userId, ready = true } = {}) {
   const { at } = await businessNow()
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   if (so.status === 'accepted') await advanceSoLocked(soId, 'prepare', { userId })
   else if (so.status !== 'preparing') throw new ActionError('soTransition', 409)
   let updated
@@ -148,7 +152,7 @@ export async function nextShipmentNo() {
  */
 export async function shipSoLocked(soId, { trackingNo, method, driverId = null, carrier = null, shippedOn, expectedAt, cartons = null, note = null, channels = DEFAULT_CHANNELS, userId } = {}) {
   const { at, today } = await businessNow()
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   if (!['accepted', 'preparing'].includes(so.status)) throw new ActionError('soTransition', 409)
   const text = (v, max) => typeof v === 'string' && v.trim() && v.trim().length <= max
   if (!text(trackingNo, 40)) throw new ActionError('trackingInvalid')
@@ -164,11 +168,15 @@ export async function shipSoLocked(soId, { trackingNo, method, driverId = null, 
   if (!isRealIsoDate(expectedAt) || expectedAt < shippedOn) throw new ActionError('arrivesBeforeShip')
   if (cartons != null && !(Number.isInteger(cartons) && cartons >= 1 && cartons <= 999)) throw new ActionError('invalidBody')
   if (note != null && !(typeof note === 'string' && note.length <= 500)) throw new ActionError('invalidBody')
+  const tn = trackingNo.trim().toLowerCase()
+  if ((await readCollection('salesOrders')).some((x) => x.id !== soId && String(x.shipping?.trackingNo ?? '').trim().toLowerCase() === tn)) throw new ActionError('trackingTaken', 409)
   if (so.status === 'accepted') await advanceSoLocked(soId, 'prepare', { userId })
   const picks = so.lines.flatMap(picksOf)
   if (!picks.length) throw new ActionError('notEnough', 409)
   await shipSoStockLocked({ soId, picks, partyId: so.buyerProviderId, userId, at })
   const { sentVia, skipped } = await sendToPartyLocked({ partyId: so.buyerProviderId, channels, template: 'so.shipped', params: { id: so.id, trackingNo: trackingNo.trim(), expectedAt }, ref: { type: 'salesOrder', id: so.id }, at })
+  // The shipment number must reach the buyer outside the app (never app-only): at least one channel went, or it's printed.
+  if (!sentVia.printed && !sentVia.whatsapp && !sentVia.sms && !sentVia.email) throw new ActionError('notSent', 409)
   const shipping = {
     ...(so.shipping ?? {}), method, driverId: driver?.id ?? null, driver: driver ? driver.name : null, carrier: method === 'courier' ? carrier.trim() : null,
     trackingNo: trackingNo.trim(), shippedOn, expectedAt, cartons, note: note?.trim() || null,
@@ -180,7 +188,7 @@ export async function shipSoLocked(soId, { trackingNo, method, driverId = null, 
 
 /** Delivered (marked by the seller in v1). No stock change; the sales invoice is Wave 5 (so.invoiceId stays null). */
 export async function deliverSoLocked(soId, { userId, deliveredAt = null } = {}) {
-  const so = await loadSo(soId)
+  const so = await loadSo(soId, userId)
   if (so.status !== 'shipped') throw new ActionError('soTransition', 409)
   return advanceSoLocked(soId, 'deliver', { userId, patch: deliveredAt ? { deliveredAt } : {} })
 }

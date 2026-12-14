@@ -46,7 +46,11 @@
     "driverNotFound": "Choose the driver.",
     "shipDateInvalid": "The ship date can't be after today.",
     "arrivesBeforeShip": "The arrival date must be on or after the ship date.",
-    "channelsInvalid": "Choose at least one way to send it."
+    "channelsInvalid": "Choose at least one way to send it.",
+    "trackingTaken": "This shipment number is already used on another order. Enter a different one.",
+    "notSent": "We couldn't send the shipment number by any channel. Pick another channel or print it.",
+    "minAboveQty": "The minimum order is more than the quantity listed.",
+    "recMismatch": "This suggestion doesn't match the product or branch, or it's already closed."
   },
   "comingSoon": "This step arrives in a later wave."
 }

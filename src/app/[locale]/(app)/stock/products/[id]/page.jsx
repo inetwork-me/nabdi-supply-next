@@ -7,18 +7,19 @@ import { ProductDetailView } from '@/components/stock/product-detail-view'
 import { ProductLoading } from '@/components/stock/stock-states'
 import { StockReadError } from '../../_shared'
 
-export default async function Page({ params }) {
-  const { locale } = await params
-  setRequestLocale(locale)
+// params are read inside the Suspense child only: the segment is dynamic (Next's instant-navigation check).
+export default function Page({ params }) {
   return (
     <Suspense fallback={<ProductLoading />}>
-      <Content locale={locale} params={params} />
+      <Content params={params} />
     </Suspense>
   )
 }
 
-async function Content({ locale, params }) {
+async function Content({ params }) {
   await connection()
+  const { locale } = await params
+  setRequestLocale(locale)
   const { id } = await params
   let data
   let failed = false

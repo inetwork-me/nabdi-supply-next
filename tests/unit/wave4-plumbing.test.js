@@ -193,3 +193,59 @@ describe('marketplace checkout', () => {
     expect(gone.cart.lines.some((l) => l.offerId === 'off-gl-m-gulf')).toBe(false)
   })
 })
+
+// ── review fixes (decisions 49, 52) ─────────────────────────────────────────
+
+describe('review fixes', () => {
+  it("a line bought from a listing takes that listing's batches first, even when another batch expires sooner", () => {
+    const batches = [
+      { id: 'B-late', productId: 'p', branchId: 'b1', qtyOnHand: 50, qtyReserved: 0, expiry: '2027-12-01', receivedAt: '2026-01-01', status: 'in-stock' },
+      { id: 'B-soon', productId: 'p', branchId: 'b1', qtyOnHand: 20, qtyReserved: 0, expiry: '2027-03-01', receivedAt: '2026-02-01', status: 'in-stock' },
+    ]
+    const listing = { id: 'L1', status: 'active', productId: 'p', branchId: 'b1', batchIds: ['B-late'], qtyListed: 30 }
+    const plan = planSoPicks({ branchId: 'b1', lines: [{ productId: 'p', qty: 55, listingId: 'L1' }] }, { batches, listings: [listing], today: '2026-12-10' })
+    expect(plan.lines[0].picks).toEqual([{ batchId: 'B-late', qty: 50 }, { batchId: 'B-soon', qty: 5 }])
+    const byBatch = planSoPicks({ branchId: 'b1', lines: [{ productId: 'p', qty: 10, batchId: 'B-late' }] }, { batches, listings: [], today: '2026-12-10' })
+    expect(byBatch.lines[0].picks).toEqual([{ batchId: 'B-late', qty: 10 }])
+  })
+
+  it('writes check the branch: a user of another branch gets notAllowed', async () => {
+    await expect(lock(() => so.acceptSoLocked('SO-1448-074', { userId: 'u-majed' }))).rejects.toMatchObject({ code: 'notAllowed' })
+    await expect(lock(() => lst.setListingStatusLocked('lst-001', 'active', { userId: 'u-majed' }))).rejects.toMatchObject({ code: 'notAllowed' })
+    await expect(lock(() => mkt.setCartDetailsLocked({ deliveryBranchId: 'br-olaya', userId: 'u-sara' }))).rejects.toMatchObject({ code: 'notAllowed' })
+    const ok = await lock(() => so.acceptSoLocked('SO-1448-074', { userId: 'u-sara' }))
+    expect(ok.so.status).toBe('accepted')
+  })
+
+  it('a draft can be deleted (and nothing else after); min order above qty is refused', async () => {
+    const d = await lock(() => lst.setListingStatusLocked('lst-002', 'deleted', { userId: 'u-reem' }))
+    expect(d.listing).toMatchObject({ status: 'deleted', deletedBy: 'u-reem' })
+    await expect(lock(() => lst.setListingStatusLocked('lst-002', 'active', { userId: 'u-reem' }))).rejects.toMatchObject({ code: 'listingTransition' })
+    await expect(lock(() => lst.setListingStatusLocked('lst-015', 'deleted', { userId: 'u-reem' }))).rejects.toMatchObject({ code: 'listingTransition' })
+    await expect(lock(() => lst.updateListingLocked('lst-015', { qty: 10, minOrderQty: 20 }, { userId: 'u-reem' }))).rejects.toMatchObject({ code: 'minAboveQty' })
+  })
+
+  it('an edit drops batches that sold out since, instead of failing', async () => {
+    const cur = await find('listings', 'lst-001')
+    const [gone, kept] = cur.batchIds
+    await lock(() => store.updateCollection('batches', (rows) => rows.map((b) => (b.id === gone ? { ...b, qtyOnHand: 0, qtyReserved: 0, status: 'sold-out' } : b))))
+    const free = await lst.listingFreeQty({ batchIds: [kept], exceptListingId: 'lst-001' })
+    const res = await lock(() => lst.updateListingLocked('lst-001', { qty: Math.min(cur.qtyListed, free.free) }, { userId: 'u-reem' }))
+    expect(res.listing.batchIds).toEqual([kept])
+  })
+
+  it('a shipment number used on another order is refused', async () => {
+    const used = (await read('salesOrders')).find((x) => x.shipping?.trackingNo)?.shipping.trackingNo
+    expect(used).toBeTruthy()
+    await expect(lock(() => so.shipSoLocked('SO-1448-070', { trackingNo: ` ${used.toLowerCase()} `, method: 'pickup', shippedOn: '2026-12-10', expectedAt: '2026-12-10', userId: 'u-reem' }))).rejects.toMatchObject({ code: 'trackingTaken' })
+    expect((await find('salesOrders', 'SO-1448-070')).status).toBe('preparing')
+  })
+
+  it("the sidebar's new-orders badge counts the branch in view", async () => {
+    const { shellCounts } = await import('@/lib/domain/counts')
+    const rows = { salesOrders: [{ status: 'new', branchId: 'a' }, { status: 'new', branchId: 'b' }, { status: 'accepted', branchId: 'a' }] }
+    const readCollection = async (n) => rows[n] ?? []
+    expect((await shellCounts({ readCollection, branchId: 'a' }))['sales-orders']).toBe(1)
+    expect((await shellCounts({ readCollection }))['sales-orders']).toBe(2)
+  })
+})

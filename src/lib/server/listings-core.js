@@ -2,6 +2,7 @@ import 'server-only'
 import { readCollection, updateCollection } from './store'
 import { ActionError } from './http'
 import { businessNow } from './procurement'
+import { assertBranchAccess } from './access'
 import { availableQty, isExpired } from '@/lib/domain/fefo'
 import { isLive } from '@/lib/domain/stock'
 import { HOLDING, listingPriceBand, checkListingPrice, listableBatches } from '@/lib/domain/listings'
@@ -24,11 +25,11 @@ export async function nextListingId() {
 
 /**
  * Free units of the given batches right now: on hand − reserved − held by other active/paused listings.
- * Live batches only. Returns { free, batches } (the live batches).
+ * Live, unexpired batches only. Returns { free, batches } (those batches).
  */
 export async function listingFreeQty({ batchIds, exceptListingId = null }) {
-  const [batches, listings] = await Promise.all([readCollection('batches'), readCollection('listings')])
-  const live = batches.filter((b) => batchIds.includes(b.id) && isLive(b))
+  const [batches, listings, settings] = await Promise.all([readCollection('batches'), readCollection('listings'), readCollection('settings')])
+  const live = batches.filter((b) => batchIds.includes(b.id) && isLive(b) && !(settings.today && isExpired(b, settings.today)))
   const held = listings
     .filter((l) => l.id !== exceptListingId && HOLDING.includes(l.status) && (l.batchIds ?? []).some((id) => batchIds.includes(id)))
     .reduce((s, l) => s + (l.qtyListed ?? 0), 0)
@@ -89,21 +90,26 @@ async function sellingBranch(branchId) {
   if (b.sell === false) throw new ActionError('branchDoesNotSell', 409)
 }
 
-/** Validate batches + price for a listing; returns { band, check }. */
-async function validateListing({ productId, branchId, batchIds, qty, priceHalalas, exceptListingId = null }) {
+/**
+ * Validate batches + price for a listing; returns { band, check, batchIds }.
+ * dropDead: a stored listing's batches that sold out / expired since are dropped instead of failing (the listing goes on
+ * with the batches it has left; 409 'batchNotListable' only when none is left). New picks are checked strictly.
+ */
+async function validateListing({ productId, branchId, batchIds, qty, priceHalalas, exceptListingId = null, dropDead = false }) {
   if (!Array.isArray(batchIds) || batchIds.length === 0 || batchIds.some((x) => typeof x !== 'string')) throw new ActionError('invalidBody')
   if (!isQty(qty)) throw new ActionError('qtyInvalid')
   if (!isMoney(priceHalalas)) throw new ActionError('priceInvalid')
   await sellingBranch(branchId)
   const [batches, settings] = await Promise.all([readCollection('batches'), readCollection('settings')])
   const ok = listableBatches(batches, { today: settings.today, productId, branchId }).map((b) => b.id)
-  if (batchIds.some((id) => !ok.includes(id))) throw new ActionError('batchNotListable', 409)
-  const { free } = await listingFreeQty({ batchIds, exceptListingId })
+  const ids = dropDead ? batchIds.filter((id) => ok.includes(id)) : batchIds
+  if (ids.length === 0 || ids.some((id) => !ok.includes(id))) throw new ActionError('batchNotListable', 409)
+  const { free } = await listingFreeQty({ batchIds: ids, exceptListingId })
   if (qty > free) throw new ActionError('qtyAboveFree', 409)
-  const band = await listingPriceBandFor({ productId, batchIds })
+  const band = await listingPriceBandFor({ productId, batchIds: ids })
   const check = checkListingPrice(priceHalalas, band)
   if (check.error) throw new ActionError(check.error, 409)
-  return { band, check }
+  return { band, check, batchIds: ids }
 }
 
 /**
@@ -113,6 +119,12 @@ async function validateListing({ productId, branchId, batchIds, qty, priceHalala
 export async function createListingLocked({ productId, branchId, batchIds, qty, priceHalalas, minOrderQty = 1, deliveryDays = 2, publish = true, recommendationId = null, userId }) {
   const { at } = await businessNow()
   if (!isQty(minOrderQty) || !isQty(deliveryDays)) throw new ActionError('invalidBody')
+  if (isQty(qty) && minOrderQty > qty) throw new ActionError('minAboveQty', 409)
+  await assertBranchAccess(userId, branchId)
+  if (recommendationId != null) {
+    const rec = (await readCollection('recommendations')).find((r) => r.id === recommendationId)
+    if (!rec || rec.status !== 'open' || rec.productId !== productId || rec.branchId !== branchId) throw new ActionError('recMismatch', 409)
+  }
   const { band, check } = await validateListing({ productId, branchId, batchIds, qty, priceHalalas })
   let id
   if (publish) {
@@ -144,14 +156,18 @@ export async function updateListingLocked(id, patch = {}, { userId } = {}) {
   const listings = await readCollection('listings')
   const cur = listings.find((l) => l.id === id)
   if (!cur) throw new ActionError('listingNotFound', 404)
-  if (cur.status === 'ended') throw new ActionError('listingEnded', 409)
+  if (cur.status === 'ended' || cur.status === 'deleted') throw new ActionError('listingEnded', 409)
+  await assertBranchAccess(userId, cur.branchId)
   if (patch.qty === 0) return setListingStatusLocked(id, 'ended', { reason: 'removed', userId })
   const next = {
     qty: patch.qty ?? cur.qtyListed, priceHalalas: patch.priceHalalas ?? cur.priceHalalas, batchIds: patch.batchIds ?? cur.batchIds,
     minOrderQty: patch.minOrderQty ?? cur.minOrderQty, deliveryDays: patch.deliveryDays ?? cur.deliveryDays,
   }
   if (!isQty(next.minOrderQty) || !isQty(next.deliveryDays)) throw new ActionError('invalidBody')
-  const { band, check } = await validateListing({ productId: cur.productId, branchId: cur.branchId, ...next, exceptListingId: id })
+  // min order vs qty is checked when either changes (sales may leave a listing with fewer units than its minimum)
+  if ((patch.minOrderQty != null || patch.qty != null) && isQty(next.qty) && next.minOrderQty > next.qty) throw new ActionError('minAboveQty', 409)
+  const { band, check, batchIds } = await validateListing({ productId: cur.productId, branchId: cur.branchId, ...next, exceptListingId: id, dropDead: patch.batchIds == null })
+  next.batchIds = batchIds
   let listing
   await updateCollection('listings', (rows) => rows.map((l) => {
     if (l.id !== id) return l
@@ -166,7 +182,9 @@ export async function updateListingLocked(id, patch = {}, { userId } = {}) {
 }
 
 /**
- * Move a listing: draft → active (publish; closes its open assistant card), active ⇄ paused, any → ended.
+ * Move a listing: draft → active (publish; closes its open assistant card), draft → deleted (hidden everywhere),
+ * active ⇄ paused, any → ended. Going active re-runs the full check (batches, free qty, price band) and re-stores
+ * floor / isDeal / was-price, as an edit would.
  * reason: pause 'user' | 'below-safety-stock'; end 'removed' | 'sold-out' | 'expired'. Resume re-checks free qty
  * (409 'qtyAboveFree') and, for a below-safety-stock pause, that the stock is back above safety (409 'belowSafety').
  */
@@ -175,18 +193,23 @@ export async function setListingStatusLocked(id, status, { reason = null, userId
   const listings = await readCollection('listings')
   const cur = listings.find((l) => l.id === id)
   if (!cur) throw new ActionError('listingNotFound', 404)
-  const allowed = { draft: ['active', 'ended'], active: ['paused', 'ended'], paused: ['active', 'ended'], ended: [] }
+  const allowed = { draft: ['active', 'ended', 'deleted'], active: ['paused', 'ended'], paused: ['active', 'ended'], ended: [], deleted: [] }
   if (!(allowed[cur.status] ?? []).includes(status)) throw new ActionError('listingTransition', 409)
+  await assertBranchAccess(userId, cur.branchId)
+  let checked = null
   if (status === 'active') {
-    const { free } = await listingFreeQty({ batchIds: cur.batchIds, exceptListingId: id })
-    if (cur.qtyListed > free) throw new ActionError('qtyAboveFree', 409)
+    checked = await validateListing({ productId: cur.productId, branchId: cur.branchId, batchIds: cur.batchIds ?? [], qty: cur.qtyListed, priceHalalas: cur.priceHalalas, exceptListingId: id, dropDead: true })
     if (cur.status === 'paused' && cur.pauseReason === 'below-safety-stock' && (await belowSafety(cur, { today, thresholds }))) throw new ActionError('belowSafety', 409)
   }
   let listing
   await updateCollection('listings', (rows) => rows.map((l) => {
     if (l.id !== id) return l
     listing = { ...l, status, lastEventAt: at }
-    if (status === 'active') Object.assign(listing, { pauseReason: null, pausedAt: null, startedAt: l.startedAt ?? at })
+    if (status === 'active') Object.assign(listing, {
+      pauseReason: null, pausedAt: null, startedAt: l.startedAt ?? at, batchIds: checked.batchIds, minPriceHalalas: checked.band.floor,
+      isDeal: checked.check.isDeal, wasPriceHalalas: checked.check.isDeal ? (l.wasPriceHalalas ?? checked.band.wasPriceHalalas) : null,
+    })
+    if (status === 'deleted') Object.assign(listing, { deletedAt: at, deletedBy: userId ?? null })
     if (status === 'paused') Object.assign(listing, { pauseReason: reason ?? 'user', pausedAt: at })
     if (status === 'ended') Object.assign(listing, { endReason: reason ?? 'removed', endedAt: at, qtyAtEnd: (l.qtyListed ?? 0) + (l.soldQty ?? 0) })
     return listing
