@@ -1,1 +1,162 @@
-{}
+{
+  "title": "Notifications",
+  "subtitle": "Everything happening across your orders, stock and payments, as it happens.",
+  "crumbs": {
+    "home": "Home",
+    "notifications": "Notifications"
+  },
+  "actions": {
+    "markAllRead": "Mark all as read",
+    "settings": "Notification settings",
+    "editSettings": "Edit notification settings",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close_proposed": "Close",
+    "tryAgain": "Try again",
+    "ok": "OK"
+  },
+  "tabs": {
+    "all": "All",
+    "orders": "Orders",
+    "stock": "Stock and expiry",
+    "payments": "Payments",
+    "label_proposed": "Notification types"
+  },
+  "list": {
+    "title": {
+      "all": "All notifications",
+      "orders": "Order notifications",
+      "stock": "Stock and expiry notifications",
+      "payments": "Payment notifications"
+    },
+    "count": "{unread, plural, =0 {Nothing new · {total, plural, one {# notification} other {# notifications}}} other {# new of {total}}}",
+    "new": "New",
+    "groups": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "thisWeek": "This week",
+      "earlier_proposed": "Earlier"
+    },
+    "emptyTab_proposed": "Nothing here yet"
+  },
+  "time": {
+    "justNow_proposed": "Just now",
+    "minutes": "{n} min ago",
+    "hours": "{n, plural, one {1 hour ago} other {# hours ago}}",
+    "yesterday": "Yesterday {time}",
+    "weekday": "{weekday} {time}",
+    "date_proposed": "{date}"
+  },
+  "kinds": {
+    "po-shipped": {
+      "title": "Purchase order {poId} shipped",
+      "body": "{provider} shipped {items, plural, one {# item} other {# items}}; they reach {branch} {when}.",
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "onDate_proposed": "on {date}"
+    },
+    "so-new": {
+      "title": "New sales order {soId}",
+      "body": "{buyer} ordered {qty} boxes of {product}.",
+      "bodyMulti_proposed": "{buyer} ordered {qty} boxes across {lines} items ({amount})."
+    },
+    "batch-expiring": {
+      "title": "A batch is nearing expiry",
+      "body": "{product} · batch {batchNo} expires in {days, plural, one {# day} other {# days}}; {qty} boxes left."
+    },
+    "payment-received": {
+      "title": "Payment received",
+      "body": "{party} paid {amount} for {invoiceId}."
+    },
+    "payment-confirmed": {
+      "title_proposed": "Payment confirmed",
+      "body_proposed": "Your payment of {amount} for {invoiceId} is confirmed."
+    },
+    "reorder": {
+      "title": "The assistant suggests a reorder",
+      "body": "{product} covers only {days, plural, one {# day} other {# days}}. Suggested quantity: {qty} boxes."
+    },
+    "rfq-offer": {
+      "title": "New quote on {rfqId}",
+      "body": "{provider} offered {price} a box, {pct} under the market average.",
+      "bodyAbove_proposed": "{provider} offered {price} a box, {pct} above the market average."
+    },
+    "invoice-overdue": {
+      "title": "Invoice {days, plural, one {# day} other {# days}} overdue",
+      "body": "{party} hasn’t paid {invoiceId} ({amount})."
+    },
+    "low-stock": {
+      "title": "Low stock at {branch}",
+      "body": "{product} is down to {qty} boxes, enough for {days, plural, =0 {less than a day} one {# day} other {# days}}."
+    },
+    "provider-invoice-due": {
+      "title": "Provider invoice due {days, plural, =0 {today} one {tomorrow} other {in # days}}",
+      "body": "{provider} · {amount}"
+    }
+  },
+  "channels": {
+    "title": "Where notifications reach you",
+    "description": "Pick the channels for each type",
+    "inApp": "In the app",
+    "inAppDetail": "All notifications",
+    "whatsapp": "WhatsApp",
+    "urgentOnly": "{number} · urgent only",
+    "allAlerts_proposed": "{number} · all notifications",
+    "sms": "SMS",
+    "smsOff": "Off",
+    "smsOn_proposed": "{number}",
+    "email": "Email",
+    "emailDaily": "Daily summary at {time}",
+    "emailInstant_proposed": "Every notification as it happens",
+    "on": "On",
+    "off": "Off",
+    "quietTitle": "Quiet hours",
+    "quietBody": "From {from} to {to} only urgent alerts reach you."
+  },
+  "sheet": {
+    "title": "Notification settings",
+    "description": "Choose what Nabdi alerts you about, and where.",
+    "whatLegend": "What to alert you about",
+    "types": {
+      "orders": "Orders",
+      "ordersHint": "Purchase orders, sales orders and quotes",
+      "stock": "Stock and expiry",
+      "stockHint": "Batches nearing expiry and low stock",
+      "payments": "Payments",
+      "paymentsHint": "Payments received and overdue invoices",
+      "assistant": "Smart assistant suggestions",
+      "assistantHint": "Reorders and surplus listings"
+    },
+    "whereLegend": "Where to send them",
+    "inApp": "In the app",
+    "inAppHint": "Always on",
+    "whatsapp": "WhatsApp",
+    "sms": "SMS",
+    "email": "Email",
+    "emailSummary": "Email summary",
+    "summary": {
+      "daily": "Daily, at {time}",
+      "instant_proposed": "Every notification as it happens"
+    },
+    "quiet": "Quiet hours",
+    "quietHint": "{from} to {to}, urgent alerts only",
+    "readOnlyNote_proposed": "Only an admin can change notification settings."
+  },
+  "clock": {
+    "am": "{h} AM",
+    "pm": "{h} PM"
+  },
+  "toast": {
+    "savedTitle": "Notification settings saved",
+    "savedBody": "Changes apply from the next notification.",
+    "allReadTitle": "All notifications marked as read",
+    "allReadBody": "{count, plural, one {# notification} other {# notifications}}, nothing new."
+  },
+  "states": {
+    "emptyTitle": "No notifications yet",
+    "emptyBody": "As soon as something happens with your orders, stock or payments, you’ll see it here and on the channels you chose.",
+    "errorTitle": "We couldn’t load your notifications",
+    "errorBody": "Something went wrong with the connection. Try again, and contact support if it keeps happening.",
+    "loading_proposed": "Loading notifications…"
+  }
+}

@@ -1,8 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
-import { ModulePlaceholder } from '@/components/supply/module-placeholder'
+import { NtfTabPage } from './_shared'
 
-export default async function Page({ params }) {
+export default async function Page({ params, searchParams }) {
   const { locale } = await params
   setRequestLocale(locale)
-  return <ModulePlaceholder module="notifications" />
+  return <NtfTabPage tab="all" locale={locale} searchParams={searchParams} />
 }

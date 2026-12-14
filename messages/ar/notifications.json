@@ -1,1 +1,165 @@
-{}
+{
+  "title": "الإشعارات",
+  "subtitle": "كل اللي يصير في طلباتك ومخزونك ومدفوعاتك، أول بأول.",
+  "crumbs": {
+    "home": "الرئيسية",
+    "notifications": "الإشعارات"
+  },
+  "actions": {
+    "markAllRead": "علّم الكل كمقروء",
+    "settings": "إعدادات الإشعارات",
+    "editSettings": "عدّل إعدادات الإشعارات",
+    "save": "احفظ",
+    "cancel": "إلغاء",
+    "close_proposed": "إغلاق",
+    "tryAgain": "جرّب مرة ثانية",
+    "ok": "تمام"
+  },
+  "tabs": {
+    "all": "الكل",
+    "orders": "الطلبات",
+    "stock": "المخزون والانتهاء",
+    "payments": "المدفوعات",
+    "label_proposed": "أنواع الإشعارات"
+  },
+  "list": {
+    "title": {
+      "all": "كل الإشعارات",
+      "orders": "إشعارات الطلبات",
+      "stock": "إشعارات المخزون والانتهاء",
+      "payments": "إشعارات المدفوعات"
+    },
+    "count": "{unread, plural, =0 {ما فيه جديد · {total, plural, one {إشعار واحد} two {إشعارين} few {# إشعارات} many {# إشعار} other {# إشعار}}} one {جديد واحد من {total}} two {2 جديدة من {total}} few {# جديدة من {total}} many {# جديد من {total}} other {# جديد من {total}}}",
+    "new": "جديد",
+    "groups": {
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "thisWeek": "هذا الأسبوع",
+      "earlier_proposed": "قبل كذا"
+    },
+    "emptyTab_proposed": "ما فيه إشعارات هنا للحين"
+  },
+  "time": {
+    "justNow_proposed": "الحين",
+    "minutes": "{n, plural, one {قبل دقيقة} two {قبل دقيقتين} few {قبل # دقايق} many {قبل # دقيقة} other {قبل # دقيقة}}",
+    "hours": "{n, plural, one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} many {قبل # ساعة} other {قبل # ساعة}}",
+    "yesterday": "أمس {time}",
+    "weekday": "{weekday} {time}",
+    "date_proposed": "{date}"
+  },
+  "kinds": {
+    "po-shipped": {
+      "title": "أمر الشراء {poId} انشحن",
+      "body": "{provider} شحنت {items, plural, one {صنف واحد} two {صنفين} few {# أصناف} many {# صنف} other {# صنف}}، ويوصل {branch} {when}.",
+      "today": "اليوم",
+      "tomorrow": "بكرة",
+      "onDate_proposed": "يوم {date}"
+    },
+    "so-new": {
+      "title": "طلب بيع جديد {soId}",
+      "body": "{buyer} طلب {qty} علبة {product}.",
+      "bodyMulti_proposed": "{buyer} طلب {qty} علبة من {lines, plural, two {صنفين} few {# أصناف} many {# صنف} other {# صنف}} بقيمة {amount}."
+    },
+    "batch-expiring": {
+      "title": "تشغيلة قربت تنتهي",
+      "body": "{product} · التشغيلة {batchNo} تنتهي بعد {days, plural, one {يوم} two {يومين} few {# أيام} many {# يوم} other {# يوم}}، وباقي منها {qty} علبة."
+    },
+    "payment-received": {
+      "title": "وصلتك دفعة",
+      "body": "{party} دفعت {amount} لفاتورة {invoiceId}."
+    },
+    "payment-confirmed": {
+      "title_proposed": "انأكدت الدفعة",
+      "body_proposed": "تأكدت دفعتك {amount} لفاتورة {invoiceId}."
+    },
+    "reorder": {
+      "title": "المساعد يقترح تعيد الطلب",
+      "body": "{product} يكفيك {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يوم} other {# يوم}} بس. الكمية المقترحة {qty} علبة."
+    },
+    "rfq-offer": {
+      "title": "عرض سعر جديد على {rfqId}",
+      "body": "{provider} قدّم {price} للعلبة، أقل من متوسط السوق بـ {pct}.",
+      "bodyAbove_proposed": "{provider} قدّم {price} للعلبة، أعلى من متوسط السوق بـ {pct}."
+    },
+    "invoice-overdue": {
+      "title": "فاتورة متأخرة {days, plural, one {يوم واحد} two {يومين} few {# أيام} many {# يوم} other {# يوم}}",
+      "body": "{party} ما دفع {invoiceId} بقيمة {amount}."
+    },
+    "low-stock": {
+      "title": "مخزون منخفض في {branch}",
+      "body": "{product} باقي منه {qty} علبة، ويكفي {days, plural, =0 {أقل من يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يوم} other {# يوم}}."
+    },
+    "provider-invoice-due": {
+      "title": "فاتورة مزوّد تستحق {days, plural, =0 {اليوم} one {بكرة} two {بعد يومين} few {بعد # أيام} many {بعد # يوم} other {بعد # يوم}}",
+      "body": "{provider} · {amount}"
+    }
+  },
+  "channels": {
+    "title": "توصلك الإشعارات على",
+    "description": "تختار القنوات لكل نوع إشعار",
+    "inApp": "داخل النظام",
+    "inAppDetail": "كل الإشعارات",
+    "whatsapp": "واتساب",
+    "urgentOnly": "{number} · العاجل بس",
+    "allAlerts_proposed": "{number} · كل الإشعارات",
+    "sms": "رسائل SMS",
+    "smsOff": "موقّفة",
+    "smsOn_proposed": "{number}",
+    "email": "الإيميل",
+    "emailDaily": "ملخص يومي الساعة {time}",
+    "emailInstant_proposed": "كل إشعار أول بأول",
+    "on": "شغّال",
+    "off": "موقّف",
+    "quietTitle": "ساعات الهدوء",
+    "quietBody": "من {from} إلى {to} ما يوصلك إلا العاجل."
+  },
+  "sheet": {
+    "title": "إعدادات الإشعارات",
+    "description": "اختر وش ينبهك عنه نبضي، ووين يوصلك.",
+    "whatLegend": "وش ينبهك عنه",
+    "types": {
+      "orders": "الطلبات",
+      "ordersHint": "أوامر شراء وطلبات بيع وعروض أسعار",
+      "stock": "المخزون والانتهاء",
+      "stockHint": "تشغيلات قربت تنتهي ومخزون منخفض",
+      "payments": "المدفوعات",
+      "paymentsHint": "دفعات واصلة وفواتير متأخرة",
+      "assistant": "اقتراحات المساعد الذكي",
+      "assistantHint": "إعادة طلب وعروض للفائض"
+    },
+    "whereLegend": "وين يوصلك",
+    "inApp": "داخل النظام",
+    "inAppHint": "شغّال دايمًا",
+    "whatsapp": "واتساب",
+    "sms": "رسالة SMS",
+    "email": "الإيميل",
+    "emailSummary": "ملخص الإيميل",
+    "summary": {
+      "daily": "يومي، الساعة {time}",
+      "instant_proposed": "كل إشعار أول بأول"
+    },
+    "quiet": "ساعات الهدوء",
+    "quietHint": "من {from} إلى {to}، ما يوصلك إلا العاجل",
+    "readOnlyNote_proposed": "مدير النظام بس يقدر يغيّر إعدادات الإشعارات."
+  },
+  "clock": {
+    "morning": "{h} الصبح",
+    "noon_proposed": "{h} الظهر",
+    "afternoon_proposed": "{h} العصر",
+    "evening_proposed": "{h} المغرب",
+    "night": "{h} الليل"
+  },
+  "toast": {
+    "savedTitle": "انحفظت إعدادات الإشعارات",
+    "savedBody": "التغييرات تبدأ من الإشعار الجاي.",
+    "allReadTitle": "صارت كل الإشعارات مقروءة",
+    "allReadBody": "{count, plural, one {إشعار واحد} two {إشعارين} few {# إشعارات} many {# إشعار} other {# إشعار}}، وما فيه شي جديد."
+  },
+  "states": {
+    "emptyTitle": "ما عندك إشعارات للحين",
+    "emptyBody": "أول ما يصير شي في طلباتك أو مخزونك أو مدفوعاتك، بتلقاه هنا ويوصلك على القنوات اللي اخترتها.",
+    "errorTitle": "ما قدرنا نحمّل الإشعارات",
+    "errorBody": "صار خلل في الاتصال. جرّب مرة ثانية، ولو تكرر الخطأ كلّم الدعم.",
+    "loading_proposed": "نحمّل الإشعارات…"
+  }
+}
