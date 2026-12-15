@@ -490,3 +490,20 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Post-fixes after conv-en: Scrim + Dialog/Toast/menu re-appended on top (dialog centred, toast bottom-right, menu under the ⋯, end-aligned); Page actions = Export · (⋯ / Upload Excel) · Primary; Footer Primary last; 768 scrims resized to the frame; pagination Previous/Next icons copied from the approved EN pages.
 - Equal heights: dialog «Summary» stat cards fixed to the tallest card in every frame (EN "Products not found" wraps to 2 lines → all 4 cards 102).
 - Audit: 34 frames, no Arabic left in EN (except «العربية» switch), no black fills, no clipping, no overlaps.
+
+## v1.3 gaps · Wave 3 Stock document sheet + New product · Arabic (2026-12-15)
+- EN Upload Excel approved.
+- **Stock document sheet** — section «Stock · Document sheet» 215:44850 (below Upload Excel). Drawn from `src/components/stock/stock-doc-sheet.jsx` + `messages/*/stock.json › movements.doc_proposed`, data from seed `stockDocs.json` / Figma Movements rows. Each frame = Movements (36:2163 / 43:7526) + Scrim + Sheet (End, 400, shell cloned from Edit product sheet), body scrolls, footer «سكّر» (Outline) only.
+  - Write-off 215:44852 / 215:44996 «سند إتلاف WO-1448-012» · 1 رجب 1448 · 9:15 ص · النوع إتلاف · الفرع فرع النخيل · سجّله سعد الدوسري · السبب انتهت صلاحيتها · line شاش معقم B-2605-0117 −40 علبة.
+  - Adjustment 215:45134 / 215:45272 «سند تعديل جرد ADJ-1448-021» · syringes −2 · السبب جرد شهري.
+  - Transfer 215:45410 / 215:45551 «سند تحويل TR-1448-006» · من فرع النخيل · إلى فرع العليا · حصة الزهراني · saline +60 عبوة.
+  - Added by hand 215:45692 / 215:45917 «إضافة يدوية IMP-1448-003» · 2 رجب 1448 · 11:05 ص · badge Info «إضافة يدوية» · الفرع «فرع العليا · فرع النخيل» · سجّله ريم العتيبي · no reason row · 7 lines (batch + branch per line), list scrolls.
+  - Summary card = Assistant-numbers box (label start, value end, Label sm values); type row first with the movement Badge. Lines: name + «تشغيلة …» · qty (number and unit in separate layers, success/destructive) · Outline sm «شوف المنتج».
+  - Decisions for code: the `manual` type shows its own badge «إضافة يدوية» (Info) instead of «استلام» (matches Wave 2 Movements rows); an import document can span branches (branch row lists them, each line shows its branch); type row first in the summary.
+  - Links: Movements 1440 rows WO/TR/ADJ and 768 Row 2/5/6 → sheets; Done (Wave 2) «إضافة يدوية» rows → IMP sheet; Close/«سكّر»/Scrim → Movements; IMP line 1 «شوف المنتج» → Product 39:2712 / 43:8190 (others code-only).
+- **New product («منتج جديد» mode of the Edit sheet)** — section «Stock · New product» 217:48766:
+  - New 1440 217:48768 / 768 217:49643: title «منتج جديد», description «ضيف بيانات المنتج مرة وحدة، وبعدها ضيف تشغيلاته من «أضف تشغيلة» أو من ملف Excel.»; same groups and DS Fields as Edit, all empty with «مثل: …» placeholders (Select «اختر التصنيف» / «اختر الوحدة»); reorder label «نقطة إعادة الطلب (بالوحدة)»; no alias chips; «أرقام المساعد» = note only «المساعد يبدأ يحسب متوسط البيع والاتجاه بعد أول مبيعات لهالمنتج، وما يحتاج منك شي.»; footer «إلغاء» + «أضف المنتج».
+  - Field errors 1440 218:50084: name required, code NS-GLV-M100 taken «هالكود مستخدم لمنتج ثاني: قفازات نيتريل مقاس M (100 قطعة)», pack size 0.
+  - Added toast 218:50955 / 218:51276 «أضفنا المنتج» «قفازات نيتريل مقاس L (100 قطعة) · ضيف أول تشغيلة له من «أضف تشغيلة».» → (3 s) Products.
+  - Entry points: Outline «منتج جديد» (icon additem) added to the shared Stock «Page actions» on all 25 AR 1440 frames (order Export · منتج جديد · ارفع ملف Excel · أضف تشغيلة; Empty state: منتج جديد · ارفع ملف Excel · أضف تشغيلة) → New 1440; 768 ⋯ menu 209:35367 gets «منتج جديد» first → New 768.
+- Audit: no overflow, black fills or overlaps; New product rows spaced for the 1783 frames.
