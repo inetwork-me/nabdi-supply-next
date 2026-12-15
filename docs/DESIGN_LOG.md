@@ -482,3 +482,11 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Kit: `upload-excel-kit` text node 208:2 on _Scripts (`const K=eval(t.characters)(L)`: dialog, template, columns, drop, row, stats, alert, errors, toast).
 - Gotchas: hyphen dates «2027-09-10» render reversed inside Arabic text and Figma ignores LRI/PDI and LRE/PDF → write slash dates; the dropzone Error variant writes its message in the 'Error' layer, not 'Hint'; the cloned Scrim kept the 1440 height in 768 frames → resize it to each frame (constraints MIN/MIN).
 - Audit: 17 frames, no overflow, no black fills, no frame or section overlaps.
+
+## v1.3 gaps · Wave 2 Upload Excel · English (2026-12-15)
+- AR approved. EN rows under the AR rows in section 208:25145 (same layout, +dy): Pick 212:34974 / 212:36614 · Uploading 212:37801 / 212:41924 · File error 212:39260 / 212:40743 · Columns mismatch 212:43085 / 212:44543 · Some errors 212:45708 / 212:47230 · All fine 212:48443 / 212:49891 · Nothing importable 212:51048 / 212:52551 · Done 212:53764 / 212:54959 · Products 768 ⋯ menu 212:55870. 76 strings added to en-dict (26:2 → 2859 entries); money «X ر.س» → "SAR X".
+- Patched approved EN Products 768 43:14387: Outline ⋯ «More actions» between Export list and the round + → menu 212:55870 → «Upload Excel» → Pick 768. Also fixed its product Meta lines (were right-aligned in LTR; same fix on the 768 EN Upload frames).
+- Links: 83 reactions remapped by id map + 222 by frame name (AR → EN); EN Products 1440 «Upload Excel» 192:25536 and EN Empty state 192:25775 → Pick 1440.
+- Post-fixes after conv-en: Scrim + Dialog/Toast/menu re-appended on top (dialog centred, toast bottom-right, menu under the ⋯, end-aligned); Page actions = Export · (⋯ / Upload Excel) · Primary; Footer Primary last; 768 scrims resized to the frame; pagination Previous/Next icons copied from the approved EN pages.
+- Equal heights: dialog «Summary» stat cards fixed to the tallest card in every frame (EN "Products not found" wraps to 2 lines → all 4 cards 102).
+- Audit: 34 frames, no Arabic left in EN (except «العربية» switch), no black fills, no clipping, no overlaps.
