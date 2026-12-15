@@ -77,8 +77,11 @@ function MovementsInner({ data }) {
     if (!p) return '—'
     if (p.kind === 'writeOff') return t('movements.refs.writeOff', { reason: f.pick(p.reason) })
     if (p.kind === 'manual') return t('movements.refs.manual')
+    if (p.kind === 'import') return t('movements.refs.import')
     return f.pick(p.text)
   }
+  // A receipt written by «أضف تشغيلة» or an Excel import shows «إضافة يدوية» (display only; stored type stays `receive`).
+  const shownType = (m) => (m.manual ? 'manual' : m.type)
   const qtyCell = (m) => {
     if (m.type === 'reserve') return <span className="type-label-sm text-foreground tabular-nums">{formatNumber(Math.abs(m.qty))}</span>
     const s = m.qty > 0 ? `+${formatNumber(m.qty)}` : `−${formatNumber(Math.abs(m.qty))}`
@@ -108,13 +111,13 @@ function MovementsInner({ data }) {
     },
     { key: 'ref', header: t('columns.reference'), width: 200, hideBelow: 'lg', cell: (m) => <TwoLine value={<bdi dir="ltr">{m.refId ?? '—'}</bdi>} caption={party(m)} /> },
     { key: 'date', header: t('columns.date'), width: 170, hideBelow: 'lg', mobile: 'meta', cell: (m) => <TwoLine value={f.hijri(m.at)} caption={f.time(m.at)} /> },
-    { key: 'type', header: t('columns.type'), width: 130, mobile: 'status', cell: (m) => <ToneBadge tone={MOVEMENT_TONE[m.type]}>{t(`movements.types.${m.type}`)}</ToneBadge> },
+    { key: 'type', header: t('columns.type'), width: 130, mobile: 'status', cell: (m) => <ToneBadge tone={MOVEMENT_TONE[shownType(m)]}>{t(`movements.types.${shownType(m)}`)}</ToneBadge> },
     { key: 'qty', header: t('columns.quantity'), width: 120, mobile: 'amount', cell: qtyCell },
   ]
 
   const onExport = () => {
     const head = [t('columns.date'), t('columns.type'), t('columns.product'), t('columns.batch'), t('filters.branch'), t('columns.reference'), t('columns.quantity')]
-    const body = data.rows.map((m) => [m.at, t(`movements.types.${m.type}`), f.pick(m.product?.name), m.batchId, f.branch(m.branchId), `${m.refId ?? ''} ${party(m)}`.trim(), m.qty])
+    const body = data.rows.map((m) => [m.at, t(`movements.types.${shownType(m)}`), f.pick(m.product?.name), m.batchId, f.branch(m.branchId), `${m.refId ?? ''} ${party(m)}`.trim(), m.qty])
     downloadCsv(toCsv([head, ...body]), 'stock-movements.csv')
   }
 

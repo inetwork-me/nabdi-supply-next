@@ -73,6 +73,8 @@ export const BATCH_TONE = {
 }
 export const MOVEMENT_TONE = {
   receive: 'success', 'write-off': 'destructive', reserve: 'secondary', sale: 'primary', transfer: 'info', adjust: 'outline', return: 'warning',
+  // Display only: a `receive` from a manual / Excel-import stock document («إضافة يدوية», v1.3 Figma 209:35254).
+  manual: 'info',
 }
 
 /** Download a CSV string as a file (Export list). */

@@ -199,7 +199,7 @@ export async function getMovementsTab({ branch = 'all', q = '', type = 'all', pe
       } else if (ref.type === 'stockDoc') {
         const d = docsById[ref.id]
         if (d?.type === 'write-off') party = { kind: 'writeOff', reason: d.reason }
-        else if (d?.type === 'manual') party = { kind: 'manual' }
+        else if (d?.type === 'manual') party = { kind: d.source === 'import' ? 'import' : 'manual' }
         else if (d?.reason) party = { kind: 'text', text: d.reason }
       } else if (ref.type === 'return') {
         const r = returnsById[ref.id]
@@ -211,6 +211,9 @@ export async function getMovementsTab({ branch = 'all', q = '', type = 'all', pe
       return {
         id: m.id, at: m.at, type: m.type, productId: m.productId, product: lean(all.productsById[m.productId]), batchId: m.batchId,
         branchId: m.branchId, qty: m.qty, refId, refType, docId: ref.id ?? null, party, partyText: party?.text ?? party?.reason ?? null,
+        // «إضافة يدوية» badge for receipts that came from a manual / Excel-import stock document (display only;
+        // the stored movement type stays `receive`, so reports don't change).
+        manual: ref.type === 'stockDoc' && docsById[ref.id]?.type === 'manual',
       }
     })
   const rows = filterMovements(resolved, { q, type, from: periodStart(all.today, period), productsById: all.productsById })
@@ -223,9 +226,12 @@ export async function getMovementsTab({ branch = 'all', q = '', type = 'all', pe
     if (!d || stockDocs[d.id]) continue
     stockDocs[d.id] = {
       id: d.id, type: d.type, at: d.at, branchId: d.branchId, fromBranchId: d.fromBranchId ?? null,
+      // An Excel import can span branches: all of them for the branch row, and each line keeps its own branch.
+      branchIds: d.branchIds?.length ? d.branchIds : [d.branchId].filter(Boolean),
+      source: d.source ?? null, fileName: d.fileName ?? null,
       byName: usersById[d.byUserId]?.name ?? null, reason: d.reason ?? null,
       // Write-off lines store the amount written off (positive); show it as stock leaving.
-      lines: (d.lines ?? []).map((l) => ({ product: lean(all.productsById[l.productId]), productId: l.productId, batchId: l.batchId, qty: d.type === 'write-off' ? -Math.abs(l.qty) : l.qty })),
+      lines: (d.lines ?? []).map((l) => ({ product: lean(all.productsById[l.productId]), productId: l.productId, batchId: l.batchId, branchId: l.branchId ?? d.branchId ?? null, qty: d.type === 'write-off' ? -Math.abs(l.qty) : l.qty })),
     }
   }
   return { empty: isEmptyStock(all), rows, stockDocs, branches: branchList(all.org), form: await formData(all) }

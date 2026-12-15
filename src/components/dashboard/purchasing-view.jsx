@@ -7,7 +7,6 @@ import { poTotalWithVat } from '@/lib/domain/po-status'
 import { ListRow, ListRows } from '@/components/supply/list-row'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Icon } from '@/components/icons'
 import { Progress } from '@/components/ui/progress'
 import { Empty } from '@/components/ui/empty'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
@@ -139,12 +138,6 @@ export async function PurchasingView({ data, locale }) {
           ) : (
             <Empty icon="box-tick" title={t('purchasing.alerts.empty')} />
           )}
-          <div className="mt-auto pt-2">
-            <Badge variant="outline" tone="solid">
-              <Icon name="magic-star" />
-              {t('purchasing.alerts.autoReorderSoon')}
-            </Badge>
-          </div>
         </SectionCard>
       </section>
 

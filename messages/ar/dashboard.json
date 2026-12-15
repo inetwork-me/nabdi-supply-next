@@ -172,7 +172,6 @@
       "rfqAll": "اطلب تسعير للكل",
       "row": "المتوفر {qty} · الحد {limit} · {cover, select, zero {المخزون خلصان} other {يكفي {days} أيام}}",
       "rowNoLimit": "المتوفر {qty} · {cover, select, zero {المخزون خلصان} other {يكفي {days} أيام}}",
-      "autoReorderSoon": "قريباً: إعادة طلب تلقائي عبر NabdiTech",
       "empty": "كل منتجاتك فوق حد إعادة الطلب"
     },
     "orders": {
