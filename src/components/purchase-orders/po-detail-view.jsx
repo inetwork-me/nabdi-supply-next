@@ -53,7 +53,7 @@ export function PoDetailView({ data }) {
 
   // Header actions: Print (Outline) · [Send back | Cancel order (Outline)] · primary (Approve / Resubmit / Receive shipment).
   const primary = isDraft
-    ? { label: t('actions.resubmit_proposed'), icon: 'send-2', onClick: () => submit(po.id) }
+    ? { label: t('actions.resubmit_proposed'), icon: 'send-2', onClick: () => submit(po.id), tour: 'po-resubmit' }
     : canApprove
     ? { label: t('actions.approveOrder'), icon: 'tick-circle', onClick: () => query.set({ approve: po.id }) }
     : receivable
@@ -86,7 +86,7 @@ export function PoDetailView({ data }) {
           </Link>
         </Button>
       ) : (
-        <Button key="p" onClick={primary.onClick}>
+        <Button key="p" onClick={primary.onClick} data-tour={primary.tour}>
           <Icon name={primary.icon} size={16} />
           {primary.label}
         </Button>
@@ -169,7 +169,7 @@ function StatusCard({ data, f }) {
   }
   const stage = data.stage
   return (
-    <Card className="gap-5">
+    <Card className="gap-5" data-tour="po-status">
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <CardTitle as="h2">{t('detail.statusCard.title')}</CardTitle>
@@ -280,7 +280,7 @@ function historyTitle(e, f) {
 function HistoryCard({ data, f, className }) {
   const { t } = f
   return (
-    <Card className={cn('h-full gap-3', className)}>
+    <Card className={cn('h-full gap-3', className)} data-tour="po-history">
       <CardTitle as="h2">{t('detail.history.title')}</CardTitle>
       <ListRows>
         {data.history.map((e, i) => {

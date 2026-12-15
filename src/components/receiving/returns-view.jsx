@@ -105,6 +105,7 @@ function ReturnsInner({ data }) {
               columns={columns} rows={pg.rows} caption={t('tabs.returns')} selectedKeys={highlight ? [highlight] : []}
               onRowClick={(r) => query.set({ ret: r.id })} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
+              rowTour={(r, i) => (i === 0 ? 'rcv-return-row' : undefined)}
             />
             <TableFooter text={t('footer.returns', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>

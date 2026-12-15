@@ -311,5 +311,97 @@
   "issue_proposed": {
     "damaged": "{product}: {qty} damaged",
     "short": "{product}: {qty} short"
+  },
+  "tours": {
+    "receive": {
+      "title": "Receive a delivery into batches",
+      "summary": "Match what arrived against the purchase order, record each product’s batch number and expiry, and confirm. Adds real stock on the demo data.",
+      "done": "You confirmed the receipt: new batches were added to the branch’s stock, a receipt was created and the purchase order is now Received. Anything damaged or short opens a return request.",
+      "steps": {
+        "open": {
+          "title": "Pick the delivery",
+          "text": "Press the first delivery in Awaiting receipt to open the receiving form."
+        },
+        "how": {
+          "title": "Match what arrived",
+          "text": "We filled the form from the purchase order. Change only what differs from what arrived, then press Next."
+        },
+        "received": {
+          "title": "Quantity received",
+          "text": "Type how many actually arrived in Received, then press Next."
+        },
+        "batch": {
+          "title": "Batch number",
+          "text": "Check the Batch number printed on the carton, then press Next."
+        },
+        "expiry": {
+          "title": "Expiry date",
+          "text": "Check the batch’s Expiry date, then press Next."
+        },
+        "condition": {
+          "title": "Condition",
+          "text": "If something is damaged or the wrong item, change the Condition. If it’s all Good, press Next."
+        },
+        "receiver": {
+          "title": "Who received it and when",
+          "text": "Check Received by and Received on, then press Next."
+        },
+        "summary": {
+          "title": "Receipt summary",
+          "text": "Here are the good and damaged units, the batches to add and the received value. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm receipt",
+          "text": "Press Confirm receipt to check the summary."
+        },
+        "confirmOk": {
+          "title": "Last check",
+          "text": "Press Confirm receipt in the dialog to add the batches to stock."
+        },
+        "receipt": {
+          "title": "The receipt",
+          "text": "This is the new receipt in Receipts. You can return items from it if you need to."
+        }
+      }
+    },
+    "return": {
+      "title": "Raise a return with a reason",
+      "summary": "Pick the receipt, batch and quantity, set the reason and compensation, and send the request to the provider. Takes real stock out on the demo data.",
+      "done": "You sent the return request to the provider, and the quantity left the batch’s stock. It stays in Returns until the provider answers and you get the compensation.",
+      "steps": {
+        "open": {
+          "title": "New return request",
+          "text": "Press New return request."
+        },
+        "receipt": {
+          "title": "Receipt",
+          "text": "In Receipt, choose the delivery with the problem."
+        },
+        "line": {
+          "title": "Product and batch",
+          "text": "Choose the Product and batch you’re returning. If the one chosen is right, press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity you’re returning, then press Next."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "Choose the Reason: damaged, wrong item or near expiry. If Damaged is right, press Next."
+        },
+        "compensation": {
+          "title": "Compensation",
+          "text": "Choose the Compensation you want from the provider, then press Next."
+        },
+        "send": {
+          "title": "Send the request",
+          "text": "Press Send return request."
+        },
+        "sent": {
+          "title": "In Returns",
+          "text": "This is the new return request in Returns. Its status changes when the provider answers."
+        }
+      }
+    }
   }
 }

@@ -48,7 +48,7 @@ export function PlacedView({ data }) {
     <>
       {crumbs}
       <PageHeader title={t('placed.title')} />
-      <Card className="mx-auto w-full max-w-[560px] items-stretch gap-5 text-center md:p-8">
+      <Card className="mx-auto w-full max-w-[560px] items-stretch gap-5 text-center md:p-8" data-tour="mkt-placed">
         <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-success-soft text-success" aria-hidden="true">
           <Icon name="tick-circle" size={28} />
         </span>

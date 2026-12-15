@@ -170,6 +170,7 @@ export function PoListView({ data }) {
               rowLabel={(r) => `${r.id} · ${f.pick(r.provider)}`}
               actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
+              rowTour={(r) => (r === pg.rows.find((x) => x.status === 'draft') ? 'po-row-draft' : r === pg.rows.find((x) => x.approval?.canApprove) ? 'po-row-approve' : undefined)}
             />
             <TableFooter text={t('table.showing', { from: pg.from, to: pg.to, count: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>
@@ -202,7 +203,7 @@ function Kpis({ tab, k, f }) {
   } else if (tab === 'approval') {
     cards = [
       <StatCard
-        key="1" label={t('kpi.awaitingYourApproval')} icon="timer-1" value={f.n(k.count)} delta={f.n(k.count)}
+        key="1" data-tour="po-kpi-awaiting" label={t('kpi.awaitingYourApproval')} icon="timer-1" value={f.n(k.count)} delta={f.n(k.count)}
         caption={k.overLimit ? t('kpi.overLimitCaption', { count: k.overLimit }) : t('kpi.allWithinLimit_proposed')}
       />,
       <StatCard key="2" label={t('kpi.theirValue')} icon="wallet-money" value={f.money(k.valueHalalas)} delta={f.n(k.count)} caption={t('kpi.withVat')} />,

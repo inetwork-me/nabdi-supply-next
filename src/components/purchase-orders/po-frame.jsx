@@ -38,7 +38,7 @@ export function PoPageTop({ tab, onExport }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'approval' ? 'po-tab-approval' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

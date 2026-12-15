@@ -107,7 +107,7 @@ export function IncomingView({ data }) {
       <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
         <StatCard label={t('kpi.matching')} icon="document-text" value={f.n(k.matching)} delta={k.matchingNew ? `+${f.n(k.matchingNew)}` : undefined} caption={t('kpi.ofOpenInMarket', { count: f.n(k.openInMarket) })} />
         <StatCard label={t('kpi.awaitingYourOffer')} icon="calendar-tick" trend="up" value={f.n(k.awaiting)} delta={k.awaiting ? f.n(k.awaiting) : undefined} caption={k.awaitingMaxDays != null ? t('kpi.allCloseWithin', { days: f.days(Math.max(1, k.awaitingMaxDays)) }) : undefined} />
-        <StatCard label={t('kpi.offersSent')} icon="wallet-money" trend="up" value={f.n(k.offersSent)} delta={k.offersSentDelta ? `${k.offersSentDelta > 0 ? '+' : '−'}${f.n(Math.abs(k.offersSentDelta))}` : undefined} tone={k.offersSentDelta < 0 ? 'secondary' : undefined} caption={t('kpi.thisMonth')} />
+        <StatCard data-tour="rfq-kpi-offers-sent" label={t('kpi.offersSent')} icon="wallet-money" trend="up" value={f.n(k.offersSent)} delta={k.offersSentDelta ? `${k.offersSentDelta > 0 ? '+' : '−'}${f.n(Math.abs(k.offersSentDelta))}` : undefined} tone={k.offersSentDelta < 0 ? 'secondary' : undefined} caption={t('kpi.thisMonth')} />
         <StatCard label={t('kpi.winRate')} icon="tick-circle" value={k.winRate != null ? formatPercent(k.winRate, { decimals: 0, locale: 'en' }) : '—'} caption={k.decided ? t('kpi.wonOf', { won: f.n(k.won), total: f.n(k.decided) }) : undefined} />
       </div>
       <StockFilters variant="desktop" {...filterProps} />
@@ -120,6 +120,7 @@ export function IncomingView({ data }) {
               columns={columns} rows={pg.rows} caption={t('tabs.incoming')}
               onRowClick={(r) => (canOpen(r) ? openOffer(r.id) : r.soId && router.push(`/sales-orders/${r.soId}`))}
               rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.buyer)}`} actionsHeader={t('actions.more')}
+              rowTour={(r) => (r === pg.rows.find((x) => x.group === 'awaiting') ? 'rfq-incoming-row' : undefined)}
               rowActions={(r) => (menu(r).length ? <RowMenu title={r.id} items={menu(r)} label={t('actions.more')} /> : null)}
             />
             <TableFooter text={t('table.showing', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />

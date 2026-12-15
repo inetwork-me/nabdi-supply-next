@@ -273,5 +273,73 @@
     "transferring": "Transfer in progress",
     "partlyPaid_proposed": "Partly paid",
     "notSent_proposed": "Not sent"
+  },
+  "tours": {
+    "invite": {
+      "title": "Invite a provider to Nabdi",
+      "summary": "Send an invite to a business that isn’t on Nabdi yet so it can join and you can buy from it. Sends a real invite on the demo data.",
+      "done": "You sent the invite through the channels you chose. Once the provider joins, it shows in Nabdi directory and you can send it RFQs.",
+      "steps": {
+        "open": {
+          "title": "Invite a provider",
+          "text": "Press Invite a provider."
+        },
+        "name": {
+          "title": "Business name",
+          "text": "Type the Business name, then press Next."
+        },
+        "mobile": {
+          "title": "Contact’s mobile",
+          "text": "Type the Contact’s mobile, such as 0559876543, then press Next."
+        },
+        "email": {
+          "title": "Email",
+          "text": "Type the Email, then press Next."
+        },
+        "channels": {
+          "title": "Where to send it",
+          "text": "Choose where the invite goes, and add a message if you like. Press Next."
+        },
+        "send": {
+          "title": "Send the invite",
+          "text": "Press Send invite."
+        },
+        "sent": {
+          "title": "Nabdi directory",
+          "text": "Once the provider joins, you’ll find it here in Nabdi directory."
+        }
+      }
+    },
+    "rate": {
+      "title": "Rate a provider after delivery",
+      "summary": "Open a provider you received an order from and rate it on timing, quality, prices and response. Saves a real rating on the demo data.",
+      "done": "We saved your rating on the purchase order and updated the provider’s average rating. If you showed it under your business name, other buyers can see it.",
+      "steps": {
+        "history": {
+          "title": "Dealings history",
+          "text": "This is your Dealings history with the provider: purchase orders, newest first, with the invoice and your rating for each. Press Next."
+        },
+        "rateNow": {
+          "title": "Rate it",
+          "text": "In Dealings history, press Rate it now next to an order you received."
+        },
+        "stars": {
+          "title": "Stars",
+          "text": "Choose 1 to 5 stars for each item, then press Next."
+        },
+        "note": {
+          "title": "Your note",
+          "text": "Add a note if you like, and choose whether your rating shows under your business name. Press Next."
+        },
+        "send": {
+          "title": "Send the rating",
+          "text": "Press Send rating."
+        },
+        "rated": {
+          "title": "Your rating",
+          "text": "In Dealings history your rating now shows under Your rating instead of Rate it now."
+        }
+      }
+    }
   }
 }

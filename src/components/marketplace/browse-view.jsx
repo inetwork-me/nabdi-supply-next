@@ -105,7 +105,7 @@ export function AllProductsView({ data }) {
                   ]}
                   amount={r.minPriceHalalas}
                   ctaLabel={t('actions.addToCart')}
-                  ctaProps={{ disabled: cart.busy === r.cheapestOfferId, 'aria-label': `${t('actions.addToCart')}: ${f.pick(r.name)}` }}
+                  ctaProps={{ disabled: cart.busy === r.cheapestOfferId, 'aria-label': `${t('actions.addToCart')}: ${f.pick(r.name)}`, 'data-tour': r === pg.rows[0] ? 'mkt-add-to-cart' : undefined }}
                   onCta={() => cart.add({ offerId: r.cheapestOfferId, minQty: r.cheapestMinQty }, r)}
                 />
               </li>

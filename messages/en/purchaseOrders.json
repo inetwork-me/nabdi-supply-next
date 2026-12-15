@@ -252,5 +252,61 @@
     "poNotFound": "We couldn’t find this purchase order",
     "poTransition": "This order’s status changed. Refresh the page and try again",
     "notYourApproval": "This order isn’t waiting for your approval"
+  },
+  "tours": {
+    "approve": {
+      "title": "Approve or send back a purchase order",
+      "summary": "Check a purchase order waiting for your approval and approve it. Only the person named in the approval limits can approve, and whoever created the order can’t approve it. Approves a real order on the demo data.",
+      "done": "You approved the purchase order. It went to the provider to accept, or to the second approver if it’s over your limit. Awaiting your approval went down by one.",
+      "steps": {
+        "tab": {
+          "title": "Open Awaiting approval",
+          "text": "Press Awaiting approval to see the orders waiting for you."
+        },
+        "row": {
+          "title": "Pick an order",
+          "text": "Press an order waiting for your approval. You can only approve orders you’re named for, and never one you created."
+        },
+        "check": {
+          "title": "Check the order",
+          "text": "Check the provider, products and total. If something is wrong, close this and choose Send back for changes from More options. Press Next."
+        },
+        "approve": {
+          "title": "Approve it",
+          "text": "Press Approve order."
+        },
+        "result": {
+          "title": "One less waiting",
+          "text": "Awaiting your approval went down by one. The order went to the provider, or to the second approver if it’s over your limit."
+        }
+      }
+    },
+    "resubmit": {
+      "title": "Resubmit a sent-back purchase order",
+      "summary": "Open a purchase order the approver sent back for changes, see in the history who sent it back, and resubmit it. Changes a real order on the demo data.",
+      "done": "You resubmitted the order. Its status is now Awaiting approval, or Awaiting provider if it was approved automatically, and the approver can see it.",
+      "steps": {
+        "tab": {
+          "title": "Open Awaiting approval",
+          "text": "Press Awaiting approval. Sent-back orders show here as Draft."
+        },
+        "row": {
+          "title": "Open the sent-back order",
+          "text": "Press the order with the status Draft."
+        },
+        "history": {
+          "title": "Why it came back",
+          "text": "Order history shows who sent it back and when. If you don’t need it any more, press Cancel order and end the tour. Press Next."
+        },
+        "resubmit": {
+          "title": "Resubmit it",
+          "text": "Press Resubmit for approval."
+        },
+        "status": {
+          "title": "Order status",
+          "text": "Here is the new Order status and who it’s waiting for."
+        }
+      }
+    }
   }
 }

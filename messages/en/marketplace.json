@@ -260,5 +260,50 @@
   },
   "units": {
     "box": "{count, plural, one {box} other {boxes}}"
+  },
+  "tours": {
+    "buy": {
+      "title": "Buy from the marketplace",
+      "summary": "Find a product, add it to the cart and check out. The cart is shared by everyone who buys for your business. Creates real purchase orders on the demo data.",
+      "done": "You placed the order: one purchase order was created for each provider in the cart. They wait for approval in Purchase orders, then go to the providers.",
+      "steps": {
+        "search": {
+          "title": "Find a product",
+          "text": "Type a product name or code in the search, such as “gloves”, then press Next."
+        },
+        "add": {
+          "title": "Add it to the cart",
+          "text": "Press Add to cart on the first product. We add the cheapest offer at its minimum quantity."
+        },
+        "cart": {
+          "title": "Open the cart",
+          "text": "Press Cart at the top."
+        },
+        "split": {
+          "title": "One order per provider",
+          "text": "The cart is split by provider, and each provider gets its own purchase order. The cart is shared, so you may see products a colleague added. Press Next."
+        },
+        "checkout": {
+          "title": "Continue to checkout",
+          "text": "Check the quantities and press Continue to checkout."
+        },
+        "delivery": {
+          "title": "Delivery",
+          "text": "Check the branch and the delivery date in Delivery, then press Next."
+        },
+        "payment": {
+          "title": "Payment method",
+          "text": "Choose the Payment method, then press Next."
+        },
+        "place": {
+          "title": "Place the order",
+          "text": "Press Confirm and create purchase orders."
+        },
+        "placed": {
+          "title": "Your order is in",
+          "text": "These are the purchase orders created, one per provider. Follow them from Track purchase orders."
+        }
+      }
+    }
   }
 }

@@ -33,7 +33,7 @@ export function ProvidersPageTop({ tab, onExport, onInvite }) {
     setPending(key)
     router.push(s.href)
   }
-  const invite = { label: t('actions.invite'), icon: 'user-add', onClick: onInvite, disabled: !onInvite }
+  const invite = { label: t('actions.invite'), icon: 'user-add', onClick: onInvite, disabled: !onInvite, tour: 'prov-invite' }
   return (
     <PageHeader
       title={t('title')}
@@ -42,7 +42,7 @@ export function ProvidersPageTop({ tab, onExport, onInvite }) {
           <Icon name="document-download" size={16} />
           {t('actions.exportList')}
         </Button>,
-        <Button key="i" onClick={onInvite} disabled={!onInvite}>
+        <Button key="i" onClick={onInvite} disabled={!onInvite} data-tour="prov-invite">
           <Icon name="user-add" size={16} />
           {t('actions.invite')}
         </Button>,
@@ -52,7 +52,7 @@ export function ProvidersPageTop({ tab, onExport, onInvite }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {PROVIDER_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'directory' ? 'prov-tab-directory' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

@@ -188,7 +188,7 @@ function DirectoryStats({ data, f }) {
 
 function HistoryCard({ title, subtitle, children }) {
   return (
-    <Card className="min-w-0 gap-4">
+    <Card className="min-w-0 gap-4" data-tour="prov-history">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{title}</CardTitle>
         <CardDescription>{subtitle}</CardDescription>
@@ -236,7 +236,7 @@ function SupplierHistory({ data, f, query }) {
           // DS gap: the Figma «قيّمه الحين» is a Warning Soft Badge used as a button → Badge inside a focusable control.
           return (
             <button
-              type="button" onClick={() => router.replace(rateHref(h), { scroll: false })}
+              type="button" onClick={() => router.replace(rateHref(h), { scroll: false })} data-tour="prov-rate-now"
               className="relative z-10 inline-flex min-h-8 items-center rounded-md outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 max-md:min-h-11"
             >
               <Badge variant="warning" tone="soft" className="cursor-pointer">{t('actions.rateNow')}</Badge>

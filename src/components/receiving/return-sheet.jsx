@@ -103,7 +103,7 @@ function ReturnForm({ form, initialGrn, initialBatch, onDone }) {
         <Field data-invalid={!!errors.grn || undefined}>
           <FieldLabel required htmlFor="ret-grn">{t('returnSheet.receipt')}</FieldLabel>
           <ResponsiveSelect
-            id="ret-grn" size={size} value={grn || undefined} onValueChange={pickReceipt} title={t('returnSheet.receipt')} placeholder={t('returnSheet.pickReceipt')}
+            id="ret-grn" data-tour="rcv-return-receipt" size={size} value={grn || undefined} onValueChange={pickReceipt} title={t('returnSheet.receipt')} placeholder={t('returnSheet.pickReceipt')}
             invalid={!!errors.grn}
             options={form.receipts.map((r) => ({ value: r.id, label: t('returnSheet.receiptOption', { grn: r.id, provider: f.pick(r.providerName) }) }))}
           />
@@ -112,7 +112,7 @@ function ReturnForm({ form, initialGrn, initialBatch, onDone }) {
         <Field data-invalid={!!errors.line || undefined}>
           <FieldLabel required htmlFor="ret-line">{t('returnSheet.productBatch')}</FieldLabel>
           <ResponsiveSelect
-            id="ret-line" size={size} value={key || undefined} disabled={!receipt}
+            id="ret-line" data-tour="rcv-return-line" size={size} value={key || undefined} disabled={!receipt}
             onValueChange={(v) => {
               setKey(v)
               setQty('1')
@@ -127,7 +127,7 @@ function ReturnForm({ form, initialGrn, initialBatch, onDone }) {
           <Field data-invalid={!!errors.qty || undefined}>
             <FieldLabel required htmlFor="ret-qty">{t('returnSheet.quantity')}</FieldLabel>
             <Input
-              id="ret-qty" size={size} inputMode="numeric" autoComplete="off" value={qty} disabled={!line}
+              id="ret-qty" data-tour="rcv-return-qty" size={size} inputMode="numeric" autoComplete="off" value={qty} disabled={!line}
               aria-invalid={!!errors.qty || undefined} aria-describedby="ret-qty-d"
               onChange={(e) => {
                 setQty(e.target.value.replace(/[^\d]/g, ''))
@@ -139,7 +139,7 @@ function ReturnForm({ form, initialGrn, initialBatch, onDone }) {
           <Field>
             <FieldLabel required htmlFor="ret-reason">{t('returnSheet.reason')}</FieldLabel>
             <ResponsiveSelect
-              id="ret-reason" size={size} value={reason} onValueChange={setReason} title={t('returnSheet.reason')}
+              id="ret-reason" data-tour="rcv-return-reason" size={size} value={reason} onValueChange={setReason} title={t('returnSheet.reason')}
               options={RETURN_REASONS.map((r) => ({ value: r, label: t(reasonKey(r)) }))}
             />
           </Field>
@@ -156,7 +156,7 @@ function ReturnForm({ form, initialGrn, initialBatch, onDone }) {
         <Field>
           <FieldLabel required htmlFor="ret-comp">{t('returnSheet.compensation')}</FieldLabel>
           <ResponsiveSelect
-            id="ret-comp" size={size} value={comp} onValueChange={setComp} title={t('returnSheet.compensation')}
+            id="ret-comp" data-tour="rcv-return-compensation" size={size} value={comp} onValueChange={setComp} title={t('returnSheet.compensation')}
             options={COMPENSATIONS.map((c) => ({ value: c, label: t(compensationKey(c)) }))}
           />
         </Field>
@@ -186,7 +186,7 @@ function ReturnForm({ form, initialGrn, initialBatch, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="rcv-return-send">
           {t('actions.sendReturn')}
         </Button>
       </ResponsiveDialogFooter>

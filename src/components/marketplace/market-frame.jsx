@@ -45,7 +45,7 @@ export function MarketPageTop({ tab, cartCount = 0 }) {
     <PageHeader
       title={t('title')}
       secondary={{ label: t('actions.requestPrices'), icon: 'document-text', href: RFQ_HREF }}
-      primary={{ label: cartCount ? t('actions.cart', { count: cartCount }) : t('crumbs.cart'), icon: 'shopping-cart', href: CART_HREF }}
+      primary={{ label: cartCount ? t('actions.cart', { count: cartCount }) : t('crumbs.cart'), icon: 'shopping-cart', href: CART_HREF, tour: 'mkt-cart' }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>

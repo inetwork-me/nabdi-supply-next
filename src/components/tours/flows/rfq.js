@@ -24,4 +24,24 @@ export const RFQ_TOURS = [
       { key: 'sent', route: '/rfq', target: 'rfq-list-newest', advanceOn: 'manual' },
     ],
   },
+  {
+    // Flow 7: answer an incoming request with an offer. The sheet comes prefilled from the batches (FEFO), so the
+    // line and terms steps are read-and-check; the user sends it.
+    id: 'rfq.offer',
+    ns: 'rfq',
+    key: 'offer',
+    module: 'rfq',
+    roles: ['role-purchasing', 'role-sales', 'role-admin'],
+    minutes: 2,
+    pages: ['/rfq/incoming'],
+    articles: ['art-030'],
+    steps: [
+      { key: 'tab', route: '/rfq', target: 'rfq-tab-incoming', advanceOn: 'route', path: '/rfq/incoming' },
+      { key: 'row', target: 'rfq-incoming-row', advanceOn: 'open', selector: '[data-tour="rfq-offer-send"]' },
+      { key: 'line', target: 'rfq-offer-line', advanceOn: 'manual' },
+      { key: 'terms', target: 'rfq-offer-terms', advanceOn: 'manual' },
+      { key: 'send', target: 'rfq-offer-send', advanceOn: 'gone' },
+      { key: 'sent', target: 'rfq-kpi-offers-sent', advanceOn: 'manual' },
+    ],
+  },
 ]

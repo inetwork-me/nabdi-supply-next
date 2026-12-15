@@ -46,7 +46,7 @@ export function ConfirmDialog({ open, onOpenChange, onConfirm, pending, po, prev
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>
             {t('actions.cancel')}
           </Button>
-          <Button type="button" onClick={onConfirm} loading={pending} disabled={pending}>
+          <Button type="button" onClick={onConfirm} loading={pending} disabled={pending} data-tour="rcv-confirm-ok">
             {t('actions.confirmReceipt')}
           </Button>
         </ResponsiveDialogFooter>

@@ -160,7 +160,7 @@ function ApproveBody({ row, limitHalalas, branches, onDone }) {
         <ResponsiveDialogTitle>{t('title')}</ResponsiveDialogTitle>
         <ResponsiveDialogDescription>{t('description')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
-      <ResponsiveDialogBody className="gap-4">
+      <ResponsiveDialogBody className="gap-4" data-tour="po-approve-summary">
         <dl className="flex flex-col gap-3">
           <KeyValue label={t('po')} value={<bdi dir="ltr">{row.id}</bdi>} />
           <KeyValue label={t('provider')} value={f.pick(row.provider)} />
@@ -182,7 +182,7 @@ function ApproveBody({ row, limitHalalas, branches, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('cancel')}
         </Button>
-        <Button type="button" onClick={submit} loading={pending} disabled={pending}>
+        <Button type="button" onClick={submit} loading={pending} disabled={pending} data-tour="po-approve-confirm">
           {t('submit')}
         </Button>
       </ResponsiveDialogFooter>

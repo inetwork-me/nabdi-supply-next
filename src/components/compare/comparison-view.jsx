@@ -83,7 +83,7 @@ export function ComparisonView({ data }) {
     const vars = { po: ltr(a.poId), total: f.money2(a.total) }
     const desc = a.poStatus === 'pending-approval' ? t('detail.awardedDescPending_proposed', vars) : r.notifyOthers ? t('detail.awardedDesc', vars) : t('detail.awardedDescNoNotify_proposed', vars)
     return (
-      <Alert variant="success" icon="tick-circle">
+      <Alert variant="success" icon="tick-circle" data-tour="cmp-awarded">
         <AlertTitle>{t('detail.awardedTitle', { provider: f.pick(a.provider) })}</AlertTitle>
         <AlertDescription>{desc}</AlertDescription>
       </Alert>
@@ -115,7 +115,7 @@ export function ComparisonView({ data }) {
     { key: 'total', header: t('table.totalWithVat'), width: 120, hideBelow: 'lg', cell: (p) => <span className="type-price text-foreground"><bdi>{f.money2(p.gross)}</bdi></span> },
   ]
   const partialMenu = (p) => [
-    { key: 'a', label: t('actions.awardThis'), icon: 'tick-circle', disabled: !p.canAward, onSelect: () => setAward(p.id) },
+    { key: 'a', label: t('actions.awardThis'), icon: 'tick-circle', disabled: !p.canAward, onSelect: () => setAward(p.id), tour: 'cmp-award-partial' },
     ...(p.status === 'awarded' && orderOf(p.id) ? [{ key: 'po', label: t('actions.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${orderOf(p.id).poId}`) }] : []),
     { key: 'm', label: t('actions.requestMissing_proposed'), icon: 'add', onSelect: () => router.push(`/rfq/new?from=${encodeURIComponent(r.id)}&missing=${encodeURIComponent(p.missingIds.join(','))}`) },
   ]
@@ -125,7 +125,7 @@ export function ComparisonView({ data }) {
   const join = (names) => names.map((n) => shortName(f.pick(n))).join(f.locale === 'ar' ? '، ' : ', ')
   const ordersAlert = () =>
     !awarded && data.orders.length > 0 ? (
-      <Alert variant="success" icon="tick-circle">
+      <Alert variant="success" icon="tick-circle" data-tour="cmp-orders">
         <AlertTitle>{t('detail.ordersTitle_proposed')}</AlertTitle>
         <AlertDescription>
           <ul className="flex flex-col gap-1">
@@ -146,7 +146,7 @@ export function ComparisonView({ data }) {
       <PageHeader
         title={title}
         secondary={{ label: t('actions.exportComparison'), icon: 'export', onClick: exportSoon }}
-        primary={!awarded && data.pick ? { label: t('actions.awardBest'), icon: 'tick-circle', onClick: () => setAward(data.pick.id) } : undefined}
+        primary={!awarded && data.pick ? { label: t('actions.awardBest'), icon: 'tick-circle', onClick: () => setAward(data.pick.id), tour: 'cmp-award-best' } : undefined}
         actions={awarded || !data.pick ? [
           <Button key="e" variant="outline" onClick={exportSoon}><Icon name="export" size={16} />{t('actions.exportComparison')}</Button>,
         ] : undefined}
@@ -164,7 +164,7 @@ export function ComparisonView({ data }) {
       ) : (
         <>
           {data.cards.length > 0 && (
-            <div className="grid items-stretch gap-6 lg:grid-cols-3">
+            <div className="grid items-stretch gap-6 lg:grid-cols-3" data-tour="cmp-offers">
               {data.cards.map((c) => (
                 <OfferCard
                   key={c.id} card={c} productsCount={r.productsCount} primary={data.pick?.id === c.id} awarded={awarded}
@@ -174,7 +174,7 @@ export function ComparisonView({ data }) {
             </div>
           )}
           {data.partial.length > 0 && (
-            <Card className="gap-4">
+            <Card className="gap-4" data-tour="cmp-partial">
               <CardHeader>
                 <CardTitle>{t('detail.partialTitle')}</CardTitle>
                 <CardDescription>{t('detail.partialDesc')}</CardDescription>
@@ -182,6 +182,7 @@ export function ComparisonView({ data }) {
               <DataTable
                 columns={partialCols} rows={data.partial} caption={t('detail.partialTitle')} actionsHeader={t('table.rowMenu')}
                 rowActions={(p) => <RowMenu title={f.pick(p.provider)} items={partialMenu(p)} />}
+                rowTour={(p) => (p === data.partial.find((x) => x.canAward) ? 'cmp-partial-row' : undefined)}
               />
             </Card>
           )}
@@ -253,7 +254,7 @@ function AwardDialog({ open, offer, rfq, onClose, onAwarded, errText }) {
             </ResponsiveDialogBody>
             <ResponsiveDialogFooter>
               <Button variant="outline" onClick={onClose} disabled={pending}>{t('award.cancel')}</Button>
-              <Button onClick={submit} loading={pending} disabled={pending}>{t('award.confirm')}</Button>
+              <Button onClick={submit} loading={pending} disabled={pending} data-tour="cmp-award-confirm">{t('award.confirm')}</Button>
             </ResponsiveDialogFooter>
           </>
         )}

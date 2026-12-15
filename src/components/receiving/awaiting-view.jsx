@@ -110,6 +110,7 @@ function AwaitingInner({ data }) {
               columns={columns} rows={pg.rows} caption={t('tabs.awaiting')}
               rowHref={receiveHref} rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.providerName)}`} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
+              rowTour={(r, i) => (i === 0 ? 'rcv-row' : undefined)}
             />
             <TableFooter text={t('footer.shipments', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>

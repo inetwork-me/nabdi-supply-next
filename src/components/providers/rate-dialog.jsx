@@ -60,7 +60,7 @@ function RateForm({ form, party, providerId, today, onDone }) {
         <ResponsiveDialogDescription>{t('rate.description', { party, when })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody className="gap-4">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1" data-tour="prov-rate-stars">
           {CRITERIA.map((k) => (
             <div key={k} className="flex min-h-11 items-center justify-between gap-3">
               <span id={`rate-${k}`} className="type-body text-foreground">{t(`criteria.${k}`)}</span>
@@ -75,7 +75,7 @@ function RateForm({ form, party, providerId, today, onDone }) {
           ))}
           {error && <FieldError>{error}</FieldError>}
         </div>
-        <Field>
+        <Field data-tour="prov-rate-note">
           <FieldLabel htmlFor="rate-note">{t('rate.note')}</FieldLabel>
           <Textarea id="rate-note" size={size} value={note} maxLength={500} rows={3} onChange={(e) => setNote(e.target.value)} />
         </Field>
@@ -88,7 +88,7 @@ function RateForm({ form, party, providerId, today, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="button" onClick={submit} loading={pending} disabled={pending}>
+        <Button type="button" onClick={submit} loading={pending} disabled={pending} data-tour="prov-rate-send">
           {t('actions.sendRating')}
         </Button>
       </ResponsiveDialogFooter>

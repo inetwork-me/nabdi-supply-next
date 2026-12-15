@@ -121,7 +121,7 @@ function OfferForm({ sheet, today, onDone }) {
           const disabled = ro || cant || pending
           const id = `of-${i}`
           return (
-            <fieldset key={l.productId} className="flex flex-col gap-3 rounded-[10px] border border-border p-3" disabled={disabled}>
+            <fieldset key={l.productId} className="flex flex-col gap-3 rounded-[10px] border border-border p-3" disabled={disabled} data-tour={i === 0 ? 'rfq-offer-line' : undefined}>
               <legend className="sr-only">{f.pick(l.product?.name)}</legend>
               <div className="flex flex-col">
                 <span className="type-label text-foreground">{f.pick(l.product?.name)}</span>
@@ -159,7 +159,7 @@ function OfferForm({ sheet, today, onDone }) {
             </fieldset>
           )
         })}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3" data-tour="rfq-offer-terms">
           <Field>
             <FieldLabel required htmlFor="of-days">{t('offer.deliveryWithin')}</FieldLabel>
             <ResponsiveSelect id="of-days" size={size} title={t('offer.deliveryWithin')} value={days} onValueChange={setDays} disabled={ro || pending}
@@ -189,7 +189,7 @@ function OfferForm({ sheet, today, onDone }) {
         ) : (
           [
             <Button key="c" type="button" variant="outline" onClick={onDone}>{t('actions.cancel')}</Button>,
-            <Button key="s" type="submit" loading={pending} disabled={pending || !active.length}>{t('actions.sendOffer')}</Button>,
+            <Button key="s" type="submit" loading={pending} disabled={pending || !active.length} data-tour="rfq-offer-send">{t('actions.sendOffer')}</Button>,
           ]
         )}
       </ResponsiveDialogFooter>

@@ -80,7 +80,7 @@ function InviteForm({ onDone }) {
         <Field data-invalid={!!errors.name || undefined}>
           <FieldLabel required htmlFor="inv-name">{t('invite.name')}</FieldLabel>
           <Input
-            id="inv-name" size={size} value={name} maxLength={120} autoComplete="organization" placeholder={t('invite.namePlaceholder_proposed')}
+            id="inv-name" data-tour="prov-invite-name" size={size} value={name} maxLength={120} autoComplete="organization" placeholder={t('invite.namePlaceholder_proposed')}
             aria-invalid={!!errors.name || undefined} onChange={(e) => edit(setName, 'name')(e.target.value)}
           />
           <FieldError>{errors.name}</FieldError>
@@ -88,7 +88,7 @@ function InviteForm({ onDone }) {
         <Field data-invalid={!!errors.mobile || undefined}>
           <FieldLabel required htmlFor="inv-mobile">{t('invite.mobile')}</FieldLabel>
           <Input
-            id="inv-mobile" size={size} dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national" value={mobile} maxLength={16}
+            id="inv-mobile" data-tour="prov-invite-mobile" size={size} dir="ltr" type="tel" inputMode="tel" autoComplete="tel-national" value={mobile} maxLength={16}
             placeholder={t('invite.mobilePlaceholder_proposed')} className="text-start tabular-nums"
             aria-invalid={!!errors.mobile || undefined} onChange={(e) => edit(setMobile, 'mobile')(e.target.value.replace(/[^\d+ ]/g, ''))}
           />
@@ -97,13 +97,13 @@ function InviteForm({ onDone }) {
         <Field data-invalid={!!errors.email || undefined}>
           <FieldLabel required htmlFor="inv-email">{t('invite.email')}</FieldLabel>
           <Input
-            id="inv-email" size={size} dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} maxLength={120}
+            id="inv-email" data-tour="prov-invite-email" size={size} dir="ltr" type="email" inputMode="email" autoComplete="email" value={email} maxLength={120}
             placeholder={t('invite.emailPlaceholder_proposed')} className="text-start"
             aria-invalid={!!errors.email || undefined} onChange={(e) => edit(setEmail, 'email')(e.target.value)}
           />
           <FieldError>{errors.email}</FieldError>
         </Field>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2" data-tour="prov-invite-channels">
           <ChannelRows
             legend={t('invite.legend')} value={channels} onChange={edit(setChannels, 'channels')}
             channels={CHANNELS.filter((c) => INVITE_CHANNELS.includes(c.key))}
@@ -127,7 +127,7 @@ function InviteForm({ onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="prov-invite-send">
           {t('actions.sendInvite')}
         </Button>
       </ResponsiveDialogFooter>

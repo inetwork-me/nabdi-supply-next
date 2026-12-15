@@ -77,7 +77,7 @@ export function ReceivingPageTop({ tab, onExport }) {
     <PageHeader
       title={t('title')}
       secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport ?? actions.comingSoon, disabled: !onExport }}
-      primary={{ label: t('actions.newReturn'), icon: 'refresh', onClick: () => actions.newReturn() }}
+      primary={{ label: t('actions.newReturn'), icon: 'refresh', onClick: () => actions.newReturn(), tour: 'rcv-new-return' }}
       tabs={
         // Controlled by the route only: Next keeps visited routes alive (hidden), so no local "active" state that could go stale.
         <Tabs value={tab} onValueChange={go} activationMode="manual" className="min-w-0">

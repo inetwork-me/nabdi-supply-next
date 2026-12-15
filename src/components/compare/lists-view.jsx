@@ -142,6 +142,7 @@ export function AwaitingView({ data }) {
             <DataTable
               columns={columns} rows={pg.rows} caption={t('tabs.awaiting')} rowHref={href}
               rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.title)}`} actionsHeader={t('table.rowMenu')}
+              rowTour={(r) => (r === pg.rows.reduce((a, b) => (b.offersCount > a.offersCount ? b : a), pg.rows[0]) ? 'cmp-row' : undefined)}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
             />
             {pg.pages > 1 ? (

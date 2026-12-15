@@ -96,7 +96,7 @@ export function CheckoutView({ data }) {
       <PageHeader title={t('checkout.title')} />
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_380px] lg:gap-6">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-          <Card className="min-w-0 gap-4">
+          <Card className="min-w-0 gap-4" data-tour="mkt-delivery">
             <div className="flex flex-col gap-1">
               <CardTitle as="h2">{t('checkout.delivery.title')}</CardTitle>
               <CardDescription className="type-body-sm text-muted-foreground">{t('checkout.delivery.caption', { count: data.providerCount })}</CardDescription>
@@ -142,7 +142,7 @@ export function CheckoutView({ data }) {
             </Field>
           </Card>
 
-          <Card className="min-w-0 gap-4">
+          <Card className="min-w-0 gap-4" data-tour="mkt-payment">
             <CardTitle as="h2" id="co-pay">{t('checkout.payment.title')}</CardTitle>
             <RadioGroup
               aria-labelledby="co-pay" value={method}
@@ -185,7 +185,7 @@ export function CheckoutView({ data }) {
             <span className="type-title text-foreground">{t('cart.summary.total')}</span>
             <PriceTag type="price" size="lg" amount={data.totalHalalas} decimals />
           </div>
-          <Button size="xl" className="w-full" onClick={place} disabled={saving || data.hasGone}>
+          <Button size="xl" className="w-full" onClick={place} disabled={saving || data.hasGone} data-tour="mkt-place">
             <Icon name="tick-circle" size={20} />
             {t('actions.placeOrder')}
           </Button>

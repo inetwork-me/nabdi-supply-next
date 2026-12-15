@@ -365,6 +365,37 @@
           "text": "This is your new RFQ in My RFQs, with the status Sent. When offers arrive it changes to Offers in."
         }
       }
+    },
+    "offer": {
+      "title": "Answer an incoming RFQ with an offer",
+      "summary": "Open a request a buyer sent you, check the quantities, prices and batches, and send your offer. Sends a real offer on the demo data.",
+      "done": "Your offer went to the buyer. The request now shows Offer sent in Incoming RFQs, and Offers sent went up by one. If the buyer awards it to you, you get a sales order.",
+      "steps": {
+        "tab": {
+          "title": "Open Incoming RFQs",
+          "text": "Press Incoming RFQs to see the requests buyers sent you."
+        },
+        "row": {
+          "title": "Pick a request",
+          "text": "Press a request with the status Awaiting your offer to open the offer form."
+        },
+        "line": {
+          "title": "Check each product",
+          "text": "We filled in the Quantity, the price and the Batch that expires first. Change what you need, then press Next."
+        },
+        "terms": {
+          "title": "Delivery and validity",
+          "text": "Choose Delivery within and the Offer valid until date, then press Next."
+        },
+        "send": {
+          "title": "Send the offer",
+          "text": "Check the total at the bottom and press Send offer."
+        },
+        "sent": {
+          "title": "Your offer is out",
+          "text": "Offers sent went up by one, and the request in the table now shows Offer sent."
+        }
+      }
     }
   }
 }

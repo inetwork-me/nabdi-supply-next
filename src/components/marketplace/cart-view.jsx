@@ -69,7 +69,7 @@ export function CartView({ data }) {
       <PageHeader title={t('cart.title')} secondary={shop} />
       <div className="grid items-start gap-4 lg:grid-cols-[1fr_380px] lg:gap-6">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
-          <Alert variant="info">
+          <Alert variant="info" data-tour="mkt-cart-split">
             <AlertTitle>{t('cart.splitTitle', { count: data.providerCount })}</AlertTitle>
             <AlertDescription>{t('cart.splitBody')}</AlertDescription>
           </Alert>
@@ -111,7 +111,7 @@ export function CartView({ data }) {
           }}
           ctaLabel={t('actions.continueToCheckout')}
           ctaIcon="arrow-right" // flips in RTL (Icon DIRECTIONAL)
-          ctaProps={{ disabled: data.hasGone || !!cart.busy }}
+          ctaProps={{ disabled: data.hasGone || !!cart.busy, 'data-tour': 'mkt-checkout' }}
           onCta={() => router.push('/marketplace/checkout')}
           note={t('cart.summary.note')}
         />

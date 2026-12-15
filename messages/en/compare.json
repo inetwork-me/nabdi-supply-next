@@ -188,5 +188,54 @@
     "awardedEmptyTitle_proposed": "You haven’t awarded any RFQ yet",
     "awardedEmptyDesc_proposed": "Once you award an offer, the RFQ and its purchase order show up here.",
     "noResultsTitle_proposed": "No RFQs match your search"
+  },
+  "tours": {
+    "award": {
+      "title": "Compare offers and award, split if you like",
+      "summary": "Compare providers’ offers on an RFQ, award some products to a partial offer and the rest to the best full offer. Creates real purchase orders on the demo data.",
+      "done": "You awarded the RFQ to two providers: one purchase order for the products in the partial offer and another for the rest. The RFQ moved to Awarded, and the orders are in Purchase orders.",
+      "steps": {
+        "open": {
+          "title": "Open an RFQ with offers",
+          "text": "Press the RFQ with the most offers to compare them."
+        },
+        "offers": {
+          "title": "Full offers",
+          "text": "Each card is an offer that covers every product. A green price is the cheapest for that product, and Assistant pick is the best total. Press Next."
+        },
+        "partial": {
+          "title": "Partial offers",
+          "text": "These offers cover only some products. You can award what they cover and the rest to another offer. Press Next."
+        },
+        "partialMenu": {
+          "title": "Open the offer’s options",
+          "text": "Press ⋯ next to the first partial offer."
+        },
+        "partialPick": {
+          "title": "Award the partial offer",
+          "text": "Choose Award this offer."
+        },
+        "partialConfirm": {
+          "title": "Confirm the first part",
+          "text": "Check the products and the total, then press Award and create PO."
+        },
+        "ordered": {
+          "title": "Part is ordered",
+          "text": "Here are the products we ordered and the purchase order number. The RFQ stays open for the rest. Press Next."
+        },
+        "rest": {
+          "title": "Award the rest",
+          "text": "Press Award the best to order the remaining products from the best full offer."
+        },
+        "confirm": {
+          "title": "Confirm the award",
+          "text": "Choose whether to tell the other providers, then press Award and create PO."
+        },
+        "awarded": {
+          "title": "RFQ awarded",
+          "text": "This is the award summary with the purchase order number. Open it from here or from Purchase orders."
+        }
+      }
+    }
   }
 }

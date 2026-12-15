@@ -47,7 +47,7 @@ export function RfqPageTop({ tab, onExport, showExport = true }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('title')}>
             {RFQ_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'incoming' ? 'rfq-tab-incoming' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

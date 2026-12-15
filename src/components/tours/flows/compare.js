@@ -1,2 +1,31 @@
-/* compare tours (v1.2). Copy: messages/<loc>/<ns>.json › tours.<key>. See docs/tours.md. */
-export const COMPARE_TOURS = []
+/*
+ * Compare tours (v1.2; map flow 8). Copy: messages/<loc>/compare.json › tours.<key>. Roles from the code:
+ * actionSession('compare') → roles with the compare module (Admin, Purchasing).
+ * Split award: first a partial offer (row ⋯ › «رسّي على هالعرض») orders only its products and keeps the RFQ open, then
+ * «رسّي على الأفضل» orders what is left and closes the RFQ (lib/domain/compare.js awardPlan). The list row is the
+ * request with the most offers (RFQ-1448-058 in the demo data: 3 full + 2 partial offers).
+ */
+export const COMPARE_TOURS = [
+  {
+    id: 'compare.award',
+    ns: 'compare',
+    key: 'award',
+    module: 'compare',
+    roles: ['role-purchasing', 'role-admin'],
+    minutes: 4,
+    pages: ['/compare', '/compare/:id'],
+    articles: ['art-008', 'art-009'],
+    steps: [
+      { key: 'open', route: '/compare', target: 'cmp-row', advanceOn: 'open', selector: '[data-tour="cmp-offers"]' },
+      { key: 'offers', target: 'cmp-offers', advanceOn: 'manual' },
+      { key: 'partial', target: 'cmp-partial', advanceOn: 'manual' },
+      { key: 'partialMenu', target: '[data-tour="cmp-partial-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="cmp-award-partial"]' },
+      { key: 'partialPick', target: 'cmp-award-partial', advanceOn: 'open', selector: '[data-tour="cmp-award-confirm"]' },
+      { key: 'partialConfirm', target: 'cmp-award-confirm', advanceOn: 'gone' },
+      { key: 'ordered', target: 'cmp-orders', advanceOn: 'manual' },
+      { key: 'rest', target: 'cmp-award-best', advanceOn: 'open', selector: '[data-tour="cmp-award-confirm"]' },
+      { key: 'confirm', target: 'cmp-award-confirm', advanceOn: 'gone' },
+      { key: 'awarded', target: 'cmp-awarded', advanceOn: 'manual' },
+    ],
+  },
+]

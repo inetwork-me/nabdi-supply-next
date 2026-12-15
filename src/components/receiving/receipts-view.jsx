@@ -112,6 +112,7 @@ function ReceiptsInner({ data }) {
               columns={columns} rows={pg.rows} caption={t('tabs.receipts')} selectedKeys={highlight ? [highlight] : []}
               onRowClick={(r) => query.set({ grn: r.id })} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
+              rowTour={(r, i) => (i === 0 ? 'rcv-receipt-row' : undefined)}
             />
             <TableFooter text={t('footer.receipts', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>

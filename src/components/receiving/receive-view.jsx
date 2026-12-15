@@ -130,7 +130,7 @@ export function ReceiveView({ data }) {
     const aria = (field) => (mobile ? undefined : t('receive.lineLabel', { field, product }))
     return {
       received: (
-        <Field data-invalid={!!fieldErr(i, 'received') || undefined} className="gap-1">
+        <Field data-invalid={!!fieldErr(i, 'received') || undefined} className="gap-1" data-tour={i === 0 ? 'rcv-line-received' : undefined}>
           {mobile && <FieldLabel required htmlFor={id(i, `r${sfx}`)}>{t('receive.received')}</FieldLabel>}
           <Input
             id={id(i, `r${sfx}`)} inputMode="numeric" autoComplete="off" dir="ltr" value={lines[i].received} aria-label={aria(t('receive.received'))}
@@ -150,7 +150,7 @@ export function ReceiveView({ data }) {
         </Field>
       ),
       batch: (
-        <Field data-invalid={!!fieldErr(i, 'batchId') || undefined} className="gap-1">
+        <Field data-invalid={!!fieldErr(i, 'batchId') || undefined} className="gap-1" data-tour={i === 0 ? 'rcv-line-batch' : undefined}>
           {mobile && <FieldLabel required htmlFor={id(i, `b${sfx}`)}>{t('receive.batchNumber')}</FieldLabel>}
           <Input
             id={id(i, `b${sfx}`)} dir="ltr" autoComplete="off" placeholder="B-2612-0091" value={lines[i].batchId} aria-label={aria(t('receive.batchNumber'))}
@@ -160,7 +160,7 @@ export function ReceiveView({ data }) {
         </Field>
       ),
       expiry: (
-        <Field data-invalid={!!fieldErr(i, 'expiry') || undefined} className="gap-1">
+        <Field data-invalid={!!fieldErr(i, 'expiry') || undefined} className="gap-1" data-tour={i === 0 ? 'rcv-line-expiry' : undefined}>
           {mobile && <FieldLabel required={!l.noExpiry} htmlFor={id(i, `e${sfx}`)}>{t('receive.expiryDate')}</FieldLabel>}
           <DateField
             id={id(i, `e${sfx}`)} value={lines[i].expiry ?? undefined} onChange={setLine(i, 'expiry')} today={data.today} minDate={addDays(data.today, 1)}
@@ -171,7 +171,7 @@ export function ReceiveView({ data }) {
         </Field>
       ),
       condition: (
-        <Field className="gap-1">
+        <Field className="gap-1" data-tour={i === 0 ? 'rcv-line-condition' : undefined}>
           {mobile && <FieldLabel required htmlFor={id(i, `c${sfx}`)}>{t('receive.condition')}</FieldLabel>}
           <ResponsiveSelect
             id={id(i, `c${sfx}`)} value={lines[i].condition} onValueChange={setLine(i, 'condition')} title={t('receive.condition')}
@@ -186,7 +186,7 @@ export function ReceiveView({ data }) {
   const GRID = 'lg:grid lg:grid-cols-[minmax(0,1fr)_96px_120px_170px_170px_150px] lg:gap-3'
 
   const linesCard = (
-    <Card className="gap-4">
+    <Card className="gap-4" data-tour="rcv-lines">
       <CardHeader>
         <CardTitle as="h2">{t('receive.linesTitle')}</CardTitle>
         <CardDescription>{t('receive.linesSubtitle', { count: data.lines.length, qty: f.n(totals.ordered) })}</CardDescription>
@@ -276,7 +276,7 @@ export function ReceiveView({ data }) {
   }
 
   const receiverCard = (
-    <Card className="h-full flex-1 gap-4">
+    <Card className="h-full flex-1 gap-4" data-tour="rcv-receiver">
       <CardHeader>
         <CardTitle as="h2">{t('receive.receiverTitle')}</CardTitle>
       </CardHeader>
@@ -303,7 +303,7 @@ export function ReceiveView({ data }) {
   )
 
   const summaryCard = (
-    <Card className="h-full gap-4 lg:w-[400px] lg:shrink-0">
+    <Card className="h-full gap-4 lg:w-[400px] lg:shrink-0" data-tour="rcv-summary">
       <CardHeader>
         <CardTitle as="h2">{t('receive.summaryTitle')}</CardTitle>
       </CardHeader>
@@ -341,7 +341,7 @@ export function ReceiveView({ data }) {
     <>
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.module'), href: '/receiving' }, { label: ltr(po.id) }]} />
       <PageHeader title={t('receive.title', { po: ltr(po.id) })} />
-      <Alert variant="info">
+      <Alert variant="info" data-tour="rcv-how">
         <AlertTitle>{t('receive.howTitle')}</AlertTitle>
         <AlertDescription>{t('receive.howBody', { branch: branchName })}</AlertDescription>
       </Alert>
@@ -355,7 +355,7 @@ export function ReceiveView({ data }) {
           <Button variant="outline" onClick={saveDraft} loading={pending === 'draft'} disabled={!!pending}>
             {t('actions.saveDraft')}
           </Button>
-          <Button onClick={() => check() && setConfirmOpen(true)} disabled={!!pending}>
+          <Button onClick={() => check() && setConfirmOpen(true)} disabled={!!pending} data-tour="rcv-confirm">
             <Icon name="tick-circle" size={16} />
             {t('actions.confirmReceipt')}
           </Button>
