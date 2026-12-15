@@ -5,6 +5,7 @@ import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
 import { listedByBatch } from '@/lib/domain/assistant'
 import { reconcileListingsLocked } from './listings-core'
+import { businessNow } from './procurement'
 
 /**
  * Shared stock writes (Stock module, Smart assistant, later Receiving). Each one keeps the batch, a stockDocs record and
@@ -31,12 +32,8 @@ export async function writeOffMax(batch) {
   return Math.max(0, batch.qtyOnHand - (batch.qtyReserved ?? 0) - held)
 }
 
-async function nowIso() {
-  const settings = await readCollection('settings')
-  // Business "now": the app's today at the current Riyadh wall-clock time (fixture date, live time).
-  const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Riyadh' }).format(new Date())
-  return { today: settings.today, at: `${settings.today}T${time}:00+03:00` }
-}
+/** Business "now" for a write: the shared demo clock (procurement.businessNow, domain/clock.js). */
+const nowIso = businessNow
 
 /** Next movement id (mv-NNNN). Inside withStoreLock: re-reads after every write, so sequential calls stay unique. */
 export async function nextMovementId() {

@@ -341,7 +341,7 @@
         },
         "result": {
           "title": "Here is your batch",
-          "text": "Movements are newest first; your batch is here as Received, with its quantity and branch. If you don’t see it, search for its number."
+          "text": "Movements are newest first; your batch is here as Received, with its quantity and branch."
         }
       }
     },
@@ -384,7 +384,7 @@
         },
         "result": {
           "title": "Here is the write-off",
-          "text": "Movements are newest first; your write-off is here as Write-off, with a negative quantity. If you don’t see it, search for the batch number."
+          "text": "Movements are newest first; your write-off is here as Write-off, with a negative quantity."
         }
       }
     }

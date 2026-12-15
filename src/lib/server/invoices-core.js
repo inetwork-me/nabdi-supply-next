@@ -1,7 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection } from './store'
 import { ActionError } from './http'
-import { businessNow, allocateDocNoLocked } from './procurement'
+import { businessNow, businessToday, allocateDocNoLocked } from './procurement'
 import { isRealIsoDate } from './stock-actions'
 import { sendToPartyLocked } from './outbound'
 import { notifyLocked } from './notifications-core'
@@ -57,7 +57,7 @@ export async function issueSalesInvoiceLocked(soId, { at } = {}) {
   const so = (await readCollection('salesOrders')).find((s) => s.id === soId)
   if (!so) throw new ActionError('soNotFound', 404)
   if (so.invoiceId) return { invoice: (await readCollection('invoices')).find((i) => i.id === so.invoiceId) ?? null }
-  const [org, today] = [await readCollection('org'), (await businessNow()).today]
+  const [org, today] = [await readCollection('org'), (await businessToday()).today]
   const id = await allocateDocNoLocked('invoices', 'INV', { today })
   const invoice = buildSalesInvoice({ ...so, deliveredAt: so.deliveredAt ?? now }, {
     id, at: now, termsDays: termsDaysOf(so.paymentTerms, org.paymentMethods?.termsDays ?? 30),
@@ -96,7 +96,7 @@ export async function recordPurchaseInvoiceLocked(poId, { at } = {}) {
   if (invoice.creditTakenHalalas) await adjustCredit(-invoice.creditTakenHalalas)
   if (PREPAID[po.paymentTerms]) {
     // paid at checkout (card) / before dispatch (bank): the invoice arrives already settled
-    const { today } = await businessNow()
+    const { today } = await businessToday()
     const id = await allocateDocNoLocked('payments', 'PAY', { today })
     await updateCollection('payments', (rows) => [...rows, {
       id, invoiceId: number, direction: 'out', method: PREPAID[po.paymentTerms], at: po.createdAt ?? now, ref: null, amount: invoice.total,

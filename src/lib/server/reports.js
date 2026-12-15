@@ -1,6 +1,7 @@
 import 'server-only'
 import { readCollection } from './store'
 import { getSession } from './session'
+import { clockNow } from '@/lib/domain/clock'
 import {
   DEFAULT_PERIOD, ageingReport, branchScope, byBatchReport, exportData, expiryReport, periodWindow, pnlReport,
   AGEING_SORTS, EXPIRY_SORTS, VIEWS, EXPORT_REPORTS,
@@ -109,6 +110,6 @@ export async function getExport(params = {}) {
     branchName: f.branch === 'all' ? null : b.branches.find((x) => x.id === f.branch)?.name ?? null,
     rows: d.rows, totals: d.totals,
     productsById: productsFor(b.c, d.rows.map((x) => x.productId).filter(Boolean)),
-    generatedAt: { date: b.today, time: b.settings.now ?? null },
+    generatedAt: { date: b.today, time: b.settings.now ? clockNow(b.settings).slice(11, 16) : null },
   }
 }

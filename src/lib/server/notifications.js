@@ -7,6 +7,7 @@ import { isModuleVisible } from '@/lib/domain/visibility'
 import { channelsView, inTab, tabCounts, viewRow } from '@/lib/domain/notifications-view'
 import { dateTwin, formatTime, pick } from '@/lib/format'
 import { formatMoney } from '@/lib/money'
+import { clockNow } from '@/lib/domain/clock'
 
 /**
  * Notifications page read (WAVE6_SCREEN_MAP §3.X): the session user's visible rows for one tab, with names resolved
@@ -17,7 +18,7 @@ import { formatMoney } from '@/lib/money'
 const byId = (rows) => new Map((rows ?? []).map((r) => [r.id, r]))
 
 /** "Now" of the demo clock: settings.today + settings.now (10:40), so relative times match the designed frames. */
-const nowOf = (settings) => `${settings.today}T${settings.now ?? '12:00'}:00+03:00`
+const nowOf = (settings) => clockNow({ now: '12:00', ...settings })
 
 export async function notificationsPage({ tab = 'all', locale = 'ar' } = {}) {
   const session = await getSession()

@@ -5,6 +5,7 @@ import { ActionError } from './http'
 import { sendToAddressLocked } from './outbound'
 import { businessNow } from './procurement'
 import { nextTicketId } from '@/lib/domain/ids'
+import { clockNow } from '@/lib/domain/clock'
 import {
   ORDER_REF_COLLECTION, TICKET_CHANNELS, ticketSubject, validateTicket,
   faqAnswer, faqArticles, openTicketCount, popularChips, relatedFor, searchArticles, ticketLine, ticketRows, topicsWithCounts,
@@ -28,7 +29,7 @@ async function base() {
 
 /** Display "now": the business day at settings.now (10:40), never before the newest ticket event (a ticket just sent). */
 function displayNow(settings, tickets) {
-  const now = `${settings?.today}T${settings?.now ?? '10:40'}:00+03:00`
+  const now = clockNow(settings ?? {})
   const latest = tickets.flatMap((t) => [t.createdAt, t.lastReplyAt, t.closedAt]).filter((x) => x && x.slice(0, 10) === settings?.today)
   return latest.reduce((m, x) => (Date.parse(x) > Date.parse(m) ? x : m), now)
 }

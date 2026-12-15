@@ -1,7 +1,7 @@
 import 'server-only'
 import { readCollection, updateCollection } from './store'
 import { ActionError } from './http'
-import { businessNow, createPurchaseOrderLocked } from './procurement'
+import { businessToday, createPurchaseOrderLocked } from './procurement'
 import { isRealIsoDate } from './stock-actions'
 import { assertBranchAccess } from './access'
 import { vat } from '@/lib/money'
@@ -103,7 +103,7 @@ export function earliestDeliverBy(groups, today) {
  * (bigger order first → lower number), offers' `available` go down, the cart empties. Returns { poIds, statuses }.
  */
 export async function checkoutLocked({ branchId, deliverBy, paymentMethod, note = null, userId }) {
-  const { today } = await businessNow()
+  const { today } = await businessToday()
   const [cart, offers, org] = await Promise.all([getCart(userId), readCollection('marketOffers'), readCollection('org')])
   if (!cart.lines.length) throw new ActionError('cartEmpty', 409)
   const branch = (org.branches ?? []).find((b) => b.id === branchId)

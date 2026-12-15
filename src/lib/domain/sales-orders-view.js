@@ -10,6 +10,7 @@ import { compareFefo, isExpired } from './fefo'
 import { normalize } from './stock-views'
 import { picksOf, planSoPicks, replyWindow, salesSummary, soNet } from './sales-orders'
 import { invoiceDisplayStatus } from './invoices'
+import { clockNow } from './clock'
 
 export const SO_TABS = [
   { key: 'new', href: '/sales-orders' },
@@ -43,9 +44,9 @@ export const STATUS_TONE = {
 export const STATUS_KEY = { replyLate: 'replyLate_proposed', late: 'late_proposed', cancelled: 'cancelled_proposed' }
 export const statusMessageKey = (key) => STATUS_KEY[key] ?? key
 
-/** Business "now" (settings.today + settings.now, Riyadh): the clock the reply window and KPIs read. */
+/** Business "now" (the demo clock, domain/clock.js): what the reply window and KPIs read. */
 export function businessAt(settings = {}) {
-  return `${settings.today}T${settings.now ?? '00:00'}:00+03:00`
+  return clockNow({ now: '00:00', ...settings })
 }
 
 /** Riyadh calendar date of an ISO datetime. */

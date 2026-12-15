@@ -50,7 +50,9 @@ for (const locale of ['ar', 'en']) {
   })
 }
 
-test('All (AR): groups, rows from the seed, links and the Channels card', async ({ page }) => {
+test('All (AR): groups, rows from the seed, links and the Channels card', async ({ page, request }) => {
+  // Relative times read the demo clock, which moves on with every write: start from the seed (clock at 10:40).
+  await resetData(request)
   await page.goto('/ar/notifications')
   const card = listCard(page, 'ar')
   await expect(card.getByRole('heading', { level: 3 })).toHaveText(['اليوم', 'أمس', 'هذا الأسبوع'])

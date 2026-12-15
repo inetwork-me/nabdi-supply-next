@@ -5,6 +5,7 @@ import { notifyLocked } from './notifications-core'
 import { nextDocNo } from '@/lib/domain/ids'
 import { next as nextPoStatus, poTotalWithVat, applyApproval, applyRejection } from '@/lib/domain/po-status'
 import { toHijri } from '@/lib/dates'
+import { nextStamp } from '@/lib/domain/clock'
 
 /**
  * Shared purchasing writes (Wave 3: RFQ, Compare, Purchase orders, Receiving; the assistant's reorder later).
@@ -12,11 +13,29 @@ import { toHijri } from '@/lib/dates'
  * the plain versions take the lock themselves. Money in halalas; business time from settings.today.
  */
 
-/** Business "now": the app's today at the current Riyadh wall-clock time. */
+const liveRiyadh = () =>
+  new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Riyadh' }).format(new Date())
+
+/**
+ * Business "now" for a write: the next stamp of the demo clock (domain/clock.js). Live Riyadh time when it is later,
+ * else one minute after the last stamp, and saved as settings.clockAt: what is written last is always the newest.
+ * Only for writes; a caller that needs just the date uses businessToday().
+ */
 export async function businessNow() {
+  let out
+  await updateCollection('settings', (s) => {
+    const at = nextStamp(s, liveRiyadh())
+    const settings = { ...s, clockAt: at }
+    out = { today: s.today, at, thresholds: s.thresholds ?? {}, settings }
+    return settings
+  })
+  return out
+}
+
+/** The business date (and thresholds) without moving the clock. */
+export async function businessToday() {
   const settings = await readCollection('settings')
-  const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Riyadh' }).format(new Date())
-  return { today: settings.today, at: `${settings.today}T${time}:00+03:00`, thresholds: settings.thresholds ?? {} }
+  return { today: settings.today, thresholds: settings.thresholds ?? {} }
 }
 
 /**
@@ -25,7 +44,7 @@ export async function businessNow() {
  */
 export async function allocateDocNoLocked(collection, prefix, { today } = {}) {
   const rows = await readCollection(collection)
-  const t = today ?? (await businessNow()).today
+  const t = today ?? (await businessToday()).today
   const ids = (Array.isArray(rows) ? rows : []).map((r) => r.id).filter((id) => String(id).startsWith(`${prefix}-`))
   return nextDocNo(ids, prefix, toHijri(t).year)
 }

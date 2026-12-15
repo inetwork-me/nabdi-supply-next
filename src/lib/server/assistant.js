@@ -5,6 +5,7 @@ import { ActionError } from './http'
 import { getStockState } from './stock'
 import { writeOffBatchLocked } from './stock-actions'
 import { publishListing } from './listings-core'
+import { businessNow } from './procurement'
 import { isLive } from '@/lib/domain/stock'
 import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
@@ -89,11 +90,8 @@ export async function getHistoryView(sp = {}) {
 
 // ── Writes ──
 
-async function nowIso() {
-  const settings = await readCollection('settings')
-  const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Riyadh' }).format(new Date())
-  return { today: settings.today, at: `${settings.today}T${time}:00+03:00`, settings }
-}
+/** Business "now" for a write: the shared demo clock (procurement.businessNow, domain/clock.js). */
+const nowIso = businessNow
 
 async function openRec(id) {
   if (typeof id !== 'string' || !id) throw new ActionError('recNotFound', 404)
