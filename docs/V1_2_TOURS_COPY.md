@@ -7,23 +7,21 @@ Generated from `messages/{ar,en}/<namespace>.json › tours` and `src/components
 | key | AR | EN |
 |---|---|---|
 | step | الخطوة {n} من {total} | Step {n} of {total} |
-| stepOf | الخطوة {n} من {total} · {step} | Step {n} of {total} · {step} |
 | waiting | ننتظرك تسويها… | Waiting for you… |
 | looking | ندوّر على المكان… | Finding it… |
+| explainNote | ما نقدر نوريك هذي الخطوة الحين لأن ما فيه بيانات لها، بس هذا اللي تسويه فيها. اضغط التالي وكمّل. | We can't show you this step right now because there's no data for it, but this is what you'd do here. Press Next to carry on. |
+| explainedDone | بعض الخطوات شرحناها لك بس، لأن بياناتها ما كانت موجودة وقت الجولة. | Some steps were only explained, because their data wasn't there during the tour. |
 | keysHint | اضغط ← للخطوة الجاية. | Press → for the next step. |
 | end | إنهاء الجولة | End tour |
 | close | إغلاق | Close |
 | back | السابق | Back |
 | next | التالي | Next |
 | finish | خلّصت | Finish |
-| skip | تخطّ الخطوة | Skip step |
 | again | عيد الجولة | Take it again |
 | allTours | كل الجولات | All tours |
 | ok | طيب | OK |
 | roles | مين يقدر يسويها | Who can do it |
 | doneTitle | كفو! خلّصت الجولة | Nice! Tour finished |
-| missingTitle | ما لقينا هذا العنصر | We couldn't find this |
-| missingText | يمكن ما فيه بيانات له هنا، أو ما يظهر لدورك. تقدر تتخطى الخطوة أو تنهي الجولة. | There may be no data for it here, or it isn't shown for your role. Skip the step or end the tour. |
 | deniedTitle | هذي الجولة مو لدورك | This tour isn't for your role |
 | deniedText | دورك ما يقدر يسوي هذي المهمة. هذي الأدوار تقدر: | Your role can't do this task. These roles can: |
 | card.title | جولات تعريفية | Guided tours |
@@ -78,7 +76,7 @@ Roles: Stock, Purchasing, Sales, Admin · 11 steps · about 3 min · quick tour 
 | expiry | **تاريخ الانتهاء**: اضغط «تاريخ الانتهاء» واختر التاريخ اللي على الكرتون. | **Expiry date**: Press Expiry date and pick the date on the carton. |
 | save | **احفظ التشغيلة**: راجع الملخص تحت، واضغط «احفظ التشغيلة». | **Save the batch**: Check the summary below and press Save batch. |
 | movements | **شوف الحركات**: اضغط «الحركات» عشان تشوف التشغيلة اللي أضفتها. | **Open Movements**: Press Movements to see the batch you added. |
-| result | **هذي تشغيلتك**: الحركات مرتبة من الأحدث، وتشغيلتك هنا كـ«استلام» بكميتها وفرعها. إذا ما شفتها، ابحث برقمها. | **Here is your batch**: Movements are newest first; your batch is here as Received, with its quantity and branch. If you don’t see it, search for its number. |
+| result | **هذي تشغيلتك**: الحركات مرتبة من الأحدث، وتشغيلتك هنا كـ«استلام» بكميتها وفرعها. | **Here is your batch**: Movements are newest first; your batch is here as Received, with its quantity and branch. |
 | done | أضفت تشغيلة جديدة، وزاد مخزون المنتج بكميتها في الفرع اللي اخترته. سجّلناها في «الحركات» كـ«استلام»، والمساعد يحسب ربحها من التكلفة والسعر اللي كتبتها. | You added a new batch, and the product’s stock went up by its quantity at the branch you chose. It is recorded in Movements as Received, and the assistant works out its profit from the cost and price you entered. |
 
 ## stock.writeOff: أتلف تشغيلة قربت تنتهي / Write off a near-expiry batch
@@ -96,7 +94,7 @@ Roles: Stock, Purchasing, Sales, Admin · 9 steps · about 2 min · quick tour o
 | reason | **السبب**: اختر «السبب»، مثل «تالفة» أو «انتهت صلاحيتها»، واضغط التالي. | **Reason**: Choose a Reason, such as Damaged or Expired, then press Next. |
 | confirm | **سجّل الإتلاف**: شوف الخسارة بالتكلفة في الملخص، واضغط «سجّل الإتلاف». | **Record the write-off**: Check the loss at cost in the summary and press Record write-off. |
 | movements | **شوف الحركات**: اضغط «الحركات» عشان تشوف الإتلاف. | **Open Movements**: Press Movements to see the write-off. |
-| result | **هذا الإتلاف**: الحركات مرتبة من الأحدث، والإتلاف اللي سجّلته هنا كـ«إتلاف» والكمية بالسالب. إذا ما شفته، ابحث برقم التشغيلة. | **Here is the write-off**: Movements are newest first; your write-off is here as Write-off, with a negative quantity. If you don’t see it, search for the batch number. |
+| result | **هذا الإتلاف**: الحركات مرتبة من الأحدث، والإتلاف اللي سجّلته هنا كـ«إتلاف» والكمية بالسالب. | **Here is the write-off**: Movements are newest first; your write-off is here as Write-off, with a negative quantity. |
 | done | سجّلت إتلاف التشغيلة، ونقص مخزونها بالكمية اللي كتبتها. الخسارة محسوبة بالتكلفة، وتلقى الإتلاف في «الحركات». | You wrote off the batch and its stock went down by the quantity you entered. The loss is counted at cost; you will find the write-off in Movements. |
 
 ## assistant.listOnMarket: اعرض الكمية الزايدة بالسوق / List your extra stock on the market
@@ -208,7 +206,7 @@ Roles: Accountant, Admin · 5 steps · about 2 min · quick tour on /purchase-or
 |---|---|---|
 | summary | تراجع أمر شراء ينتظر اعتمادك وتعتمده. يعتمد بس الشخص المسمّى في حدود الاعتماد، واللي أنشأ الأمر ما يعتمده بنفسه. يعتمد أمر حقيقي على بيانات التجربة. | Check a purchase order waiting for your approval and approve it. Only the person named in the approval limits can approve, and whoever created the order can’t approve it. Approves a real order on the demo data. |
 | tab | **افتح بانتظار الاعتماد**: اضغط «بانتظار الاعتماد» عشان تشوف الأوامر اللي تنتظرك. | **Open Awaiting approval**: Press Awaiting approval to see the orders waiting for you. |
-| row | **اختر أمر**: اضغط على أمر ينتظر اعتمادك. تعتمد بس الأوامر اللي أنت معتمدها، وما تقدر تعتمد أمر أنشأته أنت. _Nothing there:_ ما فيه أوامر تنتظر اعتمادك الحين. يعتمد بس الشخص المسمّى للاعتماد في «الإعدادات»، وأول ما يوصلك أمر يطلع هنا. | **Pick an order**: Press an order waiting for your approval. You can only approve orders you’re named for, and never one you created. _Nothing there:_ No orders are waiting for your approval right now. Only the approver named in Settings can approve; when one reaches you, it shows up here. |
+| row | **اختر أمر**: اضغط على أمر ينتظر اعتمادك. تعتمد بس الأوامر اللي أنت معتمدها، وما تقدر تعتمد أمر أنشأته أنت. _When explained:_ ما فيه أوامر تنتظر اعتمادك الحين. يعتمد بس الشخص المسمّى للاعتماد في «الإعدادات»، وأول ما يوصلك أمر يطلع هنا. | **Pick an order**: Press an order waiting for your approval. You can only approve orders you’re named for, and never one you created. _When explained:_ No orders are waiting for your approval right now. Only the approver named in Settings can approve; when one reaches you, it shows up here. |
 | check | **راجع الأمر**: تأكد من المزوّد والمنتجات والإجمالي. لو فيه شي غلط سكّر النافذة، واضغط ⋯ في سطر الأمر واختر «رجّعه للتعديل». اضغط التالي. | **Check the order**: Check the provider, products and total. If something is wrong, close this, press ⋯ on the order’s row and choose Send back for changes. Press Next. |
 | approve | **اعتمده**: اضغط «اعتمد الأمر». | **Approve it**: Press Approve order. |
 | result | **نقص اللي ينتظرك**: عدّاد «بانتظار اعتمادك» نقص واحد. الأمر راح للمزوّد، أو للمعتمد الثاني لو قيمته فوق حدّك. | **One less waiting**: Awaiting your approval went down by one. The order went to the provider, or to the second approver if it’s over your limit. |
