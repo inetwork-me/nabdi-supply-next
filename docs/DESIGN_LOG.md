@@ -458,3 +458,9 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Links: product 1440 «عدّل المنتج» → Edit 1440; product 768 → Edit 768; Close/Cancel → product page; Save → Saving → (0.8 s) toast → (3 s) product page; 768 Save → toast 768; Products Row 1 ⋯ → row menu (view / add batch / edit wired; «اطلب تسعير» goes to RFQ on another page = code only).
 - Kit: `edit-product-kit` text node 202:2 on _Scripts (`await eval(t.characters)(L,frame,{errors:{name,code,pack},saving})`).
 - DS change (user, same day): Calendar header month + year Selects in the DS file (see DS state.json). Needs a DS library publish + accept in Supply.
+
+## v1.3 gaps · Wave 1 Edit product · English (2026-12-15)
+- AR approved. EN row under the AR rows in section 202:17599 (same layout, +dy): Edit 1440 205:21347 · Edit 768 205:22823 · Errors 205:23976 · Saving 205:25333 · Saved toast 1440 205:26686 / 768 205:27788 · Products row menu 205:28688. 37 strings added to en-dict (26:2).
+- Patched approved EN Product 768 43:23251 with «Page end actions» (Outline «Edit product», end side).
+- Links: 65 cloned reactions remapped AR → EN by frame name; EN Product 1440 43:22141 «Edit product» → 205:21347, EN Product 768 → 205:22823, EN Products 43:12991 Row 1 ⋯ → 205:28688.
+- conv-en gotchas (new): it reverses the frame's own children, so absolute overlays (Scrim, Sheet, Toast, menu) drop under the page → re-append them on top and move them to the end side (sheet x = W−400, toast x = W−24−360, menu under the ⋯); it mirrors «Page actions»/«Footer» so the primary lands first → move Primary last; it translates the «Name in Arabic» field value → put the Arabic name back (right-aligned); Field Dir swap turned the Category/Unit Select controls into Inputs (known) → re-swap to Select LTR Filled; dictionary maps «الاتجاه» to "Direction" → "Trend" here. conv-en hard-codes page 3:3 → call it with `.replace("p.id==='3:3'","p.id==='3:4'")`.
