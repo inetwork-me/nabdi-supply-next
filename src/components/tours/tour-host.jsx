@@ -10,6 +10,7 @@
 // (users.tourProgress) through POST /api/actions/tours/progress.
 import * as React from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { createPortal } from 'react-dom'
 import { DismissableLayer } from 'radix-ui/internal'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { cn } from '@/lib/utils'
@@ -207,6 +208,8 @@ function dialogFrame(el) {
 const toastBoxes = () => [...document.querySelectorAll('[data-slot=toast]')].filter(visible).map((n) => boxOf(n.getBoundingClientRect()))
 /** Opens a list on pointerdown (Radix Select, menus, popovers): the click that follows never lands on it. */
 const POPUP_TRIGGER = '[role=combobox], [aria-haspopup]'
+// Controls that use the arrow keys themselves: the tour leaves them alone.
+const ARROW_WIDGETS = '[role=radiogroup], [role=listbox], [role=menu], [role=tablist], [role=slider], [role=grid]'
 const offSideways = (r) => r.left < 0 || r.right > window.innerWidth
 
 /* ------------------------------------------------------------------ host */
@@ -274,6 +277,8 @@ function TourRunner({ run, tour, set, end }) {
   const [avoid, setAvoid] = React.useState([])
   const [keep, setKeep] = React.useState([])
   const [frame, setFrame] = React.useState(null)
+  // The modal (sheet/dialog) holding the target: aria-modal hides the card from assistive tech, so the step is mirrored inside it.
+  const [modal, setModal] = React.useState(null)
   const [covered, setCovered] = React.useState(false)
   const [cardH, setCardH] = React.useState(220)
   const [cardW, setCardW] = React.useState(CARD_W)
@@ -362,6 +367,7 @@ function TourRunner({ run, tour, set, end }) {
         lastFrame = fk
         setFrame(fr)
       }
+      setModal(el?.closest?.('[aria-modal="true"]') ?? null)
       if (!el) {
         if (step.advanceOn === 'gone' && seen && ++goneTicks >= 2) return go(1)
         if (last !== null) {
@@ -440,8 +446,10 @@ function TourRunner({ run, tour, set, end }) {
       const s = tour.steps[r.i]
       const typing = e.target instanceof Element && e.target.closest('input, textarea, [contenteditable=true], [role=combobox]')
       const forward = e.key === 'ArrowRight' || (e.key === 'ArrowLeft' && document.documentElement.dir === 'rtl')
+      // Inside a modal the card can't take focus (the modal traps it), so the arrow key moves on from there too.
+      const inModal = e.target instanceof Element && e.target.closest('[aria-modal="true"]') && !e.target.closest(ARROW_WIDGETS)
       if (e.key === 'Escape' && !openLayers(null).length) end('exit')
-      else if (s?.advanceOn === 'manual' && !typing && (e.key === 'Enter' || forward) && e.target instanceof Element && (e.target.closest('[data-tour-card]') || e.target === document.body)) {
+      else if (s?.advanceOn === 'manual' && !typing && (((e.key === 'Enter' || forward) && e.target instanceof Element && (e.target.closest('[data-tour-card]') || e.target === document.body)) || (forward && inModal))) {
         e.preventDefault()
         go(1)
       } else if (e.key === 'Enter' && s?.advanceOn === 'input' && ok && s.target && e.target instanceof Element && e.target.closest(targetSelector(s.target))) window.setTimeout(() => go(1), 80)
@@ -473,11 +481,16 @@ function TourRunner({ run, tour, set, end }) {
     }
   }, [run.i, run.status, aside, filled, rect, vp])
 
-  // Focus moves to the card on each new step (not while an overlay is open: it keeps its own focus).
+  // Focus moves to the card on the first step, and after that only when focus was on the card (Next/Back) or nowhere.
+  // A click on the page keeps its focus: taking it would close a menu that is just opening (the row ⋯).
+  const focusedOnce = React.useRef(false)
   React.useEffect(() => {
     if (aside) return
     const el = cardRef.current
-    if (el && !el.contains(document.activeElement) && !document.activeElement?.closest?.(LAYERS)) el.focus({ preventScroll: true })
+    const a = document.activeElement
+    const fromCard = !a || a === document.body || !!a.closest?.('[data-tour-host]')
+    if (el && (!focusedOnce.current || fromCard) && !el.contains(a) && !a?.closest?.(LAYERS)) el.focus({ preventScroll: true })
+    focusedOnce.current = true
   }, [run.i, run.status, aside])
 
   const rtl = locale === 'ar'
@@ -715,6 +728,13 @@ function TourRunner({ run, tour, set, end }) {
       ) : null}
       {/* A sheet under the tour must not close when its card is used (Radix "outside" clicks): the card is a branch of it. */}
       <DismissableLayer.Branch asChild>{card}</DismissableLayer.Branch>
+      {modal && active && !pill &&
+        createPortal(
+          <p role="status" aria-live="polite" className="sr-only" data-tour-mirror="">
+            {`${t('step', { n, total })}: ${s.title}. ${s.text}${step.advanceOn === 'manual' ? ` ${t('keysHint')}` : ''}`}
+          </p>,
+          modal,
+        )}
       <p role="status" aria-live="polite" className="sr-only">
         {run.status === 'done' ? t('doneTitle') : run.status === 'missing' ? t('missingTitle') : run.status === 'denied' ? t('deniedTitle') : `${t('step', { n, total })}: ${s.title}`}
       </p>

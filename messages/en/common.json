@@ -116,6 +116,7 @@
     "stepOf": "Step {n} of {total} · {step}",
     "waiting": "Waiting for you…",
     "looking": "Finding it…",
+    "keysHint": "Press → for the next step.",
     "end": "End tour",
     "close": "Close",
     "back": "Back",
