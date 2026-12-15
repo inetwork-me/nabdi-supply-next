@@ -145,14 +145,21 @@ export function stepsFor(tour, env) {
 
 /* ------------------------------------------------------------------ runs */
 
-/** A run = { id, i, status: 'active'|'missing'|'done'|'denied', startedAt }. */
+/**
+ * A run = { id, i, status: 'active'|'done'|'denied', startedAt, explain?, quick?, partial? }.
+ * explain = the index of a step being explained (its data wasn't there); quick = the next steps wait less;
+ * partial = at least one step was only explained (the done card says so). A tour never stops half-way.
+ */
 export function restoreRun(saved, all, env) {
   if (!saved || typeof saved !== 'object') return null
   const t = all.find((x) => x.id === saved.id)
   if (!t || typeof saved.i !== 'number') return null
   if (saved.status === 'denied' || !tourAvailable(t, env)) return { id: t.id, i: 0, status: 'denied', startedAt: saved.startedAt ?? '' }
-  const status = saved.status === 'done' || saved.status === 'missing' ? saved.status : 'active'
-  return { id: t.id, i: Math.max(0, Math.min(t.steps.length - 1, Math.floor(saved.i))), status, startedAt: saved.startedAt ?? '' }
+  const i = Math.max(0, Math.min(t.steps.length - 1, Math.floor(saved.i)))
+  const status = saved.status === 'done' ? 'done' : 'active'
+  // An older saved 'missing' run comes back as that step explained.
+  const explain = saved.status === 'missing' ? i : typeof saved.explain === 'number' ? saved.explain : null
+  return { id: t.id, i, status, startedAt: saved.startedAt ?? '', explain, quick: !!saved.quick || explain === i, partial: !!saved.partial || explain === i }
 }
 
 /** Move on from step `i` by `by` steps: the next step, or done after the last. */
@@ -163,9 +170,12 @@ export function advanceRun(run, tour, by = 1) {
 /** Back one step (never before the first). */
 export const backRun = (run) => ({ ...run, i: Math.max(0, run.i - 1), status: 'active' })
 
-/** When a target can't be found: optional steps are skipped, others wait for the user (Skip / End). */
+/**
+ * When a step can't be done (its target isn't there, or its button is disabled by the data): optional steps are
+ * skipped; others are explained (the card says what happens there, Next carries on). The tour always reaches its end.
+ */
 export function onMissing(run, tour) {
-  return tour.steps[run.i]?.optional ? advanceRun(run, tour) : { ...run, status: 'missing' }
+  return tour.steps[run.i]?.optional ? advanceRun(run, tour) : { ...run, status: 'active', explain: run.i, quick: true, partial: true }
 }
 
 /** "Step 3 of 11" + the bar's percent (the bar fills as steps are finished). */

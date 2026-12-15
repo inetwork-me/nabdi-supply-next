@@ -1,5 +1,5 @@
 // v1.2 tours: engine rules found in review. Cancel on a save step is not a save; a disabled optional step is skipped;
-// a step with nothing to show explains why (its `missing` copy); steps for a module the role lacks are left out.
+// a step with no data is explained and the tour still runs to the end; steps for a module the role lacks are left out.
 import { test, expect } from '@playwright/test'
 import { trackErrors } from './helpers.mjs'
 import { ROLE_USER, asUser, card, expectStep, next, resetData, startFromHelp, visibleTarget } from './tour-helpers.mjs'
@@ -50,14 +50,26 @@ test('a disabled optional step is skipped (nothing unread on a second run)', asy
   await resetData(request)
 })
 
-test('the approval tour tells an Accountant who is not the approver why nothing is there', async ({ page, request }) => {
+test('a tour never stops: with nothing to approve, the steps are explained and it still reaches the end', async ({ page, request }) => {
+  const errors = trackErrors(page)
   await resetData(request)
   await asUser(request, 'u-nouf')
   await startFromHelp(page, 'en', 'purchase-orders.approve')
   await expectStep(page, 'tab')
   await visibleTarget(page, 'po-tab-approval').click()
-  await expect(card(page)).toHaveAttribute('data-tour-card', 'missing', { timeout: 20000 })
-  await expect(card(page)).toContainText('No orders are waiting for your approval right now')
+  await expectStep(page, 'row')
+  const explain = card(page).locator('[data-tour-explain]')
+  await expect(explain).toContainText('No orders are waiting for your approval right now', { timeout: 20000 })
+  // Every following step: explained (or shown for real) and Next carries on, never a dead end.
+  for (const key of ['check', 'approve', 'result']) {
+    await next(page)
+    await expectStep(page, key)
+  }
+  await next(page)
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect(card(page)).toContainText('Some steps were only explained')
+  await expect.poll(async () => (await progress(request, 'u-nouf', 'purchase-orders.approve'))?.doneAt ?? null).not.toBeNull()
+  expect(errors).toEqual([])
   await resetData(request)
 })
 

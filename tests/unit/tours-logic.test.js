@@ -79,7 +79,15 @@ describe('advancing', () => {
     r = advanceRun(r, t, 5)
     expect(r.status).toBe('done')
     expect(progressOf(r, t).pct).toBe(100)
-    expect(onMissing({ ...r, i: 1, status: 'active' }, t).status).toBe('missing')
+    // Not there: the step is explained and the tour goes on (never a dead end).
+    const ex = onMissing({ ...r, i: 1, status: 'active' }, t)
+    expect(ex).toMatchObject({ i: 1, status: 'active', explain: 1, quick: true, partial: true })
+    const on = advanceRun(ex, t)
+    expect(on).toMatchObject({ i: 2, status: 'active', partial: true })
+    expect(on.explain === on.i).toBe(false)
+    expect(advanceRun({ ...ex, i: 3 }, t)).toMatchObject({ status: 'done', partial: true })
+    // An older saved 'missing' run comes back as that step explained.
+    expect(restoreRun({ id: t.id, i: 1, status: 'missing' }, [t], env('role-admin'))).toMatchObject({ status: 'active', explain: 1, partial: true })
     const opt = T({ steps: [{ key: 'a', route: '/x', target: 'a', advanceOn: 'click', optional: true }, { key: 'b', advanceOn: 'manual' }] })
     expect(onMissing({ id: opt.id, i: 0, status: 'active' }, opt).i).toBe(1)
   })

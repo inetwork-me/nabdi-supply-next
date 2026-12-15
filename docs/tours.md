@@ -57,7 +57,7 @@ Then add one line to `registry.js`: `import { RFQ_TOURS } from './flows/rfq'` an
 | `target` | A `data-tour` id (`'rfq-send'`) or a raw CSS selector (starts with `[`, `.` or `#`, or has a space). The first **visible** match is used, so hidden `<Activity>` copies of left routes never match. |
 | `advanceOn` | `click` · `input` · `route` (+ `path`) · `open` (+ `selector`) · `gone` · `manual`. See below. |
 | `match` | For `input`: a RegExp source the text must match. |
-| `optional` | When the target is missing, the step is skipped instead of showing «ما لقينا هذا العنصر». On input steps, Next works while empty. On click steps, a **disabled** target is skipped too (a non-optional one shows the missing card after `waitFor`). |
+| `optional` | When the target is missing, the step is skipped instead of explained. On input steps, Next works while empty. On click steps, a **disabled** target is skipped too. |
 | `needs` | A module key. The step is left out for users who don't have that module (the Accountant's dashboard tour skips the assistant steps). Step numbers count only the steps the user gets. |
 | `waitFor` | Milliseconds to wait for the target to mount. Default 6000. |
 | `avoid` | Something the card must not sit on (a `data-tour` id or selector). The next step's target and toasts are always kept clear. |
@@ -127,12 +127,13 @@ Then add one line to `registry.js`: `import { RFQ_TOURS } from './flows/rfq'` an
 ### Tour fields beyond the basics
 
 - `alsoModules: ['stock']`: the tour also walks through another module's pages; it's only listed when every one of them is on for the user.
-- Copy `steps.<key>.missing` (optional): what the missing card says for that step instead of «ما لقينا هذا العنصر». Use it where an empty list is a normal state ("no orders are waiting for your approval").
+- **A tour never stops half-way.** When a step can't be done (its target isn't there after `waitFor`, or its button is disabled by the data), the step is *explained*: the card keeps the step's text, adds a note and Next carries on (a `route` step's Next opens its `path`). The next steps then wait only 1.5 s. If the real target shows up, the step goes back to normal. The done card adds «بعض الخطوات شرحناها لك بس…» when any step was only explained; progress still counts it as done.
+- Copy `steps.<key>.missing` (optional): the note on that step when it is explained, instead of the general «ما نقدر نوريك هذي الخطوة الحين…». Use it where an empty list is a normal state ("no orders are waiting for your approval").
 - `pages`: the quick tour picks exact pages before `:id` / `*` patterns, then registry order.
 
-### Data-dependent dead ends
+### Data-dependent steps
 
-Some buttons are disabled by the data, not by the tour: «اقبل الطلب» when stock is short, the row ⋯ «سجّل إتلاف» when nothing is left to write off, «علّم الكل كمقروء» with nothing unread. Mark such a click step `optional` when skipping it is fine, or give it `missing` copy that explains why.
+Some buttons are disabled by the data, not by the tour: «اقبل الطلب» when stock is short, the row ⋯ «سجّل إتلاف» when nothing is left to write off, «علّم الكل كمقروء» with nothing unread. The tour explains such a step and carries on; mark it `optional` when skipping it silently is better, or give it `missing` copy that says why.
 
 ## Gotchas (carried over from the Medical System)
 

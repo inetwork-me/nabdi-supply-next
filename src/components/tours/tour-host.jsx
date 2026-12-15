@@ -326,6 +326,12 @@ function TourRunner({ run, tour, set, end }) {
   const active = run.status === 'active'
 
   const go = React.useCallback((by) => set(advanceRun(live.current.run, tour, by)), [tour, set])
+  // Next on an explained step: a step that would have changed the page opens that page, then the tour moves on.
+  const nextExplained = React.useCallback(() => {
+    const s = tour.steps[live.current.run.i]
+    if (s?.advanceOn === 'route' && s.path) router.push(s.path)
+    go(1)
+  }, [tour, go, router])
 
   React.useEffect(() => {
     const on = () => setVp({ w: window.innerWidth, h: window.innerHeight })
@@ -350,7 +356,8 @@ function TourRunner({ run, tour, set, end }) {
     if (!active || !step) return
     const sel = step.target ? targetSelector(step.target) : null
     const started = Date.now()
-    const wait = step.waitFor ?? 6000
+    // Right after an explained step (its data wasn't there) the next ones don't make the user wait the full time.
+    const wait = live.current.run.quick ? Math.min(1500, step.waitFor ?? 6000) : step.waitFor ?? 6000
     let seen = false
     let goneTicks = 0
     let wasOn = false
@@ -408,7 +415,8 @@ function TourRunner({ run, tour, set, end }) {
           setRect(null)
         }
         // Steps without a target (route/open/manual explanations) never go missing.
-        if (sel && !seen && Date.now() - started > wait) set(onMissing(live.current.run, tour))
+        // Not there (no data for it): the step is explained instead, and the tour carries on.
+        if (sel && !seen && live.current.run.explain !== live.current.run.i && Date.now() - started > wait) set(onMissing(live.current.run, tour))
         return
       }
       seen = true
@@ -418,7 +426,11 @@ function TourRunner({ run, tour, set, end }) {
       // all read) is the step being done, and the click already moves on.
       const off = el.matches(':disabled, [aria-disabled="true"]')
       if (!off) wasOn = true
-      if (step.advanceOn === 'click' && off && !wasOn && (step.optional || Date.now() - started > wait)) return set(onMissing(live.current.run, tour))
+      const blocked = step.advanceOn === 'click' && off && !wasOn
+      const cur = live.current.run
+      if (blocked && cur.explain !== cur.i && (step.optional || Date.now() - started > wait)) return set(onMissing(cur, tour))
+      // The real thing is here: back to doing the step (ring, waiting for the click).
+      if (!blocked && (cur.quick || cur.explain === cur.i)) set({ ...cur, quick: false, explain: null })
       if (!scrolled) {
         scrolled = true
         const tall = window.innerWidth < 768 && el.getBoundingClientRect().height > window.innerHeight * 0.4
@@ -501,10 +513,11 @@ function TourRunner({ run, tour, set, end }) {
       // Inside a modal the card can't take focus (the modal traps it), so the arrow key moves on from there too.
       const inModal = e.target instanceof Element && e.target.closest('[aria-modal="true"]') && !e.target.closest(ARROW_WIDGETS)
       if (e.key === 'Escape' && !openLayers(null).length) end('exit')
-      else if (s?.advanceOn === 'manual' && !typing && e.target instanceof Element && ((e.key === 'Enter' && (e.target.matches('[data-tour-card]') || e.target === document.body)) || (forward && (e.target.closest('[data-tour-card]') || e.target === document.body || inModal)))) {
+      else if ((s?.advanceOn === 'manual' || r.explain === r.i) && !typing && e.target instanceof Element && ((e.key === 'Enter' && (e.target.matches('[data-tour-card]') || e.target === document.body)) || (forward && (e.target.closest('[data-tour-card]') || e.target === document.body || inModal)))) {
         e.preventDefault()
-        go(1)
-      } else if (e.key === 'Enter' && s?.advanceOn === 'input' && ok && s.target && e.target instanceof Element && e.target.closest(targetSelector(s.target))) {
+        if (r.explain === r.i) nextExplained()
+        else go(1)
+      } else if (e.key === 'Enter' && s?.advanceOn === 'input' && r.explain !== r.i && ok && s.target && e.target instanceof Element && e.target.closest(targetSelector(s.target))) {
         // Enter in a field moves the tour on; it must not also send the form before the later steps.
         e.preventDefault()
         window.setTimeout(() => go(1), 80)
@@ -518,7 +531,7 @@ function TourRunner({ run, tour, set, end }) {
       document.removeEventListener('pointerdown', onDown, true)
       document.removeEventListener('keydown', onKey, true)
     }
-  }, [active, tour, go, end])
+  }, [active, tour, go, end, nextExplained])
 
   // Escape on the card itself (outside an overlay) ends the tour; the card's own key handling for done/missing cards.
   React.useEffect(() => {
@@ -553,7 +566,9 @@ function TourRunner({ run, tour, set, end }) {
   const mobile = vp.w < 768
   const { n, total, pct } = progressOf(run, tour)
   const s = text.step(step.key)
-  const waitingForUser = step.advanceOn !== 'manual' && !(step.advanceOn === 'input' && filled)
+  // Explained step: its data isn't there right now, so the card says what happens here and Next carries on.
+  const explaining = active && run.explain === run.i
+  const waitingForUser = !explaining && step.advanceOn !== 'manual' && !(step.advanceOn === 'input' && filled)
   const pill = aside && active
   const ring = ringShows(active, !!rect, aside, covered)
   const titleId = React.useId()
@@ -643,6 +658,7 @@ function TourRunner({ run, tour, set, end }) {
         <p id={bodyId} className="type-body-sm text-muted-foreground">
           {text.done}
         </p>
+        {run.partial && <p className="type-caption text-muted-foreground">{t('explainedDone')}</p>}
         <ActionGroup className="justify-end pt-1">
           <Button
             variant="outline"
@@ -669,28 +685,6 @@ function TourRunner({ run, tour, set, end }) {
         </ActionGroup>
       </>
     )
-  } else if (run.status === 'missing') {
-    body = (
-      <>
-        {head('info-circle', 'bg-warning-soft text-warning-soft-foreground', t('missingTitle'), t('stepOf', { n, total, step: s.title }))}
-        <p id={bodyId} className="type-body-sm text-muted-foreground">
-          {s.missing ?? t('missingText')}
-        </p>
-        <ActionGroup className="justify-end pt-1">
-          <Button variant="outline" size="sm" className={btn} onClick={() => end('exit')}>
-            {t('end')}
-          </Button>
-          {run.i > 0 && (
-            <Button variant="outline" size="sm" className={btn} onClick={() => set(backRun(run))}>
-              {t('back')}
-            </Button>
-          )}
-          <Button size="sm" className={btn} onClick={() => go(1)}>
-            {t('skip')}
-          </Button>
-        </ActionGroup>
-      </>
-    )
   } else {
     body = (
       <>
@@ -712,6 +706,11 @@ function TourRunner({ run, tour, set, end }) {
         <p id={bodyId} className="type-body-sm text-muted-foreground">
           {s.text}
         </p>
+        {explaining && (
+          <p className="rounded-lg bg-info-soft px-3 py-2 type-caption text-info-soft-foreground" data-tour-explain="">
+            {s.missing ?? t('explainNote')}
+          </p>
+        )}
         {waitingForUser && (
           <span className="flex items-center gap-2 type-caption text-primary">
             <span className="relative flex size-2" aria-hidden="true">
@@ -730,8 +729,8 @@ function TourRunner({ run, tour, set, end }) {
               {t('back')}
             </Button>
           )}
-          {(step.advanceOn === 'manual' || step.advanceOn === 'input') && (
-            <Button size="sm" className={btn} disabled={!canPressNext(step, filled)} onClick={() => go(1)}>
+          {(explaining || step.advanceOn === 'manual' || step.advanceOn === 'input') && (
+            <Button size="sm" className={btn} disabled={!explaining && !canPressNext(step, filled)} onClick={() => (explaining ? nextExplained() : go(1))}>
               {n === total ? t('finish') : t('next')}
             </Button>
           )}
@@ -792,7 +791,7 @@ function TourRunner({ run, tour, set, end }) {
           modal,
         )}
       <p role="status" aria-live="polite" className="sr-only">
-        {run.status === 'done' ? t('doneTitle') : run.status === 'missing' ? t('missingTitle') : run.status === 'denied' ? t('deniedTitle') : `${t('step', { n, total })}: ${s.title}`}
+        {run.status === 'done' ? t('doneTitle') : run.status === 'denied' ? t('deniedTitle') : `${t('step', { n, total })}: ${s.title}`}
       </p>
     </div>
   )
