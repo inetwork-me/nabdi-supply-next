@@ -169,7 +169,9 @@ function ImportFlow({ form, onClose }) {
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="type-label text-foreground">{t('template.title')}</p>
-        <p className="type-body-sm text-muted-foreground">{t('template.file')}</p>
+        <p className="type-body-sm text-muted-foreground">
+          {t.rich('template.file', { file: (c) => <bdi dir="ltr" className="break-words">{c}</bdi> })}
+        </p>
       </div>
       <Button type="button" variant="outline" size="sm" className={cn('shrink-0', smOutline)} onClick={getTemplate}>
         <Icon name="document-download" size={16} />

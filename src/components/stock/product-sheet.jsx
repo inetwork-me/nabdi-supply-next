@@ -100,7 +100,8 @@ function ProductForm({ mode, product, form, onDone }) {
 
   const categories = React.useMemo(() => productOptions(products, 'category'), [products])
   const units = React.useMemo(() => productOptions(products, 'unit'), [products])
-  const opt = (o) => ({ value: o.value, label: f.locale === 'ar' ? o.ar : o.en })
+  // English unit names are stored lower-case ("box"); Figma shows them capitalised in the Select.
+  const opt = (o) => ({ value: o.value, label: f.locale === 'ar' ? o.ar : o.en.charAt(0).toUpperCase() + o.en.slice(1) })
   // The unit word in the hints / reorder label follows the chosen unit (edit: the product's unit until changed).
   const unitObj = units.find((u) => u.value === v.unit) ?? product?.unit ?? BOX
   const unitOne = f.locale === 'ar' ? unitObj.ar : unitObj.en

@@ -126,7 +126,8 @@ test.describe('writes', () => {
     await page.goto(`/en/stock/batches?q=${id}`)
     await expect(page.getByRole('table').getByText(id, { exact: true })).toBeVisible()
     await page.goto(`/en/stock/movements?q=${id}`)
-    await expect(page.getByRole('table').getByText('Added by hand')).toBeVisible()
+    // v1.3: the row carries the Info badge «إضافة يدوية» / "Added by hand" as well as the party line.
+    await expect(page.getByRole('table').locator('[data-slot="badge"]', { hasText: 'Added by hand' })).toBeVisible()
 
     // The same number again is refused with the common error under the field.
     await page.goto('/en/stock')

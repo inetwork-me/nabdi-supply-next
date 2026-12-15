@@ -506,7 +506,7 @@
     "step2": "الخطوة 2 من 3: راجع الصفوف قبل ما تستورد.",
     "template": {
       "title": "نموذج الاستيراد",
-      "file": "nabdi-stock-template.xlsx · فيه الأعمدة المطلوبة وصف مثال",
+      "file": "<file>nabdi-stock-template.xlsx</file> · فيه الأعمدة المطلوبة وصف مثال",
       "download": "نزّل النموذج"
     },
     "drop": {

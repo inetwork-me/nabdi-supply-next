@@ -506,7 +506,7 @@
     "step2": "Step 2 of 3: review the rows before you import.",
     "template": {
       "title": "Import template",
-      "file": "nabdi-stock-template.xlsx · has the required columns and a sample row",
+      "file": "<file>nabdi-stock-template.xlsx</file> · has the required columns and a sample row",
       "download": "Download template"
     },
     "drop": {
