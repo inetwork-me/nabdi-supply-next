@@ -102,7 +102,8 @@
     "branchExists": "A branch with this name already exists",
     "adminOnly": "Only an admin can change this",
     "inviteNotSent": "We couldn’t send the invite on any channel; try another one",
-    "ticketNotSent": "We couldn’t send the ticket confirmation on any channel; try another one"
+    "ticketNotSent": "We couldn’t send the ticket confirmation on any channel; try another one",
+    "nothingToImport": "There is no row that can be imported."
   },
   "comingSoon": "This step arrives in a later wave.",
   "channelWords": {
