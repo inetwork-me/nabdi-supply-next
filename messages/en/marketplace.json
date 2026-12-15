@@ -265,7 +265,7 @@
     "buy": {
       "title": "Buy from the marketplace",
       "summary": "Find a product, add it to the cart and check out. The cart is shared by everyone who buys for your business. Creates real purchase orders on the demo data.",
-      "done": "You placed the order: one purchase order was created for each provider in the cart. They wait for approval in Purchase orders, then go to the providers.",
+      "done": "You placed the order: one purchase order was created for each provider in the cart. You’ll find them in Purchase orders: those over the approval limit wait for approval, the rest go straight to the providers.",
       "steps": {
         "search": {
           "title": "Find a product",

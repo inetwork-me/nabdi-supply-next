@@ -18,7 +18,8 @@ export const NOTIFICATIONS_TOURS = [
     articles: [],
     steps: [
       { key: 'list', route: '/notifications', target: 'ntf-list', advanceOn: 'manual' },
-      { key: 'markAll', target: 'ntf-mark-all', advanceOn: 'click' },
+      // Disabled when nothing is unread (a second run): skipped then.
+      { key: 'markAll', target: 'ntf-mark-all', advanceOn: 'click', optional: true },
       { key: 'tabs', target: 'ntf-tabs', advanceOn: 'click' },
       { key: 'result', target: 'ntf-list', advanceOn: 'manual', waitFor: 10000 },
     ],

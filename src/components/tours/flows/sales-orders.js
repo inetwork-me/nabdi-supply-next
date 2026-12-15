@@ -19,7 +19,8 @@ export const SALES_ORDERS_TOURS = [
     steps: [
       { key: 'open', route: '/sales-orders', target: 'so-row-new', advanceOn: 'click' },
       { key: 'items', target: 'so-items', advanceOn: 'manual' },
-      { key: 'accept', target: 'so-accept', advanceOn: 'click' },
+      // Moves on when the app lands on In progress (only after the accept saved).
+      { key: 'accept', target: 'so-accept', advanceOn: 'route', path: '/sales-orders/in-progress' },
       { key: 'result', route: '/sales-orders/in-progress', target: 'so-tab-in-progress', advanceOn: 'manual' },
     ],
   },

@@ -295,31 +295,31 @@
       "steps": {
         "kpis": {
           "title": "Your numbers at a glance",
-          "text": "Stock value, sales, profit and near-expiry value. Click any card to open it, or press Next."
+          "text": "Stock value, sales, profit and near-expiry value. Press Next."
         },
         "purchasing": {
           "title": "Purchasing tab",
-          "text": "Click «Purchasing» to see what needs you on the buying side."
+          "text": "Press Purchasing to see what needs you on the buying side."
         },
         "decisions": {
           "title": "Needs your decision",
-          "text": "This is «Needs your decision»: buying items waiting for you. Press Next."
+          "text": "This is Needs your decision: buying items waiting for you. Press Next."
         },
         "sales": {
           "title": "Sales tab",
-          "text": "Click «Sales» to see the selling side."
+          "text": "Press Sales to see the selling side."
         },
         "incoming": {
           "title": "Waiting for your offer",
-          "text": "These are «RFQs waiting for your offer» from buyers. Press Next."
+          "text": "These are RFQs waiting for your offer from buyers. Press Next."
         },
         "overview": {
           "title": "Back to the overview",
-          "text": "Click «Overview» to go back to the recommendations."
+          "text": "Press Overview to go back to the recommendations."
         },
         "rec": {
           "title": "Open a recommendation",
-          "text": "These are the «Smart assistant recommendations». Click this one to see the math."
+          "text": "These are the Smart assistant recommendations. Press this one to see the math."
         },
         "math": {
           "title": "The math behind it",

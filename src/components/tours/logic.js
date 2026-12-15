@@ -97,7 +97,8 @@ export function clickCompletes(steps, i, hits, filled) {
 export function tourAccess(tour, env) {
   if (!tour) return 'missing'
   if (!env?.roleId || !tour.roles.includes(env.roleId)) return 'denied'
-  if (env.moduleOn && !env.moduleOn(tour.module)) return 'off'
+  // A tour that walks through another module too (`alsoModules`) needs that one switched on as well.
+  if (env.moduleOn && ![tour.module, ...(tour.alsoModules ?? [])].every((m) => env.moduleOn(m))) return 'off'
   return 'ok'
 }
 export const tourAvailable = (tour, env) => tourAccess(tour, env) === 'ok'
@@ -122,11 +123,24 @@ export const tourForArticle = (all, slug) => all.find((t) => t.articles?.include
  */
 export function tourForPage(all, env, pathname) {
   const ok = all.filter((t) => tourAvailable(t, env))
+  // Exact pages first: '/sales-orders/:id' must not win '/sales-orders/in-progress' from the tour that names it.
+  const exact = (p) => !p.includes(':') && !p.endsWith('*')
   return (
+    ok.find((t) => t.pages?.some((p) => exact(p) && matchPage(pathname, p))) ??
     ok.find((t) => t.pages?.some((p) => matchPage(pathname, p))) ??
     ok.find((t) => t.steps[0]?.route && matchRoute(pathname, '', t.steps[0].route.split('?')[0])) ??
     null
   )
+}
+
+/**
+ * The tour as this user runs it: steps with `needs: '<module>'` are left out when that module is off for them (an
+ * Accountant's dashboard tour skips the assistant). Same object back when nothing is left out.
+ */
+export function stepsFor(tour, env) {
+  if (!tour || !env?.moduleOn || !tour.steps.some((s) => s.needs)) return tour
+  const steps = tour.steps.filter((s) => !s.needs || env.moduleOn(s.needs))
+  return steps.length === tour.steps.length ? tour : { ...tour, steps }
 }
 
 /* ------------------------------------------------------------------ runs */

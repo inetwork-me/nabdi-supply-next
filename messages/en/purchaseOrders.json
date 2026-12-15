@@ -265,11 +265,12 @@
         },
         "row": {
           "title": "Pick an order",
-          "text": "Press an order waiting for your approval. You can only approve orders you’re named for, and never one you created."
+          "text": "Press an order waiting for your approval. You can only approve orders you’re named for, and never one you created.",
+          "missing": "No orders are waiting for your approval right now. Only the approver named in Settings can approve; when one reaches you, it shows up here."
         },
         "check": {
           "title": "Check the order",
-          "text": "Check the provider, products and total. If something is wrong, close this and choose Send back for changes from More options. Press Next."
+          "text": "Check the provider, products and total. If something is wrong, close this, press ⋯ on the order’s row and choose Send back for changes. Press Next."
         },
         "approve": {
           "title": "Approve it",

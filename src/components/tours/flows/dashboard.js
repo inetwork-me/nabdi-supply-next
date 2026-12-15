@@ -25,8 +25,9 @@ export const DASHBOARD_TOURS = [
       { key: 'sales', target: 'dash-tab-sales', advanceOn: 'route', path: '/dashboard/sales' },
       { key: 'incoming', route: '/dashboard/sales', target: 'dash-incoming', advanceOn: 'manual', waitFor: 10000 },
       { key: 'overview', target: 'dash-tab-overview', advanceOn: 'route', path: '/dashboard' },
-      { key: 'rec', target: 'dash-rec-first', advanceOn: 'route', path: '/assistant', waitFor: 10000 },
-      { key: 'math', target: '[data-slot="sheet-content"]', advanceOn: 'manual', waitFor: 10000 },
+      // Only for roles with the assistant (an Accountant's tour ends at the overview).
+      { key: 'rec', target: 'dash-rec-first', advanceOn: 'route', path: '/assistant', waitFor: 10000, needs: 'assistant' },
+      { key: 'math', target: 'assist-math-body', advanceOn: 'manual', waitFor: 10000, needs: 'assistant' },
     ],
   },
 ]

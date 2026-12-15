@@ -35,6 +35,7 @@ export const LISTINGS_TOURS = [
     minutes: 2,
     pages: ['/stock/near-expiry'],
     articles: ['art-013', 'art-029'],
+    alsoModules: ['stock'],
     steps: [
       { key: 'pill', route: '/stock/near-expiry', target: 'stock-expiry-pill-near', advanceOn: 'click' },
       // One step for ⋯ + item: a step change while the menu is open would move focus to the card and close the menu.

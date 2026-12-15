@@ -8,7 +8,7 @@ test.describe.configure({ mode: 'serial' })
 test.setTimeout(120000)
 
 const nextAny = (page) => card(page).locator('button').filter({ hasText: /^(التالي|خلّصت|Next|Finish)$/ }).click()
-const TAB = { ar: 'المدفوعات', en: 'Payments' }
+const TAB = { ar: 'الطلبات', en: 'Orders' }
 const done = async (request, user, id) => (await (await request.get(`/api/users/${user}`)).json()).tourProgress?.[id]?.doneAt ?? null
 
 async function walkRead(page, locale, shots) {
@@ -23,7 +23,7 @@ async function walkRead(page, locale, shots) {
   if (shots) await shot(page, `notifications.read__${locale}__middle`)
   await visibleTarget(page, 'ntf-tabs').getByRole('tab', { name: TAB[locale] }).click()
   await expectStep(page, 'result')
-  await expect(page).toHaveURL(/\/notifications\/payments/)
+  await expect(page).toHaveURL(/\/notifications\/orders/)
   if (shots) await shot(page, `notifications.read__${locale}__last`)
   await next(page)
   await expect(card(page)).toHaveAttribute('data-tour-card', 'done')

@@ -23,9 +23,9 @@
     "placeholder": "Search help… e.g. how to receive a shipment",
     "label_proposed": "Search help",
     "popular": "Popular:",
-    "resultsTitle_proposed": "{count, plural, one {# result} other {# results}} for “{q}”",
+    "resultsTitle_proposed": "{count, plural, one {# result} other {# results}} for {q}",
     "allTitle_proposed": "All articles",
-    "noResultsTitle": "No results for “{q}”",
+    "noResultsTitle": "No results for {q}",
     "noResultsBody": "Try another word, or open a ticket and the Nabdi team will reply within 2 hours."
   },
   "topics": {
@@ -116,39 +116,39 @@
     "support": {
       "title": "Search Help and contact support",
       "summary": "Search Help for an answer; if you don’t find one, open a support ticket. This sends a real ticket on the demo data.",
-      "done": "Your support ticket is sent and listed under «My tickets». We reply on the channels you picked.",
+      "done": "Your support ticket is sent and listed under My tickets. We reply on the channels you picked.",
       "steps": {
         "search": {
           "title": "Search",
-          "text": "Type a word, for example “invoice”, and press Enter."
+          "text": "Type a word, for example invoice, and press Enter."
         },
         "results": {
           "title": "Results",
-          "text": "These are the articles we found. Click one to read it, or press Next."
+          "text": "This is what we found for your word. If it doesn’t answer you, open a ticket. Press Next."
         },
         "ticket": {
           "title": "Open a ticket",
-          "text": "No answer? Click «Open a ticket»."
+          "text": "No answer? Press Open a ticket."
         },
         "topic": {
           "title": "Topic",
-          "text": "Pick the «Topic» your question is about."
+          "text": "Pick the Topic your question is about."
         },
         "problem": {
           "title": "The problem",
-          "text": "Describe it under «What’s the problem?» (10 characters or more), then press Next."
+          "text": "Describe it under What’s the problem? (10 characters or more), then press Next."
         },
         "channels": {
           "title": "How we reply",
-          "text": "Choose under «How should we reply?», then press Next."
+          "text": "Choose under How should we reply?, then press Next."
         },
         "send": {
           "title": "Send the ticket",
-          "text": "Click «Send ticket»."
+          "text": "Press Send ticket."
         },
         "result": {
           "title": "My tickets",
-          "text": "This is «My tickets»; your new ticket is at the top."
+          "text": "This is My tickets; your new ticket is at the top."
         }
       }
     }

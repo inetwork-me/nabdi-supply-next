@@ -37,6 +37,7 @@ import {
   showIntro,
   showRing as ringShows,
   stepAside,
+  stepsFor,
   targetSelector,
   tourAccess,
   tourForArticle,
@@ -67,7 +68,12 @@ export function useTourText(tour) {
     title: t(`${k}.title`),
     summary: t(`${k}.summary`),
     done: t(`${k}.done`),
-    step: (key) => ({ title: t(`${k}.steps.${key}.title`), text: t(`${k}.steps.${key}.text`) }),
+    // `missing` (optional): what the missing card says when this step's target isn't there (nothing waiting, etc.).
+    step: (key) => ({
+      title: t(`${k}.steps.${key}.title`),
+      text: t(`${k}.steps.${key}.text`),
+      missing: t.has(`${k}.steps.${key}.missing`) ? t(`${k}.steps.${key}.missing`) : null,
+    }),
   }
 }
 
@@ -162,6 +168,11 @@ const find = (selector) => {
     return null
   }
 }
+/** The nearest earlier step whose target is on screen now (the button that opened a sheet), or null. */
+function lastShown(steps, i) {
+  for (let j = i - 1; j >= 0; j--) if (steps[j].target && find(targetSelector(steps[j].target))) return j
+  return null
+}
 const FIELD = 'input:not([type=hidden]), textarea, button[role=combobox], button[aria-haspopup=dialog], [role=checkbox], [role=switch]'
 /** What an input step's target holds: the field itself or the first field inside it. */
 function fieldOf(el) {
@@ -211,6 +222,21 @@ const POPUP_TRIGGER = '[role=combobox], [aria-haspopup]'
 // Controls that use the arrow keys themselves: the tour leaves them alone.
 const ARROW_WIDGETS = '[role=radiogroup], [role=listbox], [role=menu], [role=tablist], [role=slider], [role=grid]'
 const offSideways = (r) => r.left < 0 || r.right > window.innerWidth
+/** The nearest box that scrolls sideways (a wide table's wrapper), or null. */
+function sideScroller(el) {
+  for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+    const o = getComputedStyle(p).overflowX
+    if ((o === 'auto' || o === 'scroll') && p.scrollWidth > p.clientWidth) return p
+  }
+  return null
+}
+/** A row wider than its scroller: ring only its visible part (scrolling it sideways would hide the ID column). */
+function clipTo(r, box) {
+  const b = box.getBoundingClientRect()
+  const left = Math.max(r.left, b.left)
+  const right = Math.min(r.right, b.right)
+  return { left, right, top: r.top, bottom: r.bottom, width: Math.max(0, right - left), height: r.height, x: left, y: r.top }
+}
 
 /* ------------------------------------------------------------------ host */
 
@@ -252,7 +278,8 @@ function TourHost({ userId, env, record }) {
     },
     [record],
   )
-  const tour = run ? tourById(run.id) : undefined
+  // Steps that need a module this user doesn't have (`needs`) are left out, once per run.
+  const tour = React.useMemo(() => (run ? stepsFor(tourById(run.id), env) : undefined), [run?.id, env]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!run || !tour) return null
   return <TourRunner key={`${run.id}:${run.startedAt}`} run={run} tour={tour} set={set} end={end} />
 }
@@ -326,6 +353,7 @@ function TourRunner({ run, tour, set, end }) {
     const wait = step.waitFor ?? 6000
     let seen = false
     let goneTicks = 0
+    let wasOn = false
     let scrolled = false
     let initial = null
     let last = undefined
@@ -369,7 +397,12 @@ function TourRunner({ run, tour, set, end }) {
       }
       setModal(el?.closest?.('[aria-modal="true"]') ?? null)
       if (!el) {
-        if (step.advanceOn === 'gone' && seen && ++goneTicks >= 2) return go(1)
+        if (step.advanceOn === 'gone' && seen && ++goneTicks >= 2) {
+          if (pressed) return go(1)
+          // Closed some other way (Cancel, Esc): nothing was saved. Back to the step that opened it.
+          const back = lastShown(tour.steps, run.i)
+          return back === null ? set(onMissing(live.current.run, tour)) : set({ ...live.current.run, i: back, status: 'active' })
+        }
         if (last !== null) {
           last = null
           setRect(null)
@@ -380,6 +413,12 @@ function TourRunner({ run, tour, set, end }) {
       }
       seen = true
       goneTicks = 0
+      // A click step whose button is disabled (nothing to mark, order short): optional steps move on, others say so.
+      // Only when it has been disabled since the step began: a button that turns disabled after its own click (mark
+      // all read) is the step being done, and the click already moves on.
+      const off = el.matches(':disabled, [aria-disabled="true"]')
+      if (!off) wasOn = true
+      if (step.advanceOn === 'click' && off && !wasOn && (step.optional || Date.now() - started > wait)) return set(onMissing(live.current.run, tour))
       if (!scrolled) {
         scrolled = true
         const tall = window.innerWidth < 768 && el.getBoundingClientRect().height > window.innerHeight * 0.4
@@ -391,7 +430,9 @@ function TourRunner({ run, tour, set, end }) {
         } else el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' })
       }
       let r = el.getBoundingClientRect()
-      if (offSideways(r) && Date.now() - sideScroll > 1000) {
+      const scroller = sideScroller(el)
+      if (scroller && r.width > scroller.clientWidth) r = clipTo(r, scroller)
+      else if (offSideways(r) && Date.now() - sideScroll > 1000) {
         sideScroll = Date.now()
         el.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'auto' })
         r = el.getBoundingClientRect()
@@ -410,9 +451,20 @@ function TourRunner({ run, tour, set, end }) {
         else if (ok && f.kind !== 'text' && sig !== initial) return go(1)
       }
     }
+    // A `gone` step is done only when its button was pressed (or its form sent): a closed sheet alone is not a save.
+    let pressed = false
+    const onPress = (e) => {
+      if (!sel || !(e.target instanceof Element)) return
+      if (e.type === 'submit' ? e.target.querySelector(sel) : e.target.closest(sel)) pressed = true
+    }
+    const watch = step.advanceOn === 'gone'
+    if (watch) for (const ev of ['click', 'submit']) document.addEventListener(ev, onPress, true)
     tick()
     const id = window.setInterval(tick, 150)
-    return () => window.clearInterval(id)
+    return () => {
+      window.clearInterval(id)
+      if (watch) for (const ev of ['click', 'submit']) document.removeEventListener(ev, onPress, true)
+    }
   }, [run.i, active, step, tour, go, set])
 
   // Clicks on the target (or the next step's target after a filled field) and keys.
@@ -445,14 +497,18 @@ function TourRunner({ run, tour, set, end }) {
       const { run: r, filled: ok } = live.current
       const s = tour.steps[r.i]
       const typing = e.target instanceof Element && e.target.closest('input, textarea, [contenteditable=true], [role=combobox]')
-      const forward = e.key === 'ArrowRight' || (e.key === 'ArrowLeft' && document.documentElement.dir === 'rtl')
+      const forward = e.key === (document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight')
       // Inside a modal the card can't take focus (the modal traps it), so the arrow key moves on from there too.
       const inModal = e.target instanceof Element && e.target.closest('[aria-modal="true"]') && !e.target.closest(ARROW_WIDGETS)
       if (e.key === 'Escape' && !openLayers(null).length) end('exit')
-      else if (s?.advanceOn === 'manual' && !typing && (((e.key === 'Enter' || forward) && e.target instanceof Element && (e.target.closest('[data-tour-card]') || e.target === document.body)) || (forward && inModal))) {
+      else if (s?.advanceOn === 'manual' && !typing && e.target instanceof Element && ((e.key === 'Enter' && (e.target.matches('[data-tour-card]') || e.target === document.body)) || (forward && (e.target.closest('[data-tour-card]') || e.target === document.body || inModal)))) {
         e.preventDefault()
         go(1)
-      } else if (e.key === 'Enter' && s?.advanceOn === 'input' && ok && s.target && e.target instanceof Element && e.target.closest(targetSelector(s.target))) window.setTimeout(() => go(1), 80)
+      } else if (e.key === 'Enter' && s?.advanceOn === 'input' && ok && s.target && e.target instanceof Element && e.target.closest(targetSelector(s.target))) {
+        // Enter in a field moves the tour on; it must not also send the form before the later steps.
+        e.preventDefault()
+        window.setTimeout(() => go(1), 80)
+      }
     }
     document.addEventListener('click', onClick, true)
     document.addEventListener('pointerdown', onDown, true)
@@ -618,7 +674,7 @@ function TourRunner({ run, tour, set, end }) {
       <>
         {head('info-circle', 'bg-warning-soft text-warning-soft-foreground', t('missingTitle'), t('stepOf', { n, total, step: s.title }))}
         <p id={bodyId} className="type-body-sm text-muted-foreground">
-          {t('missingText')}
+          {s.missing ?? t('missingText')}
         </p>
         <ActionGroup className="justify-end pt-1">
           <Button variant="outline" size="sm" className={btn} onClick={() => end('exit')}>

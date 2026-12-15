@@ -348,7 +348,7 @@
     "writeOff": {
       "title": "Write off a near-expiry batch",
       "summary": "Open the batches that are close to expiry and record a write-off with a reason. Records a real write-off on the demo data.",
-      "done": "You wrote off the batch and its stock went down by the quantity you entered. The loss is counted at cost; you will find the write-off in Movements and in the P&L by batch report.",
+      "done": "You wrote off the batch and its stock went down by the quantity you entered. The loss is counted at cost; you will find the write-off in Movements.",
       "steps": {
         "tab": {
           "title": "Open Near expiry",

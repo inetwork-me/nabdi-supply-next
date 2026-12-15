@@ -76,6 +76,8 @@ export function DateField({
         aria-expanded={open}
         aria-label={ariaLabel ? `${ariaLabel}${value ? `: ${formatReadout(value, locale)}` : ''}` : undefined}
         data-slot="date-field"
+        // Empty field: lets the guided tours tell an unpicked date from a picked one (attribute only, no style).
+        data-placeholder={shown ? undefined : ''}
         data-state={open ? 'open' : 'closed'}
         className={cn(
           controlVariants({ size }),

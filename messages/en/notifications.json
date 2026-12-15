@@ -166,46 +166,46 @@
       "steps": {
         "list": {
           "title": "Your notifications",
-          "text": "New ones carry «New». Click one to go to it, or press Next."
+          "text": "New ones carry New. Press Next."
         },
         "markAll": {
           "title": "Mark them read",
-          "text": "Click «Mark all as read»."
+          "text": "Press Mark all as read."
         },
         "tabs": {
           "title": "Filter by type",
-          "text": "Click a type, for example «Orders» or «Payments»."
+          "text": "Press a type, for example Orders."
         },
         "result": {
           "title": "One type",
-          "text": "Only that type shows now. «All» brings everything back."
+          "text": "Only that type shows now. All brings everything back."
         }
       }
     },
     "prefs": {
       "title": "Set your notification settings",
       "summary": "Choose where notifications reach you and the email summary. This saves real settings on the demo data.",
-      "done": "Your notification settings are saved; see them under «Where notifications reach you».",
+      "done": "Your notification settings are saved; see them under Where notifications reach you.",
       "steps": {
         "open": {
           "title": "Open the settings",
-          "text": "Click «Notification settings»."
+          "text": "Press Notification settings (on a smaller screen: Edit notification settings)."
         },
         "channels": {
           "title": "Where to send them",
-          "text": "Under «Where to send them» pick the channels, then press Next."
+          "text": "Under Where to send them pick the channels, then press Next."
         },
         "summary": {
           "title": "Email summary",
-          "text": "Pick a daily or instant «Email summary», then press Next."
+          "text": "Pick a daily or instant Email summary, then press Next."
         },
         "save": {
           "title": "Save",
-          "text": "Click «Save»."
+          "text": "Press Save."
         },
         "result": {
           "title": "Your channels",
-          "text": "This is «Where notifications reach you» after saving."
+          "text": "This is Where notifications reach you after saving."
         }
       }
     }

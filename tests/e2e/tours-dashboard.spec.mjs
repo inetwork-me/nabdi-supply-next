@@ -13,7 +13,7 @@ const progressDone = async (request, userId, id) =>
   (await (await request.get(`/api/users/${userId}`)).json()).tourProgress?.[id]?.doneAt ?? null
 
 /** Every step of dashboard.read with the real controls, from the first step to the done card. */
-async function walk(page, locale, shots = true) {
+async function walk(page, locale, shots = true, assistant = true) {
   await expectStep(page, 'kpis')
   await expect(page.locator('[data-tour-ring]')).toBeVisible()
   if (shots) await shot(page, `dashboard.read__${locale}__first`)
@@ -29,11 +29,17 @@ async function walk(page, locale, shots = true) {
   await next(page)
   await expectStep(page, 'overview')
   await visibleTarget(page, 'dash-tab-overview').click()
+  // Roles without the assistant (Accountant): the tour ends at the overview.
+  if (!assistant) {
+    await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+    return
+  }
   await expectStep(page, 'rec')
   await visibleTarget(page, 'dash-rec-first').locator('a').first().click()
   await expectStep(page, 'math')
   await expect(page).toHaveURL(/\/assistant\?rec=.+&open=math/, { timeout: 15000 })
   await expect(page.locator('[data-slot="sheet-content"]:visible')).toBeVisible({ timeout: 15000 })
+  await expect(page.locator('[data-tour-ring]')).toBeVisible()
   if (shots) await shot(page, `dashboard.read__${locale}__last`)
   await nextAny(page)
   await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
@@ -61,6 +67,7 @@ test('dashboard.read starts from the first sign-in Alert «ابدأ الجولة
   await page.goto('/ar/dashboard')
   const intro = page.locator('[data-tour="dashboard-intro"]')
   await expect(intro).toBeVisible()
+  await shot(page, 'intro__ar')
   await intro.getByRole('button', { name: 'ابدأ الجولة' }).click()
   await expectStep(page, 'kpis')
   await walk(page, 'ar', false)
@@ -74,7 +81,7 @@ for (const [roleId, userId] of Object.entries(ROLE_USER)) {
     await resetData(request)
     await asUser(request, userId)
     await startFromHelp(page, 'ar', 'dashboard.read')
-    await walk(page, 'ar', false)
+    await walk(page, 'ar', false, roleId !== 'role-accountant')
     await expect.poll(() => progressDone(request, userId, 'dashboard.read')).not.toBeNull()
     await resetData(request)
   })

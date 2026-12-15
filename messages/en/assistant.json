@@ -292,7 +292,7 @@
     "listOnMarket": {
       "title": "List your extra stock on the market",
       "summary": "Read a List recommendation and its math, then accept it. Accepting publishes the listing on the market at once, not as a draft. Publishes a real listing on the demo data.",
-      "done": "You accepted the recommendation and the quantity is now listed on the market at the suggested price. Buyers can see it now; follow it in My listings. The recommendation moved to History as Accepted.",
+      "done": "You accepted the recommendation and the quantity is now listed on the market at the suggested price. Buyers can see it now. The recommendation moved to History as Accepted.",
       "steps": {
         "type": {
           "title": "List recommendations",
@@ -326,8 +326,8 @@
     },
     "nearExpiry": {
       "title": "Discount a near-expiry batch",
-      "summary": "From Near expiry, open the assistant’s cards, read the math, change the number and apply it. Applies the change on the demo data.",
-      "done": "You applied the recommendation with your number. If it was a discount, the batch price and its market listing changed. The recommendation moved to History as Edited.",
+      "summary": "From Near expiry, open a discount card, read the math, change the discount and apply it. Applies the change on the demo data.",
+      "done": "You applied the discount with your number. The batch price and its market listing changed. The recommendation moved to History as Edited.",
       "steps": {
         "discounts": {
           "title": "Near-expiry recommendations",
@@ -335,7 +335,7 @@
         },
         "card": {
           "title": "The recommendation",
-          "text": "This is the first card: a discount, list it first, or a write-off. Press Next."
+          "text": "This is a discount card for a batch close to expiry: the discount, the new price and the expected profit. Press Next."
         },
         "math": {
           "title": "See the math",
@@ -351,7 +351,7 @@
         },
         "fields": {
           "title": "Your number",
-          "text": "Change the number (discount, price or quantity); the summary updates as you type. Then press Next."
+          "text": "Change the discount; the summary updates as you type. The apply button only works once the number changes. Then press Next."
         },
         "submit": {
           "title": "Apply it",

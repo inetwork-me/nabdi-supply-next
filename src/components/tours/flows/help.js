@@ -22,7 +22,7 @@ export const HELP_TOURS = [
       { key: 'problem', target: 'help-ticket-problem', advanceOn: 'input', match: '\\S[\\s\\S]{8,}\\S' },
       { key: 'channels', target: 'help-ticket-channels', advanceOn: 'manual' },
       { key: 'send', target: 'help-ticket-send', advanceOn: 'gone' },
-      { key: 'result', target: 'help-tickets', advanceOn: 'manual' },
+      { key: 'result', route: '/help', target: 'help-tickets', advanceOn: 'manual' },
     ],
   },
 ]

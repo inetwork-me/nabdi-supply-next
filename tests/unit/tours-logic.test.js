@@ -4,7 +4,7 @@ import path from 'node:path'
 import {
   advanceRun, applyProgress, backRun, canPressNext, clickCompletes, dockSide, isFilled, matchPage, matchRoute, onMissing,
   pillSpot, placeCard, progressOf, restoreRun, showIntro, showRing, stepAside, targetSelector, tourAccess, tourForArticle,
-  tourForPage, tourProblems, tourState, toursByModule,
+  stepsFor, tourForPage, tourProblems, tourState, toursByModule,
 } from '@/components/tours/logic'
 import { TOURS } from '@/components/tours/registry'
 
@@ -105,6 +105,22 @@ describe('roles and access', () => {
     expect(tourForPage(tours, env('role-purchasing'), '/rfq/new')?.id).toBe('rfq.send')
     expect(tourForArticle(tours, 'art-rfq')?.id).toBe('rfq.send')
     expect(tourForArticle(tours, 'nope')).toBe(null)
+  })
+  it('prefers exact pages over :id patterns on the quick tour', () => {
+    const list = [T({ id: 'so.accept', pages: ['/so', '/so/:id'] }), T({ id: 'so.ship', pages: ['/so/in-progress'] })]
+    expect(tourForPage(list, env('role-purchasing'), '/so/in-progress')?.id).toBe('so.ship')
+    expect(tourForPage(list, env('role-purchasing'), '/so/SO-1')?.id).toBe('so.accept')
+  })
+  it('needs every module a tour walks through (alsoModules)', () => {
+    const t = T({ alsoModules: ['stock'] })
+    expect(tourAccess(t, env('role-purchasing'))).toBe('ok')
+    expect(tourAccess(t, env('role-purchasing', ['stock']))).toBe('off')
+  })
+  it('leaves out steps whose module is off for the user (needs)', () => {
+    const t = T({ steps: [{ key: 'a', route: '/x', target: 'a', advanceOn: 'manual' }, { key: 'b', target: 'b', advanceOn: 'manual', needs: 'assistant' }] })
+    expect(stepsFor(t, env('role-admin')).steps).toHaveLength(2)
+    expect(stepsFor(t, env('role-admin')) ).toBe(t)
+    expect(stepsFor(t, env('role-accountant', ['assistant'])).steps.map((s) => s.key)).toEqual(['a'])
   })
   it('restores a saved run, denied when the role lost it', () => {
     expect(restoreRun({ id: 'rfq.send', i: 9, status: 'active' }, tours, env('role-admin'))).toMatchObject({ i: 3, status: 'active' })

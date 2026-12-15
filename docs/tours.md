@@ -57,7 +57,8 @@ Then add one line to `registry.js`: `import { RFQ_TOURS } from './flows/rfq'` an
 | `target` | A `data-tour` id (`'rfq-send'`) or a raw CSS selector (starts with `[`, `.` or `#`, or has a space). The first **visible** match is used, so hidden `<Activity>` copies of left routes never match. |
 | `advanceOn` | `click` · `input` · `route` (+ `path`) · `open` (+ `selector`) · `gone` · `manual`. See below. |
 | `match` | For `input`: a RegExp source the text must match. |
-| `optional` | When the target is missing, the step is skipped instead of showing «ما لقينا هذا العنصر». On input steps, Next works while empty. |
+| `optional` | When the target is missing, the step is skipped instead of showing «ما لقينا هذا العنصر». On input steps, Next works while empty. On click steps, a **disabled** target is skipped too (a non-optional one shows the missing card after `waitFor`). |
+| `needs` | A module key. The step is left out for users who don't have that module (the Accountant's dashboard tour skips the assistant steps). Step numbers count only the steps the user gets. |
 | `waitFor` | Milliseconds to wait for the target to mount. Default 6000. |
 | `avoid` | Something the card must not sit on (a `data-tour` id or selector). The next step's target and toasts are always kept clear. |
 | `placement` | Preferred card side: `bottom`, `top`, `start` or `end`. It's tried first; the card still never covers the target. |
@@ -70,7 +71,7 @@ Then add one line to `registry.js`: `import { RFQ_TOURS } from './flows/rfq'` an
 | `input` | The target is filled. Text: Enter, Next, or a click on the next step's target. Select or checkbox: as soon as the value changes. | Fields, Selects, quantity steppers |
 | `route` | The URL is at `path` (`?k=v` pairs must be present too). | "Open the Sent tab" when the tab is a link |
 | `open` | `selector` appears on screen. | A sheet or dialog the user opens some other way |
-| `gone` | The target was seen and is now gone. | A sheet's Save button: it disappears when the sheet closes after a successful save; a failed save keeps it, so the step waits |
+| `gone` | The target was **pressed** (or its form sent) and is now gone. Closed without pressing it (Cancel, Esc): the tour goes back to the step that opened the sheet. | A sheet's Save button: it disappears when the sheet closes after a successful save; a failed save keeps it, so the step waits |
 | `manual` | The user presses Next (or Enter / → on the card). | Read-only explanations and the summary step |
 
 ## data-tour hooks
@@ -122,6 +123,16 @@ Then add one line to `registry.js`: `import { RFQ_TOURS } from './flows/rfq'` an
    - do every step, then expect the done card;
    - reset the data afterwards (`POST /api/dev/reset`).
 3. Screenshots of the first, middle and last step at 1440 and 768, in AR and EN.
+
+### Tour fields beyond the basics
+
+- `alsoModules: ['stock']`: the tour also walks through another module's pages; it's only listed when every one of them is on for the user.
+- Copy `steps.<key>.missing` (optional): what the missing card says for that step instead of «ما لقينا هذا العنصر». Use it where an empty list is a normal state ("no orders are waiting for your approval").
+- `pages`: the quick tour picks exact pages before `:id` / `*` patterns, then registry order.
+
+### Data-dependent dead ends
+
+Some buttons are disabled by the data, not by the tour: «اقبل الطلب» when stock is short, the row ⋯ «سجّل إتلاف» when nothing is left to write off, «علّم الكل كمقروء» with nothing unread. Mark such a click step `optional` when skipping it is fine, or give it `missing` copy that explains why.
 
 ## Gotchas (carried over from the Medical System)
 

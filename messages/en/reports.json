@@ -269,11 +269,11 @@
       "steps": {
         "view": {
           "title": "View by batch",
-          "text": "Under «View» pick «By batch». On smaller screens it’s inside «Filters»."
+          "text": "Under View pick By batch. On smaller screens it’s inside Filters."
         },
         "period": {
           "title": "Pick the period",
-          "text": "Under «Period» pick «Last 3 months»."
+          "text": "Under Period pick Last 3 months."
         },
         "table": {
           "title": "Profit per batch",
@@ -281,19 +281,19 @@
         },
         "export": {
           "title": "Export the report",
-          "text": "Click «Export report»."
+          "text": "Press Export report."
         },
         "report": {
           "title": "Report",
-          "text": "«Profit & loss by batch» is already picked. Press Next."
+          "text": "Profit & loss by batch is already picked. Press Next."
         },
         "format": {
           "title": "File type",
-          "text": "Pick «Formal PDF» or «Excel file», then press Next."
+          "text": "Pick Formal PDF or Excel file, then press Next."
         },
         "download": {
           "title": "Export",
-          "text": "Click «Export». Excel downloads; the PDF opens in a new tab."
+          "text": "Press Export. Excel downloads; the PDF opens in a new tab."
         },
         "result": {
           "title": "Your report is ready",

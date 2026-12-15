@@ -75,7 +75,8 @@ for (const locale of LOCALES) {
     await expectStep(page, 'card')
     await next(page)
     await expectStep(page, 'math')
-    await visibleTarget(page, 'assist-see-math').click()
+    // The tour points at the discount card (data-type=drop-price), not just the first card.
+    await page.locator('[data-type="drop-price"] [data-tour="assist-see-math"]:visible').first().click()
     await expectStep(page, 'read')
     await next(page)
     await expectStep(page, 'edit')

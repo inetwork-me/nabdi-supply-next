@@ -24,10 +24,14 @@ export const visibleTarget = (page, id) => page.locator(`[data-tour="${id}"]:vis
 /** Start a tour from Help › Guided tours. */
 export async function startFromHelp(page, locale, id) {
   await page.goto(`/${locale}/help`)
+  await page.waitForLoadState('networkidle')
   const row = page.locator(`[data-tour-row="${id}"]`)
   await expect(row).toBeVisible()
-  await row.getByRole('button').click()
-  await expect(card(page)).toBeVisible()
+  // Right after load the button may not be hydrated yet: press again until the card shows.
+  await expect(async () => {
+    if (!(await card(page).count())) await row.getByRole('button').click()
+    await expect(card(page)).toBeVisible({ timeout: 2000 })
+  }).toPass({ timeout: 20000 })
 }
 
 export async function expectStep(page, key) {
@@ -47,6 +51,7 @@ export async function pickFirstOption(page) {
 
 export async function shot(page, name) {
   const w = page.viewportSize()?.width
-  await page.waitForTimeout(400)
+  // Smooth scrolling into view takes a moment at 768: shoot after it settles.
+  await page.waitForTimeout(1200)
   await page.screenshot({ path: `screenshots/tours/${name}__${w}.png` })
 }

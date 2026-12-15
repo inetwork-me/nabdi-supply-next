@@ -299,8 +299,8 @@
       "done": "You shipped the order: stock left the reserved batches, and the buyer got the shipment number on the channels you chose. The order is On the way until you mark it delivered.",
       "steps": {
         "open": {
-          "title": "Open a preparing order",
-          "text": "Press the first Preparing order to open it."
+          "title": "Open an accepted order",
+          "text": "Press the first Accepted or Preparing order to open it."
         },
         "ready": {
           "title": "Ready to ship",
@@ -316,7 +316,7 @@
         },
         "method": {
           "title": "Shipping method",
-          "text": "Choose the Shipping method: your driver, a courier or pickup. Press Next."
+          "text": "Choose the Shipping method: your own driver, a courier, or the buyer collects. Press Next."
         },
         "dates": {
           "title": "Dates",

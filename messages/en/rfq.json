@@ -369,7 +369,7 @@
     "offer": {
       "title": "Answer an incoming RFQ with an offer",
       "summary": "Open a request a buyer sent you, check the quantities, prices and batches, and send your offer. Sends a real offer on the demo data.",
-      "done": "Your offer went to the buyer. The request now shows Offer sent in Incoming RFQs, and Offers sent went up by one. If the buyer awards it to you, you get a sales order.",
+      "done": "Your offer went to the buyer. The request now shows Offer sent in Incoming RFQs, and Offers sent went up by one. If the buyer awards it to you, a sales order shows up in Sales orders for those who handle them.",
       "steps": {
         "tab": {
           "title": "Open Incoming RFQs",

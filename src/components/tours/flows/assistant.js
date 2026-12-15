@@ -34,10 +34,12 @@ export const ASSISTANT_TOURS = [
     minutes: 3,
     pages: ['/assistant'],
     articles: ['art-034', 'art-041'],
+    alsoModules: ['stock'],
     steps: [
       { key: 'discounts', route: '/stock/near-expiry', target: 'stock-apply-discounts', advanceOn: 'route', path: '/assistant?type=near-expiry' },
-      { key: 'card', target: 'assist-card', advanceOn: 'manual' },
-      { key: 'math', target: 'assist-see-math', advanceOn: 'click' },
+      // The discount card, not just the first one: the queue may lead with a sell-first or write-off card.
+      { key: 'card', target: '[data-tour="assist-card"][data-type="drop-price"]', advanceOn: 'manual' },
+      { key: 'math', target: '[data-type="drop-price"] [data-tour="assist-see-math"]', advanceOn: 'click' },
       { key: 'read', target: 'assist-math-body', advanceOn: 'manual' },
       { key: 'edit', target: 'assist-math-edit', advanceOn: 'click' },
       { key: 'fields', target: 'assist-edit-fields', advanceOn: 'manual' },
