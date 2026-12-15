@@ -163,6 +163,27 @@
     "refs": {
       "writeOff": "Write-off · {reason}",
       "manual": "Added by hand"
+    },
+    "doc_proposed": {
+      "titles": {
+        "write-off": "Write-off {id}",
+        "adjust": "Stock adjustment {id}",
+        "transfer": "Transfer {id}",
+        "manual": "Added by hand {id}"
+      },
+      "description": "{date} · {time}",
+      "branch": "Branch",
+      "fromBranch": "From branch",
+      "toBranch": "To branch",
+      "by": "Recorded by",
+      "reason": "Reason",
+      "noReason": "No reason given",
+      "lines": "Products",
+      "lineQty": "{qty} {unit}",
+      "batch": "Batch {batch}",
+      "viewProduct": "View product",
+      "close": "Close",
+      "notFound": "We couldn’t find this document. The period or filters may leave it out."
     }
   },
   "product": {

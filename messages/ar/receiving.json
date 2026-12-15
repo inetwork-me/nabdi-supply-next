@@ -131,7 +131,9 @@
   "rowMenu_proposed": {
     "receive": "استلم الشحنة",
     "viewPo": "شوف أمر الشراء",
-    "contactProvider": "تواصل مع المزوّد",
+    "whatsappProvider": "راسل المزوّد واتساب",
+    "emailProvider": "أرسل إيميل للمزوّد",
+    "callProvider": "اتصل بالمزوّد",
     "newReturn": "طلب إرجاع",
     "viewBatches": "شوف التشغيلات",
     "viewReceipt": "شوف السند",

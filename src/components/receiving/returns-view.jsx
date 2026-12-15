@@ -8,9 +8,9 @@ import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { paginate, toCsv } from '@/lib/domain/stock-views'
 import { PAGE_SIZE } from '@/lib/domain/receiving'
-import { ReceivingPageTop, ReceivingProvider, useReceivingActions } from './receiving-frame'
+import { ReceivingPageTop, ReceivingProvider } from './receiving-frame'
 import { ReceivingEmpty } from './states'
-import { KpiRow, NoResults, ReceivingFilters, RowMenu, TableCard, TableFooter, ToneBadge, signed } from './parts'
+import { KpiRow, NoResults, ReceivingFilters, RowMenu, TableCard, TableFooter, ToneBadge, contactMenuItems, signed } from './parts'
 import { RETURN_TONE, downloadCsv, returnStatusKey, useErrorText, useReceivingFormat, useReceivingQuery } from './use-receiving'
 import { postAction } from '@/lib/client/api'
 import { notify } from '@/components/nabdi/notify'
@@ -34,7 +34,6 @@ function ReturnsInner({ data }) {
   const { t } = f
   const query = useReceivingQuery(DEFAULTS)
   const router = useRouter()
-  const actions = useReceivingActions()
   const highlight = query.sp.get('ret')
   // The highlighted return opens on its page.
   const idx = highlight ? data.rows.findIndex((r) => r.id === highlight) : -1
@@ -65,7 +64,7 @@ function ReturnsInner({ data }) {
 
   const menu = (r) => [
     r.grnId && { key: 'grn', label: t('rowMenu_proposed.viewReceipt'), icon: 'document-text', onSelect: () => router.push(`/receiving/receipts?grn=${encodeURIComponent(r.grnId)}`) },
-    { key: 'c', label: t('rowMenu_proposed.contactProvider'), icon: 'message', onSelect: actions.comingSoon },
+    ...contactMenuItems(r.contact, t),
     r.cancellable && { key: 'x', label: t('rowMenu_proposed.cancelReturn'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: () => setCancelling(r) },
   ].filter(Boolean)
 

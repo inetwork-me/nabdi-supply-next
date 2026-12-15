@@ -131,7 +131,9 @@
   "rowMenu_proposed": {
     "receive": "Receive shipment",
     "viewPo": "View purchase order",
-    "contactProvider": "Contact the provider",
+    "whatsappProvider": "WhatsApp the provider",
+    "emailProvider": "Email the provider",
+    "callProvider": "Call the provider",
     "newReturn": "Return request",
     "viewBatches": "View batches",
     "viewReceipt": "View receipt",

@@ -9,6 +9,7 @@ import { listedByBatch } from '@/lib/domain/assistant'
 import { poTotalWithVat } from '@/lib/domain/po-status'
 import { nextDocNo } from '@/lib/domain/ids'
 import { toHijri } from '@/lib/dates'
+import { providerContact } from '@/lib/domain/purchase-orders'
 import {
   RECEIVABLE, CONDITIONS, RETURN_REASONS, COMPENSATIONS, RETURN_STATUSES, OPEN_RETURN, AWAITING_STATUSES,
   awaitingStatus, arrivalCaption, sortAwaiting, linesSummary, awaitingKpis, receivingTimeKpi, discrepancies30,
@@ -44,6 +45,8 @@ async function base() {
 }
 
 const providerName = (s, id) => s.providersById[id]?.name ?? null
+/** The provider's order desk for «تواصل مع المزوّد» (WhatsApp / email / call), or null. */
+const contactOf = (s, id) => providerContact(s.providersById[id], { order: true })
 
 /** Data of the return sheet (all tabs): receipts newest first with their returnable lines. */
 async function returnForm(s) {
@@ -90,7 +93,7 @@ export async function getAwaitingTab({ branch = 'all', q = '', status = 'all' } 
     .filter((p) => status === 'all' || awaitingStatus(p) === status)
     .filter((p) => matches(q, [p.id, p.trackingNo ?? '', ...both(providerName(s, p.providerId))]))
     .map((p) => ({
-      id: p.id, providerName: providerName(s, p.providerId), branchId: p.branchId, status: awaitingStatus(p),
+      id: p.id, providerName: providerName(s, p.providerId), contact: contactOf(s, p.providerId), branchId: p.branchId, status: awaitingStatus(p),
       ...linesSummary(p.lines, s.productsById), trackingNo: p.trackingNo ?? null, shipped: p.status === 'shipped',
       expectedAt: p.expectedAt ?? null, arrival: arrivalCaption(p, s.today), totalHalalas: poTotalWithVat(p), hasDraft: draftPo.has(p.id),
     }))
@@ -168,7 +171,7 @@ function returnRow(s, r) {
   const l = r.lines[0]
   const p = leanProduct(s.productsById[l?.productId])
   return {
-    id: r.id, providerName: providerName(s, r.providerId), grnId: r.grnId ?? null, poId: r.poId ?? null,
+    id: r.id, providerName: providerName(s, r.providerId), contact: contactOf(s, r.providerId), grnId: r.grnId ?? null, poId: r.poId ?? null,
     product: p, qty: l?.qty ?? 0, reason: l?.reason ?? null, lineCount: r.lines.length, createdAt: r.createdAt, status: r.status,
     cancellable: r.status === 'awaiting-provider' && !r.fromReceipt, qtyHeld: r.lines.reduce((n, x) => n + (x.qtyHeld ?? 0), 0),
     branchId: s.posById[r.poId]?.branchId ?? null,

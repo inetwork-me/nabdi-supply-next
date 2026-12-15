@@ -296,3 +296,16 @@ export function whatsappHref(phone) {
   const intl = d.startsWith('966') ? d : d.startsWith('0') ? `966${d.slice(1)}` : d
   return `https://wa.me/${intl}`
 }
+
+/**
+ * How to reach a provider outside the app: { name, title, phone, email, whatsapp (wa.me link), tel (tel: link) } or null.
+ * `order: true` prefers the order desk (orderContact) over the sales contact, for questions about an order or a return.
+ */
+export function providerContact(provider, { order = false } = {}) {
+  const c = (order ? provider?.orderContact ?? provider?.contact : provider?.contact ?? provider?.orderContact) ?? null
+  if (!c) return null
+  return {
+    name: c.name ?? null, title: c.title ?? null, phone: c.phone ?? null, email: c.email ?? null,
+    whatsapp: whatsappHref(c.whatsapp ?? c.phone), tel: c.phone ? `tel:${String(c.phone).replace(/[^\d+]/g, '')}` : null,
+  }
+}

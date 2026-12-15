@@ -33,6 +33,19 @@ export function ToneBadge({ tone, children }) {
 }
 
 /** Ghost sm `more` icon button opening a menu (DropdownMenu ≥768, Bottom Sheet below). */
+/**
+ * Row-menu items that reach the provider's order desk outside the app (WhatsApp / email / call),
+ * the same channels as Providers «راسلهم». Empty when the provider has no contact on file.
+ */
+export function contactMenuItems(contact, t) {
+  if (!contact) return []
+  const items = []
+  if (contact.whatsapp) items.push({ key: 'cw', label: t('rowMenu_proposed.whatsappProvider'), icon: 'whatsapp', onSelect: () => window.open(contact.whatsapp, '_blank', 'noopener,noreferrer') })
+  if (contact.email) items.push({ key: 'ce', label: t('rowMenu_proposed.emailProvider'), icon: 'sms', onSelect: () => { window.location.href = `mailto:${contact.email}` } })
+  if (contact.tel) items.push({ key: 'cc', label: t('rowMenu_proposed.callProvider'), icon: 'call', onSelect: () => { window.location.href = contact.tel } })
+  return items
+}
+
 export function RowMenu({ title, items }) {
   const t = useTranslations('receiving.actions')
   // Menu items render in a portal, but React bubbles their clicks to the row's onRowClick: stop them here.

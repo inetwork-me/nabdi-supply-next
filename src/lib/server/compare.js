@@ -192,6 +192,11 @@ export async function getComparison(rfqId) {
       orderPartial: plan.partial && !plan.completes,
     }
   }
+  // One price per RFQ line (null = not offered); cheapest = this offer is the lowest among full offers.
+  const pricesOf = (o) => (r.lines ?? []).map((l) => {
+    const x = o.lines.find((y) => y.productId === l.productId)
+    return { productId: l.productId, name: ctx.productsById[l.productId]?.name ?? null, priceHalalas: x?.priceHalalas ?? null, cheapest: cheapest[l.productId] === o.id }
+  })
   const card = (o) => {
     const prov = ctx.providersById[o.providerId]
     const net = netTotal(o)
@@ -203,10 +208,7 @@ export async function getComparison(rfqId) {
       rating: prov?.rating ?? null,
       ordersFulfilled: prov?.ordersFulfilled ?? null,
       ...awardFields(o),
-      prices: (r.lines ?? []).map((l) => {
-        const x = o.lines.find((y) => y.productId === l.productId)
-        return { productId: l.productId, name: ctx.productsById[l.productId]?.name ?? null, priceHalalas: x?.priceHalalas ?? null, cheapest: cheapest[l.productId] === o.id }
-      }),
+      prices: pricesOf(o),
       expiry: o.expiry ?? null,
       expiryMonths: o.expiry ? Math.max(0, Math.round((daysFrom(ctx.today, o.expiry) ?? 0) / 30.44)) : null,
       deliveryDays: o.deliveryDays ?? null,
@@ -236,6 +238,7 @@ export async function getComparison(rfqId) {
       poStatus: ctx.posById[a.poId]?.status ?? null, products: (a.productIds ?? []).map((id) => ctx.productsById[id]?.name ?? null),
     })),
     cards: orderFull(full, chosen?.id).map(card),
+    // Partial rows also carry their prices, for «صدّر المقارنة» (one CSV of every offer).
     partial: partial.map((o) => {
       const info = partialInfo(r, o, full)
       const prov = ctx.providersById[o.providerId]
@@ -244,7 +247,7 @@ export async function getComparison(rfqId) {
         missing: info.missing.map((id) => ctx.productsById[id]?.name ?? null),
         missingIds: info.missing,
         beats: info.beats ? { name: ctx.productsById[info.beats.productId]?.name ?? null, priceHalalas: info.beats.priceHalalas } : null,
-        near: info.near, deliveryDays: o.deliveryDays ?? null, expiry: o.expiry ?? null, gross: grossTotal(o), net: netTotal(o),
+        near: info.near, prices: pricesOf(o), deliveryDays: o.deliveryDays ?? null, expiry: o.expiry ?? null, gross: grossTotal(o), net: netTotal(o),
         deliveryAt: o.deliveryAt ?? (o.deliveryDays ? addDays(ctx.today, o.deliveryDays) : null), paymentTerms: o.paymentTerms ?? null,
         poId: (!r.partialAwards?.length && poForOffer(ctx, r, o)?.id) || nextPo,
         ...awardFields(o),

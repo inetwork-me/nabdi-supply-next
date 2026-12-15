@@ -163,6 +163,27 @@
     "refs": {
       "writeOff": "إتلاف · {reason}",
       "manual": "إضافة يدوية"
+    },
+    "doc_proposed": {
+      "titles": {
+        "write-off": "سند إتلاف {id}",
+        "adjust": "سند تعديل جرد {id}",
+        "transfer": "سند تحويل {id}",
+        "manual": "إضافة يدوية {id}"
+      },
+      "description": "{date} · {time}",
+      "branch": "الفرع",
+      "fromBranch": "من فرع",
+      "toBranch": "إلى فرع",
+      "by": "سجّله",
+      "reason": "السبب",
+      "noReason": "بدون سبب",
+      "lines": "المنتجات",
+      "lineQty": "{qty} {unit}",
+      "batch": "تشغيلة {batch}",
+      "viewProduct": "شوف المنتج",
+      "close": "سكّر",
+      "notFound": "ما لقينا هالسند. يمكن الفترة أو الفلاتر ما تشمله."
     }
   },
   "product": {

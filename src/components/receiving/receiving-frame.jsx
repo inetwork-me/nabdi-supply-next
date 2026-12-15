@@ -10,7 +10,6 @@ import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
-import { notify } from '@/components/nabdi/notify'
 import { ReturnSheet } from './return-sheet'
 import { ReceiptDetailSheet, ReturnDetailSheet } from './detail-sheets'
 import { useReceivingQuery } from './use-receiving'
@@ -21,20 +20,16 @@ export const RECEIVING_TABS = [
   { key: 'returns', href: '/receiving/returns' },
 ]
 
-const Ctx = React.createContext({ newReturn: () => {}, comingSoon: () => {} })
+const Ctx = React.createContext({ newReturn: () => {} })
 export const useReceivingActions = () => React.useContext(Ctx)
 
 /** Holds the overlays for the page. data = { returnForm, detail, branches, today } from the tab read. */
 export function ReceivingProvider({ data, children }) {
-  const tc = useTranslations('common')
   const query = useReceivingQuery()
   const sp = query.sp
   const value = React.useMemo(
-    () => ({
-      newReturn: (grn = null, batch = null) => query.set({ return: 'new', ret: null, grn, batch }),
-      comingSoon: () => notify.info(tc('comingSoon')),
-    }),
-    [query, tc],
+    () => ({ newReturn: (grn = null, batch = null) => query.set({ return: 'new', ret: null, grn, batch }) }),
+    [query],
   )
   const returnOpen = sp.get('return') === 'new'
   const detailOpen = (key) => !returnOpen && !!data?.detail && sp.get(key) === data.detail.id
@@ -76,7 +71,7 @@ export function ReceivingPageTop({ tab, onExport }) {
   return (
     <PageHeader
       title={t('title')}
-      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport ?? actions.comingSoon, disabled: !onExport }}
+      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport }}
       primary={{ label: t('actions.newReturn'), icon: 'refresh', onClick: () => actions.newReturn(), tour: 'rcv-new-return' }}
       tabs={
         // Controlled by the route only: Next keeps visited routes alive (hidden), so no local "active" state that could go stale.

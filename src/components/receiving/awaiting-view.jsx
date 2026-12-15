@@ -8,9 +8,9 @@ import { StatCard } from '@/components/nabdi/stat-card'
 import { ltr } from '@/lib/domain/ids'
 import { paginate, toCsv } from '@/lib/domain/stock-views'
 import { PAGE_SIZE } from '@/lib/domain/receiving'
-import { ReceivingPageTop, ReceivingProvider, useReceivingActions } from './receiving-frame'
+import { ReceivingPageTop, ReceivingProvider } from './receiving-frame'
 import { ReceivingEmpty } from './states'
-import { KpiRow, NoResults, ReceivingFilters, RowMenu, TableCard, TableFooter, ToneBadge, signed } from './parts'
+import { KpiRow, NoResults, ReceivingFilters, RowMenu, TableCard, TableFooter, ToneBadge, contactMenuItems, signed } from './parts'
 import { AWAITING_TONE, downloadCsv, useReceivingFormat, useReceivingQuery } from './use-receiving'
 
 const DEFAULTS = {}
@@ -41,7 +41,6 @@ function AwaitingInner({ data }) {
   const { t } = f
   const query = useReceivingQuery(DEFAULTS)
   const router = useRouter()
-  const actions = useReceivingActions()
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE)
   const k = data.kpis
 
@@ -66,7 +65,7 @@ function AwaitingInner({ data }) {
   const menu = (r) => [
     { key: 'r', label: t('rowMenu_proposed.receive'), icon: 'box-tick', onSelect: () => router.push(receiveHref(r)) },
     { key: 'po', label: t('rowMenu_proposed.viewPo'), icon: 'eye', onSelect: () => router.push(`/purchase-orders/${encodeURIComponent(r.id)}`) },
-    { key: 'c', label: t('rowMenu_proposed.contactProvider'), icon: 'message', onSelect: actions.comingSoon },
+    ...contactMenuItems(r.contact, t),
   ]
 
   const columns = [

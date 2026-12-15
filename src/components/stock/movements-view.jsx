@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { MOVEMENT_TYPES, PAGE_SIZE, PERIODS, paginate, toCsv } from '@/lib/domain/stock-views'
 import { formatNumber } from '@/lib/format'
-import { StockActionsProvider, StockPageTop, useStockActions } from './stock-frame'
+import { StockActionsProvider, StockPageTop } from './stock-frame'
+import { StockDocSheet } from './stock-doc-sheet'
 import { StockEmpty } from './stock-states'
 import { StockFilters, FilterSelect, useDebouncedSearch } from './stock-filters'
 import { NoResults, RowMenu, TableCard, TableFooter, ToneBadge } from './stock-table'
@@ -38,7 +39,6 @@ function MovementsInner({ data }) {
   const { t } = f
   const query = useStockQuery(DEFAULTS)
   const router = useRouter()
-  const actions = useStockActions()
   const search = useDebouncedSearch(query.get('q') === 'all' ? '' : query.get('q'), (q) => query.set({ q }))
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE.movements)
 
@@ -88,11 +88,18 @@ function MovementsInner({ data }) {
       </span>
     )
   }
-  const openRef = (m) => (REF_ROUTE[m.refType] && m.refId ? router.push(REF_ROUTE[m.refType](m.refId)) : actions.comingSoon())
+  // Orders, receipts and returns open their own pages; stock documents open the read-only document sheet (?doc=).
+  const openRef = (m) => {
+    if (REF_ROUTE[m.refType] && m.refId) router.push(REF_ROUTE[m.refType](m.refId))
+    else if (m.refType === 'stockDoc' && data.stockDocs?.[m.docId]) query.set({ doc: m.docId, page: pg.page })
+  }
+  const hasRef = (m) => (REF_ROUTE[m.refType] && m.refId) || (m.refType === 'stockDoc' && !!data.stockDocs?.[m.docId])
+  const docId = query.get('doc')
+  const doc = docId !== 'all' ? data.stockDocs?.[docId] ?? null : null
   const menu = (m) => [
-    { key: 'r', label: t('menu.openReference'), icon: 'document-text', onSelect: () => openRef(m) },
+    hasRef(m) && { key: 'r', label: t('menu.openReference'), icon: 'document-text', onSelect: () => openRef(m) },
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${m.productId}`) },
-  ]
+  ].filter(Boolean)
 
   const columns = [
     {
@@ -129,6 +136,7 @@ function MovementsInner({ data }) {
           </>
         )}
       </TableCard>
+      <StockDocSheet open={!!doc} onOpenChange={(open) => !open && query.set({ doc: null, page: pg.page })} doc={doc} f={f} />
     </>
   )
 }

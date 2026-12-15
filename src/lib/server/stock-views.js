@@ -160,9 +160,9 @@ export async function getNearExpiryTab({ branch = 'all', q = '', window = 90, pi
 /** Movements tab: rows with their resolved reference (document id + party). */
 export async function getMovementsTab({ branch = 'all', q = '', type = 'all', period = '30' } = {}) {
   const { all } = await states('all')
-  const [movements, receipts, providers, docs, returns] = await Promise.all([
+  const [movements, receipts, providers, docs, returns, users] = await Promise.all([
     readCollection('movements'), readCollection('receipts'), readCollection('providers'), readCollection('stockDocs'),
-    readCollection('returns').catch(() => []),
+    readCollection('returns').catch(() => []), readCollection('users').catch(() => []),
   ])
   const receiptsById = Object.fromEntries(receipts.map((r) => [r.id, r]))
   const providersById = Object.fromEntries(providers.map((p) => [p.id, p]))
@@ -201,7 +201,21 @@ export async function getMovementsTab({ branch = 'all', q = '', type = 'all', pe
       }
     })
   const rows = filterMovements(resolved, { q, type, from: periodStart(all.today, period), productsById: all.productsById })
-  return { empty: isEmptyStock(all), rows, branches: branchList(all.org), form: await formData(all) }
+  // Stock documents (write-off / adjust / transfer / manual entry) behind the listed rows, for the read-only
+  // document sheet that «افتح المرجع» opens (?doc=<id>); receipts, returns and orders open their own pages.
+  const usersById = Object.fromEntries(users.map((u) => [u.id, u]))
+  const stockDocs = {}
+  for (const m of rows) {
+    const d = m.refType === 'stockDoc' ? docsById[m.docId] : null
+    if (!d || stockDocs[d.id]) continue
+    stockDocs[d.id] = {
+      id: d.id, type: d.type, at: d.at, branchId: d.branchId, fromBranchId: d.fromBranchId ?? null,
+      byName: usersById[d.byUserId]?.name ?? null, reason: d.reason ?? null,
+      // Write-off lines store the amount written off (positive); show it as stock leaving.
+      lines: (d.lines ?? []).map((l) => ({ product: lean(all.productsById[l.productId]), productId: l.productId, batchId: l.batchId, qty: d.type === 'write-off' ? -Math.abs(l.qty) : l.qty })),
+    }
+  }
+  return { empty: isEmptyStock(all), rows, stockDocs, branches: branchList(all.org), form: await formData(all) }
 }
 
 /** Product page: KPIs, chart series, assistant numbers and the product's live batches (FEFO). null when unknown. */

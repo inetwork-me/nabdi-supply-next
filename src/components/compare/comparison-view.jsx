@@ -4,7 +4,6 @@
 // (68:2499) and the Award dialog (68:2073; §3.4) opened with `?award=<offerId>`.
 // Award → POST /api/actions/compare/award (one store lock: PO adopt/create + offers + RFQ) → toast «رسّينا الطلب على …».
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { postAction } from '@/lib/client/api'
@@ -21,6 +20,8 @@ import { Label } from '@/components/ui/label'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { notify } from '@/components/nabdi/notify'
+import { downloadCsv } from '@/components/stock/use-stock'
+import { toCsv } from '@/lib/domain/stock-views'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { Rating } from '@/components/supply/rating'
 import {
@@ -43,7 +44,6 @@ export function ComparisonView({ data }) {
   const f = useCompareFormat()
   const { t } = f
   const errText = useCompareError()
-  const tc = useTranslations('common')
   const router = useRouter()
   const pathname = usePathname()
   const sp = useSearchParams()
@@ -53,7 +53,22 @@ export function ComparisonView({ data }) {
   const awardId = !awarded ? sp.get('award') : null
   const setAward = (id) => router.replace(id ? `${pathname}?award=${encodeURIComponent(id)}` : pathname, { scroll: false })
   const openPo = () => r.poId && router.push(`/purchase-orders/${r.poId}`)
-  const exportSoon = () => notify.info(tc('comingSoon'))
+  // «صدّر المقارنة»: one CSV, a column per offer (full offers first, partial ones marked), a row per product
+  // (unit price before VAT, empty = not offered), then the totals and terms shown on the cards.
+  const onExport = () => {
+    const money = (h) => (h != null ? (h / 100).toFixed(2) : '')
+    const head = [t('detail.unitPriceBeforeVat'), ...all.map((o) => (o.partial ? `${f.pick(o.provider)} (${t('status.partial')})` : f.pick(o.provider)))]
+    const products = (all[0]?.prices ?? []).map((p, i) => [f.pick(p.name), ...all.map((o) => money(o.prices?.[i]?.priceHalalas))])
+    const rows = [
+      [t('detail.beforeVat'), ...all.map((o) => money(o.net))],
+      [t('detail.totalWithVat'), ...all.map((o) => money(o.gross))],
+      [t('detail.delivery'), ...all.map((o) => (o.deliveryDays ? t('table.days_proposed', { days: o.deliveryDays }) : ''))],
+      [t('detail.nearestExpiry'), ...all.map((o) => (o.expiry ? f.hijriMonth(o.expiry) : ''))],
+      [t('detail.payment'), ...all.map((o) => (o.paymentTerms ? f.payment(o.paymentTerms) : ''))],
+      [t('detail.covers'), ...all.map((o) => t('detail.coversValue', { covered: f.n(o.covered), all: f.n(r.productsCount) }))],
+    ]
+    downloadCsv(toCsv([head, ...products, ...rows]), `compare-${r.id}.csv`)
+  }
 
   const title = t('detail.title', { id: ltr(r.id) })
   const pickAlert = () => {
@@ -145,10 +160,10 @@ export function ComparisonView({ data }) {
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.compare'), href: '/compare' }, { label: r.id, href: `/rfq/${r.id}` }]} />
       <PageHeader
         title={title}
-        secondary={{ label: t('actions.exportComparison'), icon: 'export', onClick: exportSoon }}
+        secondary={{ label: t('actions.exportComparison'), icon: 'export', onClick: onExport, disabled: data.offersCount === 0 }}
         primary={!awarded && data.pick ? { label: t('actions.awardBest'), icon: 'tick-circle', onClick: () => setAward(data.pick.id), tour: 'cmp-award-best' } : undefined}
         actions={awarded || !data.pick ? [
-          <Button key="e" variant="outline" onClick={exportSoon}><Icon name="export" size={16} />{t('actions.exportComparison')}</Button>,
+          <Button key="e" variant="outline" onClick={onExport} disabled={data.offersCount === 0}><Icon name="export" size={16} />{t('actions.exportComparison')}</Button>,
         ] : undefined}
       />
       {awarded ? awardedAlert() : pickAlert()}

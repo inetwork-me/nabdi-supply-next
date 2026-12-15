@@ -2,7 +2,7 @@ import 'server-only'
 import { readCollection } from './store'
 import { getSession } from './session'
 import { pnlEvents } from '@/lib/domain/reports'
-import { whatsappHref } from '@/lib/domain/purchase-orders'
+import { providerContact } from '@/lib/domain/purchase-orders'
 import {
   buyerDetailStats, buyerHistory, buyerKpis, buyerRow, citiesOf, detailVariant, directoryKpis, directoryRow, filterRows,
   isBuyer, isDirectory, isSupplier, joinedYear, lastDealing, periodWindow, previousWindow, salesByBuyer, salesTotal, sortRows,
@@ -90,13 +90,7 @@ export async function getProviderDetail(id, { rate = null } = {}) {
   if (!p) return null
   const window = periodWindow('m6', b.today)
   const variant = detailVariant(p, { pos: b.pos, sos: b.sos })
-  const c = p.contact ?? p.orderContact ?? null
-  const contact = c
-    ? {
-        name: c.name ?? null, title: c.title ?? null, phone: c.phone ?? null, email: c.email ?? null,
-        whatsapp: whatsappHref(c.whatsapp ?? c.phone), tel: c.phone ? `tel:${String(c.phone).replace(/[^\d+]/g, '')}` : null,
-      }
-    : null
+  const contact = providerContact(p)
   const branch = b.session.branch
   const head = {
     variant, today: b.today,
