@@ -8,8 +8,8 @@ import { vat } from '@/lib/money'
 
 /**
  * Shared marketplace writes: the cart and checkout. Lead-owned. `…Locked` = inside withStoreLock (all-or-nothing).
- * The cart is one document (data `cart`) that belongs to cart.userId (decision 50: one cart per user; other users see
- * an empty cart and can't change it). Money in halalas, VAT 15%.
+ * The cart is one document (data `cart`): the store's cart, shared by everyone who can buy (v1.2, user decision
+ * 2026-12-15, replaces decision 50's one-cart-per-user). cart.userId = who changed it last. Money in halalas, VAT 15%.
  * Checkout makes one market PO per provider (createPurchaseOrderLocked, source 'market'). Market POs always wait for
  * approval, and the creator never approves their own order (decisions 44, 47).
  */
@@ -18,16 +18,13 @@ export const PAYMENT_METHODS = ['terms-30', 'card', 'bank']
 const PAYMENT_TERMS = { 'terms-30': 'net-30', card: 'card', bank: 'bank' }
 const EMPTY = (userId) => ({ userId, lines: [], deliveryBranchId: null, deliverBy: null, paymentMethod: 'terms-30', note: null })
 
-/** The user's cart (an empty one when the stored cart belongs to someone else). */
+/** The store's cart (shared; `userId` = the user reading it, the stored one = who changed it last). */
 export async function getCart(userId) {
   const cart = await readCollection('cart')
-  if (cart.userId && cart.userId !== userId) return EMPTY(userId)
   return { ...EMPTY(userId), ...cart, userId }
 }
 
 async function writeCart(userId, fn) {
-  const cur = await readCollection('cart')
-  if (cur.userId && cur.userId !== userId) throw new ActionError('cartNotYours', 403)
   let next
   await updateCollection('cart', (c) => (next = fn({ ...EMPTY(userId), ...c, userId })))
   return next

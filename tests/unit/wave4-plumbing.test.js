@@ -175,8 +175,10 @@ describe('marketplace checkout', () => {
 
   it('too-early date, other users, and cancelling a market PO gives the offer back', async () => {
     await expect(lock(() => mkt.checkoutLocked({ branchId: 'br-nakheel', deliverBy: '2026-12-10', paymentMethod: 'terms-30', userId: 'u-reem' }))).rejects.toMatchObject({ code: 'deliverByTooEarly' })
-    expect((await mkt.getCart('u-sara')).lines).toEqual([])
-    await expect(lock(() => mkt.setCartLineLocked({ offerId: 'off-gl-m-gulf', qty: 60, userId: 'u-sara' }))).rejects.toMatchObject({ code: 'cartNotYours' })
+    // the store's cart is shared (v1.2): another buyer sees and edits the same lines
+    expect((await mkt.getCart('u-sara')).lines.length).toBe((await mkt.getCart('u-reem')).lines.length)
+    await lock(() => mkt.setCartLineLocked({ offerId: 'off-gl-m-gulf', qty: 60, userId: 'u-sara' }))
+    expect((await mkt.getCart('u-reem')).lines.find((l) => l.offerId === 'off-gl-m-gulf').qty).toBe(60)
     const before = (await find('marketOffers', 'off-gl-m-gulf')).available
     const res = await lock(() => mkt.checkoutLocked({ branchId: 'br-nakheel', deliverBy: '2026-12-14', paymentMethod: 'bank', userId: 'u-reem' }))
     const gulf = res.poIds[0]

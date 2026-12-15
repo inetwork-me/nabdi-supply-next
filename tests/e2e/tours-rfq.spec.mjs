@@ -61,9 +61,9 @@ for (const locale of LOCALES) {
   })
 }
 
-test('role filtering: Sales does not see rfq.send; a direct start says so', async ({ page, request }) => {
+test('role filtering: Stock does not see rfq.send; a direct start says so', async ({ page, request }) => {
   await resetData(request)
-  await asUser(request, 'u-majed')
+  await asUser(request, 'u-saad')
   await page.goto('/ar/help')
   await expect(page.locator('[data-tour-row="rfq.send"]')).toHaveCount(0)
   await page.goto('/ar/help/articles/art-007')

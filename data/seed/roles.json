@@ -64,12 +64,13 @@
       "en": "Sales officer"
     },
     "permissions": {
-      "ar": "العروض وطلبات البيع",
-      "en": "Listings and sales orders"
+      "ar": "العروض وطلبات البيع وطلبات التسعير",
+      "en": "Listings, sales orders and RFQs"
     },
     "modules": [
       "dashboard",
       "assistant",
+      "rfq",
       "listings",
       "sales-orders",
       "stock",

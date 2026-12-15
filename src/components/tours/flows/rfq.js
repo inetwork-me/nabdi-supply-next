@@ -1,6 +1,6 @@
 /*
  * RFQ tours (v1.2; map flows 6–7). Copy: messages/<loc>/rfq.json › tours.<key>. Roles from the code: actionSession('rfq')
- * → roles with the rfq module (Admin, Purchasing).
+ * → roles with the rfq module (Admin, Purchasing, Sales: user decision 2026-12-15).
  */
 export const RFQ_TOURS = [
   {
@@ -8,7 +8,7 @@ export const RFQ_TOURS = [
     ns: 'rfq',
     key: 'send',
     module: 'rfq',
-    roles: ['role-purchasing', 'role-admin'],
+    roles: ['role-purchasing', 'role-sales', 'role-admin'],
     minutes: 3,
     pages: ['/rfq', '/rfq/new'],
     articles: ['art-007'],

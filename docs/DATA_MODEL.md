@@ -240,7 +240,7 @@ Seed-build choices made while writing `scripts/seed/**`. Code comments cite them
     - **SO transitions:** an order must ship before it's delivered (a Wave 3 slip that loosened this is reverted).
     - **Reply window (Q5):** `thresholds.soReplyHours: 4`, with no auto-cancel in v1. Shipment numbers are free text, defaulting to SHP-NNNNN (Q3). Drivers are in `org.drivers` (Q9).
 50. **Marketplace** (`server/market-core.js`):
-    - **Cart:** one cart document, owned by `cart.userId` (Q10). Other users see an empty cart and get 403 `cartNotYours` on writes.
+    - **Cart:** one cart document: the store's cart, shared by every user who can buy (v1.2 user decision 2026-12-15; was owned by `cart.userId`, Q10). `cart.userId` = who changed it last.
     - **Checkout** gives one market PO per provider, the bigger order first. POs always wait for approval, and the creator never approves (44 / 47). Offers' `available` goes down; a cancelled market PO gives it back (Q12, `lines[].offerId`).
     - **Payment:** `terms-30` must fit within `org.creditAvailableHalalas` (Q14). Card and bank are mocked (Q11).
     - **Deliver-by:** today + the slowest provider's fastest delivery.
