@@ -464,3 +464,21 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Patched approved EN Product 768 43:23251 with «Page end actions» (Outline «Edit product», end side).
 - Links: 65 cloned reactions remapped AR → EN by frame name; EN Product 1440 43:22141 «Edit product» → 205:21347, EN Product 768 → 205:22823, EN Products 43:12991 Row 1 ⋯ → 205:28688.
 - conv-en gotchas (new): it reverses the frame's own children, so absolute overlays (Scrim, Sheet, Toast, menu) drop under the page → re-append them on top and move them to the end side (sheet x = W−400, toast x = W−24−360, menu under the ⋯); it mirrors «Page actions»/«Footer» so the primary lands first → move Primary last; it translates the «Name in Arabic» field value → put the Arabic name back (right-aligned); Field Dir swap turned the Category/Unit Select controls into Inputs (known) → re-swap to Select LTR Filled; dictionary maps «الاتجاه» to "Direction" → "Trend" here. conv-en hard-codes page 3:3 → call it with `.replace("p.id==='3:3'","p.id==='3:4'")`.
+
+## v1.3 gaps · Wave 2 Upload Excel · Arabic (2026-12-15)
+- Section «Stock · Upload Excel» 208:25145 on Stock 3:4 (below Edit product, no overlaps). Rows 1640 apart from y 320; 1440 at x 120, 768 at x 1720. Every frame = clone of Products (31:60 / 41:6627) + a Dialog (cloned from Write-off dialog 40:4612, title «ارفع ملف Excel») over the Scrim (cloned from 40:4419, resized to the full frame).
+- New DS components used (DS file, published): File Upload (key b45e2ebd…) and File Row (key 84defd9a…).
+- Frames (1440 / 768):
+  - 1 Pick 208:25149 / 208:25402: template card «نزّل النموذج», dropzone «اسحب الملف هنا أو اختره من جهازك» · «Excel ‏(.xlsx) أو CSV · لين 5 ميقا» · «اختر ملف», columns note «كود المنتج · رقم التشغيلة · الفرع · الكمية · تكلفة الوحدة · سعر البيع · تاريخ الانتهاء» + rules (expiry Hijri or Gregorian «1449/03/15 أو 2027/09/10»; batches for existing products only). Footer «إلغاء» + disabled «تحقق من الملف».
+  - 2 Uploading 209:26328 / 209:26918: File Row Uploading «stock-rajab-1448.xlsx» «نقرا الملف… 60% · 48 ك.ب»; primary Loading «نتحقق من الملف…».
+  - 3 File error 209:26600 (wrong type: «هالنوع ما ينفع. ارفع ملف Excel أو CSV», .pdf) / 209:26766 (too big: «الملف أكبر من 5 ميقا. قسّمه لملفين أو احذف الأعمدة الزايدة», 7.8 ميقا).
+  - 4 Columns mismatch 209:27059 / 209:27214: Alert Destructive «أعمدة الملف ما تطابق النموذج» (missing سعر البيع + تاريخ الانتهاء); primary «ارفع ملف ثاني».
+  - 5 Check · some errors 209:30762 / 209:30979: stats 24 ready · 7 errors · 22 new batches · 2 products not found; error list (row no. · reason · value), «نزّل الصفوف اللي فيها أخطاء»; footer «ارفع ملف ثاني» + «استورد الصفوف السليمة (24)».
+  - 6 Check · all fine 209:31176 / 209:31319: 31/0/29/0, Alert Success «كل الصفوف سليمة», primary «استورد 31 صف».
+  - 7 Check · nothing importable 209:31460 / 209:31658: 0/31/0/18, Alert «ما فيه صف يصلح للاستيراد», primary «ارفع ملف ثاني».
+  - 8 Done = Movements (clone of 36:2163 / 43:7526) 209:35254 / 209:35312: two new rows on top, type Badge Info «إضافة يدوية», ref IMP-1448-003 «من ملف Excel», count 312 → 314; toast «أضفنا 24 تشغيلة» «من stock-rajab-1448.xlsx · تلقاها في الحركات باسم «إضافة يدوية».» at the bottom start side.
+  - 768 entry: patched approved Products 768 41:6627 with an Outline ⋯ Icon Button «More actions» 209:35359 between Export and the round +; menu frame 209:35367 (Menu: «ارفع ملف Excel» · «نزّل نموذج الاستيراد»).
+- Links: Products 1440 «ارفع ملف Excel» 192:25521 and Empty state 192:25742 → Pick 1440; 768 ⋯ → menu → «ارفع ملف Excel» → Pick 768; Pick «اختر ملف»/dropzone → Uploading → (1.5 s) Check · some errors; File error «اختر ملف»/Retry → Uploading; «ارفع ملف ثاني» and File Row Remove → Pick; Close/«إلغاء» → Products; import buttons → Done → (3 s) Movements.
+- Kit: `upload-excel-kit` text node 208:2 on _Scripts (`const K=eval(t.characters)(L)`: dialog, template, columns, drop, row, stats, alert, errors, toast).
+- Gotchas: hyphen dates «2027-09-10» render reversed inside Arabic text and Figma ignores LRI/PDI and LRE/PDF → write slash dates; the dropzone Error variant writes its message in the 'Error' layer, not 'Hint'; the cloned Scrim kept the 1440 height in 768 frames → resize it to each frame (constraints MIN/MIN).
+- Audit: 17 frames, no overflow, no black fills, no frame or section overlaps.
