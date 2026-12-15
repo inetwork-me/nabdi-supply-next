@@ -39,7 +39,8 @@ export function NabdiTile({ className, compact = false }) {
   return (
     <span className={cn('inline-flex h-8 shrink-0 items-center justify-center rounded-md bg-primary', compact ? 'w-10' : 'w-11', className)}>
       <Image
-        src="/brand/nabdi-logo-mark-on-dark.svg"
+        // Unoptimized images don't get the base path (GitHub Pages build: /nabdi-supply-next).
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/brand/nabdi-logo-mark-on-dark.svg`}
         alt={SHELL_T.nabdi[locale]}
         width={compact ? 32 : 34}
         height={compact ? 13 : 14}

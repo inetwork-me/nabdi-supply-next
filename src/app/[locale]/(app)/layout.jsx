@@ -27,6 +27,8 @@ export default async function AppLayout({ children, params }) {
 /** A short URL for the stored logo; the version changes with the logo so the browser re-fetches it. */
 function logoUrlOf(logo) {
   if (!logo) return undefined
+  // GitHub Pages build: no server to serve it, the stored image (a data URL) is used as is.
+  if (process.env.NEXT_PUBLIC_STATIC_EXPORT === '1') return logo
   let h = 0
   for (let i = 0; i < logo.length; i += 97) h = (h * 31 + logo.charCodeAt(i)) | 0
   return `/api/org/logo?v=${(h >>> 0).toString(36)}-${logo.length}`

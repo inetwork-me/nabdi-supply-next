@@ -48,3 +48,6 @@ next-env.d.ts
 # local JSON store working copy (seed lives in data/seed)
 /data/db/
 /data/.write.lock
+
+# GitHub Pages build copy (npm run build:pages; its result goes to /out/ above)
+/.pages-build/
