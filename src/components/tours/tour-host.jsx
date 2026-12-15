@@ -279,6 +279,13 @@ function TourRunner({ run, tour, set, end }) {
   const [cardW, setCardW] = React.useState(CARD_W)
   const [vp, setVp] = React.useState({ w: 1440, h: 900 })
   const cardRef = React.useRef(null)
+  const hostRef = React.useRef(null)
+  React.useEffect(() => {
+    const el = hostRef.current
+    if (!el) return
+    el.dispatchEvent(new Event('radix-aria-hidden-exclude-mount', { bubbles: true, composed: true }))
+    return () => el.dispatchEvent(new Event('radix-aria-hidden-exclude-unmount', { bubbles: true, composed: true }))
+  }, [])
   const live = React.useRef({ run, filled, pathname })
   React.useLayoutEffect(() => {
     live.current = { run, filled, pathname }
@@ -300,10 +307,10 @@ function TourRunner({ run, tour, set, end }) {
     if (!active || !step?.route) return
     const id = `${run.i}`
     if (routed.current === id) return
-    if (!matchRoute(pathname, window.location.search, step.route)) {
-      routed.current = id
-      router.push(step.route)
-    }
+    // Marked even when the user is already there: leaving the page as part of the step (a click that opens another
+    // page) must not send them back.
+    routed.current = id
+    if (!matchRoute(pathname, window.location.search, step.route)) router.push(step.route)
   }, [run.i, active, step?.route, pathname, router])
 
   // Follow the target: find it, track its box, and watch for the step being done.
@@ -686,7 +693,9 @@ function TourRunner({ run, tour, set, end }) {
   )
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[80] print:hidden" data-tour-host="">
+    // Radix modals hide everything else from assistive tech (aria-hidden); `data-radix-aria-hidden-exclude` keeps the
+    // tour readable while a sheet or dialog is open (hostRef tells an already-open modal that we mounted).
+    <div ref={hostRef} className="pointer-events-none fixed inset-0 z-[80] print:hidden" data-tour-host="" data-radix-aria-hidden-exclude="">
       {ring && rect ? (
         <div
           aria-hidden="true"

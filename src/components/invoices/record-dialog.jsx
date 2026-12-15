@@ -107,7 +107,7 @@ function RecordForm({ options, fixedId, today, onDone }) {
         <Field data-invalid={!!errors.amount || undefined}>
           <FieldLabel required htmlFor="rec-amount">{t('record.amount')}</FieldLabel>
           <CurrencyInput
-            id="rec-amount" size={size} value={amount} aria-invalid={!!errors.amount || undefined}
+            id="rec-amount" data-tour="inv-record-amount" size={size} value={amount} aria-invalid={!!errors.amount || undefined}
             onChange={(e) => edit(setAmount, 'amount')(e.target.value.replace(/[^\d.,]/g, '').slice(0, 14))}
           />
           <FieldError>{errors.amount}</FieldError>
@@ -116,14 +116,14 @@ function RecordForm({ options, fixedId, today, onDone }) {
           <Field data-invalid={!!errors.method || undefined}>
             <FieldLabel required htmlFor="rec-method">{t('record.method')}</FieldLabel>
             <ResponsiveSelect
-              id="rec-method" size={size} title={t('record.method')} value={method} onValueChange={edit(setMethod, 'method')} invalid={!!errors.method}
+              id="rec-method" data-tour="inv-record-method" size={size} title={t('record.method')} value={method} onValueChange={edit(setMethod, 'method')} invalid={!!errors.method}
               options={METHODS.map((m) => ({ value: m, label: f.method(m) }))}
             />
             <FieldError>{errors.method}</FieldError>
           </Field>
           <Field data-invalid={!!errors.date || undefined}>
             <FieldLabel required htmlFor="rec-date">{t('record.date')}</FieldLabel>
-            <DateField id="rec-date" size={size} value={date} onChange={edit(setDate, 'date')} today={today} minDate={issued} maxDate={today} invalid={!!errors.date} />
+            <DateField id="rec-date" data-tour="inv-record-date" size={size} value={date} onChange={edit(setDate, 'date')} today={today} minDate={issued} maxDate={today} invalid={!!errors.date} />
             <FieldError>{errors.date}</FieldError>
           </Field>
         </div>
@@ -137,7 +137,7 @@ function RecordForm({ options, fixedId, today, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="inv-record-submit">
           {t('record.submit')}
         </Button>
       </ResponsiveDialogFooter>

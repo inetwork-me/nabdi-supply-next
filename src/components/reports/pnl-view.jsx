@@ -116,7 +116,7 @@ export function PnlView({ data }) {
               total={f.n(Math.round(k.gross / 100))} unit={t('charts.sar_proposed')} footer={catFooter}
             />
           </div>
-          <Card className="min-w-0 gap-4">
+          <Card className="min-w-0 gap-4" data-tour="rep-table">
             {pg.total === 0 ? (
               <NoRows onClear={filtered ? () => query.set({ q: null }) : undefined} />
             ) : (

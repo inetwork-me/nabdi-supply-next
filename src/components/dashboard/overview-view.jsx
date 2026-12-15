@@ -91,7 +91,7 @@ export async function OverviewView({ data, locale }) {
         </section>
       )}
 
-      <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-testid="kpis">
+      <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-testid="kpis" data-tour="dash-kpis">
         <KpiLink
           href={LINKS.stock}
           label={t('overview.kpi.stockValue')}
@@ -168,6 +168,7 @@ export async function OverviewView({ data, locale }) {
           caption={t('overview.recs.title')}
           rows={recRows}
           rowHref={(r) => LINKS.rec(r.id)}
+          rowTour={(r, i) => (i === 0 ? 'dash-rec-first' : undefined)}
           rowLabel={(r) => `${pick(r.product?.name, locale)} · ${recText(t, r, locale)}`}
           actionsHeader={t('common.rowMenu')}
           rowActions={(r) => <RowMenu label={pick(r.product?.name, locale)} title={pick(r.title, locale)} rec={{ id: r.id, title: pick(r.title, locale), links: r.links }} />}

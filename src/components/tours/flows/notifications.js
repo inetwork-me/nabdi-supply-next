@@ -1,2 +1,43 @@
-/* notifications tours (v1.2). Copy: messages/<loc>/<ns>.json › tours.<key>. See docs/tours.md. */
-export const NOTIFICATIONS_TOURS = []
+/*
+ * Notifications tours (v1.2; map flow 25, split by role). Copy: messages/<loc>/notifications.json › tours.<key>.
+ * Roles from the code: notifications is ALWAYS_ON (read, mark read: every role, actionSession('notifications'));
+ * saving preferences needs role.modules === '*' (app/api/actions/notifications/settings/route.js) → Admin only, and the
+ * sheet is read-only for the others. So: «read» for all five roles, «prefs» for Admin.
+ */
+const ALL = ['role-admin', 'role-purchasing', 'role-stock', 'role-sales', 'role-accountant']
+
+export const NOTIFICATIONS_TOURS = [
+  {
+    id: 'notifications.read',
+    ns: 'notifications',
+    key: 'read',
+    module: 'notifications',
+    roles: ALL,
+    minutes: 1,
+    pages: ['/notifications', '/notifications/*'],
+    articles: [],
+    steps: [
+      { key: 'list', route: '/notifications', target: 'ntf-list', advanceOn: 'manual' },
+      { key: 'markAll', target: 'ntf-mark-all', advanceOn: 'click' },
+      { key: 'tabs', target: 'ntf-tabs', advanceOn: 'click' },
+      { key: 'result', target: 'ntf-list', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    id: 'notifications.prefs',
+    ns: 'notifications',
+    key: 'prefs',
+    module: 'notifications',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: [],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/notifications', target: 'ntf-settings', advanceOn: 'open', selector: '[data-tour="ntf-prefs-save"]' },
+      { key: 'channels', target: 'ntf-prefs-channels', advanceOn: 'manual' },
+      { key: 'summary', target: 'ntf-prefs-summary', advanceOn: 'manual' },
+      { key: 'save', target: 'ntf-prefs-save', advanceOn: 'gone' },
+      { key: 'result', target: 'ntf-channels', advanceOn: 'manual' },
+    ],
+  },
+]

@@ -101,29 +101,29 @@ function InviteForm({ data, onDone }) {
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
         <SettingsField id="iu-name" label={t('invite.fields.name')} required error={errors.name}>
-          <Input id="iu-name" size={size} value={v.name} maxLength={60} autoComplete="name" placeholder={t('invite.placeholder.name_proposed')} aria-invalid={!!errors.name || undefined} onChange={(e) => edit('name')(e.target.value)} />
+          <Input id="iu-name" data-tour="set-invite-name" size={size} value={v.name} maxLength={60} autoComplete="name" placeholder={t('invite.placeholder.name_proposed')} aria-invalid={!!errors.name || undefined} onChange={(e) => edit('name')(e.target.value)} />
         </SettingsField>
         <SettingsField id="iu-mobile" label={t('invite.fields.mobile')} required error={errors.mobile}>
-          <PhoneInput id="iu-mobile" size={size} value={v.mobile} maxLength={13} aria-label={t('invite.fields.mobile')} aria-invalid={!!errors.mobile || undefined} onChange={(e) => edit('mobile')(e.target.value.replace(/[^\d ]/g, ''))} />
+          <PhoneInput id="iu-mobile" data-tour="set-invite-mobile" size={size} value={v.mobile} maxLength={13} aria-label={t('invite.fields.mobile')} aria-invalid={!!errors.mobile || undefined} onChange={(e) => edit('mobile')(e.target.value.replace(/[^\d ]/g, ''))} />
         </SettingsField>
         <SettingsField id="iu-email" label={t('invite.fields.email')} required error={errors.email}>
-          <LtrInput id="iu-email" size={size} type="email" inputMode="email" autoComplete="email" value={v.email} maxLength={120} placeholder={t('invite.placeholder.email_proposed')} aria-invalid={!!errors.email || undefined} onChange={(e) => edit('email')(e.target.value)} />
+          <LtrInput id="iu-email" data-tour="set-invite-email" size={size} type="email" inputMode="email" autoComplete="email" value={v.email} maxLength={120} placeholder={t('invite.placeholder.email_proposed')} aria-invalid={!!errors.email || undefined} onChange={(e) => edit('email')(e.target.value)} />
         </SettingsField>
         <SettingsField id="iu-branch" label={t('invite.fields.branch')} required error={errors.branch}>
           <ResponsiveSelect
-            id="iu-branch" size={size} className="w-full" value={v.branch || undefined} onValueChange={edit('branch')} invalid={!!errors.branch}
+            id="iu-branch" data-tour="set-invite-branch" size={size} className="w-full" value={v.branch || undefined} onValueChange={edit('branch')} invalid={!!errors.branch}
             placeholder={t('invite.placeholder.branch_proposed')} title={t('invite.fields.branch')}
             options={[...data.branches.map((b) => ({ value: b.id, label: f.pick(b.shortName) })), { value: 'all', label: t('invite.allBranches_proposed') }]}
           />
         </SettingsField>
         <SettingsField id="iu-role" label={t('invite.fields.role')} required error={errors.role}>
           <ResponsiveSelect
-            id="iu-role" size={size} className="w-full" value={v.role || undefined} onValueChange={edit('role')} invalid={!!errors.role}
+            id="iu-role" data-tour="set-invite-role" size={size} className="w-full" value={v.role || undefined} onValueChange={edit('role')} invalid={!!errors.role}
             placeholder={t('invite.placeholder.role_proposed')} title={t('invite.fields.role')}
             options={data.roles.map((r) => ({ value: r.id, label: f.pick(r.name) }))}
           />
         </SettingsField>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2" data-tour="set-invite-channels">
           <ChannelRows
             legend={t('invite.channelsLegend')}
             value={shown}
@@ -148,7 +148,7 @@ function InviteForm({ data, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="set-invite-send">
           {t('actions.sendInvite')}
         </Button>
       </ResponsiveDialogFooter>

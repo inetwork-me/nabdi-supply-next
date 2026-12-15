@@ -1,6 +1,9 @@
 {
   "title": "Help",
-  "crumbs": { "home": "Home", "help": "Help" },
+  "crumbs": {
+    "home": "Home",
+    "help": "Help"
+  },
   "actions": {
     "openTicket": "Open a ticket",
     "openSupportTicket": "Open a support ticket",
@@ -37,7 +40,15 @@
   "contact": {
     "title": "Talk to the Nabdi team",
     "hours": "{fromDay} to {toDay}, {from} to {to}",
-    "days": { "sun": "Sunday", "mon": "Monday", "tue": "Tuesday", "wed": "Wednesday", "thu": "Thursday", "fri": "Friday", "sat": "Saturday" },
+    "days": {
+      "sun": "Sunday",
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday",
+      "fri": "Friday",
+      "sat": "Saturday"
+    },
     "whatsapp": "WhatsApp",
     "whatsappDetail": "{number} · replies within {min} min",
     "phone": "Phone",
@@ -100,5 +111,46 @@
     "errorTitle_proposed": "We couldn’t load Help",
     "errorBody_proposed": "Something went wrong with the connection. Try again, and contact support if it keeps happening.",
     "errorContact_proposed": "You can call us on {phone}"
+  },
+  "tours": {
+    "support": {
+      "title": "Search Help and contact support",
+      "summary": "Search Help for an answer; if you don’t find one, open a support ticket. This sends a real ticket on the demo data.",
+      "done": "Your support ticket is sent and listed under «My tickets». We reply on the channels you picked.",
+      "steps": {
+        "search": {
+          "title": "Search",
+          "text": "Type a word, for example “invoice”, and press Enter."
+        },
+        "results": {
+          "title": "Results",
+          "text": "These are the articles we found. Click one to read it, or press Next."
+        },
+        "ticket": {
+          "title": "Open a ticket",
+          "text": "No answer? Click «Open a ticket»."
+        },
+        "topic": {
+          "title": "Topic",
+          "text": "Pick the «Topic» your question is about."
+        },
+        "problem": {
+          "title": "The problem",
+          "text": "Describe it under «What’s the problem?» (10 characters or more), then press Next."
+        },
+        "channels": {
+          "title": "How we reply",
+          "text": "Choose under «How should we reply?», then press Next."
+        },
+        "send": {
+          "title": "Send the ticket",
+          "text": "Click «Send ticket»."
+        },
+        "result": {
+          "title": "My tickets",
+          "text": "This is «My tickets»; your new ticket is at the top."
+        }
+      }
+    }
   }
 }

@@ -308,5 +308,85 @@
     "description": "{name}’s new role applies from their next sign-in.",
     "save": "Save role"
   },
-  "errors": {}
+  "errors": {},
+  "tours": {
+    "invite": {
+      "title": "Invite a user and give them a role",
+      "summary": "Invite a new team member, pick their branch and role, and send the invite. This sends a real invite on the demo data.",
+      "done": "The invite went out; the new user is in «Users» as «Invite pending» until they open it. Their role decides what they see.",
+      "steps": {
+        "open": {
+          "title": "Invite a user",
+          "text": "Click «Invite a user»."
+        },
+        "name": {
+          "title": "Name",
+          "text": "Type the «Full name», then press Next."
+        },
+        "mobile": {
+          "title": "Mobile",
+          "text": "Type the «Mobile» number starting with 5, then press Next."
+        },
+        "email": {
+          "title": "Email",
+          "text": "Type the «Email», then press Next."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "Pick their «Branch»."
+        },
+        "role": {
+          "title": "Role",
+          "text": "Pick their «Role». The role decides which sections they see."
+        },
+        "channels": {
+          "title": "Where to send the invite",
+          "text": "Choose under «Where should we send the invite?», then press Next."
+        },
+        "send": {
+          "title": "Send the invite",
+          "text": "Click «Send invite»."
+        },
+        "result": {
+          "title": "Users",
+          "text": "This is «Users». The new one is on the last page as «Invite pending»."
+        }
+      }
+    },
+    "thresholds": {
+      "title": "Set the approval and assistant limits",
+      "summary": "Change the smart assistant’s limits and the auto-approve limit for purchase orders. This saves real changes on the demo data.",
+      "done": "Your new limits are saved. «Auto-approve purchase orders under» applies to new orders, and the assistant uses your numbers from its next run.",
+      "steps": {
+        "nav": {
+          "title": "Assistant thresholds",
+          "text": "Click «Assistant thresholds»."
+        },
+        "stock": {
+          "title": "Stock",
+          "text": "Days of cover, lead time and safety stock. Change what you need, then press Next."
+        },
+        "expiry": {
+          "title": "Expiry and prices",
+          "text": "Near-expiry window, minimum margin and maximum discount. Change what you need, then press Next."
+        },
+        "auto": {
+          "title": "Auto-approve",
+          "text": "Type the amount in «Auto-approve purchase orders under». Orders below it skip approval. Press Next."
+        },
+        "switches": {
+          "title": "Assistant options",
+          "text": "Turn draft listings and the near-expiry alert on or off, then press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Click «Save changes»."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "These are your new limits. Come back here to change them any time."
+        }
+      }
+    }
+  }
 }

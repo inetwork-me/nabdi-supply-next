@@ -157,5 +157,57 @@
     "errorTitle": "We couldn’t load your notifications",
     "errorBody": "Something went wrong with the connection. Try again, and contact support if it keeps happening.",
     "loading_proposed": "Loading notifications…"
+  },
+  "tours": {
+    "read": {
+      "title": "Read your notifications",
+      "summary": "See your notifications, mark them as read and filter them by type. Only your read state changes.",
+      "done": "You marked your notifications as read and filtered them by type. The count in the sidebar went down.",
+      "steps": {
+        "list": {
+          "title": "Your notifications",
+          "text": "New ones carry «New». Click one to go to it, or press Next."
+        },
+        "markAll": {
+          "title": "Mark them read",
+          "text": "Click «Mark all as read»."
+        },
+        "tabs": {
+          "title": "Filter by type",
+          "text": "Click a type, for example «Orders» or «Payments»."
+        },
+        "result": {
+          "title": "One type",
+          "text": "Only that type shows now. «All» brings everything back."
+        }
+      }
+    },
+    "prefs": {
+      "title": "Set your notification settings",
+      "summary": "Choose where notifications reach you and the email summary. This saves real settings on the demo data.",
+      "done": "Your notification settings are saved; see them under «Where notifications reach you».",
+      "steps": {
+        "open": {
+          "title": "Open the settings",
+          "text": "Click «Notification settings»."
+        },
+        "channels": {
+          "title": "Where to send them",
+          "text": "Under «Where to send them» pick the channels, then press Next."
+        },
+        "summary": {
+          "title": "Email summary",
+          "text": "Pick a daily or instant «Email summary», then press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Click «Save»."
+        },
+        "result": {
+          "title": "Your channels",
+          "text": "This is «Where notifications reach you» after saving."
+        }
+      }
+    }
   }
 }

@@ -98,7 +98,7 @@ function TicketForm({ form, topic, order, onDone }) {
         <Field data-invalid={!!errors.topic || undefined}>
           <FieldLabel required htmlFor="tck-topic">{t('ticket.topic')}</FieldLabel>
           <ResponsiveSelect
-            id="tck-topic" aria-label={t('ticket.topic')} size={size} value={topicId || undefined} options={options}
+            id="tck-topic" data-tour="help-ticket-topic" aria-label={t('ticket.topic')} size={size} value={topicId || undefined} options={options}
             placeholder={t('ticket.topicPlaceholder_proposed')} title={t('ticket.topic')} invalid={!!errors.topic}
             onValueChange={(v) => { setTopicId(v); clear('topic') }}
           />
@@ -116,7 +116,7 @@ function TicketForm({ form, topic, order, onDone }) {
         <Field data-invalid={!!errors.problem || undefined}>
           <FieldLabel required htmlFor="tck-problem">{t('ticket.problem')}</FieldLabel>
           <Textarea
-            id="tck-problem" size={size} rows={3} value={problem} maxLength={DESCRIPTION_MAX} placeholder={t('ticket.problemPlaceholder_proposed')}
+            id="tck-problem" data-tour="help-ticket-problem" size={size} rows={3} value={problem} maxLength={DESCRIPTION_MAX} placeholder={t('ticket.problemPlaceholder_proposed')}
             aria-invalid={!!errors.problem || undefined} onChange={(e) => { setProblem(e.target.value); clear('problem') }}
           />
           <FieldError>{errors.problem}</FieldError>
@@ -147,7 +147,7 @@ function TicketForm({ form, topic, order, onDone }) {
           )}
           {errors.files ? <FieldError>{errors.files}</FieldError> : files.length > 0 && <p className="type-caption text-muted-foreground">{t('ticket.filesHint_proposed')}</p>}
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2" data-tour="help-ticket-channels">
           <ChannelRows
             legend={t('ticket.channelsLegend')} value={channels} onChange={(v) => { setChannels(v); clear('channels') }}
             channels={CHANNELS.filter((c) => TICKET_CHANNELS.includes(c.key))}
@@ -160,7 +160,7 @@ function TicketForm({ form, topic, order, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="help-ticket-send">
           {t('actions.sendTicket')}
         </Button>
       </ResponsiveDialogFooter>

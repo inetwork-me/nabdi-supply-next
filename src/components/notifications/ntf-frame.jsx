@@ -37,19 +37,19 @@ export function NtfPageTop({ tab, onMarkAll, onSettings, marking = false }) {
     <PageHeader
       title={t('title')}
       actions={[
-        <Button key="s" variant="outline" onClick={onSettings} disabled={!onSettings}>
+        <Button key="s" variant="outline" onClick={onSettings} disabled={!onSettings} data-tour="ntf-settings">
           <Icon name="setting-2" size={16} />
           {t('actions.settings')}
         </Button>,
-        <Button key="m" onClick={onMarkAll} disabled={!onMarkAll || marking} loading={marking}>
+        <Button key="m" onClick={onMarkAll} disabled={!onMarkAll || marking} loading={marking} data-tour="ntf-mark-all">
           <Icon name="tick-circle" size={16} />
           {t('actions.markAllRead')}
         </Button>,
       ]}
-      primary={{ label: t('actions.markAllRead'), icon: 'tick-circle', onClick: onMarkAll, disabled: !onMarkAll || marking }}
+      primary={{ label: t('actions.markAllRead'), icon: 'tick-circle', onClick: onMarkAll, disabled: !onMarkAll || marking, tour: 'ntf-mark-all' }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
-          <TabsList aria-label={t('tabs.label_proposed')}>
+          <TabsList aria-label={t('tabs.label_proposed')} data-tour="ntf-tabs">
             {NOTIFICATION_TAB_ROUTES.map((s) => (
               <TabsTrigger key={s.key} value={s.key}>
                 {t(`tabs.${s.key}`)}

@@ -34,7 +34,7 @@ export function ReportsPageTop({ tab, onExport }) {
   return (
     <PageHeader
       title={t('title')}
-      primary={{ label: t('actions.export'), icon: 'document-download', onClick: onExport, disabled: !onExport }}
+      primary={{ label: t('actions.export'), icon: 'document-download', onClick: onExport, disabled: !onExport, tour: 'rep-export' }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>

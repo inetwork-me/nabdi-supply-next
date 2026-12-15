@@ -98,18 +98,21 @@ function SettingsForm({ initial, canEdit, showAssistant, onDone }) {
           ))}
         </fieldset>
         <Separator />
-        <ChannelRows
-          legend={t('sheet.whereLegend')}
-          channels={SHEET_CHANNELS}
-          value={channels}
-          onChange={setChannels}
-          details={details}
-          disabled={ro ? true : []}
-        />
+        <div data-tour="ntf-prefs-channels">
+          <ChannelRows
+            legend={t('sheet.whereLegend')}
+            channels={SHEET_CHANNELS}
+            value={channels}
+            onChange={setChannels}
+            details={details}
+            disabled={ro ? true : []}
+          />
+        </div>
         <Field>
           <FieldLabel htmlFor="ntf-summary">{t('sheet.emailSummary')}</FieldLabel>
           <ResponsiveSelect
             id="ntf-summary"
+            data-tour="ntf-prefs-summary"
             size={size}
             title={t('sheet.emailSummary')}
             value={summary}
@@ -141,7 +144,7 @@ function SettingsForm({ initial, canEdit, showAssistant, onDone }) {
             <Button key="c" type="button" variant="outline" onClick={onDone}>
               {t('actions.cancel')}
             </Button>,
-            <Button key="s" type="submit" loading={pending} disabled={pending}>
+            <Button key="s" type="submit" loading={pending} disabled={pending} data-tour="ntf-prefs-save">
               {t('actions.save')}
             </Button>,
           ]

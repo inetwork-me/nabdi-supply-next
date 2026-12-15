@@ -70,27 +70,27 @@ export function InvDetailView({ data }) {
 
   const openSend = (reminder = false) => query.set({ send: 1, reminder: reminder ? 1 : null })
   const recordBtn = canRecord && (
-    <Button key="r" variant="outline" onClick={() => query.set({ record: 1 })}>
+    <Button key="r" variant="outline" onClick={() => query.set({ record: 1 })} data-tour="inv-record">
       <Icon name="wallet-money" size={16} />
       {t('actions.recordPayment')}
     </Button>
   )
   const sendBtn = sales && (
-    <Button key="s" onClick={() => openSend(false)}>
+    <Button key="s" onClick={() => openSend(false)} data-tour="inv-send">
       <Icon name="send-2" size={16} />
       {t('actions.sendInvoice')}
     </Button>
   )
   const payBtn = canPay && (
-    <Button key="p" onClick={() => query.set({ pay: 1 })}>
+    <Button key="p" onClick={() => query.set({ pay: 1 })} data-tour="inv-pay">
       <Icon name="wallet-money" size={16} />
       {t('actions.payInvoice_proposed')}
     </Button>
   )
   const buttons = (sales ? [recordBtn, sendBtn] : [payBtn]).filter(Boolean)
   const primary = sales
-    ? { label: t('actions.sendInvoice'), icon: 'send-2', onClick: () => openSend(false) }
-    : canPay ? { label: t('actions.payInvoice_proposed'), icon: 'wallet-money', onClick: () => query.set({ pay: 1 }) } : undefined
+    ? { label: t('actions.sendInvoice'), icon: 'send-2', onClick: () => openSend(false), tour: 'inv-send' }
+    : canPay ? { label: t('actions.payInvoice_proposed'), icon: 'wallet-money', onClick: () => query.set({ pay: 1 }), tour: 'inv-pay' } : undefined
 
   const title = sales ? t('detail.title', { id: f.ltr(inv.id) }) : t('detail.titlePurchase_proposed', { number: f.ltr(inv.number) })
 
@@ -262,7 +262,7 @@ function PaymentCard({ data, f, onRemind, onPay }) {
     setBusy(false)
   }
   return (
-    <Card className="h-full gap-3">
+    <Card className="h-full gap-3" data-tour="inv-payment">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('pay.statusTitle')}</CardTitle>
         <CardDescription>{subtitle}</CardDescription>
@@ -319,7 +319,7 @@ function SentCard({ data, f }) {
     return t('sentCard.notSent')
   }
   return (
-    <Card className="h-full gap-3">
+    <Card className="h-full gap-3" data-tour="inv-sent">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('sentCard.title')}</CardTitle>
         <CardDescription>{t('sentCard.subtitle')}</CardDescription>

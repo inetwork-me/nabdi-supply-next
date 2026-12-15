@@ -25,7 +25,7 @@ export function DashboardTabs({ tab }) {
     <Tabs value={tab} activationMode="manual" onValueChange={(v) => v !== tab && start(() => router.push(HREF[v]))}>
       <TabsList aria-label={t('tabs.label')}>
         {DASHBOARD_TABS.map((x) => (
-          <TabsTrigger key={x.key} value={x.key} onMouseEnter={() => router.prefetch(x.href)} onFocus={() => router.prefetch(x.href)}>
+          <TabsTrigger key={x.key} value={x.key} data-tour={{ overview: 'dash-tab-overview', purchasing: 'dash-tab-purchasing', sales: 'dash-tab-sales' }[x.key]} onMouseEnter={() => router.prefetch(x.href)} onFocus={() => router.prefetch(x.href)}>
             {t(`tabs.${x.key}`)}
           </TabsTrigger>
         ))}

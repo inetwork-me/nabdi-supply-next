@@ -29,7 +29,7 @@ export function HelpPageTop({ title, topic }) {
   return (
     <PageHeader
       title={title ?? t('title')}
-      primary={{ label: t('actions.openTicket'), icon: 'ticket', onClick: open }}
+      primary={{ label: t('actions.openTicket'), icon: 'ticket', onClick: open, tour: 'help-open-ticket' }}
     />
   )
 }
@@ -69,7 +69,7 @@ export function SearchCard({ q, popular = [] }) {
       <form role="search" onSubmit={submit} action="/help">
         <InputGroup>
           <InputGroupInput
-            type="search" name="q" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('search.placeholder')}
+            type="search" name="q" data-tour="help-search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('search.placeholder')}
             aria-label={t('search.label_proposed')} enterKeyHint="search" className="[&::-webkit-search-cancel-button]:hidden"
           />
           {text && (
@@ -205,7 +205,7 @@ export function TicketsCard({ tickets }) {
   const { t } = f
   if (!tickets) return null
   return (
-    <Card className="gap-4">
+    <Card className="gap-4" data-tour="help-tickets">
       <CardHeader>
         <CardTitle as="h2">{t('tickets.title')}</CardTitle>
         <CardDescription>{t('tickets.open', { count: tickets.open })}</CardDescription>
@@ -234,7 +234,7 @@ export function ResultsCard({ q, results = [] }) {
   const f = useHelpFormat()
   const { t } = f
   return (
-    <Card className="gap-4">
+    <Card className="gap-4" data-tour="help-results">
       <h2 className="type-title text-foreground">{q ? t('search.resultsTitle_proposed', { count: results.length, q }) : t('search.allTitle_proposed')}</h2>
       <ListRows>
         {results.map((a) => (
@@ -260,7 +260,7 @@ export function NoResultsCard({ q }) {
   const { t } = useHelpFormat()
   const overlay = useTicketOverlay()
   return (
-    <Card className="min-h-[346px] items-center justify-center">
+    <Card className="min-h-[346px] items-center justify-center" data-tour="help-results">
       <Empty
         icon="message-question"
         title={t('search.noResultsTitle', { q })}

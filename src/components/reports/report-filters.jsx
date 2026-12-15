@@ -110,12 +110,12 @@ export function ReportFilters({ data, f, query, third, results }) {
         options={[{ value: 'all', label: t('filters.allBranches') }, ...data.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
       />,
       <ResponsiveSelect
-        key="p" aria-label={t('filters.periodLabel_proposed')} title={t('filters.periodLabel_proposed')} value={data.period} onValueChange={onPeriod}
+        key="p" data-tour="rep-period" aria-label={t('filters.periodLabel_proposed')} title={t('filters.periodLabel_proposed')} value={data.period} onValueChange={onPeriod}
         options={periodOptions}
       />,
       third && (
         <ResponsiveSelect
-          key="v" aria-label={t(third.key === 'view' ? 'filters.viewLabel_proposed' : 'filters.sortLabel_proposed')}
+          key="v" data-tour="rep-view" aria-label={t(third.key === 'view' ? 'filters.viewLabel_proposed' : 'filters.sortLabel_proposed')}
           title={t(third.key === 'view' ? 'filters.viewLabel_proposed' : 'filters.sortLabel_proposed')}
           value={third.value} onValueChange={(v) => query.set({ [third.key]: v })} options={third.options}
         />
@@ -127,8 +127,11 @@ export function ReportFilters({ data, f, query, third, results }) {
   }
   return (
     <>
-      <FilterBar mode="desktop" className="max-lg:hidden" {...filterProps} />
-      <FilterBar mode="mobile" className="lg:hidden" {...filterProps} />
+      {/* v1.2 tours: one box around both bars (only one shows), so the pair adds no extra gap */}
+      <div data-tour="rep-filters">
+        <FilterBar mode="desktop" className="max-lg:hidden" {...filterProps} />
+        <FilterBar mode="mobile" className="lg:hidden" {...filterProps} />
+      </div>
       <PeriodDialog
         open={customOpen} onOpenChange={setCustomOpen} initial={data.window} today={data.today} f={f}
         onApply={({ from, to }) => {

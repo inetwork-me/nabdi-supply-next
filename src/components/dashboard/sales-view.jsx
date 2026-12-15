@@ -86,6 +86,7 @@ export async function SalesView({ data, locale }) {
 
       <section className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
         <SectionCard
+          data-tour="dash-incoming"
           gap="gap-2"
           title={t('sales.incoming.title')}
           subtitle={t('sales.incoming.subtitle', { count: incoming.count })}

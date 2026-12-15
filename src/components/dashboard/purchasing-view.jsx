@@ -94,7 +94,7 @@ export async function PurchasingView({ data, locale }) {
       </section>
 
       <section className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
-        <SectionCard gap="gap-2" title={t('purchasing.decisions.title')} subtitle={decisions.length ? t('purchasing.decisions.subtitle', { count: decisions.length }) : undefined}>
+        <SectionCard data-tour="dash-decisions" gap="gap-2" title={t('purchasing.decisions.title')} subtitle={decisions.length ? t('purchasing.decisions.subtitle', { count: decisions.length }) : undefined}>
           {decisions.length ? (
             <ListRows>
               {decisions.map((d, i) => (

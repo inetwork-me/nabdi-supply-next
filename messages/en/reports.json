@@ -260,5 +260,46 @@
     "periodInFuture": "The period can’t be after today.",
     "productNotFound": "We couldn’t find this product.",
     "notAllowed": "You don’t have access to this branch."
+  },
+  "tours": {
+    "batch": {
+      "title": "Profit by batch report",
+      "summary": "Show profit and loss by batch, filter it by period and export it as PDF or Excel. Nothing changes.",
+      "done": "You exported profit and loss by batch for the last 3 months: the Excel file downloaded or the PDF opened in a new tab. The data didn’t change.",
+      "steps": {
+        "view": {
+          "title": "View by batch",
+          "text": "Under «View» pick «By batch». On smaller screens it’s inside «Filters»."
+        },
+        "period": {
+          "title": "Pick the period",
+          "text": "Under «Period» pick «Last 3 months»."
+        },
+        "table": {
+          "title": "Profit per batch",
+          "text": "Each batch with its sales, cost and profit. Press Next."
+        },
+        "export": {
+          "title": "Export the report",
+          "text": "Click «Export report»."
+        },
+        "report": {
+          "title": "Report",
+          "text": "«Profit & loss by batch» is already picked. Press Next."
+        },
+        "format": {
+          "title": "File type",
+          "text": "Pick «Formal PDF» or «Excel file», then press Next."
+        },
+        "download": {
+          "title": "Export",
+          "text": "Click «Export». Excel downloads; the PDF opens in a new tab."
+        },
+        "result": {
+          "title": "Your report is ready",
+          "text": "This table is what you exported. Change the filters and export again any time."
+        }
+      }
+    }
   }
 }

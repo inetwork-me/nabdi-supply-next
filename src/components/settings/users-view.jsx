@@ -76,7 +76,7 @@ export function UsersView({ data }) {
   ]
 
   return (
-    <SettingsFrame section="users" primary={{ label: t('actions.inviteUser'), icon: 'user-add', onClick: () => query.set({ invite: 1 }) }}>
+    <SettingsFrame section="users" primary={{ label: t('actions.inviteUser'), icon: 'user-add', onClick: () => query.set({ invite: 1 }), tour: 'set-invite-user' }}>
       <SettingsCard title={t('users.title')} description={t('users.description', { users: data.total, branches: data.branches.length })} className="gap-4">
         <DataTable
           columns={columns}

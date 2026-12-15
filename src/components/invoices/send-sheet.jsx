@@ -53,10 +53,12 @@ function SendForm({ form, reminder, onDone }) {
         <ResponsiveDialogDescription>{t('send.description', { party, amount: f.money(form.total) })}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
-        <ChannelRows legend={t('send.legend')} value={channels} onChange={setChannels} details={form.contact} />
+        <div data-tour="inv-send-channels">
+          <ChannelRows legend={t('send.legend')} value={channels} onChange={setChannels} details={form.contact} />
+        </div>
         <Field>
           <FieldLabel htmlFor="send-message">{t('send.message')}</FieldLabel>
-          <Textarea id="send-message" size={size} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={4} />
+          <Textarea id="send-message" data-tour="inv-send-message" size={size} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={500} rows={4} />
         </Field>
         <Alert variant="info" icon="info-circle">
           <AlertTitle>{t('send.infoTitle')}</AlertTitle>
@@ -67,7 +69,7 @@ function SendForm({ form, reminder, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending || !chosen.length}>
+        <Button type="submit" loading={pending} disabled={pending || !chosen.length} data-tour="inv-send-submit">
           {t('send.submit')}
         </Button>
       </ResponsiveDialogFooter>

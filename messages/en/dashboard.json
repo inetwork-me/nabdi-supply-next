@@ -286,5 +286,46 @@
     "errorText": "Last updated {time}. Check your connection and try again.",
     "errorTextNoTime": "Check your connection and try again.",
     "retry": "Try again"
+  },
+  "tours": {
+    "read": {
+      "title": "Read the dashboard",
+      "summary": "A quick look at your numbers, the Purchasing and Sales tabs and the assistant’s recommendations. Nothing changes.",
+      "done": "You saw your numbers, the three dashboard tabs and opened a recommendation. The demo data didn’t change.",
+      "steps": {
+        "kpis": {
+          "title": "Your numbers at a glance",
+          "text": "Stock value, sales, profit and near-expiry value. Click any card to open it, or press Next."
+        },
+        "purchasing": {
+          "title": "Purchasing tab",
+          "text": "Click «Purchasing» to see what needs you on the buying side."
+        },
+        "decisions": {
+          "title": "Needs your decision",
+          "text": "This is «Needs your decision»: buying items waiting for you. Press Next."
+        },
+        "sales": {
+          "title": "Sales tab",
+          "text": "Click «Sales» to see the selling side."
+        },
+        "incoming": {
+          "title": "Waiting for your offer",
+          "text": "These are «RFQs waiting for your offer» from buyers. Press Next."
+        },
+        "overview": {
+          "title": "Back to the overview",
+          "text": "Click «Overview» to go back to the recommendations."
+        },
+        "rec": {
+          "title": "Open a recommendation",
+          "text": "These are the «Smart assistant recommendations». Click this one to see the math."
+        },
+        "math": {
+          "title": "The math behind it",
+          "text": "The assistant explains why it suggests this number and what it does to profit. Close it when you’re done."
+        }
+      }
+    }
   }
 }

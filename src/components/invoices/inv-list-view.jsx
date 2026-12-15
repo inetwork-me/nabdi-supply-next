@@ -194,6 +194,7 @@ export function InvListView({ data }) {
                 <DataTable
                   columns={columns} rows={pg.rows} caption={t(`tabs.${tab}`)}
                   rowHref={(r) => href(tab === 'payments' ? r.invoiceId : r.id)}
+                  rowTour={(r) => ((tab === 'sales' && r.balance > 0) || (tab === 'purchases' && r.balance > 0 && !r.pending) ? 'inv-row-open' : undefined)}
                   rowLabel={(r) => `${tab === 'purchases' ? r.number : r.id} · ${f.pick(r.partyName)}`}
                   actionsHeader={t('table.actions_proposed')}
                   rowActions={(r) => <RowMenu title={tab === 'purchases' ? r.number : r.id} items={rowItems(r)} />}

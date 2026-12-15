@@ -297,5 +297,104 @@
     "gregorian": "{label} (Gregorian)",
     "number": "Number",
     "ref": "Reference"
+  },
+  "tours": {
+    "record": {
+      "title": "Record a payment you received",
+      "summary": "Open an unpaid sales invoice and record the payment you got. This records a real payment on the demo data.",
+      "done": "The payment is on the invoice and the balance in «Payment status» went down. Paid in full, it shows «Paid».",
+      "steps": {
+        "open": {
+          "title": "Open an invoice",
+          "text": "Click an unpaid sales invoice to open it."
+        },
+        "record": {
+          "title": "Record the payment",
+          "text": "Click «Record payment» to open the form."
+        },
+        "amount": {
+          "title": "Amount",
+          "text": "«Amount received» is filled with the balance. Change it for a part payment, then press Next."
+        },
+        "method": {
+          "title": "Payment method",
+          "text": "Pick the «Payment method», or keep it and press Next."
+        },
+        "date": {
+          "title": "Payment date",
+          "text": "Check the «Payment date» and press Next."
+        },
+        "submit": {
+          "title": "Save the payment",
+          "text": "Click «Record payment»."
+        },
+        "result": {
+          "title": "Payment status",
+          "text": "This is «Payment status»: paid went up and the balance went down."
+        }
+      }
+    },
+    "pay": {
+      "title": "Pay a purchase invoice",
+      "summary": "Open an unpaid provider invoice and pay it by bank transfer or mada. This records a real payment on the demo data.",
+      "done": "You paid the provider invoice. «Payment status» shows what you sent; a bank transfer shows «Transfer in progress» until it’s confirmed.",
+      "steps": {
+        "open": {
+          "title": "Open an invoice",
+          "text": "Click an unpaid purchase invoice to open it."
+        },
+        "pay": {
+          "title": "Pay the invoice",
+          "text": "Click «Pay invoice»."
+        },
+        "method": {
+          "title": "Payment method",
+          "text": "Pick bank transfer or mada, then press Next."
+        },
+        "amount": {
+          "title": "Amount",
+          "text": "«Amount» is filled with the balance. Change it to pay part, then press Next."
+        },
+        "submit": {
+          "title": "Confirm",
+          "text": "Click the «Pay» button below."
+        },
+        "result": {
+          "title": "Payment status",
+          "text": "This is «Payment status» after the payment."
+        }
+      }
+    },
+    "send": {
+      "title": "Send an invoice to the buyer",
+      "summary": "Send a sales invoice by WhatsApp, SMS or email, or print it. This sends a real invoice on the demo data.",
+      "done": "The invoice went to the buyer on the channels you picked; see it under «Where it was sent».",
+      "steps": {
+        "open": {
+          "title": "Open an invoice",
+          "text": "Click a sales invoice to open it."
+        },
+        "send": {
+          "title": "Send the invoice",
+          "text": "Click «Send invoice»."
+        },
+        "channels": {
+          "title": "Where to send it",
+          "text": "Under «Where to send it?» pick WhatsApp, SMS, email or a printed copy, then press Next."
+        },
+        "message": {
+          "title": "Message",
+          "text": "Edit the message if you like, then press Next."
+        },
+        "submit": {
+          "title": "Send it",
+          "text": "Click «Send invoice» below."
+        },
+        "result": {
+          "title": "Where it was sent",
+          "text": "This is «Where it was sent»: each channel and when."
+        }
+      }
+    }
   }
 }

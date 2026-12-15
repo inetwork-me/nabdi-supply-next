@@ -101,7 +101,7 @@ export function AssistantView({ data }) {
       <form onSubmit={submit} noValidate className="flex flex-col gap-4 lg:gap-6">
         {CARDS.map((card) => (
           <SettingsCard key={card.key} title={t(`assistant.${card.key}.title`)}>
-            <div className="grid gap-4 lg:grid-cols-3">
+            <div className="grid gap-4 lg:grid-cols-3" data-tour={card.key === 'stock' ? 'set-th-stock' : 'set-th-expiry'}>
               {card.fields.map((fl) => (
                 <SettingsField key={fl.key} id={`th-${fl.key}`} label={t(`assistant.${card.key}.${fl.label}`)} description={t(`assistant.${card.key}.${fl.label}Hint`)} error={errors[fl.key]}>
                   <UnitInput id={`th-${fl.key}`} value={draft[fl.key]} onChange={edit(fl.key)} unit={unitOf(fl.unit, draft[fl.key])} invalid={!!errors[fl.key]} />
@@ -113,11 +113,11 @@ export function AssistantView({ data }) {
         <SettingsCard title={t('assistant.approvals.title')}>
           <SettingsField id="th-auto" label={t('assistant.approvals.autoApprove')} description={t('assistant.approvals.autoApproveHint')} error={errors.autoApprove}>
             <CurrencyInput
-              id="th-auto" placeholder="0" value={draft.autoApprove} aria-invalid={!!errors.autoApprove || undefined}
+              id="th-auto" data-tour="set-auto-approve" placeholder="0" value={draft.autoApprove} aria-invalid={!!errors.autoApprove || undefined}
               onChange={(e) => edit('autoApprove')(e.target.value.replace(/[^\d.,]/g, ''))}
             />
           </SettingsField>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5" data-tour="set-th-switches">
             <ChoiceRow control="switch" label={t('assistant.approvals.draftListings')} description={t('assistant.approvals.draftListingsHint')} checked={draft.drafts} onCheckedChange={(v) => edit('drafts')(v === true)} />
             <ChoiceRow control="switch" label={t('assistant.approvals.expiryAlerts')} description={t('assistant.approvals.expiryAlertsHint')} checked={draft.alerts} onCheckedChange={(v) => edit('alerts')(v === true)} />
           </div>

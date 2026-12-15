@@ -93,11 +93,11 @@ export function ExportDialog({ open, onOpenChange, defaults, branches, today, f 
               <span aria-hidden="true" className="text-destructive">*</span>
             </FieldLabel>
             <ResponsiveSelect
-              id="rx-report" title={t('export.report')} aria-label={t('export.report')} value={report} onValueChange={setReport}
+              id="rx-report" data-tour="rep-export-report" title={t('export.report')} aria-label={t('export.report')} value={report} onValueChange={setReport}
               options={EXPORT_REPORTS.map((r) => ({ value: r, label: t(`export.reports.${REPORT_KEY[r]}`) }))}
             />
           </Field>
-          <fieldset className="flex flex-col gap-2">
+          <fieldset className="flex flex-col gap-2" data-tour="rep-export-format">
             <legend className="sr-only">{t('export.formatLegend_proposed')}</legend>
             <RadioGroup value={format} onValueChange={setFormat} aria-label={t('export.formatLegend_proposed')} className="grid-cols-1 items-stretch sm:grid-cols-2">
               <RadioCard value="pdf" icon="document-text" title={t('export.pdf')} description={t('export.pdfHint')} className="h-full" />
@@ -137,7 +137,7 @@ export function ExportDialog({ open, onOpenChange, defaults, branches, today, f 
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>
             {t('actions.cancel')}
           </Button>
-          <Button type="button" onClick={submit} loading={pending} disabled={pending || !from || !to || !!error}>
+          <Button type="button" onClick={submit} data-tour="rep-export-submit" loading={pending} disabled={pending || !from || !to || !!error}>
             {t('actions.exportSubmit')}
           </Button>
         </ResponsiveDialogFooter>

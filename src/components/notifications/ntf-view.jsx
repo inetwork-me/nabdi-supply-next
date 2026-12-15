@@ -71,7 +71,7 @@ export function NtfView({ data }) {
         <NtfEmpty onSettings={() => setSettingsOpen(true)} />
       ) : (
         <div className="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-6">
-          <Card className="h-full gap-2" aria-labelledby="ntf-list-title">
+          <Card className="h-full gap-2" aria-labelledby="ntf-list-title" data-tour="ntf-list">
             <div className="flex flex-col gap-0.5">
               <h2 id="ntf-list-title" className="type-h4 text-foreground">{t(`list.title.${tab}`)}</h2>
               <p className="type-caption text-muted-foreground" aria-live="polite">
@@ -145,7 +145,7 @@ function ChannelsCard({ channels, onEdit }) {
   const t = useTranslations('notifications')
   const tx = useNtfText()
   return (
-    <Card className="h-full gap-4" aria-labelledby="ntf-ch-title">
+    <Card className="h-full gap-4" aria-labelledby="ntf-ch-title" data-tour="ntf-channels">
       <div className="flex flex-col gap-0.5">
         <h2 id="ntf-ch-title" className="type-h4 text-foreground">{t('channels.title')}</h2>
         <p className="type-body-sm text-muted-foreground">{t('channels.description')}</p>
@@ -172,7 +172,7 @@ function ChannelsCard({ channels, onEdit }) {
           <AlertDescription>{t('channels.quietBody', channels.quiet)}</AlertDescription>
         </Alert>
       )}
-      <Button variant="outline" className="mt-auto w-full" onClick={onEdit}>
+      <Button variant="outline" className="mt-auto w-full" onClick={onEdit} data-tour="ntf-settings">
         <Icon name="setting-2" size={16} />
         {t('actions.editSettings')}
       </Button>

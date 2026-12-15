@@ -35,7 +35,7 @@ export function FormActions({ onCancel, pending }) {
       <Button type="button" variant="outline" onClick={onCancel} disabled={pending}>
         {t('actions.cancel')}
       </Button>
-      <Button type="submit" loading={pending} disabled={pending}>
+      <Button type="submit" loading={pending} disabled={pending} data-tour="set-save">
         {t('actions.save')}
       </Button>
     </ActionGroup>

@@ -82,7 +82,7 @@ function PayForm({ form, onDone }) {
             <AlertDescription>{t('payOut.notReceived_proposed')}</AlertDescription>
           </Alert>
         )}
-        <fieldset className="flex flex-col gap-3">
+        <fieldset className="flex flex-col gap-3" data-tour="inv-pay-method">
           <legend className="mb-3 type-label-sm text-foreground">{t('payOut.methodLegend')}</legend>
           <RadioGroup value={method} onValueChange={setMethod} aria-label={t('payOut.methodLegend')}>
             <RadioCard value="bank-transfer" icon="wallet-money" title={t('payOut.bankTransfer')} description={t('payOut.bankTransferHint')} />
@@ -102,7 +102,7 @@ function PayForm({ form, onDone }) {
           <Field data-invalid={!!errors.amount || undefined}>
             <FieldLabel required htmlFor="pay-amount">{t('payOut.amount')}</FieldLabel>
             <CurrencyInput
-              id="pay-amount" size={size} value={amount} aria-invalid={!!errors.amount || undefined}
+              id="pay-amount" data-tour="inv-pay-amount" size={size} value={amount} aria-invalid={!!errors.amount || undefined}
               onChange={(e) => {
                 setAmount(e.target.value.replace(/[^\d.,]/g, '').slice(0, 14))
                 if (errors.amount) setErrors({})
@@ -124,7 +124,7 @@ function PayForm({ form, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="inv-pay-submit">
           {t('payOut.submit', { amount: f.money(halalas ?? 0) })}
         </Button>
       </ResponsiveDialogFooter>
