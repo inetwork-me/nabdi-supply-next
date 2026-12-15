@@ -444,3 +444,17 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - The page description lines (e.g. detail meta «أنشأته ريم العتيبي من السوق…») are dropped with the title.
 - Prototype links on the moved buttons kept (186 before = 186 after; buttons cloned with their reactions).
 - Script: `compact-top` text node 192:2 on _Scripts (`await eval(t.characters)(page,opts)`).
+
+## v1.3 gaps · Wave 1 Edit product · Arabic (2026-12-15)
+- Brief `D:\INetwork\Nabdi\Design Tasks\DESIGN_CHAT_NABDI_SUPPLY_V1_3_GAPS.md`. Wave 0 answers (user agreed to all suggestions): Edit product sheet gets a «منتج جديد» mode (Products top + Empty state, drawn in Wave 3); Excel import adds batches to existing products only (unknown code = error row «المنتج غير موجود، أضفه أول»); template expiry column accepts Hijri or Gregorian; Dashboard › Purchasing badge «قريباً: إعادة طلب تلقائي عبر NabdiTech» is removed (code).
+- Section «Stock · Edit product» 202:17599 on Stock 3:4 (below States, no overlaps):
+  - Edit 1440 202:17602 (sheet 202:17679) · Edit 768 202:18426 (sheet 202:18505)
+  - Field errors 1440 202:18946 (name required, code used by «شاش معقم 10×10 سم (100)» NS-GZE-1010, pack size 0 → «لازم يكون 1 أو أكثر»)
+  - Saving 1440 202:19564 (primary Loading «نحفظ…»)
+  - Saved toast 1440 202:20802 / 768 202:20971 («حفظنا تعديلات المنتج» + product name)
+  - Products row ⋯ menu 1440 202:21071 (شوف المنتج · أضف تشغيلة · اطلب تسعير · عدّل المنتج)
+- Sheet (End, 400, like Add batch): groups (heading outside, Form / Group card + Separators): الاسم والتصنيف (Name AR, Name EN, Category Select) · الأكواد (Product code LTR unique; other codes = Input + Outline «أضف» + removable Filter Chips NG-M-100, 6281100457310 + note) · الوحدة والتعبئة (Unit Select, Pack size 100 «قطعة في العلبة», Carton 10 «علبة في الكرتون») · إعادة الطلب (lead time 14, reorder point 900) · read-only «أرقام المساعد» (42 / 39 boxes, +12.4%, «يحسبها المساعد من مبيعاتك، وما تنعدّل يدوي.»). Footer «إلغاء» Outline + «احفظ التعديلات».
+- Patched approved frame 43:8190 (Product 768): «Page end actions» row with Outline «عدّل المنتج» (secondary goes to the page end below lg).
+- Links: product 1440 «عدّل المنتج» → Edit 1440; product 768 → Edit 768; Close/Cancel → product page; Save → Saving → (0.8 s) toast → (3 s) product page; 768 Save → toast 768; Products Row 1 ⋯ → row menu (view / add batch / edit wired; «اطلب تسعير» goes to RFQ on another page = code only).
+- Kit: `edit-product-kit` text node 202:2 on _Scripts (`await eval(t.characters)(L,frame,{errors:{name,code,pack},saving})`).
+- DS change (user, same day): Calendar header month + year Selects in the DS file (see DS state.json). Needs a DS library publish + accept in Supply.
