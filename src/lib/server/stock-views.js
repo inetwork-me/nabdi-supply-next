@@ -7,6 +7,8 @@ import {
 } from '@/lib/domain/stock-views'
 import { addDays } from '@/lib/dates'
 import { listedByBatch } from '@/lib/domain/assistant'
+import { getSession } from './session'
+import { canUseBranch } from './access'
 
 /**
  * Stock-only reads (WAVE2_SCREEN_MAP §3). Every function returns plain, serialisable data for the client views;
@@ -66,11 +68,22 @@ async function formData(state) {
       id: b.id, productId: b.productId, productName: state.productsById[b.productId]?.name, unit: state.productsById[b.productId]?.unit,
       branchId: b.branchId, ...limit(b), costHalalas: b.costHalalas, expired: b.status === 'expired',
     }))
+  // v1.3 gaps: the product sheet edits every product field; the Excel import checks codes, aliases, batch numbers and
+  // the user's branches in the browser before the route checks again.
+  const session = await getSession().catch(() => null)
+  const productsFull = Object.values(state.productsById).map((p) => ({
+    id: p.id, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
+    packSize: p.packSize, cartonSize: p.cartonSize, leadTimeDays: p.leadTimeDays, reorderPoint: p.reorderPoint,
+    avgDaily30: p.avgDaily30 ?? null, avgDaily90: p.avgDaily90 ?? null, trendPct: p.trendPct ?? null,
+  }))
   return {
     today: state.today,
     defaultBranchId: settings.currentBranchId,
     products,
+    productsFull,
     branches: branchList(state.org),
+    importBranches: branchList(state.org).filter((b) => !session?.user || canUseBranch(session.user, b.id)),
+    batchKeys: state.batches.map((b) => ({ id: b.id, productId: b.productId, branchId: b.branchId })),
     writeOff,
   }
 }

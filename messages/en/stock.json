@@ -13,7 +13,8 @@
     "clearAll": "Clear all",
     "filters": "Filters",
     "more": "More options",
-    "tryAgain": "Try again"
+    "tryAgain": "Try again",
+    "newProduct": "New product"
   },
   "menu": {
     "viewProduct": "View product",
@@ -409,5 +410,10 @@
         }
       }
     }
+  },
+  "pageMenu": {
+    "newProduct": "New product",
+    "uploadExcel": "Upload Excel",
+    "downloadTemplate": "Download import template"
   }
 }

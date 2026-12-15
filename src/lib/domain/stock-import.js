@@ -15,7 +15,7 @@ export const IMPORT_COLUMNS = ['code', 'batchNo', 'branch', 'qty', 'unitCost', '
 /** Template header names per language (Figma columns note: «كود المنتج · رقم التشغيلة · …»). */
 export const COLUMN_TITLES = {
   ar: { code: 'كود المنتج', batchNo: 'رقم التشغيلة', branch: 'الفرع', qty: 'الكمية', unitCost: 'تكلفة الوحدة', sellingPrice: 'سعر البيع', expiry: 'تاريخ الانتهاء' },
-  en: { code: 'Product code', batchNo: 'Batch no.', branch: 'Branch', qty: 'Quantity', unitCost: 'Unit cost', sellingPrice: 'Selling price', expiry: 'Expiry date' },
+  en: { code: 'Product code', batchNo: 'Batch number', branch: 'Branch', qty: 'Quantity', unitCost: 'Unit cost', sellingPrice: 'Selling price', expiry: 'Expiry date' },
 }
 
 /** Other header spellings accepted on import (normalised with normHeader). */

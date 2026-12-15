@@ -13,7 +13,8 @@
     "clearAll": "مسح الكل",
     "filters": "الفلاتر",
     "more": "خيارات أكثر",
-    "tryAgain": "جرّب مرة ثانية"
+    "tryAgain": "جرّب مرة ثانية",
+    "newProduct": "منتج جديد"
   },
   "menu": {
     "viewProduct": "شوف المنتج",
@@ -409,5 +410,10 @@
         }
       }
     }
+  },
+  "pageMenu": {
+    "newProduct": "منتج جديد",
+    "uploadExcel": "ارفع ملف Excel",
+    "downloadTemplate": "نزّل نموذج الاستيراد"
   }
 }

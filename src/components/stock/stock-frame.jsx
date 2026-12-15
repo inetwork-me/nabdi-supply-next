@@ -1,16 +1,23 @@
 'use client'
 
-// Stock page top (map §3.0) + the module's overlays (Add batch sheet, Write-off dialog) shared by every Stock route.
+// Stock page top (map §3.0) + the module's overlays (Add batch sheet, Write-off dialog, v1.3: Product sheet and
+// Upload Excel dialog) shared by every Stock route.
 // Tabs are routes: Segmented Tabs (manual activation) whose triggers push the locale-aware route.
 import * as React from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useSearchParams } from 'next/navigation'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { notify } from '@/components/nabdi/notify'
+import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
+import { Button } from '@/components/ui/button'
+import { Icon } from '@/components/icons'
 import { AddBatchSheet } from './add-batch-sheet'
 import { WriteOffDialog } from './write-off-dialog'
+import { ProductSheet } from './product-sheet'
+import { ImportDialog } from './import-dialog'
+import { downloadTemplate } from './import-files'
 
 export const STOCK_TABS = [
   { key: 'products', href: '/stock' },
@@ -19,16 +26,22 @@ export const STOCK_TABS = [
   { key: 'movements', href: '/stock/movements' },
 ]
 
-const Ctx = React.createContext({ addBatch: () => {}, writeOff: () => {}, comingSoon: () => {} })
-/** { addBatch(productId?), writeOff(batchId?, onlyIds?), comingSoon() }; onlyIds limits the dialog's batch list. */
+const noop = () => {}
+const Ctx = React.createContext({ addBatch: noop, writeOff: noop, newProduct: noop, editProduct: noop, importExcel: noop, downloadTemplate: noop, comingSoon: noop })
+/**
+ * { addBatch(productId?), writeOff(batchId?, onlyIds?), newProduct(), editProduct(productId), importExcel(), downloadTemplate(),
+ *   comingSoon() }; onlyIds limits the dialog's batch list.
+ */
 export const useStockActions = () => React.useContext(Ctx)
 
 /**
  * Holds the Add batch sheet and Write-off dialog for the page. `form` = stock-views formData.
- * Deep link: `?sheet=add-batch&productId=<id>` on any Stock route opens the sheet; closing it drops both params (replace).
+ * Deep links: `?sheet=add-batch&productId=<id>` on any Stock route opens the sheet; `?upload=1` (Dashboard onboarding)
+ * opens Upload Excel. Closing drops the params (replace).
  */
 export function StockActionsProvider({ form, children }) {
   const tc = useTranslations('common')
+  const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
   const sp = useSearchParams()
@@ -46,15 +59,33 @@ export function StockActionsProvider({ form, children }) {
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
     }
   }
+  const dropParams = (...keys) => {
+    const next = new URLSearchParams(sp.toString())
+    for (const k of keys) next.delete(k)
+    const qs = next.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
+  }
   const [dialog, setDialog] = React.useState({ open: false, batchId: null, only: null })
+  const [product, setProduct] = React.useState({ open: false, mode: 'new', productId: null })
+  const urlUpload = sp.get('upload') === '1'
+  const [importOpen, setImportOpen] = React.useState(false)
+  const closeImport = (open) => {
+    setImportOpen(open)
+    if (!open && urlUpload) dropParams('upload')
+  }
   const value = React.useMemo(
     () => ({
       addBatch: (productId = null) => setSheet({ open: true, productId }),
       writeOff: (batchId = null, only = null) => setDialog({ open: true, batchId, only }),
+      newProduct: () => setProduct({ open: true, mode: 'new', productId: null }),
+      editProduct: (productId) => setProduct({ open: true, mode: 'edit', productId }),
+      importExcel: () => setImportOpen(true),
+      downloadTemplate: () => downloadTemplate({ locale, form }),
       comingSoon: () => notify.info(tc('comingSoon')),
     }),
-    [tc],
+    [tc, locale, form],
   )
+  const editing = product.mode === 'edit' ? form?.productsFull?.find((p) => p.id === product.productId) ?? null : null
   return (
     <Ctx.Provider value={value}>
       {children}
@@ -65,16 +96,24 @@ export function StockActionsProvider({ form, children }) {
             open={dialog.open} onOpenChange={(open) => setDialog((s) => ({ ...s, open }))} batchId={dialog.batchId}
             form={dialog.only ? { ...form, writeOff: form.writeOff.filter((b) => dialog.only.includes(b.id)) } : form}
           />
+          <ProductSheet
+            open={product.open} onOpenChange={(open) => setProduct((s) => ({ ...s, open }))}
+            mode={product.mode} product={editing} form={form}
+          />
+          <ImportDialog open={importOpen || urlUpload} onOpenChange={closeImport} form={form} />
         </>
       )}
     </Ctx.Provider>
   )
 }
 
-/** Compact page top: sr-only title; tabs at the start, «Page actions» at the end (Export list · Upload Excel · Add batch). */
+/**
+ * Compact page top: sr-only title; tabs at the start, «Page actions» at the end. lg+, left → right in both languages:
+ * Export list (Outline sm) · New product · Upload Excel (Outline) · Add batch (primary). Below lg: Export list · ⋯ «More
+ * actions» (New product · Upload Excel · Download import template; Figma 209:35359) · round primary. Empty state: no export.
+ */
 export function StockPageTop({ tab, onExport, showExport = true }) {
   const t = useTranslations('stock')
-  const tc = useTranslations('common')
   const actions = useStockActions()
   // The clicked tab shows at once (pending) until its route renders. Next keeps a left route alive but hidden
   // (<Activity>), so the cleanup clears pending when this route is hidden: coming back shows the route's own tab.
@@ -110,8 +149,38 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
           </TabsList>
         </Tabs>
       }
-      extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport }] : undefined}
-      secondary={{ label: t('actions.uploadExcel'), icon: 'document-upload', onClick: () => notify.info(tc('comingSoon')) }}
+      extra={[
+        showExport && { label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport },
+        <span key="more" className="inline-flex lg:hidden">
+          <ResponsiveMenu
+            title={t('actions.more')}
+            items={[
+              { key: 'new', label: t('pageMenu.newProduct'), icon: 'additem', onSelect: () => actions.newProduct() },
+              { key: 'upload', label: t('pageMenu.uploadExcel'), icon: 'document-upload', onSelect: () => actions.importExcel() },
+              { key: 'template', label: t('pageMenu.downloadTemplate'), icon: 'document-download', onSelect: () => actions.downloadTemplate() },
+            ]}
+            trigger={
+              <Button variant="outline" size="icon-sm" aria-label={t('actions.more')} className="max-md:size-11">
+                <Icon name="more" size={16} />
+              </Button>
+            }
+          />
+        </span>,
+      ].filter(Boolean)}
+      actions={[
+        <Button key="new" variant="outline" onClick={() => actions.newProduct()}>
+          <Icon name="additem" size={16} />
+          {t('actions.newProduct')}
+        </Button>,
+        <Button key="upload" variant="outline" onClick={() => actions.importExcel()}>
+          <Icon name="document-upload" size={16} />
+          {t('actions.uploadExcel')}
+        </Button>,
+        <Button key="add" onClick={() => actions.addBatch()} data-tour="stock-add-batch">
+          <Icon name="add" size={16} />
+          {t('actions.addBatch')}
+        </Button>,
+      ]}
       primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(), tour: 'stock-add-batch' }}
     />
   )
