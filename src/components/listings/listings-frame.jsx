@@ -34,7 +34,7 @@ export function ListingsPageTop({ tab, onNew }) {
     setPending(key)
     router.push(s.href)
   }
-  const primary = onNew ? { label: t('actions.listProduct'), icon: 'add', onClick: onNew } : { label: t('actions.listProduct'), icon: 'add', href: NEW_HREF }
+  const primary = onNew ? { label: t('actions.listProduct'), icon: 'add', onClick: onNew, tour: 'lst-new' } : { label: t('actions.listProduct'), icon: 'add', href: NEW_HREF, tour: 'lst-new' }
   return (
     <PageHeader
       title={t('title')}

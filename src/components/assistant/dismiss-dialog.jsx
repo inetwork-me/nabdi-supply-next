@@ -25,7 +25,7 @@ function DismissForm({ rec, f, onSubmit, onCancel, busy }) {
       <DialogBody>
         <Field>
           <FieldLabel htmlFor={`${id}-reason`}>{t('dismiss.reason')}<span aria-hidden="true" className="text-destructive">*</span></FieldLabel>
-          <ResponsiveSelect id={`${id}-reason`} value={reason} onValueChange={setReason} options={options} title={t('dismiss.reason')} aria-label={t('dismiss.reason')} />
+          <ResponsiveSelect id={`${id}-reason`} data-tour="assist-dismiss-reason" value={reason} onValueChange={setReason} options={options} title={t('dismiss.reason')} aria-label={t('dismiss.reason')} />
           <FieldDescription>{t('dismiss.reasonHelp')}</FieldDescription>
         </Field>
         {other && (
@@ -37,7 +37,7 @@ function DismissForm({ rec, f, onSubmit, onCancel, busy }) {
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>{t('dismiss.cancel')}</Button>
-        <Button type="submit" disabled={!value} loading={busy}>{t('dismiss.submit')}</Button>
+        <Button type="submit" disabled={!value} loading={busy} data-tour="assist-dismiss-submit">{t('dismiss.submit')}</Button>
       </DialogFooter>
     </form>
   )

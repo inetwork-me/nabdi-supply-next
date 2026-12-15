@@ -103,7 +103,7 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {STOCK_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'nearExpiry' ? 'stock-tab-near-expiry' : s.key === 'movements' ? 'stock-tab-movements' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}
@@ -112,7 +112,7 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
       }
       extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport }] : undefined}
       secondary={{ label: t('actions.uploadExcel'), icon: 'document-upload', onClick: () => notify.info(tc('comingSoon')) }}
-      primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch() }}
+      primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(), tour: 'stock-add-batch' }}
     />
   )
 }

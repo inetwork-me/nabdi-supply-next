@@ -128,7 +128,7 @@ function NearInner({ data }) {
           <Tabs value={pill} onValueChange={(v) => query.set({ pill: v })}>
             <TabsList variant="pill" aria-label={t('nearExpiry.pills')}>
               {PILLS.map((p) => (
-                <TabsTrigger key={p} value={p}>
+                <TabsTrigger key={p} value={p} data-tour={p === 'near' ? 'stock-expiry-pill-near' : undefined}>
                   {t(`nearExpiry.${PILL_KEY[p]}`, { count: f.n(data.counts[p]) })}
                 </TabsTrigger>
               ))}
@@ -139,7 +139,7 @@ function NearInner({ data }) {
               <Icon name="trash" size={16} />
               {t('nearExpiry.writeOffExpired')}
             </Button>
-            <Button size="sm" onClick={() => router.push('/assistant?type=near-expiry')}>
+            <Button size="sm" onClick={() => router.push('/assistant?type=near-expiry')} data-tour="stock-apply-discounts">
               <Icon name="discount-shape" size={16} />
               {t('nearExpiry.applyDiscounts')}
             </Button>
@@ -172,6 +172,7 @@ function NearInner({ data }) {
           <>
             <DataTable
               columns={columns} rows={pg.rows} selectedKeys={sel.selected} caption={t('tabs.nearExpiry')}
+              rowTour={(r, i) => (i === 0 ? 'stock-expiry-row' : undefined)}
               rowHref={(r) => `/stock/products/${r.productId}`} rowLabel={(r) => `${r.id} · ${f.pick(r.product?.name)}`} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
             />

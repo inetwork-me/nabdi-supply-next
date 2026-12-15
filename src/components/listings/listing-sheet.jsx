@@ -266,7 +266,7 @@ function ListingForm({ mode, form, init, listing, onClose }) {
         <Field data-invalid={!!errs.product || undefined}>
           <FieldLabel required htmlFor="ls-product">{t('sheet.product')}</FieldLabel>
           <ResponsiveSelect
-            id="ls-product" size={size} value={v.productId || undefined} onValueChange={pickProduct} placeholder={t('sheet.productPlaceholder_proposed')}
+            id="ls-product" data-tour="lst-sheet-product" size={size} value={v.productId || undefined} onValueChange={pickProduct} placeholder={t('sheet.productPlaceholder_proposed')}
             title={t('sheet.product')} invalid={!!errs.product} disabled={edit} aria-label={t('sheet.product')} options={productOptions}
           />
           {errs.product ? <FieldError>{errs.product}</FieldError> : productHelp && <FieldDescription>{productHelp}</FieldDescription>}
@@ -274,7 +274,7 @@ function ListingForm({ mode, form, init, listing, onClose }) {
         <Field data-invalid={!!errs.batch || undefined}>
           <FieldLabel required htmlFor="ls-batch">{t('sheet.batch')}</FieldLabel>
           <ResponsiveSelect
-            id="ls-batch" size={size} value={v.batch || undefined} onValueChange={pickBatch} title={t('sheet.batch')} aria-label={t('sheet.batch')}
+            id="ls-batch" data-tour="lst-sheet-batch" size={size} value={v.batch || undefined} onValueChange={pickBatch} title={t('sheet.batch')} aria-label={t('sheet.batch')}
             invalid={!!errs.batch} disabled={edit || !v.productId} options={batchOptions}
           />
           {errs.batch ? <FieldError>{errs.batch}</FieldError> : batchHelp && <FieldDescription>{batchHelp}</FieldDescription>}
@@ -283,7 +283,7 @@ function ListingForm({ mode, form, init, listing, onClose }) {
           <Field data-invalid={!!errs.qty || undefined}>
             <FieldLabel required htmlFor="ls-qty">{t('sheet.qty')}</FieldLabel>
             <Input
-              id="ls-qty" size={size} inputMode="numeric" autoComplete="off" placeholder="0" value={v.qty} aria-required="true"
+              id="ls-qty" data-tour="lst-sheet-qty" size={size} inputMode="numeric" autoComplete="off" placeholder="0" value={v.qty} aria-required="true"
               aria-invalid={!!errs.qty || undefined} aria-describedby="ls-qty-d" onChange={(e) => set('qty')(e.target.value.replace(/[^\d]/g, ''))}
               className="tabular-nums"
             />
@@ -294,13 +294,13 @@ function ListingForm({ mode, form, init, listing, onClose }) {
           <Field data-invalid={!!errs.price || undefined}>
             <FieldLabel required htmlFor="ls-price">{t('sheet.price')}</FieldLabel>
             <CurrencyInput
-              id="ls-price" size={size} value={v.price} aria-required="true" aria-invalid={!!errs.price || undefined} aria-describedby="ls-price-d"
+              id="ls-price" data-tour="lst-sheet-price" size={size} value={v.price} aria-required="true" aria-invalid={!!errs.price || undefined} aria-describedby="ls-price-d"
               onChange={(e) => set('price')(e.target.value.replace(/[^\d.]/g, ''))}
             />
             {errs.price ? <FieldError id="ls-price-d">{errs.price}</FieldError> : priceHelp && <FieldDescription id="ls-price-d">{priceHelp}</FieldDescription>}
           </Field>
         </div>
-        <div className="grid grid-cols-2 items-start gap-4">
+        <div className="grid grid-cols-2 items-start gap-4" data-tour="lst-sheet-terms">
           <Field data-invalid={!!errs.minOrder || undefined}>
             <FieldLabel htmlFor="ls-min">{t('sheet.minOrder')}</FieldLabel>
             <InputGroup size={size}>
@@ -361,7 +361,7 @@ function ListingForm({ mode, form, init, listing, onClose }) {
             {t('actions.saveDraft')}
           </Button>
         )}
-        <Button type="submit" loading={pending === 'publish'} disabled={!!pending}>
+        <Button type="submit" loading={pending === 'publish'} disabled={!!pending} data-tour="lst-sheet-submit">
           {t(edit ? 'actions.saveChanges' : 'actions.publish')}
         </Button>
       </ResponsiveDialogFooter>

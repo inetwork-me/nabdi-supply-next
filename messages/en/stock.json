@@ -292,5 +292,101 @@
     "title": "We couldn’t load your stock",
     "description": "Last updated {time}. Check your connection and try again, your data is safe."
   },
-  "loading": "Loading your stock…"
+  "loading": "Loading your stock…",
+  "tours": {
+    "addBatch": {
+      "title": "Add a new batch",
+      "summary": "Add a batch to an existing product: its number, quantity, cost, price and expiry date. Adds a real batch to the demo data.",
+      "done": "You added a new batch, and the product’s stock went up by its quantity at the branch you chose. It is recorded in Movements as Received, and the assistant works out its profit from the cost and price you entered.",
+      "steps": {
+        "open": {
+          "title": "Open the batch form",
+          "text": "Press Add batch to open the form."
+        },
+        "product": {
+          "title": "Choose the product",
+          "text": "In Product, choose the product this batch is for."
+        },
+        "batchNo": {
+          "title": "Batch number",
+          "text": "Type the Batch number as printed on the carton, a new one you haven’t used, then press Next."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "Check the Branch the batch goes into, then press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity you received, then press Next."
+        },
+        "cost": {
+          "title": "Cost",
+          "text": "Type the Unit cost you paid, then press Next."
+        },
+        "price": {
+          "title": "Selling price",
+          "text": "Type the Selling price per unit. It must be above the cost. Then press Next."
+        },
+        "expiry": {
+          "title": "Expiry date",
+          "text": "Press Expiry date and pick the date on the carton."
+        },
+        "save": {
+          "title": "Save the batch",
+          "text": "Check the summary below and press Save batch."
+        },
+        "movements": {
+          "title": "Open Movements",
+          "text": "Press Movements to see the batch you added."
+        },
+        "result": {
+          "title": "Here is your batch",
+          "text": "Movements are newest first; your batch is here as Received, with its quantity and branch. If you don’t see it, search for its number."
+        }
+      }
+    },
+    "writeOff": {
+      "title": "Write off a near-expiry batch",
+      "summary": "Open the batches that are close to expiry and record a write-off with a reason. Records a real write-off on the demo data.",
+      "done": "You wrote off the batch and its stock went down by the quantity you entered. The loss is counted at cost; you will find the write-off in Movements and in the P&L by batch report.",
+      "steps": {
+        "tab": {
+          "title": "Open Near expiry",
+          "text": "Press Near expiry to see the batches that expire soon."
+        },
+        "pill": {
+          "title": "Filter the list",
+          "text": "Press Near expiry here to see the ones not expired yet, soonest first."
+        },
+        "menu": {
+          "title": "Batch options",
+          "text": "Press ⋯ on the first batch row and choose Record write-off."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "This is the Batch you picked. You can change it here; press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "We filled Quantity with all you can write off. Change it if you like, then press Next."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "Choose a Reason, such as Damaged or Expired, then press Next."
+        },
+        "confirm": {
+          "title": "Record the write-off",
+          "text": "Check the loss at cost in the summary and press Record write-off."
+        },
+        "movements": {
+          "title": "Open Movements",
+          "text": "Press Movements to see the write-off."
+        },
+        "result": {
+          "title": "Here is the write-off",
+          "text": "Movements are newest first; your write-off is here as Write-off, with a negative quantity. If you don’t see it, search for the batch number."
+        }
+      }
+    }
+  }
 }

@@ -52,7 +52,7 @@ export function ListingDetailView({ data }) {
   let headerActions = []
   let primary = null
   const outline = (key, label, icon, onClick) => (
-    <Button key={key} variant="outline" onClick={onClick} disabled={busy}>
+    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={key === 'p' ? 'lst-pause' : key === 'r' ? 'lst-resume' : undefined}>
       <Icon name={icon} size={16} />
       {label}
     </Button>
@@ -66,7 +66,7 @@ export function ListingDetailView({ data }) {
         </Link>
       </Button>
     ) : (
-      <Button key={key} onClick={onClick} disabled={busy}>
+      <Button key={key} onClick={onClick} disabled={busy} data-tour={key === 'e' ? 'lst-edit' : undefined}>
         <Icon name={icon} size={16} />
         {label}
       </Button>
@@ -74,7 +74,7 @@ export function ListingDetailView({ data }) {
   const endItem = { key: 'x', label: t('actions.endListing_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => query.set({ end: '1' }) }
   if (row.status === 'active') {
     headerActions = [more([endItem]), outline('p', t('actions.pauseListing'), 'info-circle', () => query.set({ pause: '1' })), main('e', t('actions.editListing'), 'edit-2', openEdit)]
-    primary = { label: t('actions.editListing'), icon: 'edit-2', onClick: openEdit }
+    primary = { label: t('actions.editListing'), icon: 'edit-2', onClick: openEdit, tour: 'lst-edit' }
   } else if (row.status === 'paused') {
     headerActions = [more([endItem]), outline('r', t('actions.resumeListing_proposed'), 'play', resume), main('e', t('actions.editListing'), 'edit-2', openEdit)]
     primary = { label: t('actions.editListing'), icon: 'edit-2', onClick: openEdit }
@@ -97,6 +97,7 @@ export function ListingDetailView({ data }) {
       />
       <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
         <StatCard
+          data-tour="lst-detail-kpis"
           label={t('detail.kpi.listed')} icon="box" value={`${f.n(kpis.listed)} ${unit(kpis.listed)}`}
           delta={f.n(kpis.batchCount)} tone="secondary" caption={t('detail.kpi.fromBatches', { count: kpis.batchCount })}
         />

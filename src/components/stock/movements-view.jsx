@@ -116,7 +116,7 @@ function MovementsInner({ data }) {
       <StockPageTop tab="movements" onExport={onExport} />
       <StockFilters variant="mobile" {...filterProps} />
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="stock-movements-table">
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (

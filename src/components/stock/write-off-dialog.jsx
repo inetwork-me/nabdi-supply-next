@@ -79,14 +79,14 @@ function WriteOffForm({ form, initialBatchId, onDone }) {
         <Field>
           <FieldLabel required htmlFor="wo-batch">{t('batch')}</FieldLabel>
           <ResponsiveSelect
-            id="wo-batch" size={size} value={batchId || undefined} onValueChange={pickBatch} title={t('batch')}
+            id="wo-batch" data-tour="stock-writeoff-batch" size={size} value={batchId || undefined} onValueChange={pickBatch} title={t('batch')}
             options={form.writeOff.map((b) => ({ value: b.id, label: t('batchOption', { product: f.pick(b.productName), batch: b.id }) }))}
           />
         </Field>
         <Field data-invalid={!!error || undefined}>
           <FieldLabel required htmlFor="wo-qty">{t('quantity')}</FieldLabel>
           <Input
-            id="wo-qty" size={size} inputMode="numeric" autoComplete="off" value={qty} aria-invalid={!!error || undefined} aria-describedby="wo-qty-d"
+            id="wo-qty" data-tour="stock-writeoff-qty" size={size} inputMode="numeric" autoComplete="off" value={qty} aria-invalid={!!error || undefined} aria-describedby="wo-qty-d"
             onChange={(e) => {
               setQty(e.target.value.replace(/[^\d]/g, ''))
               setError(null)
@@ -108,7 +108,7 @@ function WriteOffForm({ form, initialBatchId, onDone }) {
         <Field>
           <FieldLabel required htmlFor="wo-reason">{t('reason')}</FieldLabel>
           <ResponsiveSelect
-            id="wo-reason" size={size} value={reason} onValueChange={setReason} title={t('reason')}
+            id="wo-reason" data-tour="stock-writeoff-reason" size={size} value={reason} onValueChange={setReason} title={t('reason')}
             options={WRITE_OFF_REASONS.map((r) => ({ value: r, label: t(`reasons.${r}`) }))}
           />
         </Field>
@@ -126,7 +126,7 @@ function WriteOffForm({ form, initialBatchId, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('cancel')}
         </Button>
-        <Button type="submit" variant="destructive" loading={pending} disabled={pending || !batch}>
+        <Button type="submit" variant="destructive" loading={pending} disabled={pending || !batch} data-tour="stock-writeoff-confirm">
           {t('confirm')}
         </Button>
       </ResponsiveDialogFooter>

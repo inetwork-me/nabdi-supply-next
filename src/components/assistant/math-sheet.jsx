@@ -230,16 +230,16 @@ export function MathSheet({ open, onOpenChange, rec, row, market = {}, f, onEdit
               <SheetTitle>{content.title}</SheetTitle>
               <SheetDescription>{content.description}</SheetDescription>
             </SheetHeader>
-            <SheetBody className="gap-5">
+            <SheetBody className="gap-5" data-tour="assist-math-body">
               {content.groups.map((g) => <Group key={g.label} {...g} />)}
               {content.note && <p className="type-caption text-muted-foreground">{content.note}</p>}
             </SheetBody>
             {rec && !readOnly && rec.status === 'open' && (
               <SheetFooter>
-                <Button variant="outline" onClick={onEdit} disabled={busy}>
+                <Button variant="outline" onClick={onEdit} disabled={busy} data-tour="assist-math-edit">
                   {f.t('math.edit')}
                 </Button>
-                <Button variant={s?.primaryVariant ?? 'default'} onClick={onPrimary} loading={busy}>
+                <Button variant={s?.primaryVariant ?? 'default'} onClick={onPrimary} loading={busy} data-tour="assist-math-accept">
                   {f.t(`card.primary.${rec.type}`)}
                 </Button>
               </SheetFooter>

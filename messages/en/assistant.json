@@ -287,5 +287,116 @@
     "description": "Last updated {time}, so recommendations may be out of date. Try again.",
     "retry": "Try again"
   },
-  "loading": "Loading recommendations"
+  "loading": "Loading recommendations",
+  "tours": {
+    "listOnMarket": {
+      "title": "List your extra stock on the market",
+      "summary": "Read a List recommendation and its math, then accept it. Accepting publishes the listing on the market at once, not as a draft. Publishes a real listing on the demo data.",
+      "done": "You accepted the recommendation and the quantity is now listed on the market at the suggested price. Buyers can see it now; follow it in My listings. The recommendation moved to History as Accepted.",
+      "steps": {
+        "type": {
+          "title": "List recommendations",
+          "text": "Press List to see the stock you hold beyond what you need."
+        },
+        "card": {
+          "title": "The recommendation",
+          "text": "Each card shows the quantity, price, expected profit and how sure the assistant is. Press Next."
+        },
+        "math": {
+          "title": "See the math",
+          "text": "Press See the math to learn why it suggests this quantity and price."
+        },
+        "read": {
+          "title": "The math",
+          "text": "These are the numbers behind it: your stock, daily sales and the market price. Read them and press Next."
+        },
+        "accept": {
+          "title": "List on market",
+          "text": "If it makes sense, press List on market. It publishes the listing at once, not as a draft."
+        },
+        "history": {
+          "title": "Open History",
+          "text": "Press History to see what happened to the recommendation."
+        },
+        "result": {
+          "title": "In History",
+          "text": "The first row is the recommendation you accepted, marked Accepted."
+        }
+      }
+    },
+    "nearExpiry": {
+      "title": "Discount a near-expiry batch",
+      "summary": "From Near expiry, open the assistant’s cards, read the math, change the number and apply it. Applies the change on the demo data.",
+      "done": "You applied the recommendation with your number. If it was a discount, the batch price and its market listing changed. The recommendation moved to History as Edited.",
+      "steps": {
+        "discounts": {
+          "title": "Near-expiry recommendations",
+          "text": "Press Apply suggested discounts to open the assistant’s cards for batches that expire soon."
+        },
+        "card": {
+          "title": "The recommendation",
+          "text": "This is the first card: a discount, list it first, or a write-off. Press Next."
+        },
+        "math": {
+          "title": "See the math",
+          "text": "Press See the math."
+        },
+        "read": {
+          "title": "Read the math",
+          "text": "Here are the days left, daily sales, the profit if it sells and the loss if it doesn’t. Press Next."
+        },
+        "edit": {
+          "title": "Change the number",
+          "text": "If you want another number than the suggestion, press Edit."
+        },
+        "fields": {
+          "title": "Your number",
+          "text": "Change the number (discount, price or quantity); the summary updates as you type. Then press Next."
+        },
+        "submit": {
+          "title": "Apply it",
+          "text": "Press the confirm button below, such as Apply discount."
+        },
+        "history": {
+          "title": "Open History",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "In History",
+          "text": "The first row is the recommendation you edited, marked Edited."
+        }
+      }
+    },
+    "dismiss": {
+      "title": "Dismiss a recommendation",
+      "summary": "Dismiss a card that doesn’t suit you and say why, so the assistant learns. Dismisses it for real on the demo data.",
+      "done": "You dismissed the recommendation. It won’t come back until the numbers change, and the assistant uses your reason for its next cards.",
+      "steps": {
+        "card": {
+          "title": "The recommendation",
+          "text": "This is your first card. If it doesn’t suit you, you can dismiss it. Press Next."
+        },
+        "dismiss": {
+          "title": "Dismiss",
+          "text": "Press Dismiss."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "Choose the Reason that fits, then press Next."
+        },
+        "submit": {
+          "title": "Confirm",
+          "text": "Press Dismiss to remove the card."
+        },
+        "history": {
+          "title": "Open History",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "In History",
+          "text": "The first row is the recommendation you dismissed, marked Dismissed."
+        }
+      }
+    }
+  }
 }

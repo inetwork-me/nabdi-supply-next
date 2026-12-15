@@ -87,6 +87,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
           rows={rows}
           caption={t('tabs.history')}
           onRowClick={(r) => setMathId(r.id)}
+          rowTour={(r, i) => (i === 0 ? 'assist-history-newest' : undefined)}
           empty={<Empty icon="search-status" title={t('history.empty')} />}
           rowActions={(r) => (
             <DropdownMenu>

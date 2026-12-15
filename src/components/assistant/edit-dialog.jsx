@@ -99,7 +99,7 @@ function EditForm({ rec, f, onSubmit, onCancel, busy }) {
 
   return (
     <form onSubmit={submit} noValidate className="contents">
-      <DialogBody>
+      <DialogBody data-tour="assist-edit-fields">
         {b.fields.includes('qty') && (
           <Field data-invalid={!!qtyErr || undefined}>
             <FieldLabel htmlFor={id('qty')}>{t('edit.quantity')}<span aria-hidden="true" className="text-destructive">*</span></FieldLabel>
@@ -125,7 +125,7 @@ function EditForm({ rec, f, onSubmit, onCancel, busy }) {
       </DialogBody>
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>{t('edit.cancel')}</Button>
-        <Button type="submit" variant={rec.type === 'write-off' ? 'destructive' : 'default'} loading={busy} disabled={unchanged}>{t(COPY[rec.type]?.submit ?? 'edit.submit')}</Button>
+        <Button type="submit" variant={rec.type === 'write-off' ? 'destructive' : 'default'} loading={busy} disabled={unchanged} data-tour="assist-edit-submit">{t(COPY[rec.type]?.submit ?? 'edit.submit')}</Button>
       </DialogFooter>
     </form>
   )

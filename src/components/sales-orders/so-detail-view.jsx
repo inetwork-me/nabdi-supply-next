@@ -65,7 +65,7 @@ export function SoDetailView({ data }) {
 
   const btn = (key, { label, icon, onClick, variant = 'outline', disabled, tooltip }) => {
     const b = (
-      <Button key={key} variant={variant} onClick={onClick} disabled={disabled || busy === key} loading={busy === key}>
+      <Button key={key} variant={variant} onClick={onClick} disabled={disabled || busy === key} loading={busy === key} data-tour={{ accept: 'so-accept', decline: 'so-decline', ready: 'so-ready', ship: 'so-ship' }[key]}>
         <Icon name={icon} size={16} />
         {label}
       </Button>
@@ -105,7 +105,7 @@ export function SoDetailView({ data }) {
         <PageHeader
           title={t('detail.title', { id: ltr(so.id) })}
           actions={primaryBtn ? [...secondary, primaryBtn] : secondary.length ? secondary : undefined}
-          primary={primary && !primary.disabled ? { label: primary.label, icon: primary.icon, onClick: primary.onClick } : undefined}
+          primary={primary && !primary.disabled ? { label: primary.label, icon: primary.icon, onClick: primary.onClick, tour: { accept: 'so-accept', ready: 'so-ready', ship: 'so-ship' }[primary.key] } : undefined}
         />
         {so.status === 'new' && <ReplyAlert data={data} f={f} />}
         {so.status !== 'new' && (
@@ -201,7 +201,7 @@ function ItemsCard({ data, f }) {
     },
   ]
   return (
-    <Card className="min-w-0 gap-4">
+    <Card className="min-w-0 gap-4" data-tour="so-items">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.items.title')}</CardTitle>
         <CardDescription>{t(planned ? 'detail.items.captionPlan_proposed' : 'detail.items.captionReserved')}</CardDescription>
@@ -247,7 +247,7 @@ function BuyerCard({ data, f }) {
       {/* No contact number → no action (hidden rather than a dead button). */}
       {data.row.whatsapp && (
         <div className="mt-auto pt-3">
-          <Button variant="outline" className="w-full" asChild>
+          <Button variant="outline" className="w-full" asChild data-tour="so-message-buyer">
             <a href={data.row.whatsapp} target="_blank" rel="noopener noreferrer">
               <Icon name="message" size={16} />
               {t('actions.messageBuyer')}

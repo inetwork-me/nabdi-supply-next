@@ -281,5 +281,128 @@
     "title": "Delete this draft?",
     "description": "The draft moves to Ended and never goes on the market. No units are held for it.",
     "confirm": "Delete draft"
+  },
+  "tours": {
+    "publish": {
+      "title": "List a product on the market",
+      "summary": "Choose a product and batch, set the quantity and price, and publish it. Publishes a real listing on the demo data.",
+      "done": "You published a new listing and buyers can order from it now. The listed quantity is held from your stock, and the first order shows up in Sales orders.",
+      "steps": {
+        "open": {
+          "title": "Start a listing",
+          "text": "Press List a product to open the form."
+        },
+        "product": {
+          "title": "Choose the product",
+          "text": "In Product, choose a product you have free stock of."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "We picked the Batch that expires first. Change it if you like, then press Next."
+        },
+        "qty": {
+          "title": "Quantity listed",
+          "text": "Type the Quantity listed, no more than your free stock, then press Next."
+        },
+        "price": {
+          "title": "Price",
+          "text": "Type the Price per box within the range shown under the field, then press Next."
+        },
+        "terms": {
+          "title": "Minimum order and delivery",
+          "text": "Set the Minimum order and Delivery, then press Next."
+        },
+        "publish": {
+          "title": "Publish",
+          "text": "Check the summary and press List on the market."
+        },
+        "result": {
+          "title": "Your listing",
+          "text": "Your new listing is at the top of Active."
+        }
+      }
+    },
+    "nearExpiryDeal": {
+      "title": "List a near-expiry batch as a deal",
+      "summary": "From Near expiry, list a batch on the market at a deal price before it expires. Publishes a real listing on the demo data.",
+      "done": "You listed the batch before it expires, and buyers see it as a near-expiry deal. This cuts the loss instead of writing it off.",
+      "steps": {
+        "pill": {
+          "title": "Filter the list",
+          "text": "Press Near expiry to see the batches not expired yet, soonest first."
+        },
+        "menu": {
+          "title": "List on the market",
+          "text": "Press ⋯ on the first batch row and choose List on the market. It opens the listing form with this batch."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "This is the Batch you picked; press Next."
+        },
+        "qty": {
+          "title": "Quantity listed",
+          "text": "Type the Quantity listed, then press Next."
+        },
+        "price": {
+          "title": "Deal price",
+          "text": "Type the Price per box. The range under the field allows for the near expiry. Then press Next."
+        },
+        "publish": {
+          "title": "Publish",
+          "text": "Press List on the market."
+        },
+        "result": {
+          "title": "Your listing",
+          "text": "Your new listing is at the top of Active."
+        }
+      }
+    },
+    "manage": {
+      "title": "Edit or pause a listing",
+      "summary": "Change an active listing’s quantity and price, pause it and resume it. Changes the listing for real on the demo data.",
+      "done": "You edited the listing, paused it and put it back on the market. Buyers see the new quantity and price; open orders are not affected.",
+      "steps": {
+        "row": {
+          "title": "Open the listing",
+          "text": "Press the first listing in Active to open it."
+        },
+        "edit": {
+          "title": "Edit listing",
+          "text": "Press Edit listing."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Change the Quantity listed if you like, then press Next."
+        },
+        "price": {
+          "title": "Price",
+          "text": "Change the Price per box if you like, then press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes."
+        },
+        "pause": {
+          "title": "Pause it",
+          "text": "To stop selling for a while, press Pause listing."
+        },
+        "confirm": {
+          "title": "Confirm the pause",
+          "text": "Check what is left and any open orders, then press Pause listing."
+        },
+        "paused": {
+          "title": "The paused listing",
+          "text": "The listing is paused and moved to Paused & drafts. Press it to open it."
+        },
+        "resume": {
+          "title": "Resume it",
+          "text": "Press Resume listing to put it back on the market."
+        },
+        "result": {
+          "title": "Back on the market",
+          "text": "The listing is active again. Here is the quantity listed and how much sold."
+        }
+      }
+    }
   }
 }

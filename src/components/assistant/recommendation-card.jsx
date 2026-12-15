@@ -110,6 +110,7 @@ export function RecommendationCard({ rec, f, onPrimary, onEdit, onDismiss, onMat
   return (
     <article
       data-slot="recommendation-card"
+      data-tour="assist-card"
       data-type={rec.type}
       aria-labelledby={`rec-${rec.id}-title`}
       className={cn('flex h-full flex-col gap-4 rounded-xl border border-border bg-card p-5 text-card-foreground shadow-sm', className)}
@@ -141,7 +142,7 @@ export function RecommendationCard({ rec, f, onPrimary, onEdit, onDismiss, onMat
 
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
         <ActionGroup>
-          <Button variant="outline" size="sm" onClick={onDismiss} disabled={busy}>
+          <Button variant="outline" size="sm" onClick={onDismiss} disabled={busy} data-tour="assist-card-dismiss">
             {t('card.dismiss')}
           </Button>
           <Button variant="outline" size="sm" onClick={onEdit} disabled={busy}>
@@ -153,7 +154,7 @@ export function RecommendationCard({ rec, f, onPrimary, onEdit, onDismiss, onMat
             {t(`card.primary.${rec.type}`)}
           </Button>
         </ActionGroup>
-        <Button variant="link" size="sm" onClick={onMath}>
+        <Button variant="link" size="sm" onClick={onMath} data-tour="assist-see-math">
           {t('card.seeMath')}
         </Button>
       </div>

@@ -62,7 +62,7 @@ function PauseBody({ row, after, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="button" onClick={run} loading={pending} disabled={pending}>
+        <Button type="button" onClick={run} loading={pending} disabled={pending} data-tour="lst-pause-confirm">
           {t('pause.confirm')}
         </Button>
       </ResponsiveDialogFooter>

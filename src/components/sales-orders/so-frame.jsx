@@ -48,7 +48,7 @@ export function SoPageTop({ tab, onExport }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {SO_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'inProgress' ? 'so-tab-in-progress' : s.key === 'completed' ? 'so-tab-completed' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

@@ -110,7 +110,7 @@ function AddBatchForm({ form, initialProductId, onDone }) {
         <Field data-invalid={!!errors.productId || undefined}>
           <FieldLabel required htmlFor="ab-product">{t('product')}</FieldLabel>
           <ResponsiveSelect
-            id="ab-product" size={size} value={v.productId || undefined} onValueChange={set('productId')} placeholder={t('pickProduct')}
+            id="ab-product" data-tour="stock-batch-product" size={size} value={v.productId || undefined} onValueChange={set('productId')} placeholder={t('pickProduct')}
             title={t('product')} invalid={!!errors.productId}
             options={form.products.map((p) => ({ value: p.id, label: f.pick(p.name) }))}
           />
@@ -119,7 +119,7 @@ function AddBatchForm({ form, initialProductId, onDone }) {
         <Field data-invalid={!!errors.batchNo || undefined}>
           <FieldLabel required htmlFor="ab-batch">{t('batchNo')}</FieldLabel>
           <Input
-            id="ab-batch" size={size} dir="ltr" autoComplete="off" placeholder="B-2612-0091" value={v.batchNo} aria-required="true"
+            id="ab-batch" data-tour="stock-batch-no" size={size} dir="ltr" autoComplete="off" placeholder="B-2612-0091" value={v.batchNo} aria-required="true"
             aria-invalid={!!errors.batchNo || undefined} aria-describedby="ab-batch-d" onChange={(e) => set('batchNo')(e.target.value)}
             className="text-start rtl:text-end"
           />
@@ -128,7 +128,7 @@ function AddBatchForm({ form, initialProductId, onDone }) {
         <Field data-invalid={!!errors.branchId || undefined}>
           <FieldLabel required htmlFor="ab-branch">{t('branch')}</FieldLabel>
           <ResponsiveSelect
-            id="ab-branch" size={size} value={v.branchId} onValueChange={set('branchId')} title={t('branch')} invalid={!!errors.branchId}
+            id="ab-branch" data-tour="stock-batch-branch" size={size} value={v.branchId} onValueChange={set('branchId')} title={t('branch')} invalid={!!errors.branchId}
             options={form.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))}
           />
           <FieldError>{errors.branchId}</FieldError>
@@ -136,7 +136,7 @@ function AddBatchForm({ form, initialProductId, onDone }) {
         <Field data-invalid={!!errors.qty || undefined}>
           <FieldLabel required htmlFor="ab-qty">{t('quantity')}</FieldLabel>
           <Input
-            id="ab-qty" size={size} inputMode="numeric" autoComplete="off" placeholder="0" value={v.qty} aria-required="true"
+            id="ab-qty" data-tour="stock-batch-qty" size={size} inputMode="numeric" autoComplete="off" placeholder="0" value={v.qty} aria-required="true"
             aria-invalid={!!errors.qty || undefined} aria-describedby="ab-qty-d" onChange={(e) => set('qty')(e.target.value.replace(/[^\d]/g, ''))}
             className="tabular-nums"
           />
@@ -145,18 +145,18 @@ function AddBatchForm({ form, initialProductId, onDone }) {
         <div className="grid grid-cols-2 gap-3">
           <Field data-invalid={!!errors.price || undefined}>
             <FieldLabel required htmlFor="ab-cost">{t('unitCost', { unit: f.unit(unit, 1) })}</FieldLabel>
-            <CurrencyInput id="ab-cost" size={size} value={v.cost} aria-invalid={!!errors.price || undefined} onChange={(e) => set('cost')(e.target.value)} />
+            <CurrencyInput id="ab-cost" data-tour="stock-batch-cost" size={size} value={v.cost} aria-invalid={!!errors.price || undefined} onChange={(e) => set('cost')(e.target.value)} />
           </Field>
           <Field data-invalid={!!errors.price || undefined}>
             <FieldLabel required htmlFor="ab-price">{t('sellingPrice')}</FieldLabel>
-            <CurrencyInput id="ab-price" size={size} value={v.price} aria-invalid={!!errors.price || undefined} onChange={(e) => set('price')(e.target.value)} />
+            <CurrencyInput id="ab-price" data-tour="stock-batch-price" size={size} value={v.price} aria-invalid={!!errors.price || undefined} onChange={(e) => set('price')(e.target.value)} />
           </Field>
           {errors.price && <FieldError className="col-span-2">{errors.price}</FieldError>}
         </div>
         <Field data-invalid={!!errors.expiry || undefined}>
           <FieldLabel required htmlFor="ab-expiry">{t('expiry')}</FieldLabel>
           <DateField
-            id="ab-expiry" size={size} value={v.expiry ?? undefined} onChange={set('expiry')} today={form.today} minDate={addDays(form.today, 1)}
+            id="ab-expiry" data-tour="stock-batch-expiry" size={size} value={v.expiry ?? undefined} onChange={set('expiry')} today={form.today} minDate={addDays(form.today, 1)}
             invalid={!!errors.expiry} aria-describedby="ab-expiry-d"
           />
           {errors.expiry ? <FieldError id="ab-expiry-d">{errors.expiry}</FieldError> : <FieldDescription id="ab-expiry-d">{t('expiryHelp')}</FieldDescription>}
@@ -167,7 +167,7 @@ function AddBatchForm({ form, initialProductId, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="stock-batch-save">
           {t('save')}
         </Button>
       </ResponsiveDialogFooter>

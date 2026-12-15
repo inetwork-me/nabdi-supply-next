@@ -57,7 +57,7 @@ function DeclineBody({ order, onDone }) {
         <Field>
           <FieldLabel required htmlFor="so-decline-reason">{t('declineDialog.reason')}</FieldLabel>
           <ResponsiveSelect
-            id="so-decline-reason" size={size} value={reason} title={t('declineDialog.reason')}
+            id="so-decline-reason" data-tour="so-decline-reason" size={size} value={reason} title={t('declineDialog.reason')}
             onValueChange={(v) => {
               setReason(v)
               setError(null)
@@ -84,7 +84,7 @@ function DeclineBody({ order, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="button" variant="destructive" onClick={submit} loading={pending} disabled={pending}>
+        <Button type="button" variant="destructive" onClick={submit} loading={pending} disabled={pending} data-tour="so-decline-confirm">
           {t('declineDialog.confirm')}
         </Button>
       </ResponsiveDialogFooter>

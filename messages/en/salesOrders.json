@@ -268,5 +268,104 @@
     "from": "From",
     "to": "To",
     "receivedBy": "Received by (signature)"
+  },
+  "tours": {
+    "accept": {
+      "title": "Accept a sales order",
+      "summary": "Open a new order, see which batches it will take (first to expire goes first), and accept it. Accepts a real order on the demo data.",
+      "done": "You accepted the order and its quantities are reserved from the batches that expire first. The buyer was told it was accepted and when it arrives; the order is now In progress.",
+      "steps": {
+        "open": {
+          "title": "Open the order",
+          "text": "Press the first order in New to open it."
+        },
+        "items": {
+          "title": "Products and batches",
+          "text": "Products and batches shows which batch each item comes from: first to expire goes first. Press Next."
+        },
+        "accept": {
+          "title": "Accept order",
+          "text": "Press Accept order. We reserve the quantities and tell the buyer."
+        },
+        "result": {
+          "title": "In progress",
+          "text": "Your order is now In progress; prepare and ship it from here."
+        }
+      }
+    },
+    "ship": {
+      "title": "Prepare and ship an order",
+      "summary": "Mark an accepted order ready, fill in the shipment and send its number to the buyer. Ships a real order on the demo data.",
+      "done": "You shipped the order: stock left the reserved batches, and the buyer got the shipment number on the channels you chose. The order is On the way until you mark it delivered.",
+      "steps": {
+        "open": {
+          "title": "Open a preparing order",
+          "text": "Press the first Preparing order to open it."
+        },
+        "ready": {
+          "title": "Ready to ship",
+          "text": "When it is packed, press Ready to ship."
+        },
+        "ship": {
+          "title": "Ship order",
+          "text": "Press Ship order to fill in the shipment."
+        },
+        "number": {
+          "title": "Shipment number",
+          "text": "Check or type the Shipment number, then press Next."
+        },
+        "method": {
+          "title": "Shipping method",
+          "text": "Choose the Shipping method: your driver, a courier or pickup. Press Next."
+        },
+        "dates": {
+          "title": "Dates",
+          "text": "Check the Ship date and when it Arrives, then press Next."
+        },
+        "channels": {
+          "title": "Where to send the number",
+          "text": "Choose where to send the shipment number to the buyer: WhatsApp, SMS, email or printed. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm shipment",
+          "text": "Press Confirm shipment."
+        },
+        "result": {
+          "title": "On the way",
+          "text": "The order is In progress with the status On the way."
+        }
+      }
+    },
+    "decline": {
+      "title": "Decline a sales order",
+      "summary": "Open a new order and decline it with a reason. There is no in-app reply; Message buyer opens WhatsApp outside the app. Declines a real order on the demo data.",
+      "done": "You declined the order and the buyer was told why. Nothing was reserved from your stock and the quantity stays listed. You will find the order in Completed as Declined.",
+      "steps": {
+        "open": {
+          "title": "Open the order",
+          "text": "Press the first order in New to open it."
+        },
+        "message": {
+          "title": "Talk to the buyer?",
+          "text": "Before declining you can press Message buyer. It opens WhatsApp outside the app. Press Next."
+        },
+        "decline": {
+          "title": "Decline order",
+          "text": "Press Decline order."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "Choose a Reason so the buyer knows why, then press Next."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Decline order."
+        },
+        "result": {
+          "title": "In Completed",
+          "text": "You will find the declined order in Completed."
+        }
+      }
+    }
   }
 }

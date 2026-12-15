@@ -109,14 +109,14 @@ function ShipForm({ form, onDone }) {
         <Field data-invalid={!!errors.trackingNo || undefined}>
           <FieldLabel required htmlFor="ship-no">{t('shipSheet.shipmentNo')}</FieldLabel>
           <Input
-            id="ship-no" size={size} dir="ltr" autoComplete="off" value={trackingNo} maxLength={40}
+            id="ship-no" data-tour="so-ship-no" size={size} dir="ltr" autoComplete="off" value={trackingNo} maxLength={40}
             aria-invalid={!!errors.trackingNo || undefined} onChange={(e) => edit(setTrackingNo, 'trackingNo')(e.target.value)} className="text-start"
           />
           <FieldError>{errors.trackingNo}</FieldError>
         </Field>
         <Field data-invalid={!!errors.method || undefined}>
           <FieldLabel required htmlFor="ship-method">{t('shipSheet.method')}</FieldLabel>
-          <ResponsiveSelect id="ship-method" size={size} value={method} onValueChange={edit(setMethod, 'method')} title={t('shipSheet.method')} options={methodOptions} invalid={!!errors.method} />
+          <ResponsiveSelect id="ship-method" data-tour="so-ship-method" size={size} value={method} onValueChange={edit(setMethod, 'method')} title={t('shipSheet.method')} options={methodOptions} invalid={!!errors.method} />
           <FieldError>{errors.method}</FieldError>
         </Field>
         {method === 'courier' && (
@@ -126,7 +126,7 @@ function ShipForm({ form, onDone }) {
             <FieldError>{errors.carrier}</FieldError>
           </Field>
         )}
-        <div className="grid grid-cols-2 items-start gap-4">
+        <div className="grid grid-cols-2 items-start gap-4" data-tour="so-ship-dates">
           <Field data-invalid={!!errors.shippedOn || undefined}>
             <FieldLabel required htmlFor="ship-date">{t('shipSheet.shipDate')}</FieldLabel>
             <DateField id="ship-date" size={size} value={shippedOn} onChange={edit(setShippedOn, 'shippedOn')} today={form.today} maxDate={form.today} invalid={!!errors.shippedOn} />
@@ -154,7 +154,7 @@ function ShipForm({ form, onDone }) {
           <AlertTitle>{t('shipSheet.sendTitle')}</AlertTitle>
           <AlertDescription>{t('shipSheet.sendBody')}</AlertDescription>
         </Alert>
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2" data-tour="so-ship-channels">
           <ChannelRows
             legend={t('shipSheet.channelsLegend_proposed')} value={channels} onChange={edit(setChannels, 'channels')}
             details={{ whatsapp: form.contact.whatsapp, sms: form.contact.sms, email: form.contact.email }}
@@ -166,7 +166,7 @@ function ShipForm({ form, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="so-ship-confirm">
           {t('actions.confirmShip')}
         </Button>
       </ResponsiveDialogFooter>
