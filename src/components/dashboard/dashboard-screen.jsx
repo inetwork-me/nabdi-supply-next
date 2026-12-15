@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { getDashboardTop, getOverview, getPurchasing, getSales } from '@/lib/server/dashboard'
 import { riyadhHour } from '@/lib/domain/dashboard'
 import { DashboardTop } from './dashboard-top'
+import { IntroAlert } from '@/components/tours/entry-points'
 import { DashboardLoading, DashboardEmpty, KpiSkeleton } from './states'
 import { DashboardError, LastLoadMark } from './dashboard-error'
 import { OverviewView } from './overview-view'
@@ -31,6 +32,8 @@ export function DashboardScreen({ tab, locale, searchParams }) {
       <Suspense fallback={<DashboardTop tab={tab} locale={locale} top={null} hour={8} />}>
         <TopData tab={tab} locale={locale} searchParams={searchParams} />
       </Suspense>
+      {/* v1.2: first sign-in, until the user starts any tour or dismisses it */}
+      <IntroAlert />
       <Suspense fallback={<DashboardLoading tab={tab} />}>
         <BodyData tab={tab} locale={locale} searchParams={searchParams} />
       </Suspense>

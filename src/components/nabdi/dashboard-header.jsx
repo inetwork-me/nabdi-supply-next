@@ -50,8 +50,9 @@ function useDefaultCrumbs(locale) {
 /**
  * crumbs: [{ label, href }] (last = current page). unread: show the dot. user: { initials, name } (bilingual pairs ok).
  * onSignOut: account menu action. searchSlot: replace the search (rare).
+ * menuItems: extra account-menu items placed right after Help (v1.2: «جولة سريعة»), same shape as ResponsiveMenu items.
  */
-export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSignOut, className, sticky = true }) {
+export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSignOut, menuItems = [], className, sticky = true }) {
   const locale = useLocale()
   const t = (k) => T[k][locale]
   const pick = (v) => (v && typeof v === 'object' ? v[locale] : v)
@@ -138,6 +139,7 @@ export function DashboardHeader({ crumbs, unread = true, user = DEMO_USER, onSig
           { key: 'account', label: t('account'), icon: 'user', onSelect: () => router.push('/settings') },
           { key: 'settings', label: t('settings'), icon: 'setting-2', onSelect: () => router.push('/settings') },
           { key: 'help', label: t('help'), icon: 'message-question', onSelect: () => router.push('/help') },
+          ...menuItems,
           { key: 'out', label: t('signOut'), icon: 'logout', variant: 'destructive', separatorBefore: true, onSelect: onSignOut },
         ]}
       />

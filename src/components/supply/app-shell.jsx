@@ -16,6 +16,8 @@ import { DashboardHeader } from '@/components/nabdi/dashboard-header'
 import { SupplySidebar, SHELL_T } from '@/components/supply/supply-sidebar'
 import { SupplyRail } from '@/components/supply/supply-rail'
 import { CrumbsContext } from '@/components/supply/page-crumbs'
+import { TourProvider } from '@/components/tours/tour-host'
+import { QuickTourItems } from '@/components/tours/entry-points'
 
 export function AppShell({
   children,
@@ -33,6 +35,8 @@ export function AppShell({
   activeHref,
   className,
   contentClassName,
+  /** Guided tours (v1.2): { userId, roleId, roleNames, progress, hiddenModules } from the session. */
+  tours,
 }) {
   const locale = useLocale()
   const providerLogo = providerLogoProp ?? (logoUrl ? (
@@ -53,6 +57,7 @@ export function AppShell({
   const shared = { hiddenModules, providerLogo, onSignOut, activeHref, ...(user ? { user } : {}) }
 
   return (
+    <TourProvider value={tours}>
     <div data-slot="app-shell" className={cn('flex min-h-dvh bg-background', className)}>
       {/* ≥1024: full sidebar, or the rail when collapsed */}
       <div className="sticky top-0 h-dvh shrink-0 max-lg:hidden print:hidden">
@@ -84,7 +89,11 @@ export function AppShell({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Printing a document (waybill, order) shows the page content only. */}
         <div className="contents print:hidden">
-          <DashboardHeader crumbs={crumbs ?? pageCrumbs ?? undefined} unread={unread} onSignOut={onSignOut} {...(user ? { user } : {})} />
+          <QuickTourItems>
+            {(menuItems) => (
+              <DashboardHeader crumbs={crumbs ?? pageCrumbs ?? undefined} unread={unread} onSignOut={onSignOut} menuItems={menuItems} {...(user ? { user } : {})} />
+            )}
+          </QuickTourItems>
         </div>
         <main
           id="main"
@@ -94,5 +103,6 @@ export function AppShell({
         </main>
       </div>
     </div>
+    </TourProvider>
   )
 }

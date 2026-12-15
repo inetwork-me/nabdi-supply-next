@@ -81,6 +81,8 @@ export function MyRfqsView({ data }) {
   })
   if (data.empty) return <RfqEmpty tab="mine" />
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE)
+  // v1.2 tours: the newest request (highest id, e.g. the one just sent) gets the `rfq-list-newest` hook.
+  const newestId = data.rows.reduce((m, r) => (r.status !== 'draft' && String(r.id) > String(m ?? '') ? r.id : m), null)
   const k = data.kpis
 
   const scopeText = (r) => {
@@ -160,7 +162,7 @@ export function MyRfqsView({ data }) {
         ) : (
           <>
             <DataTable
-              columns={columns} rows={pg.rows} caption={t('tabs.mine')} rowHref={rowHref}
+              columns={columns} rows={pg.rows} caption={t('tabs.mine')} rowHref={rowHref} rowTour={(r) => (r.id === newestId ? 'rfq-list-newest' : undefined)}
               rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.title)}`} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} label={t('actions.more')} />}
             />

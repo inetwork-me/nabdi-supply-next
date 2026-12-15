@@ -202,6 +202,7 @@ export function NewRfqView({ data }) {
                       <ResponsiveSelect
                         id={`rfq-p-${i}`} title={t('new.cols.product')} value={l.productId || undefined} onValueChange={(id) => pickProduct(i, id)}
                         placeholder={t('new.productPlaceholder_proposed')} options={productOptions(i)} invalid={!!e.productId} className="w-full"
+                        data-tour={i === 0 ? 'rfq-line-product' : undefined}
                       />
                       {e.productId && <FieldError>{errText(e.productId)}</FieldError>}
                     </Field>
@@ -209,13 +210,13 @@ export function NewRfqView({ data }) {
                       <FieldLabel required htmlFor={`rfq-q-${i}`} className="md:sr-only md:!w-px">{t('new.cols.quantity')}</FieldLabel>
                       <Input
                         id={`rfq-q-${i}`} inputMode="numeric" autoComplete="off" value={l.qty} aria-invalid={!!e.qty || undefined}
-                        aria-describedby={p ? `rfq-u-${i}` : undefined}
+                        aria-describedby={p ? `rfq-u-${i}` : undefined} data-tour={i === 0 ? 'rfq-line-qty' : undefined}
                         onChange={(ev) => setLine(i, { qty: ev.target.value.replace(/[^\d]/g, '') })} className="tabular-nums"
                       />
                       {p && <span id={`rfq-u-${i}`} className="sr-only">{t('new.unitHint_proposed', { unit: f.unit(p.unit, 2) })}</span>}
                       {e.qty && <FieldError>{errText(e.qty)}</FieldError>}
                     </Field>
-                    <Field data-invalid={!!e.targetPriceHalalas || undefined}>
+                    <Field data-invalid={!!e.targetPriceHalalas || undefined} data-tour={i === 0 ? 'rfq-line-target' : undefined}>
                       <FieldLabel htmlFor={`rfq-t-${i}`} className="md:sr-only md:!w-px">{t('new.cols.targetPrice')}</FieldLabel>
                       <CurrencyInput id={`rfq-t-${i}`} value={l.price} aria-invalid={!!e.targetPriceHalalas || undefined} onChange={(ev) => setLine(i, { price: ev.target.value.replace(/[^\d.]/g, '') })} />
                       {e.targetPriceHalalas && <FieldError>{errText(e.targetPriceHalalas)}</FieldError>}
@@ -246,7 +247,7 @@ export function NewRfqView({ data }) {
             <CardHeader>
               <CardTitle>{t('new.recipientsTitle')}</CardTitle>
             </CardHeader>
-            <RadioGroup value={v.scope} onValueChange={set('scope')} aria-label={t('new.recipientsTitle')} className="grid items-stretch gap-4 sm:grid-cols-2">
+            <RadioGroup value={v.scope} onValueChange={set('scope')} aria-label={t('new.recipientsTitle')} className="grid items-stretch gap-4 sm:grid-cols-2" data-tour="rfq-recipients">
               <RadioCard value="market" icon="global" title={t('new.marketTitle')} description={t('new.marketBody')} className="h-full" />
               <RadioCard value="selected" icon="shop" title={t('new.chosenTitle')} description={t('new.chosenBody')} className="h-full" />
             </RadioGroup>
@@ -267,14 +268,14 @@ export function NewRfqView({ data }) {
             <Button type="button" variant="outline" onClick={() => submit('draft')} loading={pending === 'draft'} disabled={!!pending}>
               {t('actions.saveDraft')}
             </Button>
-            <Button type="button" onClick={trySend} disabled={!!pending}>
+            <Button type="button" onClick={trySend} disabled={!!pending} data-tour="rfq-send">
               <Icon name="send-2" size={16} />
               {t('actions.sendRfq')}
             </Button>
           </ActionGroup>
         </div>
 
-        <Card className="gap-4 max-lg:order-4 lg:sticky lg:top-6">
+        <Card className="gap-4 max-lg:order-4 lg:sticky lg:top-6" data-tour="rfq-delivery">
           <CardHeader>
             <CardTitle>{t('new.deliveryTitle')}</CardTitle>
           </CardHeader>
@@ -329,7 +330,7 @@ export function NewRfqView({ data }) {
           </ResponsiveDialogBody>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setSendOpen(false)} disabled={!!pending}>{t('actions.backToEdit')}</Button>
-            <Button onClick={() => submit('send')} loading={pending === 'send'} disabled={!!pending}>
+            <Button onClick={() => submit('send')} loading={pending === 'send'} disabled={!!pending} data-tour="rfq-send-confirm">
               <Icon name="send-2" size={16} />
               {t('actions.sendRfq')}
             </Button>

@@ -4,6 +4,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { AppShell } from '@/components/supply/app-shell'
 import { ShellSkeleton } from '@/components/supply/shell-skeleton'
 import { getSession } from '@/lib/server/session'
+import { roleNames } from '@/lib/server/tours'
 
 /** The signed-in app: Supply shell (sidebar/rail + header) around every module page. */
 export default async function AppLayout({ children, params }) {
@@ -33,11 +34,13 @@ function logoUrlOf(logo) {
 
 async function ShellWithSession({ children }) {
   await connection()
-  const s = await getSession()
+  const [s, names] = await Promise.all([getSession(), roleNames()])
   const provider = { name: s.org.shortName, branch: s.branch?.shortName ?? s.branch?.name }
   const user = { initials: s.user.initials, name: s.user.name, role: s.user.title }
+  // Guided tours (v1.2): who's signed in, their role, and their saved progress.
+  const tours = { userId: s.user.id, roleId: s.role?.id ?? null, roleNames: names, progress: s.user.tourProgress ?? {}, hiddenModules: s.hiddenModules }
   return (
-    <AppShell hiddenModules={s.hiddenModules} counts={s.counts} unread={s.unread} provider={provider} user={user} logoUrl={logoUrlOf(s.org.logo)}>
+    <AppShell hiddenModules={s.hiddenModules} counts={s.counts} unread={s.unread} provider={provider} user={user} logoUrl={logoUrlOf(s.org.logo)} tours={tours}>
       {children}
     </AppShell>
   )

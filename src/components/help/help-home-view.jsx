@@ -5,6 +5,7 @@
 // side column stays); 0 hits → No results (159:7686: search card + Empty only). The ticket sheet opens from ?ticket=1.
 import { HelpPageTop, ContactCard, FaqCard, NoResultsCard, ResultsCard, SearchCard, TicketsCard, TopicGrid } from './help-parts'
 import { TicketSheet } from './ticket-sheet'
+import { ToursCard } from '@/components/tours/entry-points'
 
 export function HelpHomeView({ data }) {
   const searching = data.results != null
@@ -18,6 +19,7 @@ export function HelpHomeView({ data }) {
       ) : (
         <>
           {!searching && <TopicGrid topics={data.topics} />}
+          {!searching && <ToursCard />}
           <div className="grid items-stretch gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_400px]">
             <div className="min-w-0">
               {searching ? <ResultsCard q={data.q} results={data.results} /> : <FaqCard faq={data.faq} />}

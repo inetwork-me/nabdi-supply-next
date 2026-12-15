@@ -56,7 +56,7 @@ export function RfqPageTop({ tab, onExport, showExport = true }) {
       }
       extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport }] : undefined}
       secondary={{ label: t('actions.fromAssistant'), href: '/assistant?type=reorder' }}
-      primary={{ label: t('actions.newRfq'), icon: 'add', href: '/rfq/new' }}
+      primary={{ label: t('actions.newRfq'), icon: 'add', href: '/rfq/new', tour: 'rfq-new-button' }}
     />
   )
 }

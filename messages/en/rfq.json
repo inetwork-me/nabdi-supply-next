@@ -321,5 +321,50 @@
     "viewOffer": "View your offer",
     "openSo": "Open sales order",
     "viewProduct": "View product"
+  },
+  "tours": {
+    "send": {
+      "title": "Send a request for prices",
+      "summary": "Pick a product and quantity and send the request so providers can make offers. Sends a real request on the demo data.",
+      "done": "You sent a new RFQ. You will find it in My RFQs with the status Sent. Providers can send offers until the Offers close date; then you compare them in Compare prices.",
+      "steps": {
+        "open": {
+          "title": "Start a new request",
+          "text": "Press New RFQ to open the request form."
+        },
+        "product": {
+          "title": "Choose the product",
+          "text": "In Product, choose the product you want prices for."
+        },
+        "qty": {
+          "title": "Enter the quantity",
+          "text": "Type the Quantity you need, then press Next."
+        },
+        "target": {
+          "title": "Target price",
+          "text": "This is the Target price, filled from the last price you paid. Change it or keep it, then press Next."
+        },
+        "recipients": {
+          "title": "Who can send offers",
+          "text": "Choose Whole market or Chosen providers. Whole market is the default; press Next."
+        },
+        "delivery": {
+          "title": "Delivery and dates",
+          "text": "Check the branch in Deliver to, and the Deliver by and Offers close dates, then press Next."
+        },
+        "send": {
+          "title": "Send the request",
+          "text": "Press Send RFQ. We check the form and show you a summary."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Check the summary and press Send RFQ to send it to providers. You can't edit it after sending."
+        },
+        "sent": {
+          "title": "Your request is out",
+          "text": "This is your new RFQ in My RFQs, with the status Sent. When offers arrive it changes to Offers in."
+        }
+      }
+    }
   }
 }

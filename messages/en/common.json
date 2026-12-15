@@ -110,5 +110,47 @@
     "sms": "SMS",
     "email": "email"
   },
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "tours": {
+    "step": "Step {n} of {total}",
+    "stepOf": "Step {n} of {total} · {step}",
+    "waiting": "Waiting for you…",
+    "looking": "Finding it…",
+    "end": "End tour",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "skip": "Skip step",
+    "again": "Take it again",
+    "allTours": "All tours",
+    "ok": "OK",
+    "roles": "Who can do it",
+    "doneTitle": "Nice! Tour finished",
+    "missingTitle": "We couldn't find this",
+    "missingText": "There may be no data for it here, or it isn't shown for your role. Skip the step or end the tour.",
+    "deniedTitle": "This tour isn't for your role",
+    "deniedText": "Your role can't do this task. These roles can:",
+    "card": {
+      "title": "Guided tours",
+      "description": "Short tours that walk you through real tasks on the real screens, step by step. Each one says who can do it.",
+      "all": "All",
+      "filter": "Filter by module",
+      "minutes": "{count, plural, one {# min} other {# min}}",
+      "steps": "{count, plural, one {# step} other {# steps}}",
+      "start": "Start tour",
+      "again": "Take again",
+      "done": "Done",
+      "started": "Started",
+      "empty": "No tours for your role in this module."
+    },
+    "showMe": "Show me in the app",
+    "quickTour": "Quick tour",
+    "intro": {
+      "title": "New here?",
+      "text": "Take a quick tour of the dashboard. Then find a tour for every task in Help › Guided tours.",
+      "start": "Start the tour",
+      "dismiss": "Not now"
+    }
+  }
 }

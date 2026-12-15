@@ -81,6 +81,8 @@ export function DataTable({
   caption,
   empty,
   className,
+  /** v1.2 guided tours: rowTour(row, i) → a `data-tour` id on that row (table row and mobile card). */
+  rowTour,
 }) {
   const { keyOf, isSel } = useKeyHelpers({ getRowKey, selectedKeys })
   const titleCol = columns.find((c) => c.mobile === 'title') ?? columns[0]
@@ -112,12 +114,13 @@ export function DataTable({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((r) => {
+            {rows.map((r, ri) => {
               const href = rowHref?.(r)
               const cp = !href ? clickProps(onRowClick, r) : {}
               return (
                 <TableRow
                   key={keyOf(r)}
+                  data-tour={rowTour?.(r, ri)}
                   data-state={isSel(r) ? 'selected' : undefined}
                   aria-selected={selectedKeys ? isSel(r) : undefined}
                   {...cp}
@@ -146,13 +149,14 @@ export function DataTable({
 
       {/* below md: stacked list cards */}
       <ul className="flex flex-col gap-3 md:hidden" aria-label={caption}>
-        {rows.map((r) => {
+        {rows.map((r, ri) => {
           const href = rowHref?.(r)
           const cp = !href ? clickProps(onRowClick, r) : {}
           const cell = (c) => (c.cell ? c.cell(r) : r[c.key])
           return (
             <li
               key={keyOf(r)}
+              data-tour={rowTour?.(r, ri)}
               data-state={isSel(r) ? 'selected' : undefined}
               {...cp}
               className={cn(

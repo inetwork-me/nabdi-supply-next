@@ -21,9 +21,9 @@ export function ActionGroup({ className, children, ...props }) {
   return <div {...props} className={cn('flex flex-wrap items-center gap-2', className)}>{rtl ? items.reverse() : items}</div>
 }
 
-/** action = { label, icon, onClick, href, linkAs, disabled } */
+/** action = { label, icon, onClick, href, linkAs, disabled, tour } (tour = v1.2 `data-tour` id on the button) */
 function ActionButton({ action, variant, size, className }) {
-  const { label, icon, onClick, href, linkAs: L = Link, disabled } = action
+  const { label, icon, onClick, href, linkAs: L = Link, disabled, tour } = action
   const content = (
     <>
       {icon && <Icon name={icon} size={16} />}
@@ -32,27 +32,27 @@ function ActionButton({ action, variant, size, className }) {
   )
   if (href)
     return (
-      <Button variant={variant} size={size} asChild className={className}>
+      <Button variant={variant} size={size} asChild className={className} data-tour={tour}>
         <L href={href}>{content}</L>
       </Button>
     )
   return (
-    <Button variant={variant} size={size} onClick={onClick} disabled={disabled} className={className}>
+    <Button variant={variant} size={size} onClick={onClick} disabled={disabled} className={className} data-tour={tour}>
       {content}
     </Button>
   )
 }
 
 export function RoundPrimary({ action }) {
-  const { label, icon = 'add', onClick, href, disabled = false, linkAs: L = Link } = action
+  const { label, icon = 'add', onClick, href, disabled = false, linkAs: L = Link, tour } = action
   const btn = href ? (
-    <Button size="icon" shape="round" asChild aria-label={label} className="max-md:size-11">
+    <Button size="icon" shape="round" asChild aria-label={label} className="max-md:size-11" data-tour={tour}>
       <L href={href}>
         <Icon name={icon} size={16} />
       </L>
     </Button>
   ) : (
-    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} className="max-md:size-11">
+    <Button size="icon" shape="round" aria-label={label} onClick={onClick} disabled={disabled} className="max-md:size-11" data-tour={tour}>
       <Icon name={icon} size={16} />
     </Button>
   )

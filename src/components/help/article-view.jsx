@@ -17,6 +17,7 @@ import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { ListRows } from '@/components/supply/list-row'
 import { ArticleRow, RichText, topicHref } from './help-parts'
 import { TicketSheet } from './ticket-sheet'
+import { useShowMe } from '@/components/tours/entry-points'
 import { useHelpActions, useHelpFormat, useTicketOverlay } from './use-help'
 
 export function ArticleView({ data }) {
@@ -24,6 +25,8 @@ export function ArticleView({ data }) {
   const { t } = f
   const overlay = useTicketOverlay()
   const { article: a, topic, related } = data
+  // v1.2: «وريني في النظام» when a guided tour matches this article (actions-only page-top row).
+  const showMe = useShowMe(a.id)
   const openTicket = () => overlay.open({ topic: a.topicId })
   const crumbs = [
     { label: t('crumbs.home'), href: '/dashboard' },
@@ -36,7 +39,7 @@ export function ArticleView({ data }) {
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
       <PageCrumbs items={crumbs} />
-      <PageHeader title={f.pick(a.title)} />
+      <PageHeader title={f.pick(a.title)} primary={showMe ?? undefined} />
       <div className="grid items-start gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <Card className="min-w-0 gap-4 md:p-8" data-article={a.id}>
           <article className="flex flex-col gap-4 type-body text-foreground">
