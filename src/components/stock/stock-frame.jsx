@@ -9,7 +9,6 @@ import { useSearchParams } from 'next/navigation'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
-import { notify } from '@/components/nabdi/notify'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/icons'
@@ -27,10 +26,10 @@ export const STOCK_TABS = [
 ]
 
 const noop = () => {}
-const Ctx = React.createContext({ addBatch: noop, writeOff: noop, newProduct: noop, editProduct: noop, importExcel: noop, downloadTemplate: noop, comingSoon: noop })
+const Ctx = React.createContext({ addBatch: noop, writeOff: noop, newProduct: noop, editProduct: noop, importExcel: noop, downloadTemplate: noop })
 /**
- * { addBatch(productId?), writeOff(batchId?, onlyIds?), newProduct(), editProduct(productId), importExcel(), downloadTemplate(),
- *   comingSoon() }; onlyIds limits the dialog's batch list.
+ * { addBatch(productId?), writeOff(batchId?, onlyIds?), newProduct(), editProduct(productId), importExcel(), downloadTemplate() };
+ * onlyIds limits the dialog's batch list.
  */
 export const useStockActions = () => React.useContext(Ctx)
 
@@ -40,7 +39,6 @@ export const useStockActions = () => React.useContext(Ctx)
  * opens Upload Excel. Closing drops the params (replace).
  */
 export function StockActionsProvider({ form, children }) {
-  const tc = useTranslations('common')
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
@@ -81,9 +79,8 @@ export function StockActionsProvider({ form, children }) {
       editProduct: (productId) => setProduct({ open: true, mode: 'edit', productId }),
       importExcel: () => setImportOpen(true),
       downloadTemplate: () => downloadTemplate({ locale, form }),
-      comingSoon: () => notify.info(tc('comingSoon')),
     }),
-    [tc, locale, form],
+    [locale, form],
   )
   const editing = product.mode === 'edit' ? form?.productsFull?.find((p) => p.id === product.productId) ?? null : null
   return (

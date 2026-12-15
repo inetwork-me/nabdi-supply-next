@@ -105,7 +105,6 @@
     "ticketNotSent": "We couldn’t send the ticket confirmation on any channel; try another one",
     "nothingToImport": "There is no row that can be imported."
   },
-  "comingSoon": "This step arrives in a later wave.",
   "channelWords": {
     "whatsapp": "WhatsApp",
     "sms": "SMS",
