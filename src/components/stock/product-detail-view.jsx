@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Empty } from '@/components/ui/empty'
 import { Card, CardAction, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { PageHeader, ActionGroup } from '@/components/nabdi/page-header'
 import { StatCard } from '@/components/nabdi/stat-card'
@@ -106,7 +107,7 @@ function ProductInner({ data }) {
       />
       <PageHeader
         title={f.pick(p.name)}
-        secondary={{ label: t('actions.editProduct'), icon: 'edit-2', onClick: actions.comingSoon }}
+        secondary={{ label: t('actions.editProduct'), icon: 'edit-2', onClick: () => actions.editProduct(p.id) }}
         primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(p.id) }}
       />
 
@@ -187,11 +188,12 @@ function ProductInner({ data }) {
         <DataTable
           columns={columns} rows={data.batches} caption={t('product.batches.title')} actionsHeader={t('actions.more')}
           rowActions={(b) => <RowMenu title={b.id} items={batchMenu(b)} />}
+          empty={<Empty icon="additem" title={t('productSheet.noBatches.title')} description={t('productSheet.noBatches.description')} />}
         />
       </TableCard>
 
       <ActionRow>
-        <Button variant="outline" onClick={actions.comingSoon}>
+        <Button variant="outline" onClick={() => actions.editProduct(p.id)}>
           <Icon name="edit-2" size={16} />
           {t('actions.editProduct')}
         </Button>

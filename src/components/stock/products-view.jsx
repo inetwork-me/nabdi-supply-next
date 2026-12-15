@@ -72,7 +72,7 @@ function ProductsInner({ data }) {
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${r.id}`) },
     { key: 'a', label: t('menu.addBatch'), icon: 'add', onSelect: () => actions.addBatch(r.id) },
     { key: 'q', label: t('menu.requestQuotes'), icon: 'document-text', onSelect: () => router.push(`/rfq?productId=${r.id}`) },
-    { key: 'e', label: t('menu.editProduct'), icon: 'edit-2', onSelect: actions.comingSoon },
+    { key: 'e', label: t('menu.editProduct'), icon: 'edit-2', onSelect: () => actions.editProduct(r.id) },
   ]
 
   const columns = [

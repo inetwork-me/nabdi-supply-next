@@ -3,7 +3,8 @@
  * (instant field errors) and POST /api/actions/stock/product-save (which checks again).
  *
  * Input: { id?, nameAr, nameEn, category, unit, code, aliases[], packSize, cartonSize, leadTimeDays, reorderPoint }.
- * category / unit = the Arabic name of an existing category / unit (options come from the products already stored).
+ * category / unit = the English name of an existing category / unit (options come from the products already stored;
+ * English names are unique, Arabic ones are not: «عبوة» is both a bag and a bottle).
  * Codes are trimmed and upper-cased; `code` and every alias must be unique across all products' code and aliases
  * (case ignored). Returns { errors: { field: key }, takenBy (the product a taken code belongs to), value (normalised) }.
  * Error keys: required · codeTaken · aliasTaken · min1 · min0.
@@ -12,12 +13,13 @@ import { latinDigits } from './stock-import'
 
 export const normCode = (s) => latinDigits(s).trim().toUpperCase()
 
-/** Distinct { value (ar), ar, en } categories / units of the stored products, in first-seen order. */
+/** Distinct { value (en), ar, en } categories / units of the stored products, in first-seen order. */
 export function productOptions(products = [], field) {
   const seen = new Map()
   for (const p of products) {
     const v = p[field]
-    if (v?.ar && !seen.has(v.ar)) seen.set(v.ar, { value: v.ar, ar: v.ar, en: v.en ?? v.ar })
+    const key = v?.en ?? v?.ar
+    if (key && !seen.has(key)) seen.set(key, { value: key, ar: v.ar ?? key, en: key })
   }
   return [...seen.values()]
 }

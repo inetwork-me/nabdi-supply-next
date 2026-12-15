@@ -159,11 +159,13 @@
       "sale": "Sale",
       "transfer": "Transfer",
       "adjust": "Adjustment",
-      "return": "Return"
+      "return": "Return",
+      "manual": "Added by hand"
     },
     "refs": {
       "writeOff": "Write-off · {reason}",
-      "manual": "Added by hand"
+      "manual": "Added by hand",
+      "import": "From Excel file"
     },
     "doc_proposed": {
       "titles": {
@@ -415,5 +417,187 @@
     "newProduct": "New product",
     "uploadExcel": "Upload Excel",
     "downloadTemplate": "Download import template"
+  },
+  "productSheet": {
+    "edit": {
+      "title": "Edit product",
+      "description": "Change the product details. Batches and their prices stay as they are.",
+      "save": "Save changes",
+      "savedTitle": "Product changes saved"
+    },
+    "new": {
+      "title": "New product",
+      "description": "Add the product details once, then add its batches from “Add batch” or from an Excel file.",
+      "submit": "Add product",
+      "assistantNote": "The assistant starts working out the daily average and trend after this product's first sales. Nothing to do on your side.",
+      "addedTitle": "Product added",
+      "addedDescription": "{name} · add its first batch from “Add batch”."
+    },
+    "groups": {
+      "name": "Name and category",
+      "codes": "Codes",
+      "packing": "Unit and packing",
+      "reorder": "Reordering",
+      "assistant": "Assistant numbers"
+    },
+    "fields": {
+      "nameAr": "Name in Arabic",
+      "nameEn": "Name in English",
+      "nameEnHint": "Shown when the app is in English",
+      "category": "Category",
+      "code": "Product code",
+      "codeHint": "Must be unique across your products",
+      "aliases": "Other codes and barcodes",
+      "aliasAdd": "Add",
+      "aliasRemove": "Remove code {code}",
+      "aliasesNote": "They help you find the product in search, and Excel imports read them too.",
+      "unit": "Unit",
+      "packSize": "Pack size",
+      "packSizeHint": "Pieces per {unit}",
+      "cartonSize": "Carton size",
+      "cartonSizeHint": "{unit} per carton",
+      "leadTime": "Supplier lead time (days)",
+      "leadTimeHint": "How many days an order usually takes to arrive",
+      "reorderPoint": "Reorder point ({unit})",
+      "reorderPointNew": "Reorder point (in units)",
+      "reorderPointHint": "When stock drops below it, the assistant reminds you to reorder"
+    },
+    "placeholders": {
+      "nameAr": "مثل: قفازات نيتريل مقاس L (100 قطعة)",
+      "nameArEmpty": "Type the product name",
+      "nameEn": "e.g. Nitrile gloves size L (100 pcs)",
+      "category": "Choose a category",
+      "code": "e.g. NS-GLV-L100",
+      "aliases": "Type a code or scan a barcode",
+      "unit": "Choose a unit",
+      "packSize": "e.g. 100",
+      "cartonSize": "e.g. 10",
+      "leadTime": "e.g. 14",
+      "reorderPoint": "e.g. 500"
+    },
+    "assistant": {
+      "daily30": "Daily average · 30 days",
+      "daily90": "Daily average · 90 days",
+      "trend": "Trend",
+      "note": "The assistant works these out from your sales; you can’t edit them."
+    },
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "errors": {
+      "nameAr": "Type the Arabic name",
+      "nameEn": "Type the English name",
+      "category": "Choose the product's category",
+      "unit": "Choose the product's unit",
+      "code": "Type the product code",
+      "codeTaken": "This code is used by another product: {name}",
+      "aliasAdded": "This code is already added",
+      "min1": "Must be 1 or more",
+      "min0": "Must be 0 or more"
+    },
+    "noBatches": {
+      "title": "No batches yet",
+      "description": "Add this product's first batch from “Add batch”."
+    }
+  },
+  "import": {
+    "title": "Upload Excel",
+    "step1": "Add many batches at once from a file. Step 1 of 3: choose the file.",
+    "step1Short": "Step 1 of 3: choose the file.",
+    "step2": "Step 2 of 3: review the rows before you import.",
+    "template": {
+      "title": "Import template",
+      "file": "nabdi-stock-template.xlsx · has the required columns and a sample row",
+      "download": "Download template"
+    },
+    "drop": {
+      "title": "Drag the file here or choose it from your device",
+      "hint": "Excel (.xlsx) or CSV · up to 5 MB",
+      "pick": "Choose file"
+    },
+    "columns": {
+      "title": "Template columns, in order",
+      "list": "Product code · Batch number · Branch · Quantity · Unit cost · Selling price · Expiry date",
+      "rule": "Expiry date in Hijri or Gregorian, like 1449/03/15 or 2027/09/10. Quantity is in the product's unit, and the product must already be in your list."
+    },
+    "check": "Check file",
+    "checking": "Checking the file…",
+    "cancel": "Cancel",
+    "row": {
+      "reading": "Reading the file… {pct}% · {size}",
+      "done": "{count, plural, one {1 row} other {{n} rows}} · {size}",
+      "typeError": "Unsupported type",
+      "sizeError": "{size} · over the limit",
+      "readError": "We couldn't read the file, try again"
+    },
+    "errors": {
+      "type": "This file type won't work. Upload an Excel or CSV file",
+      "size": "The file is larger than 5 MB. Split it into two files or delete the extra columns",
+      "read": "We couldn't read the file. Make sure it's Excel (.xlsx) or CSV and upload it again"
+    },
+    "mismatch": {
+      "title": "The file's columns don't match the template",
+      "body": "{count, plural, =1 {One column is missing: {list}.} =2 {Two columns are missing: {list}.} other {{n} columns are missing: {list}.}} Download the template, copy your data into it and upload it again."
+    },
+    "uploadAnother": "Upload another file",
+    "stats": {
+      "ready": "Rows ready",
+      "errors": "Rows with errors",
+      "newBatches": "New batches",
+      "notFound": "Products not found"
+    },
+    "errorList": {
+      "title": "Rows with errors",
+      "download": "Download rows with errors",
+      "row": "Row {n}",
+      "more": "{count, plural, one {And 1 more row in the error file} other {And {n} more rows in the error file}}"
+    },
+    "someErrors": {
+      "note": "Rows with errors won't be imported. Fix them in the file and upload it again, or import the good rows now.",
+      "topUps": "{count, plural, =1 {One of the ready rows adds quantity to a batch you already have.} =2 {Two of the ready rows add quantity to batches you already have.} other {{n} of the ready rows add quantity to batches you already have.}}"
+    },
+    "importGood": "Import good rows ({n})",
+    "allFine": {
+      "title": "All rows are fine",
+      "newBatches": "{count, plural, =0 {No new batches} one {1 new batch} other {{n} new batches}}",
+      "topUps": "{count, plural, one {, and 1 row adds quantity to a batch you already have} other {, and {n} rows add quantity to batches you already have}}",
+      "body": "{newBatches}{topUps}. Batches are added to the branches in the file."
+    },
+    "importAll": "{count, plural, one {Import 1 row} other {Import {n} rows}}",
+    "none": {
+      "title": "No rows can be imported",
+      "body": "Most errors: {list}. Fix the file and upload it again.",
+      "reasonCount": "{reason} ({count, plural, one {1 row} other {{n} rows}})"
+    },
+    "reasons": {
+      "productNotFound": "Product not found, add it first",
+      "branchNotFound": "Branch not found in your account",
+      "batchNoInvalid": "Use a batch number like B-2612-0091",
+      "batchExists": "That batch number is already recorded",
+      "qtyInvalid": "Quantity must be a number above zero",
+      "costInvalid": "Unit cost must be a number",
+      "priceInvalid": "Selling price must be a number above zero",
+      "priceBelowCost": "Selling price is below the unit cost",
+      "expiryUnclear": "Expiry date isn't clear. Write it like 1449/03/15 or 2027/09/10",
+      "expiryPast": "Expiry date has passed",
+      "duplicateInFile": "Batch number repeated in the file"
+    },
+    "reasonsShort": {
+      "productNotFound": "product not found",
+      "branchNotFound": "branch not found",
+      "batchNoInvalid": "wrong batch number",
+      "batchExists": "batch number already recorded",
+      "qtyInvalid": "wrong quantity",
+      "costInvalid": "wrong unit cost",
+      "priceInvalid": "wrong selling price",
+      "priceBelowCost": "selling price below cost",
+      "expiryUnclear": "expiry date not clear",
+      "expiryPast": "expiry date passed",
+      "duplicateInFile": "batch number repeated"
+    },
+    "errorFile": {
+      "reasonColumn": "Error reason"
+    },
+    "doneTitle": "{count, plural, one {Added 1 batch} other {Added {n} batches}}",
+    "doneDescription": "From {file} · find them in Movements as “Added by hand”."
   }
 }

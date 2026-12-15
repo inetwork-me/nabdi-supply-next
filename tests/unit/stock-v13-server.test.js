@@ -20,7 +20,7 @@ beforeEach(async () => {
 })
 
 const all = { id: 'u-reem', branchIds: 'all' }
-const fresh = { nameAr: 'كمامات طبية', nameEn: 'Medical masks (50 pcs)', category: 'وقاية', unit: 'علبة', code: ' ns-msk-50 ', aliases: ['msk50'], packSize: 50, cartonSize: 20, leadTimeDays: 7, reorderPoint: 100 }
+const fresh = { nameAr: 'كمامات طبية', nameEn: 'Medical masks (50 pcs)', category: 'Protection', unit: 'box', code: ' ns-msk-50 ', aliases: ['msk50'], packSize: 50, cartonSize: 20, leadTimeDays: 7, reorderPoint: 100 }
 
 describe('saveProduct', () => {
   it('creates a product with no assistant numbers', async () => {
