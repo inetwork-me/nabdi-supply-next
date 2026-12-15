@@ -40,6 +40,7 @@ import { CalendarSwitch } from '@/components/nabdi/calendar-switch'
 import { DatePickerPanel } from '@/components/nabdi/date-picker'
 import { DateField } from '@/components/nabdi/date-field'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
+import { FileUpload, FileRow, SHEET_TYPES } from '@/components/nabdi/file-upload'
 
 const BUTTON_VARIANTS = ['default', 'gradient', 'secondary', 'outline', 'ghost', 'destructive', 'link', 'offer']
 const BUTTON_SIZES = ['sm', 'default', 'lg', 'xl']
@@ -442,7 +443,7 @@ function DatesSection() {
         <CalendarSwitch value={cal} onValueChange={setCal} />
       </Demo>
 
-      <Demo label="Calendar (30:1290) · Single · Hijri + Gregorian · today 28 Jumada II 1448 = 8 Dec 2026 · Fridays disabled" className="items-start gap-8">
+      <Demo label="Calendar (30:1290) · Single · Hijri + Gregorian · month + year Selects in the header (139:2407; years 1440–1460 AH / 2018–2040) · today 28 Jumada II 1448 = 8 Dec 2026 · Fridays disabled" className="items-start gap-8">
         <Calendar className="w-[332px]" calendar="hijri" selected={single} onSelect={setSingle} today={FIXTURE_TODAY} disabled={fridays} />
         <Calendar className="w-[332px]" calendar="gregorian" selected={single} onSelect={setSingle} today={FIXTURE_TODAY} disabled={fridays} />
       </Demo>
@@ -454,6 +455,35 @@ function DatesSection() {
       <Demo label="Date Picker (31:1388) · Layout Popover · Sheet (static; the switch is the shared remembered choice)" className="items-start gap-8">
         <DatePickerPanel layout="popover" value={SELECTED} today={FIXTURE_TODAY} />
         <DatePickerPanel layout="sheet" value={SELECTED} today={FIXTURE_TODAY} className="w-[390px]" />
+      </Demo>
+    </Section>
+  )
+}
+
+/* ---------------- File Upload ---------------- */
+
+const SHEET_FILE = { name: 'stock-rajab-1448.xlsx', size: 48 * 1024, type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
+
+function FileUploadSection() {
+  const l = useL()
+  const [file, setFile] = useState(null)
+  const hint = l({ ar: 'Excel \u200f(.xlsx) أو CSV · لين 5 ميقا', en: 'Excel (.xlsx) or CSV · up to 5 MB' })
+  return (
+    <Section id="file-upload" title="File Upload · File Row" figma="132:503 · 132:504" code="nabdi/file-upload.jsx">
+      <Demo label="Style=Dropzone · md · interactive (types .xlsx / .csv, 5 MB)" className="max-w-[560px]">
+        <FileUpload types={SHEET_TYPES} hint={hint} value={file} onChange={setFile} />
+      </Demo>
+      <Demo label="Dropzone · Drag over · Error (hint replaced by the reason)" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <FileUpload types={SHEET_TYPES} hint={hint} demoState="drag" />
+        <FileUpload types={SHEET_TYPES} hint={hint} error={l({ ar: 'هالنوع ما ينفع. ارفع ملف Excel أو CSV', en: 'This file type won’t work. Upload an Excel or CSV file' })} />
+      </Demo>
+      <Demo label="Style=Button · xl (phones)" className="max-w-[360px]">
+        <FileUpload variant="button" size="xl" types={SHEET_TYPES} hint={hint} />
+      </Demo>
+      <Demo label="File Row · Uploading · Error · Done" className="flex max-w-[560px] flex-col gap-3">
+        <FileRow file={SHEET_FILE} state="uploading" progress={60} onCancel={() => {}} />
+        <FileRow file={{ ...SHEET_FILE, name: 'stock.pdf' }} state="error" errorText={l({ ar: 'نوع غير مدعوم', en: 'Unsupported type' })} onRetry={() => {}} onRemove={() => {}} />
+        <FileRow file={SHEET_FILE} detail={l({ ar: '31 صف · 48 ك.ب', en: '31 rows · 48 KB' })} onRemove={() => {}} />
       </Demo>
     </Section>
   )
@@ -580,6 +610,7 @@ export function ShowcaseA() {
       <InputGroupSection />
       <SelectSection />
       <DatesSection />
+      <FileUploadSection />
       <CheckboxSection />
       <RadioSection />
       <RadioCardSection />

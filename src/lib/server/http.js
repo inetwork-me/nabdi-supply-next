@@ -25,7 +25,7 @@ export function action(handler) {
       return await handler(request, ctx)
     } catch (e) {
       console.error('[action]', e)
-      return fail(e?.code ?? 'server', e?.status ?? 500)
+      return fail(e?.code ?? 'server', e?.status ?? 500, e?.extra ?? {})
     }
   }
 }

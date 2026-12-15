@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icons'
 import { Button } from '@/components/ui/button'
+import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import {
   addDays,
   formatReadout,
@@ -21,12 +22,16 @@ const T = {
   ar: {
     prev: 'الشهر اللي قبل',
     next: 'الشهر الجاي',
+    month: 'الشهر',
+    year: 'السنة',
     weekdays: ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
     ah: 'هـ',
   },
   en: {
     prev: 'Previous month',
     next: 'Next month',
+    month: 'Month',
+    year: 'Year',
     weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
     ah: ' AH',
   },
@@ -51,6 +56,21 @@ function firstOf(calendar, year, month) {
   if (month < 1) return firstOf(calendar, year - 1, 12)
   if (month > 12) return firstOf(calendar, year + 1, 1)
   return calendar === 'hijri' ? fromHijri(year, month, 1) : toISO(new Date(Date.UTC(year, month - 1, 1, 12)))
+}
+
+/** Year list of the header's Year select (DS 139:2407): 1440–1460 AH in Hijri, 2018–2040 in Gregorian, narrowed to the
+ * field's minDate / maxDate when it has them, and always including the visible year. */
+const YEAR_RANGE = { hijri: [1440, 1460], gregorian: [2018, 2040] }
+function yearOptions(calendar, visibleYear, minDate, maxDate, locale) {
+  let [from, to] = YEAR_RANGE[calendar] ?? YEAR_RANGE.gregorian
+  if (minDate) from = monthOf(calendar, minDate).year
+  if (maxDate) to = monthOf(calendar, maxDate).year
+  from = Math.min(from, visibleYear)
+  to = Math.max(to, visibleYear)
+  const t = T[locale] ?? T.en
+  const out = []
+  for (let y = from; y <= to; y++) out.push({ value: String(y), label: calendar === 'hijri' ? `${y}${t.ah}` : String(y) })
+  return out
 }
 
 /** "Jumada II 1448 AH" / «جمادى الآخرة 1448هـ» · "December 2026" / «ديسمبر 2026». */
@@ -214,17 +234,40 @@ export function Calendar({
   }
 
   const title = monthTitle(calendar, ym, locale)
+  const monthOptions = useMemo(
+    () => Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: calendar === 'hijri' ? hijriMonthName(i + 1, locale) : gregorianMonthName(i + 1, locale) })),
+    [calendar, locale],
+  )
+  const years = yearOptions(calendar, ym.year, minDate, maxDate, locale)
   const sub = otherRange(calendar, grid.weeks, locale)
 
   return (
     <div data-slot="calendar" data-calendar={calendar} className={cn('flex w-full flex-col gap-2', className)} {...props}>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-1">
         <Button type="button" variant="outline" size="icon-sm" aria-label={t.prev} onClick={() => shiftMonth(-1)}>
           <Icon name="arrow-left-2" />
         </Button>
-        <div className="flex min-w-0 flex-col items-center text-center" aria-live="polite">
-          <span className="type-label text-foreground">{title}</span>
-          <span className="type-caption text-muted-foreground">{sub}</span>
+        {/* Month + year Selects (DS Calendar 30:1290, example 139:2407): month fills, year 108 px; the arrows still step one month. */}
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
+          <div className="flex w-full items-center gap-1">
+            <ResponsiveSelect
+              value={String(ym.month)}
+              onValueChange={(v) => setAnchor(firstOf(calendar, ym.year, Number(v)))}
+              options={monthOptions}
+              aria-label={t.month}
+              title={t.month}
+              className="min-w-0 flex-1"
+            />
+            <ResponsiveSelect
+              value={String(ym.year)}
+              onValueChange={(v) => setAnchor(firstOf(calendar, Number(v), ym.month))}
+              options={years}
+              aria-label={t.year}
+              title={t.year}
+              className="w-[108px] shrink-0"
+            />
+          </div>
+          <span className="type-caption text-muted-foreground" aria-live="polite">{sub}</span>
         </div>
         <Button type="button" variant="outline" size="icon-sm" aria-label={t.next} onClick={() => shiftMonth(1)}>
           <Icon name="arrow-right-2" />

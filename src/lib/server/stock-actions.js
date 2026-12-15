@@ -6,6 +6,9 @@ import { toHijri } from '@/lib/dates'
 import { listedByBatch } from '@/lib/domain/assistant'
 import { reconcileListingsLocked } from './listings-core'
 import { businessNow } from './procurement'
+import { canUseBranch } from './access'
+import { validateImport } from '@/lib/domain/stock-import'
+import { newProductId, validateProduct } from '@/lib/domain/product-form'
 
 /**
  * Shared stock writes (Stock module, Smart assistant, later Receiving). Each one keeps the batch, a stockDocs record and
@@ -287,4 +290,106 @@ export async function shipSoStockLocked({ soId, picks, partyId = null, userId, a
     return { ...b, qtyOnHand: left, qtyReserved: Math.max(0, (b.qtyReserved ?? 0) - out.get(b.id)), status: left === 0 ? 'sold-out' : b.status }
   }))
   await soMovements('sale', -1, { soId, picks, partyId, userId, at, batchesById })
+}
+
+/**
+ * Create or update a product (Stock › product sheet, v1.3 gaps). Re-checks every field rule (domain/product-form.js).
+ * Field errors → ActionError 'invalidFields' (422) carrying { fields, takenBy: { id, name } }.
+ * A new product starts with no batches and no assistant numbers (avgDaily30/90 and trendPct null).
+ * Returns the stored product.
+ */
+export function saveProduct(input) {
+  return withStoreLock(async () => {
+    const products = await readCollection('products')
+    const existing = input.id ? products.find((p) => p.id === input.id) : null
+    if (input.id && !existing) throw new ActionError('productNotFound', 404)
+    const { errors, takenBy, value } = validateProduct(input, products)
+    if (Object.keys(errors).length) {
+      const e = new ActionError('invalidFields', 422)
+      e.extra = { fields: errors, takenBy: takenBy ? { id: takenBy.id, name: takenBy.name } : null }
+      throw e
+    }
+    let stored
+    if (existing) {
+      const { id: _id, ...fields } = value
+      stored = { ...existing, ...fields }
+      await updateCollection('products', (rows) => rows.map((p) => (p.id === existing.id ? stored : p)))
+    } else {
+      stored = { ...value, id: newProductId(value.name.en, products), avgDaily30: null, avgDaily90: null, trendPct: null }
+      const { id, code, aliases, name, category, unit, packSize, cartonSize, avgDaily30, avgDaily90, trendPct, leadTimeDays, reorderPoint } = stored
+      stored = { id, code, aliases, name, category, unit, packSize, cartonSize, avgDaily30, avgDaily90, trendPct, leadTimeDays, reorderPoint }
+      await updateCollection('products', (rows) => [...rows, stored])
+    }
+    return stored
+  })
+}
+
+const MAX_IMPORT_ROWS = 5000
+
+/**
+ * Stock › Upload Excel (v1.3 gaps). The browser parsed the file; rows are validated again here with the same rules
+ * (domain/stock-import.js) against the store, using only the branches the user may work in. Ready rows are written:
+ * an existing batch of the same product + branch is topped up, otherwise a new batch is created. One `manual` stockDoc
+ * (source 'import', IMP-<hijri year>-NNN, fileName, branchIds, lines with their own branchId) and one `receive`
+ * movement per line. Rows with errors are skipped. Returns { imported, newBatches, toppedUp, docId, skipped }.
+ */
+export function importBatches({ fileName, rows, user }) {
+  return withStoreLock(async () => {
+    if (!Array.isArray(rows) || rows.length === 0 || rows.length > MAX_IMPORT_ROWS) throw new ActionError('invalidBody')
+    const { today, at } = await nowIso()
+    const [products, org, batches] = await Promise.all([readCollection('products'), readCollection('org'), readCollection('batches')])
+    const branches = (org.branches ?? []).filter((b) => canUseBranch(user, b.id))
+    const clean = rows.map((r) => ({
+      row: Number(r?.row) || 0,
+      code: r?.code ?? null,
+      batchNo: r?.batchNo ?? null,
+      branch: r?.branch ?? null,
+      qty: r?.qty ?? null,
+      unitCost: r?.unitCost ?? null,
+      sellingPrice: r?.sellingPrice ?? null,
+      expiry: r?.expiry ?? null,
+    }))
+    const result = validateImport(clean, { products, branches, batches, today })
+    const ready = result.rows.filter((r) => r.ok)
+    if (!ready.length) throw new ActionError('nothingToImport', 422)
+
+    const year = toHijri(today).year
+    const docs = await readCollection('stockDocs')
+    const docId = nextDocNo(docs.filter((d) => String(d.id).startsWith('IMP-')).map((d) => d.id), 'IMP', year)
+    const branchIds = [...new Set(ready.map((r) => r.branchId))]
+    const name = String(fileName ?? '').slice(0, 120) || null
+    await updateCollection('stockDocs', (list) => [
+      ...list,
+      {
+        id: docId,
+        type: 'manual',
+        source: 'import',
+        fileName: name,
+        branchId: branchIds[0],
+        branchIds,
+        at,
+        byUserId: user?.id ?? null,
+        reason: null,
+        lines: ready.map((r) => ({ productId: r.productId, batchId: r.batchId, branchId: r.branchId, qty: r.qty })),
+      },
+    ])
+    const tops = new Map(ready.filter((r) => r.topUp).map((r) => [r.batchId, r.qty]))
+    const fresh = ready
+      .filter((r) => !r.topUp)
+      .map((r) => ({ id: r.batchId, productId: r.productId, branchId: r.branchId, qtyOnHand: r.qty, qtyReserved: 0, costHalalas: r.costHalalas, priceHalalas: r.priceHalalas, expiry: r.expiry ?? null, status: 'in-stock', receivedAt: at, providerId: null, stockDocId: docId }))
+    await updateCollection('batches', (list) => [
+      ...list.map((b) => {
+        const q = tops.get(b.id)
+        if (!q) return b
+        return { ...b, qtyOnHand: b.qtyOnHand + q, status: b.status === 'sold-out' || b.status === 'written-off' ? 'in-stock' : b.status }
+      }),
+      ...fresh,
+    ])
+    const first = Number(String(await nextMovementId()).replace(/\D/g, ''))
+    await updateCollection('movements', (list) => [
+      ...list,
+      ...ready.map((r, i) => ({ id: `mv-${String(first + i).padStart(4, '0')}`, at, type: 'receive', productId: r.productId, batchId: r.batchId, branchId: r.branchId, qty: r.qty, ref: { type: 'stockDoc', id: docId }, partyId: null, byUserId: user?.id ?? null })),
+    ])
+    return { imported: ready.length, newBatches: result.newBatches, toppedUp: result.toppedUp, docId, skipped: result.errors }
+  })
 }
