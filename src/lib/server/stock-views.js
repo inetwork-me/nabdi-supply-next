@@ -6,7 +6,7 @@ import {
   productBatchStatus, byExpiry, suggestionFor,
 } from '@/lib/domain/stock-views'
 import { addDays } from '@/lib/dates'
-import { listedByBatch } from '@/lib/domain/assistant'
+import { DEFAULT_THRESHOLDS, listedByBatch } from '@/lib/domain/assistant'
 import { getSession } from './session'
 import { canUseBranch } from './access'
 
@@ -71,9 +71,12 @@ async function formData(state) {
   // v1.3 gaps: the product sheet edits every product field; the Excel import checks codes, aliases, batch numbers and
   // the user's branches in the browser before the route checks again.
   const session = await getSession().catch(() => null)
+  // A product without its own lead time uses the Settings › Assistant thresholds one: the Edit sheet starts from that
+  // value (the field is required), so saving an untouched product never fails on a blank the user didn't leave.
+  const leadDefault = state.thresholds?.leadTimeDays ?? DEFAULT_THRESHOLDS.leadTimeDays
   const productsFull = Object.values(state.productsById).map((p) => ({
     id: p.id, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
-    packSize: p.packSize, cartonSize: p.cartonSize, leadTimeDays: p.leadTimeDays, reorderPoint: p.reorderPoint,
+    packSize: p.packSize, cartonSize: p.cartonSize, leadTimeDays: p.leadTimeDays ?? leadDefault, reorderPoint: p.reorderPoint,
     avgDaily30: p.avgDaily30 ?? null, avgDaily90: p.avgDaily90 ?? null, trendPct: p.trendPct ?? null,
   }))
   return {

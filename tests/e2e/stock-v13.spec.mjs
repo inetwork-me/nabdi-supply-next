@@ -63,6 +63,21 @@ test.describe('writes', () => {
     expect(errors).toEqual([])
   })
 
+  // v1.4: most seeded products have no lead time of their own (the Settings one applies). The sheet starts from that
+  // value, so saving an untouched product never fails on a required field the user didn't leave blank.
+  test('edit a product without its own lead time: starts from the Settings one and saves · en', async ({ page }) => {
+    const errors = trackErrors(page)
+    await page.goto('/en/stock/products/prd-saline-500')
+    const sheet = page.getByRole('dialog', { name: 'Edit product' })
+    await clickUntil(page.getByRole('button', { name: 'Edit product' }).first(), sheet)
+    await expect(sheet.getByLabel('Supplier lead time (days)')).toHaveValue('3')
+    await sheet.getByLabel('Name in English').fill('Saline 0.9% 500 ml bag')
+    await sheet.getByRole('button', { name: 'Save changes' }).click()
+    await expect(sheet).toBeHidden()
+    await expect(page.getByText('Saline 0.9% 500 ml bag').first()).toBeVisible()
+    expect(errors).toEqual([])
+  })
+
   test('upload Excel: some errors → import the good rows → Movements · ar', async ({ page }) => {
     const errors = trackErrors(page)
     await page.goto('/ar/stock')
