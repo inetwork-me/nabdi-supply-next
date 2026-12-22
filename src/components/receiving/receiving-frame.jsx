@@ -78,7 +78,7 @@ export function ReceivingPageTop({ tab, onExport }) {
         <Tabs value={tab} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {RECEIVING_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'receipts' ? 'rcv-tab-receipts' : s.key === 'returns' ? 'rcv-tab-returns' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

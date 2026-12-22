@@ -265,7 +265,7 @@ export function NewRfqView({ data }) {
           </Card>
 
           <ActionGroup className="justify-end gap-3 max-lg:order-5">
-            <Button type="button" variant="outline" onClick={() => submit('draft')} loading={pending === 'draft'} disabled={!!pending}>
+            <Button type="button" variant="outline" onClick={() => submit('draft')} loading={pending === 'draft'} disabled={!!pending} data-tour="rfq-save-draft">
               {t('actions.saveDraft')}
             </Button>
             <Button type="button" onClick={trySend} disabled={!!pending} data-tour="rfq-send">

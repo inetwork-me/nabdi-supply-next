@@ -108,19 +108,19 @@ export function RfqDetailView({ data }) {
   ]
 
   const closeBtn = (cls) => (
-    <Button variant="outline" onClick={() => setOpen(true)} className={cls}>
+    <Button variant="outline" onClick={() => setOpen(true)} className={cls} data-tour="rfq-close">
       <Icon name="close-circle" size={16} />
       {t('actions.closeRfq')}
     </Button>
   )
-  const compareBtn = (cls) =>
+  const compareBtn = (cls, tour) =>
     hasOffers ? (
-      <Button className={cls} onClick={() => router.push(compareHref)}>
+      <Button className={cls} onClick={() => router.push(compareHref)} data-tour={tour}>
         <Icon name="arrow-swap-horizontal" size={16} />
         {t('actions.compareOffers')}
       </Button>
     ) : (
-      <Button className={cls} disabled>
+      <Button className={cls} disabled data-tour={tour}>
         <Icon name="arrow-swap-horizontal" size={16} />
         {t('actions.compareOffers')}
       </Button>
@@ -135,7 +135,7 @@ export function RfqDetailView({ data }) {
         primary={hasOffers ? { label: t('actions.compareOffers'), icon: 'arrow-swap-horizontal', href: compareHref } : undefined}
       />
 
-      <Card className="gap-5">
+      <Card className="gap-5" data-tour="rfq-detail-status">
         <div className="flex items-start gap-3">
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <CardTitle>{t('detail.statusTitle')}</CardTitle>
@@ -146,7 +146,7 @@ export function RfqDetailView({ data }) {
         <Stepper steps={STEPS.map((s) => ({ label: t(`detail.steps.${s}`) }))} current={stepIndex(r.status) + (r.status === 'closed' ? 1 : 0)} label={t('detail.statusTitle')} />
       </Card>
 
-      <Card className="gap-4">
+      <Card className="gap-4" data-tour="rfq-detail-items">
         <CardHeader>
           <CardTitle>{t('detail.itemsTitle')}</CardTitle>
           <CardDescription>{t('detail.itemsSubtitle', { products: f.products(data.items.length) })}</CardDescription>
@@ -158,7 +158,7 @@ export function RfqDetailView({ data }) {
       </Card>
 
       <div className="grid items-stretch gap-6 lg:grid-cols-2">
-        <Card className="h-full gap-3">
+        <Card className="h-full gap-3" data-tour="rfq-detail-offers">
           <CardHeader>
             <CardTitle>{t('detail.offersTitle')}</CardTitle>
             <CardDescription>{t('detail.offersSubtitle', { offers: offersText })}</CardDescription>
@@ -184,7 +184,7 @@ export function RfqDetailView({ data }) {
           ) : (
             <p className="py-6 type-body-sm text-muted-foreground">{t('detail.noOffers_proposed')}</p>
           )}
-          <div className="mt-auto pt-1">{compareBtn('w-full')}</div>
+          <div className="mt-auto pt-1">{compareBtn('w-full', 'rfq-compare')}</div>
         </Card>
 
         <Card className="h-full gap-3">
@@ -219,7 +219,7 @@ export function RfqDetailView({ data }) {
           </ResponsiveDialogHeader>
           <ResponsiveDialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>{t('actions.cancel')}</Button>
-            <Button onClick={doClose} loading={pending} disabled={pending}>{t('closeDialog_proposed.confirm')}</Button>
+            <Button onClick={doClose} loading={pending} disabled={pending} data-tour="rfq-close-confirm">{t('closeDialog_proposed.confirm')}</Button>
           </ResponsiveDialogFooter>
         </ResponsiveDialogContent>
       </ResponsiveDialog>

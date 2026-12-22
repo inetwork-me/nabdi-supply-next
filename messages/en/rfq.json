@@ -396,6 +396,118 @@
           "text": "Offers sent went up by one, and the request in the table now shows Offer sent."
         }
       }
+    },
+    "draft": {
+      "title": "Save an RFQ and finish it later",
+      "summary": "Start an RFQ, save it as a draft and come back to it from My RFQs. Creates a real draft on the demo data; nothing reaches the providers.",
+      "done": "You saved the RFQ as a draft and opened it again. Providers get nothing until you press Send RFQ.",
+      "steps": {
+        "open": {
+          "title": "New RFQ",
+          "text": "Press New RFQ."
+        },
+        "product": {
+          "title": "Choose the product",
+          "text": "Choose the product from the list."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the quantity, then press Next."
+        },
+        "save": {
+          "title": "Save it as a draft",
+          "text": "Not ready to send it? Press Save draft."
+        },
+        "row": {
+          "title": "Your draft is here",
+          "text": "We filtered My RFQs to drafts; yours is here as Draft. Press it to carry on."
+        },
+        "back": {
+          "title": "Pick up where you left off",
+          "text": "Your products and quantities are as you left them. Change what you need, then press Next."
+        },
+        "finish": {
+          "title": "Send it when ready",
+          "text": "When you’re done, press Send RFQ, or save the draft again. Press Finish."
+        }
+      }
+    },
+    "track": {
+      "title": "Follow an RFQ",
+      "summary": "Open an RFQ you sent and see where it is: its status, the products and the offers received. Read only; nothing changes.",
+      "done": "You saw the RFQ’s status and the offers received. When you have enough offers, compare them and award the best fit.",
+      "steps": {
+        "open": {
+          "title": "Open the RFQ",
+          "text": "Press the highlighted RFQ in My RFQs."
+        },
+        "status": {
+          "title": "RFQ status",
+          "text": "The steps show where it is: sent, offers in, awarded, closed. Below them: how many providers saw it and the time left. Press Next."
+        },
+        "items": {
+          "title": "Requested products",
+          "text": "Each product and its quantity, how many offers it got and the best price. Press Next."
+        },
+        "offers": {
+          "title": "Offers received",
+          "text": "Each provider’s offer and total; the best one is highlighted. Press Next."
+        },
+        "compare": {
+          "title": "Compare offers",
+          "text": "When you’re ready to decide, press Compare offers to see them side by side and award. Press Finish."
+        }
+      }
+    },
+    "close": {
+      "title": "Close an RFQ",
+      "summary": "Stop taking offers on an open RFQ. The offers you already have are kept. Changes the RFQ’s status on the demo data.",
+      "done": "You closed the RFQ: providers can’t send offers on it, and the offers received are kept. It shows in My RFQs as Closed.",
+      "steps": {
+        "open": {
+          "title": "Open the RFQ",
+          "text": "Press the highlighted RFQ in My RFQs."
+        },
+        "close": {
+          "title": "Close the RFQ",
+          "text": "Press Close RFQ."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Close RFQ in the dialog."
+        },
+        "closed": {
+          "title": "Open RFQs",
+          "text": "You’re back in My RFQs, and Open RFQs went down by one. Press Finish."
+        }
+      }
+    },
+    "incoming": {
+      "title": "Read incoming RFQs and your offers",
+      "summary": "See the market RFQs that match you, and go back to an offer you sent. Read only; nothing changes.",
+      "done": "You saw the RFQs that match you and the offer you sent. If it’s awarded to you, a sales order is created in Sales orders.",
+      "steps": {
+        "tab": {
+          "title": "Incoming RFQs",
+          "text": "Press Incoming RFQs."
+        },
+        "kpis": {
+          "title": "What matches you",
+          "text": "How many RFQs match your products, how many await your offer, and your win rate. Press Next."
+        },
+        "row": {
+          "title": "An offer you sent",
+          "text": "Press an RFQ marked Offer sent to see your offer."
+        },
+        "line": {
+          "title": "Your prices",
+          "text": "Each product with the batch and the price you offered. Press Next."
+        },
+        "terms": {
+          "title": "Your terms",
+          "text": "The delivery time and payment you offered. Press Finish."
+        }
+      }
     }
   }
 }

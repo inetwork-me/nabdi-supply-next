@@ -22,7 +22,8 @@ const crumbNow = (page) => page.getByRole('navigation', { name: 'breadcrumb' }).
 
 /** Reset the demo data (seed → db) on the lead's dev server. */
 function resetData() {
-  execSync('curl -s -X POST -H "x-dev-reset: 1" localhost:3300/api/dev/reset', { stdio: 'ignore' })
+  // E2E_PORT: the same server Playwright uses (worktrees run side by side on their own ports).
+  execSync(`curl -s -X POST -H "x-dev-reset: 1" localhost:${process.env.E2E_PORT ?? '3300'}/api/dev/reset`, { stdio: 'ignore' })
 }
 
 /** Click until `target` shows: the first click can land before hydration on a cold dev compile. */

@@ -304,6 +304,130 @@
           "text": "These are the purchase orders created, one per provider. Follow them from Track purchase orders."
         }
       }
+    },
+    "deals": {
+      "title": "Buy near-expiry deals",
+      "summary": "Batches close to expiry at a lower price. Pick a deal and add it to the cart. Changes the shared cart on the demo data.",
+      "done": "You added a near-expiry deal to the cart at its minimum quantity. When you check out, the provider gets a purchase order. Make sure you can use the quantity before it expires.",
+      "steps": {
+        "tab": {
+          "title": "Open the deals",
+          "text": "Press Near-expiry deals."
+        },
+        "why": {
+          "title": "Why it’s cheaper",
+          "text": "Each card shows the price before and after the discount, the provider and quantity, and when the batch expires. Pick what you can use before it expires, then press Next."
+        },
+        "add": {
+          "title": "Add it to the cart",
+          "text": "Press Add to cart on the first deal."
+        },
+        "cart": {
+          "title": "Open the cart",
+          "text": "Press Cart at the top."
+        },
+        "next": {
+          "title": "Check out when ready",
+          "text": "The deal is now in the cart with the other products. When you’re ready, press Continue to checkout. Press Finish."
+        }
+      }
+    },
+    "buyAgain": {
+      "title": "Order something you bought before",
+      "summary": "See your last price next to the best price now, and order it again at the same quantity. Changes the shared cart on the demo data.",
+      "done": "We added the product to the cart from the cheapest offer now, at your last order’s quantity. Check out from the cart when you’re ready.",
+      "steps": {
+        "tab": {
+          "title": "Bought before",
+          "text": "Press Bought before."
+        },
+        "compare": {
+          "title": "Compare with now",
+          "text": "Here are your last order and last price, and Versus now tells you if it got cheaper or pricier. Press Next."
+        },
+        "menu": {
+          "title": "Product options",
+          "text": "Press ⋯ at the end of the row."
+        },
+        "again": {
+          "title": "Order it again",
+          "text": "Choose Order again. We add the cheapest offer at your last quantity."
+        },
+        "cart": {
+          "title": "Open the cart",
+          "text": "Press Cart at the top."
+        },
+        "next": {
+          "title": "Check out when ready",
+          "text": "The product is in the cart. When you’re ready, press Continue to checkout. Press Finish."
+        }
+      }
+    },
+    "product": {
+      "title": "Compare provider offers for a product",
+      "summary": "Open a product, compare the providers’ offers (price, batch, delivery), choose one, set the quantity and add it to the cart. Changes the shared cart on the demo data.",
+      "done": "You added the offer you chose to the cart at the quantity you typed. Check out from the cart, or request prices if you need a large quantity.",
+      "steps": {
+        "open": {
+          "title": "Open a product",
+          "text": "Press the first product to open its page."
+        },
+        "offers": {
+          "title": "Provider offers",
+          "text": "Each row is one provider’s offer: the batch and its expiry, delivery time and price. The cheapest is in green. Press Next."
+        },
+        "choose": {
+          "title": "Choose an offer",
+          "text": "Press another offer’s row to choose it. The chosen row is highlighted."
+        },
+        "market": {
+          "title": "Market and your stock",
+          "text": "Here are the market’s median price, your stock and daily use, and the assistant’s advice on quantity. Press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the quantity in Quantity. If the one shown suits you, press Next."
+        },
+        "larger": {
+          "title": "A large quantity?",
+          "text": "If you need more than is available or a better price, press Request prices for a larger quantity instead of the cart. For now, press Next."
+        },
+        "add": {
+          "title": "Add it to the cart",
+          "text": "Press Add to cart."
+        },
+        "cart": {
+          "title": "In the cart",
+          "text": "The offer is in the cart under its provider. Press Finish."
+        }
+      }
+    },
+    "cart": {
+      "title": "Edit the cart",
+      "summary": "Change a product’s quantity in the cart or remove it before you check out. The cart is shared by everyone who buys for your business, and the change is real on the demo data.",
+      "done": "You edited the cart: the quantity and each provider’s total were updated. The cart is shared, so your colleagues see the same change.",
+      "steps": {
+        "open": {
+          "title": "Open the cart",
+          "text": "Press Cart at the top."
+        },
+        "split": {
+          "title": "Split by provider",
+          "text": "Each provider has its own card and purchase order, with its delivery date. Press Next."
+        },
+        "qty": {
+          "title": "Change the quantity",
+          "text": "Press + or − to increase or decrease it. It can’t go below the offer’s minimum."
+        },
+        "remove": {
+          "title": "Remove a product",
+          "text": "The bin next to a product removes it from the cart. Press Next."
+        },
+        "next": {
+          "title": "The summary",
+          "text": "Here is the total with VAT. When you’re ready, press Continue to checkout. Press Finish."
+        }
+      }
     }
   }
 }

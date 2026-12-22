@@ -104,3 +104,82 @@ test('role filtering: Sales does not see the receiving tours', async ({ page, re
   await expect(page.locator('[data-tour-row^="receiving."]')).toHaveCount(0)
   await resetData(request)
 })
+
+// v1.4 tours: save a receipt as a draft, read a receipt, cancel a return. As Stock.
+const nextText = (page) => card(page).locator('button').filter({ hasText: /^(التالي|خلّصت|Next|Finish)$/ }).click()
+const notExplained = (page) => expect(page.locator('[data-tour-host] [data-tour-explain]')).toHaveCount(0)
+async function finishTour(page, request, locale, id) {
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
+  await expect.poll(async () => (await (await request.get('/api/users/u-saad')).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+}
+
+for (const locale of LOCALES) {
+  test(`receiving.draft runs every step as Stock (${locale})`, async ({ page, request }) => {
+    test.setTimeout(90000)
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, 'u-saad')
+    await startFromHelp(page, locale, 'receiving.draft')
+    await expectStep(page, 'open')
+    await visibleTarget(page, 'rcv-row').click()
+    await expectStep(page, 'received')
+    await visibleTarget(page, 'rcv-line-received').locator('input').first().fill('5')
+    await nextText(page)
+    await expectStep(page, 'save')
+    await visibleTarget(page, 'rcv-save-draft').click()
+    await expectStep(page, 'saved')
+    await notExplained(page)
+    await expect(visibleTarget(page, 'rcv-row')).toContainText(locale === 'ar' ? 'فيه مسودة استلام' : 'Draft receipt saved')
+    await shot(page, `receiving.draft__${locale}__last`)
+    await nextText(page)
+    await finishTour(page, request, locale, 'receiving.draft')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`receiving.receipts runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, 'u-saad')
+    await startFromHelp(page, locale, 'receiving.receipts')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'rcv-tab-receipts').click()
+    await expectStep(page, 'row')
+    await visibleTarget(page, 'rcv-receipt-row').click()
+    for (const key of ['sheet', 'line', 'return']) {
+      await expectStep(page, key)
+      await notExplained(page)
+      if (key === 'line') await shot(page, `receiving.receipts__${locale}__middle`)
+      await nextText(page)
+    }
+    await finishTour(page, request, locale, 'receiving.receipts')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`receiving.cancelReturn runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, 'u-saad')
+    await startFromHelp(page, locale, 'receiving.cancelReturn')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'rcv-tab-returns').click()
+    await expectStep(page, 'menu')
+    await visibleTarget(page, 'rcv-return-menu').click()
+    await expectStep(page, 'pick')
+    await visibleTarget(page, 'rcv-cancel-return').click()
+    await expectStep(page, 'confirm')
+    await shot(page, `receiving.cancelReturn__${locale}__middle`)
+    // the Next dev badge (bottom-left) can cover a dialog footer in Arabic
+    await visibleTarget(page, 'rcv-cancel-return-confirm').click({ force: true })
+    await expectStep(page, 'result')
+    await notExplained(page)
+    await nextText(page)
+    await finishTour(page, request, locale, 'receiving.cancelReturn')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}

@@ -57,7 +57,7 @@ export function PoDetailView({ data }) {
     : canApprove
     ? { label: t('actions.approveOrder'), icon: 'tick-circle', onClick: () => query.set({ approve: po.id }) }
     : receivable
-      ? { label: t('actions.receiveShipment'), icon: 'tick-circle', href: `/receiving/${po.id}` }
+      ? { label: t('actions.receiveShipment'), icon: 'tick-circle', href: `/receiving/${po.id}`, tour: 'po-receive' }
       : null
   const print = () => (typeof window !== 'undefined' ? window.print() : null)
   const headerActions = [
@@ -79,7 +79,7 @@ export function PoDetailView({ data }) {
     ),
     primary &&
       (primary.href ? (
-        <Button key="p" asChild>
+        <Button key="p" asChild data-tour={primary.tour}>
           <Link href={primary.href}>
             <Icon name={primary.icon} size={16} />
             {primary.label}
@@ -234,7 +234,7 @@ function ItemsCard({ data, f }) {
     },
   ]
   return (
-    <Card className="min-w-0 gap-4">
+    <Card className="min-w-0 gap-4" data-tour="po-items">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.items.title')}</CardTitle>
         <CardDescription>{subtitle}</CardDescription>
@@ -335,7 +335,7 @@ function DeliveryCard({ data, f, className }) {
   const twin = f.twin(po.expectedAt)
   const deliverTo = [f.pick(data.branch?.name), f.pick(data.store)].filter(Boolean).join(' · ')
   return (
-    <Card className={cn('h-full gap-3', className)}>
+    <Card className={cn('h-full gap-3', className)} data-tour="po-delivery">
       <CardTitle as="h2">{t('detail.delivery.title')}</CardTitle>
       <dl className="flex flex-col gap-2">
         <KeyValue label={t('detail.delivery.deliverTo')} value={deliverTo || '—'} />

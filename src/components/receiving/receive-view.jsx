@@ -352,7 +352,7 @@ export function ReceiveView({ data }) {
       </div>
       <div className="flex justify-end max-md:*:flex-1">
         <ActionGroup className="max-md:w-full max-md:flex-nowrap max-md:*:h-11 max-md:*:flex-1">
-          <Button variant="outline" onClick={saveDraft} loading={pending === 'draft'} disabled={!!pending}>
+          <Button variant="outline" onClick={saveDraft} loading={pending === 'draft'} disabled={!!pending} data-tour="rcv-save-draft">
             {t('actions.saveDraft')}
           </Button>
           <Button onClick={() => check() && setConfirmOpen(true)} disabled={!!pending} data-tour="rcv-confirm">

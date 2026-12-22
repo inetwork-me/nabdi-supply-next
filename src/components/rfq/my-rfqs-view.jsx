@@ -83,6 +83,10 @@ export function MyRfqsView({ data }) {
   const pg = paginate(data.rows, query.get('page'), PAGE_SIZE)
   // v1.2 tours: the newest request (highest id, e.g. the one just sent) gets the `rfq-list-newest` hook.
   const newestId = data.rows.reduce((m, r) => (r.status !== 'draft' && String(r.id) > String(m ?? '') ? r.id : m), null)
+  // v1.4 tours: the newest draft (rfq.draft) and the first open request with offers, else sent (rfq.track / rfq.close).
+  const draftId = data.rows.reduce((m, r) => (r.status === 'draft' && String(r.id) > String(m ?? '') ? r.id : m), null)
+  const openId = (pg.rows.find((r) => r.status === 'offers-in') ?? pg.rows.find((r) => r.status === 'sent'))?.id
+  const rowTour = (r) => (r.id === newestId ? 'rfq-list-newest' : r.id === draftId ? 'rfq-row-draft' : r.id === openId ? 'rfq-row-open' : undefined)
   const k = data.kpis
 
   const scopeText = (r) => {
@@ -150,7 +154,7 @@ export function MyRfqsView({ data }) {
       {/* 768: the filter bar comes before the stats (frame order). */}
       <StockFilters variant="mobile" {...filterProps} />
       <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
-        <StatCard label={t('kpi.openRfqs')} icon="document-text" value={f.n(k.open)} delta={k.closingWeek ? f.n(k.closingWeek) : undefined} caption={k.closingWeek ? t('kpi.closingThisWeek', { count: f.n(k.closingWeek) }) : undefined} />
+        <StatCard data-tour="rfq-kpi-open" label={t('kpi.openRfqs')} icon="document-text" value={f.n(k.open)} delta={k.closingWeek ? f.n(k.closingWeek) : undefined} caption={k.closingWeek ? t('kpi.closingThisWeek', { count: f.n(k.closingWeek) }) : undefined} />
         <StatCard label={t('kpi.offersReceived')} icon="calendar-tick" trend="up" value={f.n(k.offers30)} delta={k.offers7 ? `+${f.n(k.offers7)}` : undefined} caption={t('kpi.last30Days')} />
         <StatCard label={t('kpi.averageSaving')} icon="wallet-money" trend="up" value={k.avgSaving != null ? formatPercent(k.avgSaving, { locale: 'en' }) : '—'} delta={signedPct(k.avgSavingDelta)} tone={k.avgSavingDelta != null && k.avgSavingDelta < 0 ? 'destructive' : undefined} caption={t('kpi.vsLastPrice')} />
         <StatCard label={t('kpi.awaitingAward')} icon="tick-circle" value={f.n(k.awaiting)} delta={k.awaitingPast ? f.n(k.awaitingPast) : undefined} caption={t('kpi.readyToCompare')} />
@@ -162,7 +166,7 @@ export function MyRfqsView({ data }) {
         ) : (
           <>
             <DataTable
-              columns={columns} rows={pg.rows} caption={t('tabs.mine')} rowHref={rowHref} rowTour={(r) => (r.id === newestId ? 'rfq-list-newest' : undefined)}
+              columns={columns} rows={pg.rows} caption={t('tabs.mine')} rowHref={rowHref} rowTour={rowTour}
               rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.title)}`} actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} label={t('actions.more')} />}
             />

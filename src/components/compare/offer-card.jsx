@@ -24,7 +24,7 @@ function Term({ label, value }) {
   )
 }
 
-export function OfferCard({ card, productsCount, primary, awarded, isWinner, onAward, onOpenPo }) {
+export function OfferCard({ card, productsCount, primary, awarded, isWinner, onAward, onOpenPo, tour }) {
   const f = useCompareFormat()
   const { t } = f
   const tag = card.tag
@@ -91,12 +91,12 @@ export function OfferCard({ card, productsCount, primary, awarded, isWinner, onA
           </div>
         </dl>
         {awarded && isWinner ? (
-          <Button className="w-full" onClick={onOpenPo}>
+          <Button className="w-full" onClick={onOpenPo} data-tour="cmp-open-po">
             <Icon name="document-text" size={16} />
             {t('actions.openPo')}
           </Button>
         ) : (
-          <Button className="w-full" variant={primary && card.canAward ? 'default' : 'outline'} disabled={!card.canAward} onClick={onAward} aria-label={`${t('actions.awardThis')} · ${f.pick(card.provider)}`}>
+          <Button className="w-full" variant={primary && card.canAward ? 'default' : 'outline'} disabled={!card.canAward} onClick={onAward} data-tour={tour} aria-label={`${t('actions.awardThis')} · ${f.pick(card.provider)}`}>
             <Icon name="tick-circle" size={16} />
             {t('actions.awardThis')}
           </Button>

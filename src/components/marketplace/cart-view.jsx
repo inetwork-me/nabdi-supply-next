@@ -73,7 +73,7 @@ export function CartView({ data }) {
             <AlertTitle>{t('cart.splitTitle', { count: data.providerCount })}</AlertTitle>
             <AlertDescription>{t('cart.splitBody')}</AlertDescription>
           </Alert>
-          {data.groups.map((g) => (
+          {data.groups.map((g, gi) => (
             <Card key={g.providerId} className="min-w-0 gap-4" aria-labelledby={`prov-${g.providerId}`}>
               <div className="flex flex-col gap-1">
                 <CardTitle as="h2" id={`prov-${g.providerId}`}>{f.pick(g.provider?.name)}</CardTitle>
@@ -82,9 +82,9 @@ export function CartView({ data }) {
                 </p>
               </div>
               <ul className="flex flex-col gap-3">
-                {g.lines.map((l) => (
+                {g.lines.map((l, li) => (
                   <li key={l.offerId}>
-                    <CartLine line={l} f={f} cart={cart} />
+                    <CartLine line={l} f={f} cart={cart} tour={gi === 0 && li === 0 ? 'mkt-cart-line' : undefined} />
                   </li>
                 ))}
               </ul>
@@ -129,7 +129,7 @@ export function CartView({ data }) {
 }
 
 /** One Cart Item with a local quantity that posts 400 ms after the last stepper click (the server clamps). */
-function CartLine({ line, f, cart }) {
+function CartLine({ line, f, cart, tour }) {
   const { t } = f
   const [qty, setQty] = React.useState(line.qty)
   const [seen, setSeen] = React.useState(line.qty)
@@ -150,7 +150,7 @@ function CartLine({ line, f, cart }) {
     timer.current = setTimeout(() => cart.setQty(line.offerId, v, product), 400)
   }
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2" data-tour={tour}>
       <CartItem
         icon={categoryIcon(product.category)}
         title={f.pick(product.name)}
