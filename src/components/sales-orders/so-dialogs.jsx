@@ -114,7 +114,7 @@ export function CancelSoDialog({ order, open, onOpenChange }) {
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             {t('cancelDialog_proposed.keep')}
           </Button>
-          <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending}>
+          <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending} data-tour="so-cancel-confirm">
             {t('cancelDialog_proposed.confirm')}
           </Button>
         </ResponsiveDialogFooter>

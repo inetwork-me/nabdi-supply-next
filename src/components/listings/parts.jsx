@@ -25,14 +25,14 @@ export function ListingBadge({ status }) {
 }
 
 /** Ghost sm `more` icon button opening a menu (DropdownMenu ≥768, Bottom Sheet below). */
-export function RowMenu({ title, items }) {
+export function RowMenu({ title, items, tour }) {
   const t = useTranslations('listings.actions')
   return (
     <ResponsiveMenu
       title={title}
       items={items}
       trigger={
-        <Button variant="ghost" size="icon-sm" aria-label={`${t('more')} · ${title}`}>
+        <Button variant="ghost" size="icon-sm" aria-label={`${t('more')} · ${title}`} data-tour={tour}>
           <Icon name="more" size={16} />
         </Button>
       }

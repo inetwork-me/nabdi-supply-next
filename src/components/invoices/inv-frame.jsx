@@ -52,17 +52,17 @@ export function InvPageTop({ tab, exportHref, onExport, onRecord }) {
       title={t('title')}
       actions={[
         exportBtn,
-        <Button key="r" onClick={onRecord} disabled={!onRecord}>
+        <Button key="r" onClick={onRecord} disabled={!onRecord} data-tour="inv-record-top">
           <Icon name="wallet-money" size={16} />
           {t('actions.recordPayment')}
         </Button>,
       ]}
-      primary={{ label: t('actions.recordPayment'), icon: 'wallet-money', onClick: onRecord, disabled: !onRecord }}
+      primary={{ label: t('actions.recordPayment'), icon: 'wallet-money', onClick: onRecord, disabled: !onRecord, tour: 'inv-record-top' }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {INVOICE_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'payments' ? 'inv-tab-payments' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

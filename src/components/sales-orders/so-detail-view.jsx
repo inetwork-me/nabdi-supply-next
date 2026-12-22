@@ -65,7 +65,7 @@ export function SoDetailView({ data }) {
 
   const btn = (key, { label, icon, onClick, variant = 'outline', disabled, tooltip }) => {
     const b = (
-      <Button key={key} variant={variant} onClick={onClick} disabled={disabled || busy === key} loading={busy === key} data-tour={{ accept: 'so-accept', decline: 'so-decline', ready: 'so-ready', ship: 'so-ship' }[key]}>
+      <Button key={key} variant={variant} onClick={onClick} disabled={disabled || busy === key} loading={busy === key} data-tour={{ accept: 'so-accept', decline: 'so-decline', ready: 'so-ready', ship: 'so-ship', deliver: 'so-deliver', cancel: 'so-cancel', print: 'so-print' }[key]}>
         <Icon name={icon} size={16} />
         {label}
       </Button>
@@ -105,11 +105,11 @@ export function SoDetailView({ data }) {
         <PageHeader
           title={t('detail.title', { id: ltr(so.id) })}
           actions={primaryBtn ? [...secondary, primaryBtn] : secondary.length ? secondary : undefined}
-          primary={primary && !primary.disabled ? { label: primary.label, icon: primary.icon, onClick: primary.onClick, tour: { accept: 'so-accept', ready: 'so-ready', ship: 'so-ship' }[primary.key] } : undefined}
+          primary={primary && !primary.disabled ? { label: primary.label, icon: primary.icon, onClick: primary.onClick, tour: { accept: 'so-accept', ready: 'so-ready', ship: 'so-ship', deliver: 'so-deliver' }[primary.key] } : undefined}
         />
         {so.status === 'new' && <ReplyAlert data={data} f={f} />}
         {so.status !== 'new' && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" data-tour="so-status">
             <SoBadge display={row.display} label={f.status(row.display)} />
           </div>
         )}
@@ -273,7 +273,7 @@ function DeliveryCard({ data, f }) {
     ? CHANNEL_LABELS.filter((c) => (c.key === 'print' ? so.sentVia.printed : so.sentVia[c.key])).map((c) => c.label[locale]).join(locale === 'ar' ? '، ' : ', ')
     : ''
   return (
-    <Card className="h-full gap-3">
+    <Card className="h-full gap-3" data-tour="so-delivery">
       <CardTitle as="h2">{t('detail.delivery.title')}</CardTitle>
       <dl className="flex flex-col gap-2">
         <KeyValue label={t('detail.delivery.to')} value={to || '—'} />
@@ -343,7 +343,7 @@ function TimelineCard({ data, f }) {
     return t(`detail.timeline_proposed.${e.kind}`)
   }
   return (
-    <Card className="gap-3">
+    <Card className="gap-3" data-tour="so-timeline">
       <CardTitle as="h2">{t('detail.timeline_proposed.title')}</CardTitle>
       <ListRows>
         {data.timeline.map((e, i) => {

@@ -48,25 +48,25 @@ export function ListingDetailView({ data }) {
   const relistHref = row.relistBatchId ? `/listings?sheet=new&product=${encodeURIComponent(row.productId)}&batch=${encodeURIComponent(row.relistBatchId)}` : null
 
   // Header actions per status. Arabic: primary rightmost (ActionGroup).
-  const more = (items) => <RowMenu key="m" title={name} items={items} />
+  const more = (items) => <RowMenu key="m" title={name} items={items} tour="lst-more" />
   let headerActions = []
   let primary = null
   const outline = (key, label, icon, onClick) => (
-    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={key === 'p' ? 'lst-pause' : key === 'r' ? 'lst-resume' : undefined}>
+    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={{ p: 'lst-pause', r: 'lst-resume', x: 'lst-end', e: 'lst-edit-draft' }[key]}>
       <Icon name={icon} size={16} />
       {label}
     </Button>
   )
   const main = (key, label, icon, onClick, href) =>
     href ? (
-      <Button key={key} asChild>
+      <Button key={key} asChild data-tour={key === 'l' ? 'lst-relist' : undefined}>
         <Link href={href}>
           <Icon name={icon} size={16} />
           {label}
         </Link>
       </Button>
     ) : (
-      <Button key={key} onClick={onClick} disabled={busy} data-tour={key === 'e' ? 'lst-edit' : undefined}>
+      <Button key={key} onClick={onClick} disabled={busy} data-tour={key === 'e' ? 'lst-edit' : key === 'p' ? 'lst-publish-draft' : undefined}>
         <Icon name={icon} size={16} />
         {label}
       </Button>
@@ -81,10 +81,10 @@ export function ListingDetailView({ data }) {
   } else if (row.status === 'draft') {
     const del = { key: 'd', label: t('actions.deleteDraft_proposed'), icon: 'trash', variant: 'destructive', onSelect: () => query.set({ del: '1' }) }
     headerActions = [more([del]), outline('e', t('actions.editListing'), 'edit-2', openEdit), main('p', t('actions.publishDraft_proposed'), 'shop', publish)]
-    primary = { label: t('actions.publishDraft_proposed'), icon: 'shop', onClick: publish }
+    primary = { label: t('actions.publishDraft_proposed'), icon: 'shop', onClick: publish, tour: 'lst-publish-draft' }
   } else if (relistHref) {
     headerActions = [main('l', t('actions.relist_proposed'), 'repeat', null, relistHref)]
-    primary = { label: t('actions.relist_proposed'), icon: 'repeat', href: relistHref }
+    primary = { label: t('actions.relist_proposed'), icon: 'repeat', href: relistHref, tour: 'lst-relist' }
   }
 
   return (

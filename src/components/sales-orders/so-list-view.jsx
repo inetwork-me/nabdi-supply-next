@@ -168,7 +168,7 @@ export function SoListView({ data }) {
                 <DataTable
                   columns={columns} rows={pg.rows} caption={t(`tabs.${tab}`)}
                   rowHref={(r) => (tab === 'inProgress' && r.actions.ship ? query.hrefFor({ ship: r.id }) : `/sales-orders/${encodeURIComponent(r.id)}`)}
-                  rowTour={(r) => (r.actions.accept ? 'so-row-new' : r.actions.markReady ? 'so-row-prepare' : undefined)}
+                  rowTour={(r) => (r.actions.accept ? 'so-row-new' : r.actions.markReady ? 'so-row-prepare' : r.actions.deliver ? 'so-row-shipped' : undefined)}
                   rowLabel={(r) => `${r.id} · ${f.pick(r.buyerName)}`}
                   actionsHeader={t('cols.actions')}
                   rowActions={(r) => <RowMenu title={r.id} items={rowMenuItems(r, { f, router, actions, openShip: () => query.set({ ship: r.id }) })} />}

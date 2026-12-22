@@ -118,6 +118,67 @@ test('role filtering: Stock does not see the sales-orders tours', async ({ page,
   await asUser(request, 'u-saad')
   await page.goto('/en/help')
   await page.waitForLoadState('networkidle')
-  for (const id of ['sales-orders.accept', 'sales-orders.ship', 'sales-orders.decline']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  for (const id of ['sales-orders.accept', 'sales-orders.ship', 'sales-orders.decline', 'sales-orders.deliver', 'sales-orders.cancel']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
   await resetData(request)
 })
+
+// v1.4: one tour per flow — mark an order delivered, cancel an accepted order.
+for (const locale of LOCALES) {
+  test(`sales-orders.deliver runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'sales-orders.deliver')
+
+    await expectStep(page, 'open')
+    await shot(page, `sales-orders.deliver__${locale}__first`)
+    const id = (await visibleTarget(page, 'so-row-shipped').innerText()).match(/SO-\d{4}-\d{3}/)?.[0]
+    expect(id).toBeTruthy()
+    await rowLink(page, 'so-row-shipped').click()
+    await expectStep(page, 'tracking')
+    await expect(page).toHaveURL(new RegExp(`/sales-orders/${id}`))
+    await next(page)
+    await expectStep(page, 'print')
+    await next(page)
+    await expectStep(page, 'deliver')
+    await shot(page, `sales-orders.deliver__${locale}__middle`)
+    await visibleTarget(page, 'so-deliver').click()
+
+    await expectStep(page, 'invoice')
+    await expect(visibleTarget(page, 'so-delivery').locator('a[href*="/invoices/"]')).toBeVisible()
+    await next(page)
+    await expectStep(page, 'result')
+    await shot(page, `sales-orders.deliver__${locale}__last`)
+    await finish(page, request, locale, 'sales-orders.deliver')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`sales-orders.cancel runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'sales-orders.cancel')
+
+    await expectStep(page, 'open')
+    await shot(page, `sales-orders.cancel__${locale}__first`)
+    const id = (await visibleTarget(page, 'so-row-prepare').innerText()).match(/SO-\d{4}-\d{3}/)?.[0]
+    expect(id).toBeTruthy()
+    await rowLink(page, 'so-row-prepare').click()
+    await expectStep(page, 'cancel')
+    await visibleTarget(page, 'so-cancel').click()
+    await expectStep(page, 'confirm')
+    await shot(page, `sales-orders.cancel__${locale}__middle`)
+    await visibleTarget(page, 'so-cancel-confirm').click()
+
+    await expectStep(page, 'status')
+    await expect(visibleTarget(page, 'so-status')).toContainText(locale === 'ar' ? 'ملغى' : 'Cancelled')
+    await next(page)
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/sales-orders\/completed/)
+    await shot(page, `sales-orders.cancel__${locale}__last`)
+    await finish(page, request, locale, 'sales-orders.cancel')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}

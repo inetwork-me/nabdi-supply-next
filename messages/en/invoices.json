@@ -395,6 +395,76 @@
           "text": "This is Where it was sent: each channel and when."
         }
       }
+    },
+    "remind": {
+      "title": "Remind a buyer to pay",
+      "summary": "Open an unpaid sales invoice and send the buyer a payment reminder. Sends a real reminder on the demo data.",
+      "done": "You sent the reminder on the channels you chose, with the invoice PDF and link. Where it was sent shows where it went.",
+      "steps": {
+        "open": {
+          "title": "Open an invoice",
+          "text": "Press an unpaid sales invoice to open it."
+        },
+        "balance": {
+          "title": "Payment status",
+          "text": "This shows what the buyer paid and what is left. Press Next."
+        },
+        "remind": {
+          "title": "Remind them",
+          "text": "Press Send a reminder."
+        },
+        "message": {
+          "title": "Message",
+          "text": "The reminder message is filled in. Change it if you like, then press Next."
+        },
+        "channels": {
+          "title": "Where to send it",
+          "text": "Choose WhatsApp, SMS or email, then press Next."
+        },
+        "submit": {
+          "title": "Send",
+          "text": "Press Send invoice."
+        },
+        "result": {
+          "title": "Where it was sent",
+          "text": "This shows where the reminder went and when."
+        }
+      }
+    },
+    "quickRecord": {
+      "title": "Record a payment without opening the invoice",
+      "summary": "Record a payment you got from the Record payment button at the top, pick the invoice from the list, then see it in Payments. Records a real payment on the demo data.",
+      "done": "The payment is on the invoice you picked and its balance went down. It shows in Payments as money in.",
+      "steps": {
+        "open": {
+          "title": "Record payment",
+          "text": "Press Record payment."
+        },
+        "invoice": {
+          "title": "Invoice",
+          "text": "Pick the Invoice the payment is for, then press Next."
+        },
+        "amount": {
+          "title": "Amount",
+          "text": "Amount received is filled with the balance. Change it for a part payment, then press Next."
+        },
+        "method": {
+          "title": "Payment method",
+          "text": "Pick the Payment method, or keep it and press Next."
+        },
+        "submit": {
+          "title": "Save the payment",
+          "text": "Press Record payment."
+        },
+        "payments": {
+          "title": "Payments",
+          "text": "Press Payments to see your payment."
+        },
+        "result": {
+          "title": "Your payment",
+          "text": "Payments lists every payment in and out; press one to open its invoice."
+        }
+      }
     }
   }
 }

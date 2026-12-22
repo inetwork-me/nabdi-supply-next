@@ -201,7 +201,7 @@ export function ListingsView({ data }) {
             <DataTable
               columns={columns} rows={pg.rows} caption={t(`tabs.${tab}`)}
               rowHref={(r) => `/listings/${r.id}`}
-              rowTour={(r, i) => (r.status === 'paused' ? 'lst-row-paused' : i === 0 ? 'lst-row-first' : undefined)}
+              rowTour={(r, i) => (r.status === 'paused' ? 'lst-row-paused' : r.status === 'draft' ? 'lst-row-draft' : r.status === 'ended' && r.relistBatchId ? 'lst-row-relist' : i === 0 ? 'lst-row-first' : undefined)}
               rowLabel={(r) => `${f.pick(r.name)} · ${r.id}`}
               actionsHeader={t('cols.actions')}
               rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}

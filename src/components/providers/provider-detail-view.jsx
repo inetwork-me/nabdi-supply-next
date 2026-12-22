@@ -41,7 +41,7 @@ export function ProviderDetailView({ data }) {
   const actions = [
     hasContact && <MessageMenu key="m" contact={data.contact} title={name} />,
     rfq && (
-      <Button key="r" asChild>
+      <Button key="r" asChild data-tour="prov-request-prices">
         <Link href={rfqHref}>
           <Icon name="document-text" size={16} />
           {t('actions.requestPrices')}
@@ -57,7 +57,7 @@ export function ProviderDetailView({ data }) {
         <PageHeader
           title={name}
           actions={actions.length ? actions : undefined}
-          primary={rfq ? { label: t('actions.requestPrices'), icon: 'document-text', href: rfqHref } : undefined}
+          primary={rfq ? { label: t('actions.requestPrices'), icon: 'document-text', href: rfqHref, tour: 'prov-request-prices' } : undefined}
         />
         <Tags data={data} f={f} />
         {data.variant === 'supplier' && <SupplierStats data={data} f={f} />}
@@ -112,9 +112,9 @@ function Tags({ data, f }) {
   )
 }
 
-function StatGrid({ cards }) {
+function StatGrid({ cards, tour }) {
   return (
-    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour={tour}>
       {cards.map((c) => (
         <StatCard key={c.label} label={c.label} icon={c.icon} value={c.value} delta={c.delta} tone="secondary" caption={c.caption} />
       ))}
@@ -148,6 +148,7 @@ function BuyerStats({ data, f }) {
   const s = data.stats
   return (
     <StatGrid
+      tour="prov-stats"
       cards={[
         { label: t('detail.sos_proposed'), icon: 'receipt-2', value: f.n(s.soCount), delta: f.n(s.soInWindow), caption: t('detail.posInWindow', { count: s.soInWindow }) },
         { label: t('detail.salesTo_proposed'), icon: 'money', value: f.money(s.salesHalalas), delta: '6', caption: t('detail.last6') },
@@ -170,6 +171,7 @@ function DirectoryStats({ data, f }) {
   const p = data.provider
   return (
     <StatGrid
+      tour="prov-stats"
       cards={[
         {
           label: t('detail.nabdiRating'), icon: 'star-1', value: p.rating == null ? '—' : <StarText text={`★ ${f.rating(p.rating)}`} />,
@@ -346,7 +348,7 @@ function PaymentCard({ data, f }) {
   const { t } = f
   const s = data.stats
   return (
-    <Card className="h-full gap-4">
+    <Card className="h-full gap-4" data-tour="prov-payment">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.paymentTitle_proposed')}</CardTitle>
         <CardDescription>{t('detail.paymentSubtitle_proposed')}</CardDescription>

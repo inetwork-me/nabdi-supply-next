@@ -276,7 +276,7 @@ function PaymentCard({ data, f, onRemind, onPay }) {
       </dl>
       <div className="mt-auto flex flex-col gap-2 pt-2">
         {sales && bal.balance > 0 && (
-          <Button variant="outline" className="w-full" onClick={onRemind}>
+          <Button variant="outline" className="w-full" onClick={onRemind} data-tour="inv-remind">
             <Icon name="sms" size={16} />
             {t('actions.sendReminder')}
           </Button>

@@ -65,7 +65,8 @@ export async function getProvidersTab(tab, { q = '', city = 'all', status = 'all
   } else if (tab === 'buyers') {
     const events = eventsOf(b, window)
     const sales = salesByBuyer(events, b.batches)
-    all = b.providers.filter((p) => isBuyer(p, b.sos)).map((p) => buyerRow(p, { sos: b.sos, invoices: b.invoices, payments: b.payments, sales, today: b.today }))
+    // alsoSupplier: their page opens as a supplier (detail variant order), so the buyers tour skips them.
+    all = b.providers.filter((p) => isBuyer(p, b.sos)).map((p) => ({ ...buyerRow(p, { sos: b.sos, invoices: b.invoices, payments: b.payments, sales, today: b.today }), alsoSupplier: isSupplier(p, b.pos) }))
     const before = period === 'all' ? null : salesTotal(eventsOf(b, previousWindow(window)), b.batches)
     kpis = buyerKpis(all, {
       sos: b.sos, invoices: b.invoices, payments: b.payments, salesNow: salesTotal(events, b.batches), salesBefore: before, today: b.today,

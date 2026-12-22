@@ -138,6 +138,102 @@ test('role filtering: Stock does not see the listings tours', async ({ page, req
   await asUser(request, 'u-saad')
   await page.goto('/en/help')
   await page.waitForLoadState('networkidle')
-  for (const id of ['listings.publish', 'listings.nearExpiryDeal', 'listings.manage']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  for (const id of ['listings.publish', 'listings.nearExpiryDeal', 'listings.manage', 'listings.draft', 'listings.end', 'listings.relist']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
   await resetData(request)
 })
+
+// v1.4: one tour per flow — list a draft, remove a listing, list an ended product again.
+for (const locale of LOCALES) {
+  test(`listings.draft runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'listings.draft')
+
+    await expectStep(page, 'open')
+    await shot(page, `listings.draft__${locale}__first`)
+    await visibleTarget(page, 'lst-row-draft').locator('a').first().click()
+    await expectStep(page, 'check')
+    await expect(page).toHaveURL(/\/listings\/lst-\d+/)
+    await next(page)
+    await expectStep(page, 'edit')
+    await expect(visibleTarget(page, 'lst-edit-draft')).toBeVisible()
+    await shot(page, `listings.draft__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'publish')
+    await visibleTarget(page, 'lst-publish-draft').click()
+
+    await expectStep(page, 'result')
+    await expect(visibleTarget(page, 'lst-pause')).toBeVisible()
+    await shot(page, `listings.draft__${locale}__last`)
+    await finish(page, request, locale, 'listings.draft')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`listings.end runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'listings.end')
+
+    await expectStep(page, 'open')
+    await shot(page, `listings.end__${locale}__first`)
+    await visibleTarget(page, 'lst-row-first').locator('a').first().click()
+    await expectStep(page, 'end')
+    // the card takes focus when a step starts; a menu opened in that same instant would close again (a person is slower)
+    await page.waitForTimeout(600)
+    const end = page.locator('[data-tour="lst-end"]:visible')
+    if (await end.count()) {
+      // 768: the action row at the end of the page. The Arabic Next dev badge (bottom-left) can sit over it, and a
+      // forced click still lands on whatever is on top: send the click to the button itself.
+      await end.first().scrollIntoViewIfNeeded()
+      await end.first().dispatchEvent('click')
+    } else {
+      await visibleTarget(page, 'lst-more').click()
+      await page.locator('[role=menuitem]:visible').filter({ hasText: locale === 'ar' ? 'شيل العرض' : 'Remove listing' }).first().click()
+    }
+    await expectStep(page, 'confirm')
+    await shot(page, `listings.end__${locale}__middle`)
+    await visibleTarget(page, 'lst-end-confirm').click()
+
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/listings\/ended/)
+    await shot(page, `listings.end__${locale}__last`)
+    await finish(page, request, locale, 'listings.end')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`listings.relist runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'listings.relist')
+
+    await expectStep(page, 'open')
+    await expect(page.locator('[data-tour-ring]')).toBeVisible()
+    await shot(page, `listings.relist__${locale}__first`)
+    await visibleTarget(page, 'lst-row-relist').locator('a').first().click()
+    await expectStep(page, 'relist')
+    await visibleTarget(page, 'lst-relist').click()
+    await expectStep(page, 'qty')
+    const qty = visibleTarget(page, 'lst-sheet-qty')
+    if (!(await qty.inputValue()).trim()) await qty.fill('1')
+    await next(page)
+    await expectStep(page, 'price')
+    const price = visibleTarget(page, 'lst-sheet-price')
+    if (!/[1-9]/.test(await price.inputValue())) await price.fill('25')
+    await shot(page, `listings.relist__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'publish')
+    await visibleTarget(page, 'lst-sheet-submit').click()
+
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/listings(\?|$)/)
+    await shot(page, `listings.relist__${locale}__last`)
+    await finish(page, request, locale, 'listings.relist')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}

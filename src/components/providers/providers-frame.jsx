@@ -52,7 +52,7 @@ export function ProvidersPageTop({ tab, onExport, onInvite }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {PROVIDER_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'directory' ? 'prov-tab-directory' : undefined}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'directory' ? 'prov-tab-directory' : s.key === 'buyers' ? 'prov-tab-buyers' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}
