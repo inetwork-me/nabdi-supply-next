@@ -68,3 +68,83 @@ test('role filtering: Sales does not see compare.award', async ({ page, request 
   await expect(page.locator('[data-tour-row="compare.award"]')).toHaveCount(0)
   await resetData(request)
 })
+
+// v1.4 tours: read a comparison, award an offer you choose, review the Awarded tab. As Purchasing.
+const notExplained = (page) => expect(page.locator('[data-tour-host] [data-tour-explain]')).toHaveCount(0)
+async function finish(page, request, locale, id) {
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
+  await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+}
+
+for (const locale of LOCALES) {
+  test(`compare.read runs every step (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'compare.read')
+    await expectStep(page, 'open')
+    await visibleTarget(page, 'cmp-row').click()
+    for (const key of ['pick', 'offers', 'partial', 'export']) {
+      await expectStep(page, key)
+      await notExplained(page)
+      if (key === 'offers') await shot(page, `compare.read__${locale}__middle`)
+      await next(page)
+    }
+    await finish(page, request, locale, 'compare.read')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`compare.awardOne runs every step (${locale})`, async ({ page, request }) => {
+    test.setTimeout(90000)
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'compare.awardOne')
+    await expectStep(page, 'open')
+    await visibleTarget(page, 'cmp-row').click()
+    await expectStep(page, 'offers')
+    await next(page)
+    await expectStep(page, 'award')
+    await visibleTarget(page, 'cmp-award-card').click()
+    await expectStep(page, 'notify')
+    await notExplained(page)
+    await shot(page, `compare.awardOne__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'confirm')
+    // the Next dev badge (bottom-left) can cover a dialog footer in Arabic
+    await visibleTarget(page, 'cmp-award-confirm').click({ force: true })
+    await expectStep(page, 'awarded')
+    await expect(visibleTarget(page, 'cmp-awarded')).toContainText('PO-1448-')
+    await next(page)
+    await finish(page, request, locale, 'compare.awardOne')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`compare.awarded runs every step (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'compare.awarded')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'cmp-tab-awarded').click()
+    await expectStep(page, 'saved')
+    await next(page)
+    await expectStep(page, 'row')
+    await visibleTarget(page, 'cmp-awarded-row').click()
+    await expectStep(page, 'result')
+    await notExplained(page)
+    await shot(page, `compare.awarded__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'po')
+    await notExplained(page)
+    await next(page)
+    await finish(page, request, locale, 'compare.awarded')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}

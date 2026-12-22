@@ -119,7 +119,7 @@ export function CancelPoDialog({ poId, onOpenChange }) {
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             {t('confirmCancel_proposed.keep')}
           </Button>
-          <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending}>
+          <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending} data-tour="po-cancel-confirm">
             {t('confirmCancel_proposed.submit')}
           </Button>
         </ResponsiveDialogFooter>

@@ -75,11 +75,11 @@ export function PoListView({ data }) {
     const items = [{ key: 'o', label: t('actions.openOrder_proposed'), icon: 'eye', onSelect: () => router.push(`/purchase-orders/${r.id}`) }]
     if (r.approval?.canApprove) {
       items.push({ key: 'a', label: t('actions.approveOrder'), icon: 'tick-circle', onSelect: () => openApprove(r.id) })
-      items.push({ key: 'b', label: t('actions.sendBack_proposed'), icon: 'arrow-swap-horizontal', onSelect: () => sendBack(r.id) })
+      items.push({ key: 'b', label: t('actions.sendBack_proposed'), icon: 'arrow-swap-horizontal', onSelect: () => sendBack(r.id), tour: 'po-send-back' })
     }
     if (r.status === 'draft') {
       items.push({ key: 's', label: t('actions.resubmit_proposed'), icon: 'send-2', onSelect: () => submit(r.id) })
-      items.push({ key: 'c', label: t('actions.cancelOrder_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => setCancelId(r.id) })
+      items.push({ key: 'c', label: t('actions.cancelOrder_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => setCancelId(r.id), tour: 'po-cancel' })
     }
     if (RECEIVABLE.includes(r.status)) items.push({ key: 'r', label: t('actions.receiveShipment'), icon: 'truck-fast', onSelect: () => router.push(`/receiving/${r.id}`) })
     if (tab === 'completed' && r.status !== 'cancelled') items.push({ key: 'p', label: t('actions.repeatOrder_proposed'), icon: 'repeat', onSelect: () => router.push(repeatHref(r)) })
@@ -149,6 +149,8 @@ export function PoListView({ data }) {
     results: t('filters.results', { count: data.rows.length }),
   }
 
+  // v1.4 tours (purchase-orders.track): an order on its way, else the first one that opens its detail page.
+  const trackRow = tab === 'inProgress' ? (pg.rows.find((x) => x.status === 'shipped') ?? pg.rows.find((x) => !x.approval?.canApprove)) : null
   const emptyTitle = { inProgress: 'states.emptyInProgress_proposed', approval: 'states.emptyApproval_proposed', completed: 'states.emptyCompleted_proposed' }[tab]
   const filtered = [...query.sp.keys()].some((k) => !['page', 'approve'].includes(k))
 
@@ -170,7 +172,7 @@ export function PoListView({ data }) {
               rowLabel={(r) => `${r.id} · ${f.pick(r.provider)}`}
               actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
-              rowTour={(r) => (r === pg.rows.find((x) => x.status === 'draft') ? 'po-row-draft' : r === pg.rows.find((x) => x.approval?.canApprove) ? 'po-row-approve' : undefined)}
+              rowTour={(r) => (r === pg.rows.find((x) => x.status === 'draft') ? 'po-row-draft' : r === pg.rows.find((x) => x.approval?.canApprove) ? 'po-row-approve' : r === trackRow ? 'po-row-track' : undefined)}
             />
             <TableFooter text={t('table.showing', { from: pg.from, to: pg.to, count: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>

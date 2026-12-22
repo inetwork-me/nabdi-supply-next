@@ -221,7 +221,7 @@ export function AwardedView({ data }) {
       <StockFilters variant="mobile" {...filterProps} />
       <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
         <StatCard label={t('kpi.awarded')} icon="tick-circle" value={f.n(k.awarded)} delta={signed(k.awardedDelta, f.n)} caption={t('kpi.last90Days')} />
-        <StatCard label={t('kpi.saved')} icon="wallet-money" value={f.money(k.saved)} delta={signed(k.savedDeltaPct != null ? Math.round(k.savedDeltaPct) : null, (v) => pct(v))} caption={t('kpi.vsLastPrice')} />
+        <StatCard data-tour="cmp-kpi-saved" label={t('kpi.saved')} icon="wallet-money" value={f.money(k.saved)} delta={signed(k.savedDeltaPct != null ? Math.round(k.savedDeltaPct) : null, (v) => pct(v))} caption={t('kpi.vsLastPrice')} />
         <StatCard label={t('kpi.averageSaving')} icon="chart" value={k.avgSaving != null ? pct(k.avgSaving) : '—'} delta={signed(k.avgSavingDelta, pct)} caption={t('kpi.last90Days')} />
         <StatCard
           label={t('kpi.topProvider')} icon="shop"
@@ -239,6 +239,7 @@ export function AwardedView({ data }) {
           <>
             <DataTable
               columns={columns} rows={pg.rows} caption={t('tabs.awarded')} rowHref={href}
+              rowTour={(r, i) => (i === 0 ? 'cmp-awarded-row' : undefined)}
               rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.title)}`} actionsHeader={t('table.rowMenu')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
             />

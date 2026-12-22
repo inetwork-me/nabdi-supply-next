@@ -84,7 +84,7 @@ export function ComparePageTop({ tab, onExport, showExport = true }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('title')}>
             {COMPARE_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'awarded' ? 'cmp-tab-awarded' : undefined}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

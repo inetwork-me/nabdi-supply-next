@@ -236,6 +236,91 @@
           "text": "This is the award summary with the purchase order number. Open it from here or from Purchase orders."
         }
       }
+    },
+    "read": {
+      "title": "Read a price comparison",
+      "summary": "Understand the comparison before you decide: the assistant’s pick, the offer cards, partial offers and the export. Read only; nothing changes.",
+      "done": "You know how to read the comparison. When you decide, award the best offer or the one that suits you.",
+      "steps": {
+        "open": {
+          "title": "Open the comparison",
+          "text": "Press the highlighted RFQ."
+        },
+        "pick": {
+          "title": "The assistant’s pick",
+          "text": "The assistant suggests an offer and says why: cheapest, fastest or longest shelf life. Press Next."
+        },
+        "offers": {
+          "title": "Offers side by side",
+          "text": "Each card is a provider’s offer: the price per product (cheapest in green), expiry, delivery, payment and total. Press Next."
+        },
+        "partial": {
+          "title": "Partial offers",
+          "text": "These cover only some of the products. You can award them for the products they cover. Press Next."
+        },
+        "export": {
+          "title": "Export the comparison",
+          "text": "Want to share it? Export comparison downloads it as a file. Press Finish."
+        }
+      }
+    },
+    "awardOne": {
+      "title": "Award an offer you choose",
+      "summary": "Award an offer other than the assistant’s pick, such as faster delivery or better payment terms. Creates a real purchase order on the demo data.",
+      "done": "You awarded the offer you chose: the provider’s purchase order was created and the RFQ closed. You’ll find it in Purchase orders; over the approval limit, it waits for approval.",
+      "steps": {
+        "open": {
+          "title": "Open the comparison",
+          "text": "Press the highlighted RFQ."
+        },
+        "offers": {
+          "title": "Compare the offers",
+          "text": "Check the prices, delivery and payment on each card, and decide which offer suits you. Press Next."
+        },
+        "award": {
+          "title": "Award this offer",
+          "text": "Press Award this offer on the highlighted offer."
+        },
+        "notify": {
+          "title": "Tell the others",
+          "text": "Keep this ticked so the other providers know their offers weren’t chosen. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm the award",
+          "text": "Check the total and delivery, then press Award and create PO."
+        },
+        "awarded": {
+          "title": "Awarded",
+          "text": "This is the provider you awarded and the purchase order number. Press Finish."
+        }
+      }
+    },
+    "awarded": {
+      "title": "Review what you awarded",
+      "summary": "See how much you saved, and go back to an awarded RFQ and its purchase order. Read only; nothing changes.",
+      "done": "You saw the RFQs you awarded and what you saved. Follow the orders in Purchase orders.",
+      "steps": {
+        "tab": {
+          "title": "Awarded",
+          "text": "Press Awarded."
+        },
+        "saved": {
+          "title": "What you saved",
+          "text": "Saved compares the awards with your last purchase price. Press Next."
+        },
+        "row": {
+          "title": "Open an RFQ",
+          "text": "Press the first RFQ in the list."
+        },
+        "result": {
+          "title": "Who won",
+          "text": "The provider you awarded, and the purchase order number and total. Press Next."
+        },
+        "po": {
+          "title": "The purchase order",
+          "text": "Open purchase order takes you to the order so you can follow it. Press Finish."
+        }
+      }
     }
   }
 }

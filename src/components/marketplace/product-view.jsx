@@ -112,7 +112,7 @@ export function ProductView({ data }) {
         secondary={{ label: t('actions.requestPrices'), icon: 'document-text', href: rfqHref }}
       />
 
-      <Card className="min-w-0 gap-4">
+      <Card className="min-w-0 gap-4" data-tour="mkt-offers">
         <div className="flex flex-col gap-1">
           <CardTitle as="h2">{t('product.offers.title')}</CardTitle>
           <CardDescription className="type-body-sm text-muted-foreground">{t('product.offers.caption', { count: data.offers.length })}</CardDescription>
@@ -121,6 +121,7 @@ export function ProductView({ data }) {
           columns={columns} rows={data.offers} caption={t('product.offers.title')}
           selectedKeys={[chosenId]}
           onRowClick={(o) => choose(o.id)}
+          rowTour={(o) => (o === data.offers.find((x) => x.id !== chosenId) ? 'mkt-offer-row' : undefined)}
           actionsHeader={t('product.offers.cols.actions')}
           className="[&_tr[data-state=selected]]:bg-primary-soft [&_tr[data-state=selected]>td:first-child]:shadow-[inset_-3px_0_0_var(--color-primary)] ltr:[&_tr[data-state=selected]>td:first-child]:shadow-[inset_3px_0_0_var(--color-primary)]"
           rowActions={(o) => (
@@ -160,7 +161,7 @@ function MarketCard({ data, f, unit }) {
   const m = data.market
   const a = data.advice
   return (
-    <Card className="h-full min-w-0 gap-4">
+    <Card className="h-full min-w-0 gap-4" data-tour="mkt-market">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('product.market.title')}</CardTitle>
         <CardDescription className="type-body-sm text-muted-foreground">{t('product.market.caption')}</CardDescription>
@@ -237,7 +238,7 @@ function BuyCard({ offer, product, defaultQty, f, rfqHref }) {
         <Field data-invalid={!!error || undefined}>
           <FieldLabel required htmlFor="buy-qty">{t('product.buy.qtyLabel', { unit: f.unit(unit, 1) })}</FieldLabel>
           <Input
-            id="buy-qty" inputMode="numeric" autoComplete="off" value={text}
+            id="buy-qty" data-tour="mkt-buy-qty" inputMode="numeric" autoComplete="off" value={text}
             aria-invalid={!!error || undefined} aria-describedby="buy-qty-d"
             onChange={(e) => {
               setText(e.target.value.replace(/[^\d]/g, ''))
@@ -266,11 +267,11 @@ function BuyCard({ offer, product, defaultQty, f, rfqHref }) {
         </SummaryBox>
         <div className="flex-1" />
         <div className="flex flex-col gap-2">
-          <Button type="submit" className="w-full max-md:h-11" disabled={saving || !offer.live}>
+          <Button type="submit" className="w-full max-md:h-11" disabled={saving || !offer.live} data-tour="mkt-buy-add">
             <Icon name="shopping-cart" size={16} />
             {t('actions.addToCart')}
           </Button>
-          <Button variant="outline" className="w-full max-md:h-11" asChild>
+          <Button variant="outline" className="w-full max-md:h-11" asChild data-tour="mkt-buy-rfq">
             <Link href={`${rfqHref}${qty ? `&qty=${qty}` : ''}`}>
               <Icon name="document-text" size={16} />
               {t('actions.requestPricesLarger')}

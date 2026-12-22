@@ -65,7 +65,7 @@ function ReturnsInner({ data }) {
   const menu = (r) => [
     r.grnId && { key: 'grn', label: t('rowMenu_proposed.viewReceipt'), icon: 'document-text', onSelect: () => router.push(`/receiving/receipts?grn=${encodeURIComponent(r.grnId)}`) },
     ...contactMenuItems(r.contact, t),
-    r.cancellable && { key: 'x', label: t('rowMenu_proposed.cancelReturn'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: () => setCancelling(r) },
+    r.cancellable && { key: 'x', label: t('rowMenu_proposed.cancelReturn'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: () => setCancelling(r), tour: 'rcv-cancel-return' },
   ].filter(Boolean)
 
   const columns = [
@@ -86,7 +86,7 @@ function ReturnsInner({ data }) {
     <>
       <ReceivingPageTop tab="returns" onExport={onExport} />
       <KpiRow>
-        <StatCard label={t('kpi.openReturns')} icon="refresh" value={f.n(k.open)} delta={f.n(k.open)} caption={t('kpi.awaitingProviderReply')} />
+        <StatCard data-tour="rcv-kpi-open" label={t('kpi.openReturns')} icon="refresh" value={f.n(k.open)} delta={f.n(k.open)} caption={t('kpi.awaitingProviderReply')} />
         <StatCard label={t('kpi.returnsValue')} icon="wallet-money" value={f.money(k.valueHalalas)} delta={f.n(k.valueCount)} caption={t('kpi.last90Days')} />
         <StatCard label={t('kpi.credited')} icon="money-recive" value={f.money(k.creditedHalalas)} delta={f.n(k.creditedCount)} caption={t('kpi.withProviders')} />
         <StatCard label={t('kpi.avgResolution')} icon="timer-1" value={k.avgDays == null ? '—' : t('kpi.days', { days: k.avgDays })} delta={signed(k.avgDelta)} caption={t('kpi.requestToReply')} />
@@ -103,7 +103,7 @@ function ReturnsInner({ data }) {
             <DataTable
               columns={columns} rows={pg.rows} caption={t('tabs.returns')} selectedKeys={highlight ? [highlight] : []}
               onRowClick={(r) => query.set({ ret: r.id })} actionsHeader={t('actions.more')}
-              rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
+              rowActions={(r) => <RowMenu title={r.id} items={menu(r)} tour={r === pg.rows.find((x) => x.cancellable) ? 'rcv-return-menu' : undefined} />}
               rowTour={(r, i) => (i === 0 ? 'rcv-return-row' : undefined)}
             />
             <TableFooter text={t('footer.returns', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
@@ -150,7 +150,7 @@ function CancelReturnDialog({ ret, onOpenChange, f }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={pending}>{t('cancelReturn_proposed.keep')}</AlertDialogCancel>
-            <Button type="button" variant="destructive" onClick={onConfirm} loading={pending} disabled={pending}>
+            <Button type="button" variant="destructive" onClick={onConfirm} loading={pending} disabled={pending} data-tour="rcv-cancel-return-confirm">
               {t('cancelReturn_proposed.confirm')}
             </Button>
           </AlertDialogFooter>

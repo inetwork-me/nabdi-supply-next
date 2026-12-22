@@ -308,6 +308,87 @@
           "text": "Here is the new Order status and who it’s waiting for."
         }
       }
+    },
+    "track": {
+      "title": "Follow a purchase order",
+      "summary": "Open a purchase order and see where it is: status, products and batches, history, delivery and payment. Read only; nothing changes.",
+      "done": "You saw where the order is and who did what on it. When the delivery arrives, receive it with Receive shipment.",
+      "steps": {
+        "open": {
+          "title": "Open the order",
+          "text": "Press the highlighted order in In progress."
+        },
+        "status": {
+          "title": "Order status",
+          "text": "The steps go from approval to receiving; above them, what happened last and when it arrives. Press Next."
+        },
+        "items": {
+          "title": "Products",
+          "text": "Each product with its quantity, price and batch, and its status: shipped, not shipped or received. Press Next."
+        },
+        "history": {
+          "title": "Order history",
+          "text": "Who created it, who approved it and when it shipped, in order. Press Next."
+        },
+        "delivery": {
+          "title": "Delivery & payment",
+          "text": "Where and when it’s delivered, the shipment number, payment and the total with VAT. Press Next."
+        },
+        "receive": {
+          "title": "When the delivery arrives",
+          "text": "Press Receive shipment when it arrives to record it into batches. For now, press Finish."
+        }
+      }
+    },
+    "sendBack": {
+      "title": "Send a purchase order back for changes",
+      "summary": "Instead of approving, send the order back to whoever created it to change and resubmit. Only the named approver can. Changes the order’s status on the demo data.",
+      "done": "You sent the order back to its creator as a draft; the provider never got it. They can change it and resubmit it for approval. Tell them what to change.",
+      "steps": {
+        "tab": {
+          "title": "Awaiting approval",
+          "text": "Press Awaiting approval."
+        },
+        "menu": {
+          "title": "Order options",
+          "text": "Press ⋯ at the end of the highlighted order’s row."
+        },
+        "sendBack": {
+          "title": "Send it back",
+          "text": "Choose Send back for changes."
+        },
+        "result": {
+          "title": "Off your list",
+          "text": "The order left Awaiting your approval and is a draft with its creator again. Press Finish."
+        }
+      }
+    },
+    "cancel": {
+      "title": "Cancel a draft purchase order",
+      "summary": "Cancel an order the provider never got (a draft). If it came from an RFQ, that RFQ opens for award again. Changes the demo data.",
+      "done": "You cancelled the order; it’s in Completed as Cancelled. If it came from an RFQ, that RFQ is open again and you can award it anew.",
+      "steps": {
+        "tab": {
+          "title": "Awaiting approval",
+          "text": "Press Awaiting approval. Drafts are here."
+        },
+        "menu": {
+          "title": "Draft options",
+          "text": "Press ⋯ at the end of the highlighted draft’s row."
+        },
+        "pick": {
+          "title": "Cancel order",
+          "text": "Choose Cancel order."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "You can’t undo it. Press Cancel order in the dialog."
+        },
+        "completed": {
+          "title": "Where is it now?",
+          "text": "Press Completed. The cancelled order is there."
+        }
+      }
     }
   }
 }

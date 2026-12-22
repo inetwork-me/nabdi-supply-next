@@ -50,4 +50,60 @@ export const RECEIVING_TOURS = [
       { key: 'receipt', target: 'rcv-receipt-row', advanceOn: 'manual' },
     ],
   },
+  {
+    // v1.4: receive part now, finish later: «احفظ مسودة» (receiving/draft) keeps the form and goes back to Awaiting
+    // receipt, where the row says a draft is saved. No stock moves until the receipt is confirmed.
+    id: 'receiving.draft',
+    ns: 'receiving',
+    key: 'draft',
+    module: 'receiving',
+    roles: ['role-purchasing', 'role-stock', 'role-admin'],
+    minutes: 1,
+    pages: ['/receiving/:id'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/receiving', target: 'rcv-row', advanceOn: 'open', selector: '[data-tour="rcv-lines"]' },
+      { key: 'received', target: 'rcv-line-received', advanceOn: 'input', match: '^\\d+$' },
+      { key: 'save', target: 'rcv-save-draft', advanceOn: 'route', path: '/receiving' },
+      { key: 'saved', target: 'rcv-row', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // v1.4: read a receipt (GRN): Receipts tab → row → the read-only receipt sheet (lines, batches, damaged / short),
+    // with «طلب إرجاع» in its footer. Read only.
+    id: 'receiving.receipts',
+    ns: 'receiving',
+    key: 'receipts',
+    module: 'receiving',
+    roles: ['role-purchasing', 'role-stock', 'role-admin'],
+    minutes: 1,
+    pages: ['/receiving/receipts'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/receiving', target: 'rcv-tab-receipts', advanceOn: 'route', path: '/receiving/receipts' },
+      { key: 'row', target: 'rcv-receipt-row', advanceOn: 'open', selector: '[data-tour="rcv-receipt-sheet"]' },
+      { key: 'sheet', target: 'rcv-receipt-sheet', advanceOn: 'manual' },
+      { key: 'line', target: 'rcv-receipt-line', advanceOn: 'manual' },
+      { key: 'return', target: 'rcv-receipt-return', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // v1.4: cancel a return the provider hasn't answered (row ⋯ › «ألغِ الطلب», receiving/cancel-return): the held
+    // quantity goes back to free stock. Only «بانتظار المزوّد» returns raised by hand can be cancelled.
+    id: 'receiving.cancelReturn',
+    ns: 'receiving',
+    key: 'cancelReturn',
+    module: 'receiving',
+    roles: ['role-purchasing', 'role-stock', 'role-admin'],
+    minutes: 1,
+    pages: ['/receiving/returns'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/receiving', target: 'rcv-tab-returns', advanceOn: 'route', path: '/receiving/returns' },
+      { key: 'menu', target: 'rcv-return-menu', advanceOn: 'open', selector: '[data-tour="rcv-cancel-return"]' },
+      { key: 'pick', target: 'rcv-cancel-return', advanceOn: 'open', selector: '[data-tour="rcv-cancel-return-confirm"]' },
+      { key: 'confirm', target: 'rcv-cancel-return-confirm', advanceOn: 'gone' },
+      { key: 'result', target: 'rcv-kpi-open', advanceOn: 'manual' },
+    ],
+  },
 ]

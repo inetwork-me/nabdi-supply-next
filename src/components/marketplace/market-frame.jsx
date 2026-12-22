@@ -18,6 +18,8 @@ import { MARKET_TABS } from '@/lib/domain/market-view'
 
 export const RFQ_HREF = '/rfq/new'
 export const CART_HREF = '/marketplace/cart'
+// v1.4 tours: tab hooks (the All products tab needs none).
+const TAB_TOUR = { deals: 'mkt-tab-deals', boughtBefore: 'mkt-tab-bought' }
 
 export function MarketPageTop({ tab, cartCount = 0 }) {
   const t = useTranslations('marketplace')
@@ -50,7 +52,7 @@ export function MarketPageTop({ tab, cartCount = 0 }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {MARKET_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={TAB_TOUR[s.key]}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

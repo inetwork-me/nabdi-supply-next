@@ -404,6 +404,83 @@
           "text": "This is the new return request in Returns. Its status changes when the provider answers."
         }
       }
+    },
+    "draft": {
+      "title": "Save a receipt and finish it later",
+      "summary": "Start receiving a delivery, save what you filled in as a draft and come back to it. No stock is added until you confirm.",
+      "done": "You saved the receipt as a draft. The delivery stays in Awaiting receipt, and your entries are there when you open it. Stock doesn’t change until you confirm.",
+      "steps": {
+        "open": {
+          "title": "Pick the delivery",
+          "text": "Press the first delivery in Awaiting receipt."
+        },
+        "received": {
+          "title": "Quantity received",
+          "text": "Type how many arrived so far in Received, then press Next."
+        },
+        "save": {
+          "title": "Save draft",
+          "text": "Not done counting? Press Save draft."
+        },
+        "saved": {
+          "title": "Draft saved",
+          "text": "The delivery now says Draft receipt saved. Open it and carry on whenever you like. Press Finish."
+        }
+      }
+    },
+    "receipts": {
+      "title": "Read a receipt",
+      "summary": "Open a receipt and see what arrived for each product, the batches, and anything damaged or short. Read only; nothing changes.",
+      "done": "You saw the receipt’s details. If a product has a problem, raise a return from the receipt itself.",
+      "steps": {
+        "tab": {
+          "title": "Receipts",
+          "text": "Press Receipts."
+        },
+        "row": {
+          "title": "Open a receipt",
+          "text": "Press the first receipt in the list."
+        },
+        "sheet": {
+          "title": "The receipt",
+          "text": "The purchase order, branch, who received it and when, the invoice if issued, and the match status. Press Next."
+        },
+        "line": {
+          "title": "Products",
+          "text": "Each product: received of ordered, the batch and its expiry, and anything damaged or short. Press Next."
+        },
+        "return": {
+          "title": "A problem?",
+          "text": "Return request opens a return for this receipt. Press Finish."
+        }
+      }
+    },
+    "cancelReturn": {
+      "title": "Cancel a return request",
+      "summary": "Cancel a return the provider hasn’t answered, and the held quantity goes back to your stock. Changes real stock on the demo data.",
+      "done": "You cancelled the return request: the held quantity is back in your free stock, and the provider collects nothing.",
+      "steps": {
+        "tab": {
+          "title": "Returns",
+          "text": "Press Returns."
+        },
+        "menu": {
+          "title": "Request options",
+          "text": "Press ⋯ on a return awaiting the provider. Only those can be cancelled."
+        },
+        "pick": {
+          "title": "Cancel the request",
+          "text": "Choose Cancel the request."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Cancel request in the dialog."
+        },
+        "result": {
+          "title": "Open returns",
+          "text": "The request left Open returns, and the quantity is back in your stock. Press Finish."
+        }
+      }
     }
   }
 }

@@ -46,7 +46,7 @@ export function contactMenuItems(contact, t) {
   return items
 }
 
-export function RowMenu({ title, items }) {
+export function RowMenu({ title, items, tour }) {
   const t = useTranslations('receiving.actions')
   // Menu items render in a portal, but React bubbles their clicks to the row's onRowClick: stop them here.
   return (
@@ -55,7 +55,7 @@ export function RowMenu({ title, items }) {
         title={title}
         items={items}
         trigger={
-          <Button variant="ghost" size="icon-sm" aria-label={`${t('more')} · ${title}`}>
+          <Button variant="ghost" size="icon-sm" aria-label={`${t('more')} · ${title}`} data-tour={tour}>
             <Icon name="more" size={16} />
           </Button>
         }

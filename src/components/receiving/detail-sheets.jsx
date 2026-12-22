@@ -43,7 +43,7 @@ export function ReceiptDetailSheet({ open, onOpenChange, detail, branches }) {
           <ResponsiveDialogTitle>{t('detail.grnTitle_proposed', { id: d.id })}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{t('detail.grnDescription_proposed', { provider: f.pick(d.providerName), date: f.hijri(d.receivedAt) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody>
+        <ResponsiveDialogBody data-tour="rcv-receipt-sheet">
           <SummaryBox
             lines={[
               { key: 'po', label: t('detail.po'), value: d.poId },
@@ -72,7 +72,7 @@ export function ReceiptDetailSheet({ open, onOpenChange, detail, branches }) {
             <h3 className="type-label text-foreground">{t('detail.lines_proposed')}</h3>
             <Lines>
               {d.lines.map((l) => (
-                <div key={`${l.productId}-${l.batchId}`} className="flex flex-col gap-0.5 py-3">
+                <div key={`${l.productId}-${l.batchId}`} className="flex flex-col gap-0.5 py-3" data-tour={l === d.lines[0] ? 'rcv-receipt-line' : undefined}>
                   <span className="type-label-sm text-foreground">{f.pick(l.product?.name)}</span>
                   <span className="type-body-sm text-muted-foreground">
                     {t('detail.lineQty_proposed', { received: f.n(l.qtyReceived), ordered: f.n(l.qtyOrdered), unit: f.unit(l.product?.unit, l.qtyOrdered) })}
@@ -103,7 +103,7 @@ export function ReceiptDetailSheet({ open, onOpenChange, detail, branches }) {
           <Button type="button" variant="outline" onClick={() => router.push(`/purchase-orders/${encodeURIComponent(d.poId)}`)}>
             {t('detail.viewPo')}
           </Button>
-          <Button type="button" onClick={() => router.replace(`/receiving/receipts?return=new&grn=${encodeURIComponent(d.id)}`, { scroll: false })}>
+          <Button type="button" onClick={() => router.replace(`/receiving/receipts?return=new&grn=${encodeURIComponent(d.id)}`, { scroll: false })} data-tour="rcv-receipt-return">
             {t('detail.newReturn')}
           </Button>
         </ResponsiveDialogFooter>

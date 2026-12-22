@@ -88,7 +88,7 @@ export function AllProductsView({ data }) {
         <>
           <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" aria-label={t('tabs.all')}>
             {pg.rows.map((r) => (
-              <li key={r.id} className="min-w-0">
+              <li key={r.id} className="min-w-0" data-tour={r === pg.rows[0] ? 'mkt-product' : undefined}>
                 <ProductCard
                   icon={categoryIcon(r.category)}
                   title={f.pick(r.name)}
@@ -189,7 +189,7 @@ export function DealsView({ data }) {
         <>
           <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-3 lg:gap-6" aria-label={t('tabs.deals')}>
             {pg.rows.map((r) => (
-              <li key={r.id} className="min-w-0">
+              <li key={r.id} className="min-w-0" data-tour={r === pg.rows[0] ? 'mkt-deal' : undefined}>
                 <OfferCard
                   className="relative cursor-pointer"
                   icon={categoryIcon(r.category)}
@@ -205,7 +205,7 @@ export function DealsView({ data }) {
                   percent={r.pct}
                   meta={t('deal.expires', { date: f.monthYear(r.expiry), left: t('deal.left', { months: r.monthsLeft }) })}
                   ctaLabel={t('actions.addToCart')}
-                  ctaProps={{ disabled: cart.busy === r.offerId, 'aria-label': `${t('actions.addToCart')}: ${f.pick(r.name)} · ${f.pick(r.provider)}` }}
+                  ctaProps={{ disabled: cart.busy === r.offerId, 'aria-label': `${t('actions.addToCart')}: ${f.pick(r.name)} · ${f.pick(r.provider)}`, 'data-tour': r === pg.rows[0] ? 'mkt-deal-add' : undefined }}
                   onCta={() => cart.add({ offerId: r.offerId, minQty: r.minQty }, r)}
                 />
               </li>
@@ -266,7 +266,7 @@ export function BoughtBeforeView({ data }) {
     const items = [{ key: 'v', label: t('actions.viewOffers_proposed'), icon: 'eye', onSelect: () => router.push(productHref(r.productId)) }]
     if (r.bestOfferId)
       items.push({
-        key: 'b', label: t('actions.buyAgain_proposed'), icon: 'shopping-cart',
+        key: 'b', label: t('actions.buyAgain_proposed'), icon: 'shopping-cart', tour: 'mkt-buy-again',
         // "Order again" = the cheapest offer at the last qty (at least its minimum).
         onSelect: () => cart.add({ offerId: r.bestOfferId, minQty: Math.max(r.lastQty, r.bestMinQty ?? 1) }, r),
       })
@@ -287,6 +287,7 @@ export function BoughtBeforeView({ data }) {
             columns={columns} rows={pg.rows} caption={t('tabs.boughtBefore')}
             rowHref={(r) => productHref(r.productId)}
             rowLabel={(r) => f.pick(r.name)}
+            rowTour={(r) => (r === pg.rows.find((x) => x.bestOfferId) ? 'mkt-bought-row' : undefined)}
             actionsHeader={t('bought.cols.actions')}
             rowActions={(r) => (
               <ResponsiveMenu

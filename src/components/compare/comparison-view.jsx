@@ -71,6 +71,8 @@ export function ComparisonView({ data }) {
   }
 
   const title = t('detail.title', { id: ltr(r.id) })
+  // v1.4 tours: compare.awardOne awards a full offer that isn't the assistant's pick (else the pick).
+  const awardCard = data.cards.find((c) => c.canAward && c.id !== data.pick?.id) ?? data.cards.find((c) => c.canAward)
   const pickAlert = () => {
     const p = data.pick
     if (!p) return data.offersCount ? <Alert variant="info" icon="info-circle"><AlertDescription>{t('detail.pickNone_proposed')}</AlertDescription></Alert> : null
@@ -86,7 +88,7 @@ export function ComparisonView({ data }) {
       desc = `${parts.join(f.locale === 'ar' ? '، ' : ', ')}.`
     }
     return (
-      <Alert variant="info" icon="info-circle">
+      <Alert variant="info" icon="info-circle" data-tour="cmp-pick">
         <AlertTitle>{t('detail.pickTitle', { provider: f.pick(p.provider) })}</AlertTitle>
         <AlertDescription>{desc}</AlertDescription>
       </Alert>
@@ -160,10 +162,10 @@ export function ComparisonView({ data }) {
       <PageCrumbs items={[{ label: t('crumbs.home'), href: '/dashboard' }, { label: t('crumbs.compare'), href: '/compare' }, { label: r.id, href: `/rfq/${r.id}` }]} />
       <PageHeader
         title={title}
-        secondary={{ label: t('actions.exportComparison'), icon: 'export', onClick: onExport, disabled: data.offersCount === 0 }}
+        secondary={{ label: t('actions.exportComparison'), icon: 'export', onClick: onExport, disabled: data.offersCount === 0, tour: 'cmp-export' }}
         primary={!awarded && data.pick ? { label: t('actions.awardBest'), icon: 'tick-circle', onClick: () => setAward(data.pick.id), tour: 'cmp-award-best' } : undefined}
         actions={awarded || !data.pick ? [
-          <Button key="e" variant="outline" onClick={onExport} disabled={data.offersCount === 0}><Icon name="export" size={16} />{t('actions.exportComparison')}</Button>,
+          <Button key="e" variant="outline" onClick={onExport} disabled={data.offersCount === 0} data-tour="cmp-export"><Icon name="export" size={16} />{t('actions.exportComparison')}</Button>,
         ] : undefined}
       />
       {awarded ? awardedAlert() : pickAlert()}
@@ -184,6 +186,7 @@ export function ComparisonView({ data }) {
                 <OfferCard
                   key={c.id} card={c} productsCount={r.productsCount} primary={data.pick?.id === c.id} awarded={awarded}
                   isWinner={r.awardedOfferId === c.id} onAward={() => setAward(c.id)} onOpenPo={openPo}
+                  tour={c === awardCard ? 'cmp-award-card' : undefined}
                 />
               ))}
             </div>
@@ -261,7 +264,7 @@ function AwardDialog({ open, offer, rfq, onClose, onAwarded, errText }) {
                   <AlertDescription>{t('award.partialNote_proposed')}</AlertDescription>
                 </Alert>
               ) : (
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2" data-tour="cmp-award-notify">
                   <Checkbox id="award-notify" checked={notifyOthers} onCheckedChange={(v) => setNotify(v === true)} />
                   <Label htmlFor="award-notify" className="type-body-sm text-foreground">{t('award.notifyOthers')}</Label>
                 </div>
