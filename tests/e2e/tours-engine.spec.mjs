@@ -31,6 +31,26 @@ test('closing the sheet without saving goes back to the step that opened it', as
   await resetData(request)
 })
 
+test('Esc on an open ⋯ menu closes the menu and keeps the tour (v1.4)', async ({ page, request }) => {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, ROLE_USER['role-admin'])
+  await startFromHelp(page, 'ar', 'settings.role')
+  await expectStep(page, 'menu')
+  await page.waitForTimeout(600)
+  const trigger = page.locator('[data-tour="set-user-row"] [aria-haspopup]:visible, [data-tour="set-users-table"] [aria-haspopup]:visible').first()
+  await expect(async () => {
+    if (!(await page.locator('[role=menuitem]:visible').count())) await trigger.click()
+    await expect(page.locator('[role=menuitem]:visible').first()).toBeVisible({ timeout: 2000 })
+  }).toPass({ timeout: 20000 })
+  await page.keyboard.press('Escape')
+  await expect(page.locator('[role=menuitem]:visible')).toHaveCount(0)
+  await expect(card(page)).toBeVisible()
+  await expectStep(page, 'menu')
+  expect(errors).toEqual([])
+  await resetData(request)
+})
+
 test('a disabled optional step is skipped (nothing unread on a second run)', async ({ page, request }) => {
   const user = ROLE_USER['role-stock']
   await resetData(request)
