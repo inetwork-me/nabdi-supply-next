@@ -77,7 +77,7 @@ export function QuickTourItems({ children }) {
         sub: {
           title: t('quickTour'),
           description: t('quickTourDesc'),
-          items: [...rows, { key: 'all', label: t('allTours'), icon: 'menu-1', tour: 'quick-tour-all', separatorBefore: true, onSelect: () => setAllOpen(true) }],
+          items: [...rows, { key: 'all', label: t('allTours'), icon: 'book', tour: 'quick-tour-all', separatorBefore: true, onSelect: () => setAllOpen(true) }],
         },
       },
     ]
