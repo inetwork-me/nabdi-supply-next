@@ -86,7 +86,8 @@
     "reference": "المرجع",
     "date": "التاريخ",
     "type": "النوع",
-    "quantity": "الكمية"
+    "quantity": "الكمية",
+    "sku": "SKU"
   },
   "cells": {
     "qtyUnit": "{qty} {unit}",

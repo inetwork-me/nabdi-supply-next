@@ -3,6 +3,7 @@
 // Stock › Products tab (Figma AR 31:60 · EN 43:12991 · 768 41:6627 / 43:14387; map §3.1).
 import * as React from 'react'
 import { useRouter } from '@/i18n/navigation'
+import { CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { formatPercent } from '@/lib/money'
@@ -78,7 +79,22 @@ function ProductsInner({ data }) {
   const columns = [
     {
       key: 'product', header: t('columns.product'), mobile: 'title',
-      cell: (r) => <TwoLine value={f.pick(r.name)} caption={t('cells.codeCategory', { code: ltr(r.code), category: f.pick(r.category) })} />,
+      // The code moves to its own SKU column from md up; the phone card keeps it in the caption.
+      cell: (r) => (
+        <TwoLine
+          value={f.pick(r.name)}
+          caption={
+            <>
+              <span className="md:hidden">{t('cells.codeCategory', { code: ltr(r.code), category: f.pick(r.category) })}</span>
+              <span className="hidden md:inline">{f.pick(r.category)}</span>
+            </>
+          }
+        />
+      ),
+    },
+    {
+      key: 'sku', header: t('columns.sku'), width: 150, hideBelow: 'md',
+      cell: (r) => <bdi dir="ltr" className="type-body-sm text-foreground">{r.code}</bdi>,
     },
     { key: 'stock', header: t('columns.stock'), width: 200, mobile: 'meta', cell: (r) => <TwoLine value={f.qtyUnit(r.onHand, r.unit)} caption={f.batchCount(r.batchCount)} /> },
     {
@@ -114,6 +130,10 @@ function ProductsInner({ data }) {
       {kpis}
       <StockFilters variant="desktop" {...filterProps} />
       <TableCard>
+        <CardHeader>
+          <CardTitle as="h2">{t('tabs.products')}</CardTitle>
+          <CardDescription>{t('filters.resultsProducts', { count: pg.total, n: f.n(pg.total) })}</CardDescription>
+        </CardHeader>
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (

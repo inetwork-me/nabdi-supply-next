@@ -86,7 +86,8 @@
     "reference": "Reference",
     "date": "Date",
     "type": "Type",
-    "quantity": "Quantity"
+    "quantity": "Quantity",
+    "sku": "SKU"
   },
   "cells": {
     "qtyUnit": "{qty} {unit}",
