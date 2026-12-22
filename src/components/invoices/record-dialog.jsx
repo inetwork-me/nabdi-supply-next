@@ -92,7 +92,7 @@ function RecordForm({ options, fixedId, today, onDone }) {
           <Field>
             <FieldLabel required htmlFor="rec-invoice">{t('record.invoice_proposed')}</FieldLabel>
             <ResponsiveSelect
-              id="rec-invoice" size={size} title={t('record.invoice_proposed')} value={invoiceId} onValueChange={pickInvoice}
+              id="rec-invoice" data-tour="inv-record-invoice" size={size} title={t('record.invoice_proposed')} value={invoiceId} onValueChange={pickInvoice}
               options={options.map((o) => ({ value: o.id, label: `${ltr(o.id)} · ${f.pick(o.partyName)} · ${f.money(o.balance)}` }))}
             />
           </Field>

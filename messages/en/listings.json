@@ -403,6 +403,88 @@
           "text": "The listing is active again. Here is the quantity listed and how much sold."
         }
       }
+    },
+    "draft": {
+      "title": "List a draft on the market",
+      "summary": "Open a saved draft, check it and list it on the market. Publishes a real listing on the demo data.",
+      "done": "The draft is now an active listing and its quantity is held from the batches. Buyers can see it and order from it.",
+      "steps": {
+        "open": {
+          "title": "Open the draft",
+          "text": "In Paused & drafts, press a draft to open it."
+        },
+        "check": {
+          "title": "Check the listing",
+          "text": "This is the quantity that will be listed and the batches it comes from. Press Next."
+        },
+        "edit": {
+          "title": "Change it first?",
+          "text": "To change the quantity or price, press Edit listing and save. Or press Next."
+        },
+        "publish": {
+          "title": "List it",
+          "text": "Press List on the market."
+        },
+        "result": {
+          "title": "Now active",
+          "text": "The listing is live on the market; follow its sales here."
+        }
+      }
+    },
+    "end": {
+      "title": "Remove a listing from the market",
+      "summary": "Open an active listing and take it off the market; its units go back to your stock. Removes a real listing on the demo data.",
+      "done": "You removed the listing and its units went back to your stock. Orders already placed go ahead as normal; the listing is in Ended.",
+      "steps": {
+        "open": {
+          "title": "Open the listing",
+          "text": "Press the first listing in Active to open it."
+        },
+        "end": {
+          "title": "Remove listing",
+          "text": "Press ⋯ and choose Remove listing. On small screens it’s at the end of the page."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Check the units going back to stock, then press Remove listing."
+        },
+        "result": {
+          "title": "In Ended",
+          "text": "The listing you removed is here in Ended; you can list it again later."
+        }
+      }
+    },
+    "relist": {
+      "title": "List an ended product again",
+      "summary": "Open an ended listing and list the same product again from a batch with stock. Publishes a real listing on the demo data.",
+      "done": "The product is back on the market with a new listing from the first batch you can sell. Find it in Active.",
+      "steps": {
+        "open": {
+          "title": "Open an ended listing",
+          "text": "In Ended, press a listing whose product you still have in stock.",
+          "missing": "No ended listing can be listed again right now: you need stock of the product in the same branch."
+        },
+        "relist": {
+          "title": "List again",
+          "text": "Press List again. We fill in the product and batch."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity listed or keep it, then press Next."
+        },
+        "price": {
+          "title": "Price",
+          "text": "Type the Price per box or keep it, then press Next."
+        },
+        "publish": {
+          "title": "List it",
+          "text": "Press List on the market."
+        },
+        "result": {
+          "title": "Back on the market",
+          "text": "Your new listing is here in Active."
+        }
+      }
     }
   }
 }

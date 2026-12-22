@@ -366,6 +366,64 @@
           "text": "You will find the declined order in Completed."
         }
       }
+    },
+    "deliver": {
+      "title": "Mark an order delivered",
+      "summary": "Open an order on the way and mark it delivered to the buyer; its tax invoice is issued. Changes a real order on the demo data.",
+      "done": "You marked the order delivered and its tax invoice was issued; find it in Invoices. The order is now in Completed.",
+      "steps": {
+        "open": {
+          "title": "Open an order on the way",
+          "text": "In In progress, press an order that is On the way."
+        },
+        "tracking": {
+          "title": "Shipment details",
+          "text": "Delivery and payment shows the shipment number and how it was shipped. Press Next."
+        },
+        "print": {
+          "title": "Waybill",
+          "text": "If you need it, press Print waybill. Or press Next."
+        },
+        "deliver": {
+          "title": "Delivered?",
+          "text": "Once the buyer has it, press Delivered to buyer."
+        },
+        "invoice": {
+          "title": "Invoice",
+          "text": "The Tax invoice is issued; press its number here to open it. Press Next."
+        },
+        "result": {
+          "title": "Order history",
+          "text": "Order history shows every step the order went through and when."
+        }
+      }
+    },
+    "cancel": {
+      "title": "Cancel an accepted order",
+      "summary": "Open an order you accepted but haven’t shipped, and cancel it. The reserved quantity comes back. Cancels a real order on the demo data.",
+      "done": "You cancelled the order: the reserved quantity went back to the listing or to stock, and the buyer got a cancellation notice. It’s in Completed as Cancelled.",
+      "steps": {
+        "open": {
+          "title": "Open the order",
+          "text": "In In progress, press an Accepted or Preparing order."
+        },
+        "cancel": {
+          "title": "Cancel order",
+          "text": "Press Cancel order."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Cancel order to confirm. Changed your mind? Press Keep order."
+        },
+        "status": {
+          "title": "Cancelled",
+          "text": "The order is now Cancelled. Press Next."
+        },
+        "result": {
+          "title": "In Completed",
+          "text": "Cancelled orders are in Completed."
+        }
+      }
     }
   }
 }

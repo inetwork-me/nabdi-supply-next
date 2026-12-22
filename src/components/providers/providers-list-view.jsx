@@ -200,6 +200,7 @@ export function ProvidersListView({ data }) {
                 <DataTable
                   columns={columns} rows={pg.rows} caption={t(`tabs.${tab}`)}
                   rowHref={href} rowLabel={(r) => f.pick(r.name)}
+                  rowTour={(r) => (tab === 'suppliers' ? (r.preferred ? undefined : 'prov-row-regular') : tab === 'buyers' ? (r.alsoSupplier ? undefined : 'prov-row-buyer') : 'prov-row-directory')}
                   actionsHeader={t('table.actions_proposed')}
                   rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}
                 />
@@ -223,7 +224,7 @@ function Kpis({ data, f, periodText }) {
   let cards
   if (data.tab === 'suppliers') {
     cards = [
-      { label: t('kpi.suppliers'), icon: 'profile-2-user', value: f.n(v(k.count)), delta: f.n(v(k.preferred)), caption: t('kpi.preferredCount', { count: v(k.preferred) }) },
+      { tour: 'prov-kpi-suppliers', label: t('kpi.suppliers'), icon: 'profile-2-user', value: f.n(v(k.count)), delta: f.n(v(k.preferred)), caption: t('kpi.preferredCount', { count: v(k.preferred) }) },
       {
         label: m6 ? t('kpi.purchases6') : t('kpi.purchasesIn_proposed', { period: periodText }), icon: 'shopping-cart', value: f.money(v(k.purchases)),
         delta: !z && k.topTwoPct != null ? f.pct(k.topTwoPct) : undefined, caption: !z && k.topTwoPct != null ? t('kpi.topTwoShare', { pct: f.pct(k.topTwoPct) }) : null,
@@ -259,7 +260,7 @@ function Kpis({ data, f, periodText }) {
   } else {
     cards = [
       { label: t('kpi.onNabdi'), icon: 'shop', value: f.n(v(k.count)), delta: f.n(v(k.cities)), caption: t('kpi.inCities', { count: v(k.cities) }) },
-      { label: t('kpi.cover'), icon: 'box', value: f.n(v(k.cover)), delta: f.n(v(k.cover)), caption: t('kpi.coverHint') },
+      { tour: 'prov-kpi-cover', label: t('kpi.cover'), icon: 'box', value: f.n(v(k.cover)), delta: f.n(v(k.cover)), caption: t('kpi.coverHint') },
       { label: t('kpi.verified'), icon: 'shield-tick', value: f.n(v(k.verified)), delta: !z && k.verifiedPct != null ? f.pct(k.verifiedPct) : undefined, caption: t('kpi.verifiedHint') },
       { label: t('kpi.near'), icon: 'location', value: f.n(v(k.near)), delta: f.n(k.nearDays), caption: t('kpi.nearHint', { city: f.pick(data.orgCity) }) },
     ]
@@ -267,7 +268,7 @@ function Kpis({ data, f, periodText }) {
   return (
     <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
       {cards.map((c) => (
-        <StatCard key={c.label} label={c.label} icon={c.icon} value={c.value} delta={c.delta} tone={c.tone ?? 'secondary'} caption={c.caption} />
+        <StatCard key={c.label} label={c.label} icon={c.icon} value={c.value} delta={c.delta} tone={c.tone ?? 'secondary'} caption={c.caption} data-tour={c.tour} />
       ))}
     </div>
   )

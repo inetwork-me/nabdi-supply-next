@@ -108,7 +108,7 @@ function EndBody({ row, kind, after, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending}>
+        <Button type="button" variant="destructive" onClick={run} loading={pending} disabled={pending} data-tour={kind === 'end' ? 'lst-end-confirm' : undefined}>
           {t(`${ns}.confirm`)}
         </Button>
       </ResponsiveDialogFooter>

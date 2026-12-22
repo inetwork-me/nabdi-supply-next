@@ -340,6 +340,79 @@
           "text": "In Dealings history your rating now shows under Your rating instead of Rate it now."
         }
       }
+    },
+    "preferred": {
+      "title": "Add a provider to preferred",
+      "summary": "Mark a provider you buy from as preferred, so you know who to go to first. Changes the provider for real on the demo data.",
+      "done": "The provider is now preferred and shows a Preferred badge in I buy from. Remove it from the same menu with Remove from preferred.",
+      "steps": {
+        "kpi": {
+          "title": "Your providers",
+          "text": "This shows how many providers you buy from and how many are preferred. Press Next."
+        },
+        "menu": {
+          "title": "Add to preferred",
+          "text": "Press ⋯ next to a provider that isn’t preferred, and choose Add to preferred."
+        },
+        "result": {
+          "title": "One more preferred",
+          "text": "The preferred count went up and the provider shows a Preferred badge."
+        }
+      }
+    },
+    "directory": {
+      "title": "Find a new provider in Nabdi directory",
+      "summary": "Open Nabdi directory, see the providers that sell your products and open one’s page. Changes nothing in the data.",
+      "done": "You saw new providers that cover your products and opened one’s page. You can send it an RFQ from there.",
+      "steps": {
+        "tab": {
+          "title": "Nabdi directory",
+          "text": "Press Nabdi directory."
+        },
+        "cover": {
+          "title": "Cover your products",
+          "text": "How many providers sell at least one product you stock. The list starts with them. Press Next."
+        },
+        "open": {
+          "title": "Open a provider",
+          "text": "Press any provider to open its page."
+        },
+        "stats": {
+          "title": "At a glance",
+          "text": "Its Nabdi rating, how many products it lists and how long delivery to your branch takes. Press Next."
+        },
+        "request": {
+          "title": "Request prices",
+          "text": "If it suits you, press Request prices to send it an RFQ. Press Finish."
+        }
+      }
+    },
+    "buyers": {
+      "title": "See who buys from you and how they pay",
+      "summary": "Open They buy from me and a buyer’s page, and see their orders and how they pay their invoices. Changes nothing in the data.",
+      "done": "You saw the buyer’s orders and payments. If they have late invoices, remind them from Invoices with Send a reminder.",
+      "steps": {
+        "tab": {
+          "title": "They buy from me",
+          "text": "Press They buy from me."
+        },
+        "open": {
+          "title": "Open a buyer",
+          "text": "Press any buyer to open their page."
+        },
+        "stats": {
+          "title": "The numbers",
+          "text": "Their orders, your sales to them, how long they take to pay and what they owe. Press Next."
+        },
+        "orders": {
+          "title": "Orders history",
+          "text": "Orders history lists each sales order with its invoice and payment. Press Next."
+        },
+        "payment": {
+          "title": "Payment",
+          "text": "Payment shows the terms, the open balance and anything overdue."
+        }
+      }
     }
   }
 }
