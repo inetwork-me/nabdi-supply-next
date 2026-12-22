@@ -69,7 +69,7 @@ export function AgeingView({ data }) {
   return (
     <>
       <ReportsPageTop tab="ageing" onExport={exp.show} />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="rep-ageing-kpis">
         <StatCard
           label={t('kpi.stockValue')} icon="box" value={f.money(k.value)} delta={f.n(k.products)} tone="secondary"
           caption={t('kpi.stockValueHint', { products: k.products, branches: k.branches })}
@@ -98,7 +98,7 @@ export function AgeingView({ data }) {
         <ReportsEmpty href="/reports/ageing" />
       ) : (
         <>
-          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
+          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6" data-tour="rep-ageing-charts">
             <ReportBar
               title={t('charts.slowTop5')} period={t('charts.atCostThousands')} items={bars} f={f}
               footer={top ? t('charts.oldest', { product: f.pick(p(top.productId)?.name), days: top.oldestDays }) : t('charts.noData_proposed')}
@@ -109,7 +109,7 @@ export function AgeingView({ data }) {
               footer={t('charts.over6Footer', { pct: f.pct0(older?.share ?? 0) })}
             />
           </div>
-          <Card className="min-w-0 gap-4">
+          <Card className="min-w-0 gap-4" data-tour="rep-ageing-table">
             {pg.total === 0 ? (
               <NoRows onClear={filtered ? () => query.set({ q: null }) : undefined} />
             ) : (

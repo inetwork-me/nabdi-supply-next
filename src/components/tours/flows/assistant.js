@@ -65,4 +65,56 @@ export const ASSISTANT_TOURS = [
       { key: 'result', route: '/assistant/history', target: 'assist-history-newest', advanceOn: 'manual' },
     ],
   },
+  {
+    // v1.4. Accept a "reorder" card: it makes a draft quote request (RFQ) for the suggested quantity (source: assistant).
+    id: 'assistant.reorder',
+    ns: 'assistant',
+    key: 'reorder',
+    module: 'assistant',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/assistant'],
+    steps: [
+      { key: 'type', route: '/assistant', target: 'assist-type-reorder', advanceOn: 'click' },
+      { key: 'card', target: '[data-tour="assist-card"][data-type="reorder"]', advanceOn: 'manual' },
+      { key: 'math', target: '[data-type="reorder"] [data-tour="assist-see-math"]', advanceOn: 'click' },
+      { key: 'read', target: 'assist-math-body', advanceOn: 'manual' },
+      { key: 'accept', target: 'assist-math-accept', advanceOn: 'gone' },
+      { key: 'history', route: '/assistant', target: 'assist-tab-history', advanceOn: 'route', path: '/assistant/history' },
+      { key: 'result', route: '/assistant/history', target: 'assist-history-newest', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // v1.4. Product analysis tab: how cover is worked out, the table, one product's math. Read-only.
+    id: 'assistant.analysis',
+    ns: 'assistant',
+    key: 'analysis',
+    module: 'assistant',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/assistant/analysis'],
+    steps: [
+      { key: 'tab', route: '/assistant', target: 'assist-tab-analysis', advanceOn: 'route', path: '/assistant/analysis' },
+      { key: 'alert', route: '/assistant/analysis', target: 'assist-analysis-alert', advanceOn: 'manual' },
+      { key: 'table', target: 'assist-analysis-table', advanceOn: 'manual' },
+      { key: 'row', target: 'assist-analysis-row', advanceOn: 'click' },
+      { key: 'read', target: 'assist-math-body', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // v1.4. History tab: every decision on a recommendation, who made it and its effect; a row opens its math. Read-only.
+    id: 'assistant.history',
+    ns: 'assistant',
+    key: 'history',
+    module: 'assistant',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/assistant/history'],
+    steps: [
+      { key: 'tab', route: '/assistant', target: 'assist-tab-history', advanceOn: 'route', path: '/assistant/history' },
+      { key: 'table', route: '/assistant/history', target: 'assist-history-table', advanceOn: 'manual' },
+      { key: 'row', target: 'assist-history-newest', advanceOn: 'click' },
+      { key: 'read', target: 'assist-math-body', advanceOn: 'manual' },
+    ],
+  },
 ]

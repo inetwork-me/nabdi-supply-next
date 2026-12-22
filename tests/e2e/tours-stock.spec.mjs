@@ -134,3 +134,235 @@ test('role filtering: Accountant does not see the stock tours', async ({ page, r
   await expect(page.locator('[data-tour-row="stock.writeOff"]')).toHaveCount(0)
   await resetData(request)
 })
+
+// ─── v1.4: one tour per Stock flow ───────────────────────────────────────────────────────────────────────────────────
+const EXPLAINED = /شرحناها لك بس|only explained/
+const L14 = {
+  ar: { writeOff: 'إتلاف', openRef: 'افتح المرجع', filters: 'الفلاتر', show: 'اعرض النتائج', added: 'أضفنا المنتج' },
+  en: { writeOff: 'Write-off', openRef: 'Open reference', filters: 'Filters', show: 'Show results', added: 'Product added' },
+}
+
+/** The done card (full run: no «only explained» note), then close it. */
+async function expectDone(page, request, locale, id, { partial = false } = {}) {
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  if (partial) await expect(card(page)).toContainText(EXPLAINED)
+  else await expect(card(page)).not.toContainText(EXPLAINED)
+  await progressDone(request, STOCK_USER, id)
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+}
+
+/** New product / Upload Excel: the page button from lg up, ⋯ «More options» + its item below. */
+async function openFromPageTop(page, button, menuItem, opened) {
+  // the card takes focus when a step starts; a menu opened in that same instant would close again (a person is slower)
+  await page.waitForTimeout(600)
+  const target = page.locator(`[data-tour="${button}"]:visible, [data-tour="stock-more"]:visible`).first()
+  const viaMenu = (await target.getAttribute('data-tour')) === 'stock-more'
+  const item = page.locator(`[data-tour="${menuItem}"]:visible`)
+  const shown = page.locator(opened)
+  // Right after the tour opens /stock the page may not be hydrated yet, and a menu opened in the same instant the card
+  // takes focus can close again: press again until the sheet / dialog shows.
+  await expect(async () => {
+    if (await shown.count()) return
+    if (!viaMenu || !(await item.count())) await target.click()
+    if (viaMenu) {
+      await expect(item).toBeVisible({ timeout: 2000 })
+      await item.click({ timeout: 2000 })
+    }
+    await expect(shown).toBeVisible({ timeout: 2000 })
+  }).toPass({ timeout: 20000 })
+}
+
+const IMPORT_CSV = [
+  'كود المنتج,رقم التشغيلة,الفرع,الكمية,تكلفة الوحدة,سعر البيع,تاريخ الانتهاء',
+  'NS-GLV-M100,B-2701-0611,فرع النخيل,60,18.5,24,1449/03/15',
+  'NS-GLV-M100,B-2701-0612,فرع النخيل,30,18.5,24,1449/04/20',
+].join('\r\n')
+
+for (const locale of LOCALES) {
+  test(`stock.newProduct runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, STOCK_USER)
+    await startFromHelp(page, locale, 'stock.newProduct')
+
+    await expectStep(page, 'open')
+    await shot(page, `stock.newProduct__${locale}__first`)
+    await openFromPageTop(page, 'stock-new-product', 'stock-menu-new-product', '[data-tour="stock-product-name-ar"]:visible')
+    await expectStep(page, 'nameAr')
+    await visibleTarget(page, 'stock-product-name-ar').fill('قفازات جولة')
+    await next(page)
+    await expectStep(page, 'nameEn')
+    await visibleTarget(page, 'stock-product-name-en').fill('Tour gloves')
+    await next(page)
+    await expectStep(page, 'category')
+    await visibleTarget(page, 'stock-product-category').click()
+    await pickFirstOption(page)
+    await expectStep(page, 'code')
+    await visibleTarget(page, 'stock-product-code').fill('NS-TOUR-0001')
+    await next(page)
+    await expectStep(page, 'packing')
+    await shot(page, `stock.newProduct__${locale}__middle`)
+    await page.locator('#ps-unit:visible').click()
+    await pickFirstOption(page)
+    await page.locator('#ps-pack:visible').fill('10')
+    await page.locator('#ps-carton:visible').fill('20')
+    await next(page)
+    await expectStep(page, 'reorder')
+    await page.locator('#ps-lead:visible').fill('7')
+    await page.locator('#ps-reorder:visible').fill('30')
+    await next(page)
+    await expectStep(page, 'save')
+    await shot(page, `stock.newProduct__${locale}__last`)
+    await visibleTarget(page, 'stock-product-save').click()
+    await expect(page.getByText(L14[locale].added).first()).toBeVisible()
+    await expectDone(page, request, locale, 'stock.newProduct')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`stock.editProduct runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, STOCK_USER)
+    await startFromHelp(page, locale, 'stock.editProduct')
+
+    await expectStep(page, 'row')
+    await shot(page, `stock.editProduct__${locale}__first`)
+    // The row opens the product with a client-side push: right after the tour opens /stock the page may not be
+    // hydrated yet, so press again until the product page shows (the first press already finishes the step).
+    await expect(async () => {
+      if (!/\/stock\/products\//.test(page.url())) await page.locator('[data-tour="stock-product-row"]:visible').first().click()
+      await expect(page).toHaveURL(/\/stock\/products\//, { timeout: 2000 })
+    }).toPass({ timeout: 20000 })
+    await expectStep(page, 'edit')
+    await visibleTarget(page, 'stock-edit-product').click()
+    await expectStep(page, 'name')
+    await expect(visibleTarget(page, 'stock-product-name-en')).not.toHaveValue('')
+    await next(page)
+    await expectStep(page, 'reorder')
+    await shot(page, `stock.editProduct__${locale}__middle`)
+    await visibleTarget(page, 'stock-product-reorder-point').fill('4321')
+    await next(page)
+    await expectStep(page, 'save')
+    // Some demo products have no supplier lead time yet: the sheet asks for it on save, as it would a person.
+    const lead = page.locator('#ps-lead:visible')
+    if (!(await lead.inputValue())) await lead.fill('7')
+    await visibleTarget(page, 'stock-product-save').click()
+    await expectStep(page, 'result')
+    await expect(visibleTarget(page, 'stock-product-assistant')).toContainText('4,321')
+    await shot(page, `stock.editProduct__${locale}__last`)
+    await next(page)
+    await expectDone(page, request, locale, 'stock.editProduct')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`stock.importExcel runs every step with a file as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, STOCK_USER)
+    await startFromHelp(page, locale, 'stock.importExcel')
+
+    await expectStep(page, 'open')
+    await shot(page, `stock.importExcel__${locale}__first`)
+    await openFromPageTop(page, 'stock-upload-excel', 'stock-menu-upload', '[data-tour="stock-import-template"]:visible')
+    await expectStep(page, 'template')
+    await next(page)
+    await expectStep(page, 'file')
+    // The tour can't pick a file for the user: the test does what the person does in the OS file picker.
+    await page.locator('[data-tour="stock-import-drop"]:visible input[type="file"]').setInputFiles({
+      name: 'tour-import.csv', mimeType: 'text/csv', buffer: Buffer.from(`\uFEFF${IMPORT_CSV}`),
+    })
+    await expect(visibleTarget(page, 'stock-import-summary')).toBeVisible()
+    await next(page)
+    await expectStep(page, 'check')
+    await shot(page, `stock.importExcel__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'import')
+    await visibleTarget(page, 'stock-import-submit').click()
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/stock\/movements/)
+    await expect(visibleTarget(page, 'stock-movements-table')).toContainText('B-2701-0611')
+    await shot(page, `stock.importExcel__${locale}__last`)
+    await next(page)
+    await expectDone(page, request, locale, 'stock.importExcel')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`stock.movements runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, STOCK_USER)
+    await startFromHelp(page, locale, 'stock.movements')
+
+    await expectStep(page, 'tab')
+    await shot(page, `stock.movements__${locale}__first`)
+    await visibleTarget(page, 'stock-tab-movements').click()
+    await expectStep(page, 'type')
+    const inline = (page.viewportSize()?.width ?? 1440) >= 1024
+    if (!inline) await page.locator('[data-slot="filter-bar"]:visible button[aria-haspopup="dialog"]').click()
+    await visibleTarget(page, 'stock-movements-type').click()
+    await page.getByRole('option', { name: L14[locale].writeOff, exact: true }).click()
+    if (!inline) {
+      const sheet = page.getByRole('dialog', { name: L14[locale].filters })
+      await sheet.getByRole('button', { name: L14[locale].show }).click()
+      await expect(sheet).toHaveCount(0)
+      // Focus goes back to the Filters button and opens its tooltip (an overlay: the tour waits as a pill). A person
+      // moves on; the test moves focus away.
+      await page.evaluate(() => document.activeElement?.blur())
+    }
+    await expectStep(page, 'table')
+    await expect(page).toHaveURL(/type=write-off/)
+    await next(page)
+    await expectStep(page, 'menu')
+    await page.waitForTimeout(600)
+    await page.locator('[data-tour="stock-doc-row"] [aria-haspopup]:visible').first().click()
+    await expect(page.locator('[data-tour-card="pill"]')).toBeVisible()
+    await page.locator('[role=menuitem]:visible').filter({ hasText: L14[locale].openRef }).first().click()
+    await expectStep(page, 'doc')
+    await expect(visibleTarget(page, 'stock-doc-body')).toContainText(L14[locale].writeOff)
+    await shot(page, `stock.movements__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'close')
+    await shot(page, `stock.movements__${locale}__last`)
+    // In Arabic the footer's «سكّر» sits bottom-left, under the Next.js dev-tools badge when run against `next dev`
+    // (a forced mouse click would land on the badge, outside the sheet): press it from the keyboard instead.
+    await visibleTarget(page, 'stock-doc-close').focus()
+    await page.keyboard.press('Enter')
+    await expectDone(page, request, locale, 'stock.movements')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}
+
+test('stock.importExcel without a file skips the check and import steps and ends on Movements', async ({ page, request }) => {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, STOCK_USER)
+  await startFromHelp(page, 'ar', 'stock.importExcel')
+  await expectStep(page, 'open')
+  await openFromPageTop(page, 'stock-upload-excel', 'stock-menu-upload', '[data-tour="stock-import-template"]:visible')
+  await expectStep(page, 'template')
+  await next(page)
+  await expectStep(page, 'file')
+  await next(page)
+  await expectStep(page, 'result')
+  await expect(page).toHaveURL(/\/stock\/movements/)
+  await next(page)
+  await expectDone(page, request, 'ar', 'stock.importExcel')
+  expect(errors).toEqual([])
+  await resetData(request)
+})
+
+test('Accountant does not see the v1.4 stock tours', async ({ page, request }) => {
+  await resetData(request)
+  await asUser(request, 'u-nouf')
+  await page.goto('/en/help')
+  await page.waitForLoadState('networkidle')
+  for (const id of ['stock.newProduct', 'stock.editProduct', 'stock.importExcel', 'stock.movements']) {
+    await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  }
+  await resetData(request)
+})

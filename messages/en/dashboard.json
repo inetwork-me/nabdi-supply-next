@@ -325,6 +325,60 @@
           "text": "The assistant explains why it suggests this number and what it does to profit. Close it when you’re done."
         }
       }
+    },
+    "purchasing": {
+      "title": "Follow purchasing on the dashboard",
+      "summary": "A tour of the Purchasing tab: the numbers, what needs your decision, stock alerts and the latest purchase orders. Changes nothing in the data.",
+      "done": "You’ve seen the whole Purchasing tab. Every number and row opens its own page when you press it.",
+      "steps": {
+        "tab": {
+          "title": "Open Purchasing",
+          "text": "Press Purchasing."
+        },
+        "kpis": {
+          "title": "Buying numbers",
+          "text": "Here are RFQs in pricing, In shipping, Purchases this month and Savings. Each one opens its page. Press Next."
+        },
+        "decisions": {
+          "title": "Needs your decision",
+          "text": "Purchasing items waiting for you, such as offers that came in or orders to approve. Press Next."
+        },
+        "alerts": {
+          "title": "Stock alerts",
+          "text": "Products running low and how many days they’ll last. RFQ for all opens a new quote request for them. Press Next."
+        },
+        "orders": {
+          "title": "Latest purchase orders",
+          "text": "Your latest orders with their status and delivery date. The ⋯ on each row opens the order or its receipt."
+        }
+      }
+    },
+    "sales": {
+      "title": "Follow sales on the dashboard",
+      "summary": "A tour of the Sales tab: the numbers, RFQs waiting for your offer, shipping status and the latest sales orders. Changes nothing in the data.",
+      "done": "You’ve seen the whole Sales tab. Every number and row opens its own page when you press it.",
+      "steps": {
+        "tab": {
+          "title": "Open Sales",
+          "text": "Press Sales."
+        },
+        "kpis": {
+          "title": "Selling numbers",
+          "text": "Here are Sales value, Win rate, Order fill rate and Preparation time. Press Next."
+        },
+        "incoming": {
+          "title": "Waiting for your offer",
+          "text": "Quote requests from buyers waiting for your offer. Press Next."
+        },
+        "shipping": {
+          "title": "Shipping status",
+          "text": "How many orders are ready to ship, shipped and late. Press Next."
+        },
+        "orders": {
+          "title": "Latest sales orders",
+          "text": "Your latest sales orders with their status and value. Press any row to open it."
+        }
+      }
     }
   }
 }

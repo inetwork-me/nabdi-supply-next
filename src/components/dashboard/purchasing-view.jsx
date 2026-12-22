@@ -51,7 +51,7 @@ export async function PurchasingView({ data, locale }) {
 
   return (
     <>
-      <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" data-testid="kpis">
+      <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" data-testid="kpis" data-tour="dash-purchasing-kpis">
         <KpiLink
           href={LINKS.rfq}
           label={t('purchasing.kpi.inPricing')}
@@ -106,6 +106,7 @@ export async function PurchasingView({ data, locale }) {
         </SectionCard>
 
         <SectionCard
+          data-tour="dash-stock-alerts"
           gap="gap-2"
           title={t('purchasing.alerts.title')}
           subtitle={t('purchasing.alerts.subtitle', { count: stockAlerts.count })}
@@ -142,6 +143,7 @@ export async function PurchasingView({ data, locale }) {
       </section>
 
       <SectionCard
+        data-tour="dash-po-table"
         title={t('purchasing.orders.title')}
         action={
           <OutlineLink href={LINKS.purchaseOrders} arrow>

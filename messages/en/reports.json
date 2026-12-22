@@ -300,6 +300,91 @@
           "text": "This table is what you exported. Change the filters and export again any time."
         }
       }
+    },
+    "product": {
+      "title": "Open a product report",
+      "summary": "Open one product’s profit by batch, read the period summary and export it. Changes nothing in the data.",
+      "done": "You read the product’s profit batch by batch and exported its report. The file downloaded (Excel) or opened in a new tab (PDF); the data didn’t change.",
+      "steps": {
+        "row": {
+          "title": "Pick a product",
+          "text": "Press the first product in the table to open its report."
+        },
+        "kpis": {
+          "title": "The product’s numbers",
+          "text": "Here’s how much you sold, its sales, cost and profit for the period. Press Next."
+        },
+        "table": {
+          "title": "Profit by batch",
+          "text": "One row per batch: how much you sold and what it made. Press Next."
+        },
+        "summary": {
+          "title": "Period summary",
+          "text": "Sales minus cost and expiry losses gives the profit. Press Next."
+        },
+        "export": {
+          "title": "Export the report",
+          "text": "Press Export report."
+        },
+        "download": {
+          "title": "Export",
+          "text": "Choose the file format and press Export. Excel downloads; the PDF opens in a new tab."
+        }
+      }
+    },
+    "ageing": {
+      "title": "Read the stock age report",
+      "summary": "See how old your stock is, what’s slow-moving, and sort it by value. Changes nothing in the data.",
+      "done": "You read your stock age and sorted the batches by value. Slow-moving stock can go on a discount, or you can buy less of it.",
+      "steps": {
+        "tab": {
+          "title": "Open Stock age",
+          "text": "Press Stock age."
+        },
+        "kpis": {
+          "title": "The numbers",
+          "text": "Here are Stock value, Average stock age, stock Over 6 months and Slow-moving products. Press Next."
+        },
+        "charts": {
+          "title": "Slow stock at a glance",
+          "text": "The first chart is Top 5 slow-moving products; the second is Stock by age. Press Next."
+        },
+        "sort": {
+          "title": "Sort by value",
+          "text": "In Sort, choose Highest value. On smaller screens it’s inside Filters."
+        },
+        "table": {
+          "title": "The batches",
+          "text": "Each batch with its age and value at cost, highest value first. Press any row to see it in Stock."
+        }
+      }
+    },
+    "expiry": {
+      "title": "Read the expiry losses report",
+      "summary": "See what you lost to expiry, what near-expiry deals saved, and what expires soon. Changes nothing in the data.",
+      "done": "You read your expiry losses and sorted the batches by nearest expiry. List the ones close to expiry at a discount from Near expiry in Stock.",
+      "steps": {
+        "tab": {
+          "title": "Open Expiry losses",
+          "text": "Press Expiry losses."
+        },
+        "kpis": {
+          "title": "The numbers",
+          "text": "Here are Expiry losses, Saved with near-expiry deals, Expiring within 90 days and Loss as share of sales. Press Next."
+        },
+        "charts": {
+          "title": "Expiry at a glance",
+          "text": "The first chart shows products Expiring within 90 days; the second, When it expires, month by month. Press Next."
+        },
+        "sort": {
+          "title": "Sort by nearest",
+          "text": "In Sort, choose Nearest expiry. On smaller screens it’s inside Filters."
+        },
+        "table": {
+          "title": "The batches",
+          "text": "Each batch with its expiry date and loss, nearest first."
+        }
+      }
     }
   }
 }

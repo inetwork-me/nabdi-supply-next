@@ -163,7 +163,7 @@ function ImportFlow({ form, onClose }) {
   const smOutline = 'max-md:h-11'
 
   const templateCard = (
-    <div className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3">
+    <div className="flex items-center gap-3 rounded-lg bg-muted px-4 py-3" data-tour="stock-import-template">
       <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
         <Icon name="document-download" size={20} />
       </span>
@@ -190,7 +190,7 @@ function ImportFlow({ form, onClose }) {
 
   const fileErrorText = s.step === 'fileError' ? t(`errors.${s.reason}`) : undefined
   const dropzone = (
-    <div ref={zoneRef}>
+    <div ref={zoneRef} data-tour="stock-import-drop">
       <FileUpload
         key={pickKey}
         variant={mobile ? 'button' : 'dropzone'}
@@ -304,7 +304,7 @@ function ImportFlow({ form, onClose }) {
     body = (
       <>
         {doneRow}
-        <div className="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-4" data-tour="stock-import-summary">
           <Stat value={r.ready} tone="text-success" label={t('stats.ready')} />
           <Stat value={r.errors} tone="text-destructive" label={t('stats.errors')} />
           <Stat value={r.newBatches} tone="text-foreground" label={t('stats.newBatches')} />
@@ -353,7 +353,7 @@ function ImportFlow({ form, onClose }) {
         ? [cancel, uploadAnother('default')]
         : [
             uploadAnother('outline'),
-            <Button key="import" type="button" size={xlBtn} loading={pending} disabled={pending} onClick={() => doImport(r)}>
+            <Button key="import" type="button" size={xlBtn} loading={pending} disabled={pending} onClick={() => doImport(r)} data-tour="stock-import-submit">
               {kind === 'fine' ? t('importAll', { count: r.ready, n: n(r.ready) }) : t('importGood', { n: n(r.ready) })}
             </Button>,
           ]

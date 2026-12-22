@@ -100,7 +100,7 @@ export function RecommendationsView({ items, counts, total, stats, branches, mar
       <Tabs value={type} onValueChange={(v) => url.set({ type: v })}>
         <TabsList variant="pill" aria-label={t('filters.typeLabel')}>
           {TYPE_GROUPS.map((g) => (
-            <TabsTrigger key={g} value={g} data-tour={g === 'list' ? 'assist-type-list' : undefined}>{t(`types.${g}`, { count: f.num(pillCount(g), 0) })}</TabsTrigger>
+            <TabsTrigger key={g} value={g} data-tour={g === 'list' ? 'assist-type-list' : g === 'reorder' ? 'assist-type-reorder' : undefined}>{t(`types.${g}`, { count: f.num(pillCount(g), 0) })}</TabsTrigger>
           ))}
         </TabsList>
       </Tabs>

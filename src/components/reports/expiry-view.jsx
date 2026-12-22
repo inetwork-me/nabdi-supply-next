@@ -81,7 +81,7 @@ export function ExpiryView({ data }) {
   return (
     <>
       <ReportsPageTop tab="expiry" onExport={exp.show} />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="rep-expiry-kpis">
         <StatCard label={t('kpi.expiryLoss')} icon="danger" value={f.money(k.expiryLoss)} delta={f.n(k.expiredBatches)} tone="secondary" caption={t('kpi.expiredBatches', { count: k.expiredBatches })} />
         <StatCard
           label={t('kpi.saved')} icon="tick-circle" value={f.money(k.saved)} delta={f.n(k.dealBatches)} tone="secondary"
@@ -107,7 +107,7 @@ export function ExpiryView({ data }) {
         <ReportsEmpty href="/reports/expiry" />
       ) : (
         <>
-          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
+          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6" data-tour="rep-expiry-charts">
             <ReportBar
               title={t('charts.expiring90')} period={t('charts.top5Thousands')} items={bars} f={f}
               footer={top ? t('charts.needsOffer', { product: f.pick(p(top.productId)?.name), month: f.month(monthKey(top.nearest)) }) : t('charts.noData_proposed')}
@@ -118,7 +118,7 @@ export function ExpiryView({ data }) {
               footer={t('charts.thisMonth', { amount: f.money(data.thisMonth) })}
             />
           </div>
-          <Card className="min-w-0 gap-4">
+          <Card className="min-w-0 gap-4" data-tour="rep-expiry-table">
             {pg.total === 0 ? (
               <NoRows onClear={filtered ? () => query.set({ q: null }) : undefined} />
             ) : (

@@ -62,7 +62,7 @@ export function AnalysisView({ rows, total, page, pageCount, from, to, branches,
 
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
-      <Alert variant="info">
+      <Alert variant="info" data-tour="assist-analysis-alert">
         <AlertTitle>{t('analysis.alertTitle')}</AlertTitle>
         <AlertDescription>{t('analysis.alertBody', { target: f.num(thresholds.targetCoverDays ?? 30, 0), safety: f.num(thresholds.safetyStockDays ?? 7, 0) })}</AlertDescription>
       </Alert>
@@ -79,12 +79,13 @@ export function AnalysisView({ rows, total, page, pageCount, from, to, branches,
         chips={chips}
       />
 
-      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm md:p-6">
+      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm md:p-6" data-tour="assist-analysis-table">
         <DataTable
           columns={columns}
           rows={rows}
           caption={t('tabs.analysis')}
           onRowClick={(r) => setOverlay({ kind: 'math', id: r.id })}
+          rowTour={(r, i) => (i === 0 ? 'assist-analysis-row' : undefined)}
           empty={<Empty icon="search-status" title={t('analysis.empty')} />}
           rowActions={(r) => (
             <DropdownMenu>

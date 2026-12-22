@@ -124,6 +124,7 @@ export function PnlView({ data }) {
                 <DataTable
                   columns={columns} rows={pg.rows} getRowKey={(r) => r.key} caption={t('tabs.pnl')}
                   rowHref={rowHref} rowLabel={rowLabel} actionsHeader={t('actions.more')}
+                  rowTour={(r, i) => (i === 0 && view !== 'month' ? 'rep-row-first' : undefined)}
                   rowActions={view === 'month' ? undefined : (r) => <RowMenu title={rowLabel(r)} items={menu(r.productId)} />}
                 />
                 <TableFooter text={t(summary, { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />

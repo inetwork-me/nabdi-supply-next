@@ -134,3 +134,94 @@ test('role filtering: Accountant does not see the assistant tours', async ({ pag
   for (const id of ['assistant.listOnMarket', 'assistant.nearExpiry', 'assistant.dismiss']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
   await resetData(request)
 })
+
+// ─── v1.4: one tour per assistant flow ───────────────────────────────────────────────────────────────────────────────
+const EXPLAINED = /شرحناها لك بس|only explained/
+
+async function finishFull(page, request, locale, id) {
+  await next(page)
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect(card(page)).not.toContainText(EXPLAINED)
+  await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+}
+
+for (const locale of LOCALES) {
+  test(`assistant.reorder runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'assistant.reorder')
+
+    await expectStep(page, 'type')
+    await shot(page, `assistant.reorder__${locale}__first`)
+    await visibleTarget(page, 'assist-type-reorder').click()
+    await expectStep(page, 'card')
+    await expect(page).toHaveURL(/type=reorder/)
+    await next(page)
+    await expectStep(page, 'math')
+    await page.locator('[data-type="reorder"] [data-tour="assist-see-math"]:visible').first().click()
+    await expectStep(page, 'read')
+    await shot(page, `assistant.reorder__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'accept')
+    await visibleTarget(page, 'assist-math-accept').click()
+
+    await expectStep(page, 'history')
+    await visibleTarget(page, 'assist-tab-history').click()
+    await expectStep(page, 'result')
+    await expect(visibleTarget(page, 'assist-history-newest')).toContainText(OUTCOME[locale].accepted)
+    await expect(visibleTarget(page, 'assist-history-newest')).toContainText(/RFQ-/)
+    await shot(page, `assistant.reorder__${locale}__last`)
+    await finishFull(page, request, locale, 'assistant.reorder')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`assistant.analysis runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'assistant.analysis')
+
+    await expectStep(page, 'tab')
+    await shot(page, `assistant.analysis__${locale}__first`)
+    await visibleTarget(page, 'assist-tab-analysis').click()
+    await expectStep(page, 'alert')
+    await next(page)
+    await expectStep(page, 'table')
+    await shot(page, `assistant.analysis__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'row')
+    await visibleTarget(page, 'assist-analysis-row').click()
+    await expectStep(page, 'read')
+    await expect(visibleTarget(page, 'assist-math-body')).toBeVisible()
+    await shot(page, `assistant.analysis__${locale}__last`)
+    await finishFull(page, request, locale, 'assistant.analysis')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`assistant.history runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'assistant.history')
+
+    await expectStep(page, 'tab')
+    await shot(page, `assistant.history__${locale}__first`)
+    await visibleTarget(page, 'assist-tab-history').click()
+    await expectStep(page, 'table')
+    await shot(page, `assistant.history__${locale}__middle`)
+    await next(page)
+    await expectStep(page, 'row')
+    await visibleTarget(page, 'assist-history-newest').click()
+    await expectStep(page, 'read')
+    await expect(visibleTarget(page, 'assist-math-body')).toBeVisible()
+    await shot(page, `assistant.history__${locale}__last`)
+    await finishFull(page, request, locale, 'assistant.history')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}

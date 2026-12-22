@@ -49,7 +49,7 @@ export function StockDocSheet({ open, onOpenChange, doc, f }) {
           </ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{t('movements.doc_proposed.description', { date: f.hijri(doc.at), time: f.time(doc.at) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody>
+        <ResponsiveDialogBody data-tour="stock-doc-body">
           {/* SummaryBox container; rows composed here because Figma uses Label sm values and a Badge row first. */}
           <SummaryBox>
             {rows.map((r) => (
@@ -89,7 +89,7 @@ export function StockDocSheet({ open, onOpenChange, doc, f }) {
         </ResponsiveDialogBody>
         {/* One Outline «سكّر» at the end side (not full width) on the desktop sheet. */}
         <ResponsiveDialogFooter className="*:flex-none">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>{t('movements.doc_proposed.close')}</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)} data-tour="stock-doc-close">{t('movements.doc_proposed.close')}</Button>
         </ResponsiveDialogFooter>
       </ResponsiveDialogContent>
     </ResponsiveDialog>
