@@ -3,6 +3,7 @@
  * Roles from the code: notifications is ALWAYS_ON (read, mark read: every role, actionSession('notifications'));
  * saving preferences needs role.modules === '*' (app/api/actions/notifications/settings/route.js) → Admin only, and the
  * sheet is read-only for the others. So: «read» for all five roles, «prefs» for Admin.
+ * v1.4: «open» (open one notification → its page, marked read) and «filter» (walk the type tabs) for all five roles.
  */
 const ALL = ['role-admin', 'role-purchasing', 'role-stock', 'role-sales', 'role-accountant']
 
@@ -39,6 +40,40 @@ export const NOTIFICATIONS_TOURS = [
       { key: 'summary', target: 'ntf-prefs-summary', advanceOn: 'manual' },
       { key: 'save', target: 'ntf-prefs-save', advanceOn: 'gone' },
       { key: 'result', target: 'ntf-channels', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'notifications.open',
+    ns: 'notifications',
+    key: 'open',
+    module: 'notifications',
+    roles: ALL,
+    minutes: 1,
+    pages: ['/notifications'],
+    articles: [],
+    steps: [
+      { key: 'row', route: '/notifications', target: 'ntf-row', advanceOn: 'click' },
+      // The row opens its own page (an order, an invoice, a batch…): the step points at the page it opened.
+      { key: 'page', target: '#main', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'back', route: '/notifications', target: 'ntf-list', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'notifications.filter',
+    ns: 'notifications',
+    key: 'filter',
+    module: 'notifications',
+    roles: ALL,
+    minutes: 1,
+    pages: ['/notifications/orders', '/notifications/payments', '/notifications/stock'],
+    articles: [],
+    steps: [
+      { key: 'orders', route: '/notifications', target: 'ntf-tab-orders', advanceOn: 'route', path: '/notifications/orders' },
+      { key: 'list', route: '/notifications/orders', target: 'ntf-list', advanceOn: 'manual' },
+      { key: 'payments', target: 'ntf-tab-payments', advanceOn: 'route', path: '/notifications/payments' },
+      { key: 'stock', target: 'ntf-tab-stock', advanceOn: 'route', path: '/notifications/stock' },
+      { key: 'all', target: 'ntf-tab-all', advanceOn: 'route', path: '/notifications' },
+      { key: 'result', route: '/notifications', target: 'ntf-list', advanceOn: 'manual' },
     ],
   },
 ]

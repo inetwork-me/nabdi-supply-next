@@ -1,5 +1,6 @@
 // v1.2 tours: Notifications › read, mark read, filter (flow 25a, all roles) and preferences (25b, Admin: saving needs
-// role.modules === '*'). AR + EN, 1440 + 768; notifications.read once per role at 1440 AR.
+// role.modules === '*'). v1.4 adds open (a row → its page) and filter (type tabs). AR + EN, 1440 + 768;
+// notifications.read and .open once per role at 1440 AR.
 import { test, expect } from '@playwright/test'
 import { LOCALES, trackErrors } from './helpers.mjs'
 import { ROLE_USER, asUser, card, expectStep, next, resetData, shot, startFromHelp, visibleTarget } from './tour-helpers.mjs'
@@ -77,6 +78,83 @@ for (const [roleId, userId] of Object.entries(ROLE_USER)) {
     await asUser(request, userId)
     await startFromHelp(page, 'ar', 'notifications.read')
     await walkRead(page, 'ar', false)
+    await resetData(request)
+  })
+}
+
+// v1.4: notifications.open (a row → its page, marked read) and notifications.filter (the type tabs), all roles.
+const close = (page, locale) => card(page).locator(`button[aria-label="${locale === 'ar' ? 'إغلاق' : 'Close'}"]`).click()
+
+async function walkOpen(page, locale, shots) {
+  await expectStep(page, 'row')
+  await expect(page.locator('[data-tour-ring]')).toBeVisible()
+  if (shots) await shot(page, `notifications.open__${locale}__first`)
+  await visibleTarget(page, 'ntf-row').click()
+  await expect(page).not.toHaveURL(/\/notifications(\/|\?|$)/)
+  await expectStep(page, 'page')
+  if (shots) await shot(page, `notifications.open__${locale}__middle`)
+  await next(page)
+  await expectStep(page, 'back')
+  await expect(page).toHaveURL(/\/notifications$/)
+  if (shots) await shot(page, `notifications.open__${locale}__last`)
+  await next(page)
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+}
+
+for (const locale of LOCALES) {
+  test(`notifications.open runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    const user = ROLE_USER['role-stock']
+    await resetData(request)
+    await asUser(request, user)
+    await startFromHelp(page, locale, 'notifications.open')
+    await walkOpen(page, locale, true)
+    await expect.poll(() => done(request, user, 'notifications.open')).not.toBeNull()
+    await close(page, locale)
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`notifications.filter runs every step as Accountant (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    const user = ROLE_USER['role-accountant']
+    await resetData(request)
+    await asUser(request, user)
+    await startFromHelp(page, locale, 'notifications.filter')
+    await expectStep(page, 'orders')
+    await shot(page, `notifications.filter__${locale}__first`)
+    await visibleTarget(page, 'ntf-tab-orders').click()
+    await expectStep(page, 'list')
+    await expect(page).toHaveURL(/\/notifications\/orders/)
+    await next(page)
+    await expectStep(page, 'payments')
+    await visibleTarget(page, 'ntf-tab-payments').click()
+    await expectStep(page, 'stock')
+    await expect(page).toHaveURL(/\/notifications\/payments/)
+    await shot(page, `notifications.filter__${locale}__middle`)
+    await visibleTarget(page, 'ntf-tab-stock').click()
+    await expectStep(page, 'all')
+    await expect(page).toHaveURL(/\/notifications\/stock/)
+    await visibleTarget(page, 'ntf-tab-all').click()
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/notifications$/)
+    await shot(page, `notifications.filter__${locale}__last`)
+    await next(page)
+    await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+    await expect.poll(() => done(request, user, 'notifications.filter')).not.toBeNull()
+    await close(page, locale)
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}
+
+for (const [roleId, userId] of Object.entries(ROLE_USER)) {
+  test(`notifications.open as ${roleId} (ar)`, async ({ page, request }, info) => {
+    test.skip(info.project.name !== 'desktop', 'once per role at 1440')
+    await resetData(request)
+    await asUser(request, userId)
+    await startFromHelp(page, 'ar', 'notifications.open')
+    await walkOpen(page, 'ar', false)
     await resetData(request)
   })
 }

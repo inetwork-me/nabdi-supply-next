@@ -208,6 +208,56 @@
           "text": "This is Where notifications reach you after saving."
         }
       }
+    },
+    "open": {
+      "title": "Open a notification",
+      "summary": "Open a notification to go straight to its page, like the order or invoice, and it’s marked read. Only your read state changes.",
+      "done": "You opened the notification’s page and it’s marked read. If it was new, the sidebar count went down.",
+      "steps": {
+        "row": {
+          "title": "Pick one",
+          "text": "Press any notification to open its page."
+        },
+        "page": {
+          "title": "Its page",
+          "text": "This is the page the notification is about. Do what you need here, then press Next."
+        },
+        "back": {
+          "title": "Back to notifications",
+          "text": "The one you opened is read now; it no longer shows New."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter notifications by type",
+      "summary": "Switch between Orders, Payments and Stock to see one type at a time. Nothing in the data changes.",
+      "done": "Now you can filter notifications by type. Mark all as read on a type marks only that type.",
+      "steps": {
+        "orders": {
+          "title": "Orders",
+          "text": "Press Orders."
+        },
+        "list": {
+          "title": "Order notifications",
+          "text": "Only order notifications show here, and Mark all as read here marks only these. Press Next."
+        },
+        "payments": {
+          "title": "Payments",
+          "text": "Press Payments to see payments and invoices."
+        },
+        "stock": {
+          "title": "Stock and expiry",
+          "text": "Press Stock and expiry to see low-stock and near-expiry alerts."
+        },
+        "all": {
+          "title": "All",
+          "text": "Press All to see every notification again."
+        },
+        "result": {
+          "title": "All notifications",
+          "text": "You’re back to all your notifications; new ones carry New."
+        }
+      }
     }
   }
 }

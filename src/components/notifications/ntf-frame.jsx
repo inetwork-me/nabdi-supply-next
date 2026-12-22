@@ -11,6 +11,9 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { NOTIFICATION_TAB_ROUTES } from '@/lib/domain/notifications-view'
 
+/** v1.4 guided tours: one `data-tour` per type tab (notifications.filter). */
+const TAB_TOUR = { all: 'ntf-tab-all', orders: 'ntf-tab-orders', stock: 'ntf-tab-stock', payments: 'ntf-tab-payments' }
+
 /** onMarkAll: null = disabled (0 unread, or a state without data). onSettings: opens ?settings=1 (null = disabled). */
 export function NtfPageTop({ tab, onMarkAll, onSettings, marking = false }) {
   const t = useTranslations('notifications')
@@ -51,7 +54,7 @@ export function NtfPageTop({ tab, onMarkAll, onSettings, marking = false }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label_proposed')} data-tour="ntf-tabs">
             {NOTIFICATION_TAB_ROUTES.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={TAB_TOUR[s.key]}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

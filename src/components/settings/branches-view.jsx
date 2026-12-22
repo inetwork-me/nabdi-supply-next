@@ -60,7 +60,7 @@ export function BranchesView({ data }) {
   ]
 
   return (
-    <SettingsFrame section="branches" primary={{ label: t('actions.addBranch'), icon: 'add', onClick: () => query.set({ sheet: 'branch' }) }}>
+    <SettingsFrame section="branches" primary={{ label: t('actions.addBranch'), icon: 'add', onClick: () => query.set({ sheet: 'branch' }), tour: 'set-add-branch' }}>
       <SettingsCard title={t('branches.title')} description={t('branches.description', { amount: f.money(data.totalStockHalalas) })} className="gap-4">
         <DataTable
           columns={columns}
@@ -110,9 +110,9 @@ function ModulesCard({ branch }) {
   }
 
   return (
-    <section id="branch-modules" className="scroll-mt-24">
+    <section id="branch-modules" className="scroll-mt-24" data-tour="set-branch-modules">
       <SettingsCard title={t('branches.modulesCard.title', { branch: name })} description={t('branches.modulesCard.description')}>
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5" data-tour="set-branch-switches">
           {GROUP_KEYS.map((g) => (
             <ChoiceRow
               key={g}

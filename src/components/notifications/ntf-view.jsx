@@ -116,6 +116,7 @@ function NtfRow({ row, tx, newLabel, onOpen }) {
     <Link
       href={row.target}
       onClick={onOpen}
+      data-tour="ntf-row"
       data-unread={row.unread || undefined}
       className="block rounded-lg outline-none transition-colors hover:bg-accent/40 focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >

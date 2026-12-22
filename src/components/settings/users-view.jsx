@@ -82,6 +82,7 @@ export function UsersView({ data }) {
           columns={columns}
           rows={data.users}
           caption={t('users.title')}
+          rowTour={(u) => (u.status === 'invited' || u.status === 'inviteExpired' ? 'set-invited-row' : u.id !== data.currentUserId ? 'set-user-row' : undefined)}
           actionsHeader={t('actions.more_proposed')}
           rowActions={(u) => {
             const items = menu(u)

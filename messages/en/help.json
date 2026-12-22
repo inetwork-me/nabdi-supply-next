@@ -151,6 +151,56 @@
           "text": "This is My tickets; your new ticket is at the top."
         }
       }
+    },
+    "article": {
+      "title": "Find and read a Help article",
+      "summary": "Search Help, open an article and read it, then tell us if it helped. This saves your vote on the demo data.",
+      "done": "You read the article and we got your feedback. If it didn’t help, open a ticket from the same article.",
+      "steps": {
+        "search": {
+          "title": "Search",
+          "text": "Type a word, for example invoice, and press Enter."
+        },
+        "open": {
+          "title": "Open an article",
+          "text": "Press the article that fits your question."
+        },
+        "read": {
+          "title": "The article",
+          "text": "Read the article: the steps, and sometimes an example. Press Next."
+        },
+        "feedback": {
+          "title": "Did it help?",
+          "text": "Under Was this article helpful? press Yes, it helped or No."
+        },
+        "result": {
+          "title": "Got it",
+          "text": "Thanks for your feedback. If you pressed No, Open a ticket shows up so we can help."
+        }
+      }
+    },
+    "topics": {
+      "title": "Browse Help by topic",
+      "summary": "Pick a topic, like Receiving or Invoices, and open one of its articles. Nothing in the data changes.",
+      "done": "Now you can reach any article from its topic; Related articles take you on to the next one.",
+      "steps": {
+        "topics": {
+          "title": "Pick a topic",
+          "text": "Under Browse by topic, press a topic."
+        },
+        "articles": {
+          "title": "The topic’s articles",
+          "text": "These are all the articles in this topic. Press one."
+        },
+        "read": {
+          "title": "The article",
+          "text": "Read the article, then press Next."
+        },
+        "related": {
+          "title": "Related articles",
+          "text": "Related articles take you on to others on the same topic."
+        }
+      }
     }
   }
 }

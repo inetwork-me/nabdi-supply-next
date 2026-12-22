@@ -1,5 +1,5 @@
 // v1.2 tours: Settings › invite a user with a role (flow 23), approval + assistant thresholds (flow 24). Admin only.
-// AR + EN, 1440 + 768.
+// v1.4 adds company, branch, modules, role, resend, payment. AR + EN, 1440 + 768.
 import { test, expect } from '@playwright/test'
 import { LOCALES, trackErrors } from './helpers.mjs'
 import { ROLE_USER, asUser, card, expectStep, pickFirstOption, resetData, shot, startFromHelp, visibleTarget } from './tour-helpers.mjs'
@@ -93,11 +93,174 @@ for (const locale of LOCALES) {
   })
 }
 
+// v1.4: one tour per Settings flow (company, add a branch, modules per branch, change a role, resend an invite, payment).
+const BRANCH = { ar: { ar: 'فرع الملقا', en: 'Malqa' }, en: { ar: 'فرع الياسمين', en: 'Yasmin' } }
+const ITEM = {
+  role: { ar: 'غيّر الدور', en: 'Change role' },
+  resend: { ar: 'أرسل الدعوة مرة ثانية', en: 'Send the invite again' },
+}
+
+async function start(page, request, locale, id) {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, USER)
+  await startFromHelp(page, locale, id)
+  return errors
+}
+
+/** Open a row ⋯ menu and pick an item (one tour step, like stock.writeOff). */
+async function rowMenu(page, rowTour, label) {
+  // the card takes focus when a step starts; a menu opened in that same instant would close again (a person is slower)
+  await page.waitForTimeout(600)
+  await page.locator(`[data-tour="${rowTour}"] [aria-haspopup]:visible`).first().click()
+  await page.locator('[role=menuitem]:visible').filter({ hasText: label }).first().click()
+}
+
+for (const locale of LOCALES) {
+  test(`settings.company runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.company')
+    await expectStep(page, 'logo')
+    await expect(page).toHaveURL(/\/settings\/company/)
+    await shot(page, `settings.company__${locale}__first`)
+    await nextAny(page)
+    await expectStep(page, 'name')
+    await nextAny(page) // prefilled
+    await expectStep(page, 'ids')
+    await nextAny(page)
+    await expectStep(page, 'contact')
+    await shot(page, `settings.company__${locale}__middle`)
+    await nextAny(page)
+    await expectStep(page, 'docs')
+    await nextAny(page)
+    await expectStep(page, 'save')
+    const saved = page.waitForResponse((r) => r.url().includes('/api/actions/settings/company') && r.ok())
+    await visibleTarget(page, 'set-save').click()
+    await saved
+    await expectStep(page, 'result')
+    await shot(page, `settings.company__${locale}__last`)
+    await finish(page, request, locale, 'settings.company')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.branch runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.branch')
+    await expectStep(page, 'open')
+    await expect(page).toHaveURL(/\/settings\/branches/)
+    await shot(page, `settings.branch__${locale}__first`)
+    await visibleTarget(page, 'set-add-branch').click()
+    await expectStep(page, 'nameAr')
+    await visibleTarget(page, 'set-branch-name-ar').fill(BRANCH[locale].ar)
+    await nextAny(page)
+    await expectStep(page, 'nameEn')
+    await visibleTarget(page, 'set-branch-name-en').fill(BRANCH[locale].en)
+    await nextAny(page)
+    await expectStep(page, 'city')
+    await nextAny(page)
+    await expectStep(page, 'manager')
+    await shot(page, `settings.branch__${locale}__middle`)
+    await nextAny(page)
+    await expectStep(page, 'modules')
+    await nextAny(page)
+    await expectStep(page, 'save')
+    const added = page.waitForResponse((r) => r.url().includes('/api/actions/settings/add-branch') && r.ok())
+    // the sheet footer sits bottom-left in Arabic, where the Next dev badge can cover it
+    await visibleTarget(page, 'set-branch-save').click({ force: true })
+    await added
+    await expectStep(page, 'result')
+    await expect(visibleTarget(page, 'set-branch-modules')).toContainText(locale === 'ar' ? BRANCH[locale].ar : BRANCH[locale].en)
+    await shot(page, `settings.branch__${locale}__last`)
+    await finish(page, request, locale, 'settings.branch')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.modules runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.modules')
+    await expectStep(page, 'pick')
+    await shot(page, `settings.modules__${locale}__first`)
+    await page.locator('[data-slot="settings-panel"] [data-slot="data-table"] :is(tbody tr, li):visible').nth(1).click()
+    await expectStep(page, 'card')
+    await nextAny(page)
+    await expectStep(page, 'toggle')
+    await shot(page, `settings.modules__${locale}__middle`)
+    const saved = page.waitForResponse((r) => r.url().includes('/api/actions/settings/branch-modules') && r.ok())
+    await page.locator('[data-tour="set-branch-switches"] [role=switch]:visible').last().click()
+    await saved
+    await expectStep(page, 'result')
+    await shot(page, `settings.modules__${locale}__last`)
+    await finish(page, request, locale, 'settings.modules')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.role runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.role')
+    await expectStep(page, 'menu')
+    await expect(page).toHaveURL(/\/settings\/users/)
+    await shot(page, `settings.role__${locale}__first`)
+    await rowMenu(page, 'set-user-row', ITEM.role[locale])
+    await expectStep(page, 'role')
+    await visibleTarget(page, 'set-role-select').click()
+    await pickFirstOption(page) // Admin: every seeded user here has another role
+    await expectStep(page, 'save')
+    await shot(page, `settings.role__${locale}__middle`)
+    // the dialog footer can sit under the Next dev badge
+    await visibleTarget(page, 'set-role-save').click({ force: true })
+    await expectStep(page, 'result')
+    await expect.poll(async () => (await (await request.get('/api/users/u-saad')).json()).roleId).toBe('role-admin')
+    await shot(page, `settings.role__${locale}__last`)
+    await finish(page, request, locale, 'settings.role')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.resend runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.resend')
+    await expectStep(page, 'row')
+    await expect(page.locator('[data-tour-ring]')).toBeVisible()
+    await shot(page, `settings.resend__${locale}__first`)
+    await nextAny(page)
+    await expectStep(page, 'menu')
+    await shot(page, `settings.resend__${locale}__middle`)
+    const sent = page.waitForResponse((r) => r.url().includes('/api/actions/settings/resend-invite') && r.ok())
+    await rowMenu(page, 'set-invited-row', ITEM.resend[locale])
+    await sent
+    await expectStep(page, 'result')
+    await shot(page, `settings.resend__${locale}__last`)
+    await finish(page, request, locale, 'settings.resend')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.payment runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.payment')
+    await expectStep(page, 'vat')
+    await expect(page).toHaveURL(/\/settings\/payment/)
+    await shot(page, `settings.payment__${locale}__first`)
+    await nextAny(page)
+    await expectStep(page, 'methods')
+    await shot(page, `settings.payment__${locale}__middle`)
+    await nextAny(page)
+    await expectStep(page, 'iban')
+    await nextAny(page)
+    await expectStep(page, 'save')
+    const saved = page.waitForResponse((r) => r.url().includes('/api/actions/settings/payment') && r.ok())
+    await visibleTarget(page, 'set-save').click()
+    await saved
+    await expectStep(page, 'result')
+    await shot(page, `settings.payment__${locale}__last`)
+    await finish(page, request, locale, 'settings.payment')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+}
+
 test('role filtering: Accountant does not see the Settings tours', async ({ page, request }) => {
   await resetData(request)
   await asUser(request, ROLE_USER['role-accountant'])
   await page.goto('/ar/help')
   await expect(page.locator('[data-tour="help-tours-card"]')).toBeVisible()
-  for (const id of ['settings.invite', 'settings.thresholds']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  for (const id of ['settings.invite', 'settings.thresholds', 'settings.company', 'settings.branch', 'settings.modules', 'settings.role', 'settings.resend', 'settings.payment']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
   await resetData(request)
 })

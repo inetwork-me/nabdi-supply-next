@@ -41,7 +41,7 @@ export function ArticleView({ data }) {
       <PageCrumbs items={crumbs} />
       <PageHeader title={f.pick(a.title)} primary={showMe ?? undefined} />
       <div className="grid items-start gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <Card className="min-w-0 gap-4 md:p-8" data-article={a.id}>
+        <Card className="min-w-0 gap-4 md:p-8" data-article={a.id} data-tour="help-article">
           <article className="flex flex-col gap-4 type-body text-foreground">
             {a.lead && <RichText text={f.pick(a.lead)} />}
             {showBody && <RichText text={bodyText} />}
@@ -79,7 +79,7 @@ export function ArticleView({ data }) {
         </Card>
         <aside className="flex min-w-0 flex-col gap-4 lg:gap-6">
           {related.length > 0 && (
-            <Card className="gap-2">
+            <Card className="gap-2" data-tour="help-related">
               <CardTitle as="h2">{t('article.related')}</CardTitle>
               <ListRows>
                 {related.map((r) => (
@@ -110,7 +110,7 @@ function Feedback({ articleId, onTicket }) {
   }
   if (voted != null) {
     return (
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1" role="status">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1" role="status" data-tour="help-feedback">
         <Icon name="tick-circle" size={16} className="text-success" />
         <span className="type-caption text-muted-foreground">{t('article.feedbackThanks_proposed')}</span>
         {voted === false && (
@@ -122,7 +122,7 @@ function Feedback({ articleId, onTicket }) {
     )
   }
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3" data-tour="help-feedback">
       <span className="type-label text-foreground">{t('article.feedbackQuestion')}</span>
       <Button variant="outline" size="sm" disabled={pending} onClick={() => vote(true)}>
         {t('article.feedbackYes')}

@@ -100,7 +100,7 @@ export function TopicGrid({ topics = [] }) {
   const f = useHelpFormat()
   const { t } = f
   return (
-    <section aria-labelledby="help-topics" className="flex flex-col gap-4">
+    <section aria-labelledby="help-topics" className="flex flex-col gap-4" data-tour="help-topics">
       <h2 id="help-topics" className="type-h4 text-foreground">{t('topics.title')}</h2>
       <ul className="grid items-stretch gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
         {topics.map((tp) => (
