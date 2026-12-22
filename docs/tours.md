@@ -21,7 +21,7 @@ The engine is ported from the Medical System flows (v17.0) to JS. There is no to
 Entry points:
 - **Help › «جولات تعريفية»** (`#tours`): the user's tours, grouped by module, with a filter by module.
 - **«وريني في النظام»** on a Help article listed in a tour's `articles`.
-- **«جولة سريعة»** in the header's account menu, next to Help. It starts the first tour whose `pages` match the current page.
+- **«جولة سريعة»** in the header's account menu, next to Help (v1.4). It lists every tour of the current page's module (`module` = the first URL segment) that the user can run: one tour → an item that starts it; several → a sub-menu (the page's own tour first, from `pages`; ✓ when done) + «كل الجولات», which opens this Help list in a Sheet on the current page. Below md the sub-menu is a second Bottom Sheet. So **every flow in a module needs its own tour** to show up here.
 - **Dashboard first-sign-in Alert**: shown until the user starts any tour or presses «مو الحين».
 
 ## Define a tour

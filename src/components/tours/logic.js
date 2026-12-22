@@ -133,6 +133,20 @@ export function tourForPage(all, env, pathname) {
   )
 }
 
+/** First URL segment of a page: '/stock/products/prd-x' → 'stock' (Supply modules are first segments). */
+export const sectionOf = (pathname) => String(pathname ?? '/').split('?')[0].split('/').filter(Boolean)[0] ?? ''
+
+/**
+ * Account menu «جولة سريعة» (v1.4, no trip to Help): every tour of this page's module that the user can run, in
+ * registry order, with the page's own tour (tourForPage) on top.
+ */
+export function moduleTours(all, env, pathname) {
+  const here = sectionOf(pathname)
+  const list = all.filter((t) => t.module === here && tourAvailable(t, env))
+  const first = tourForPage(all, env, pathname)
+  return first && list.includes(first) ? [first, ...list.filter((t) => t !== first)] : list
+}
+
 /**
  * The tour as this user runs it: steps with `needs: '<module>'` are left out when that module is off for them (an
  * Accountant's dashboard tour skips the assistant). Same object back when nothing is left out.

@@ -1,7 +1,9 @@
 'use client'
 
 // Guided tours (v1.2) · entry points (brief §5b). DS parts only.
-//   QuickTourItems   «جولة سريعة» in the header's account menu (where Help lives), for the current page's tour.
+//   QuickTourItems   «جولة سريعة» in the header's account menu (where Help lives). v1.4: every flow of this page's module,
+//                    no trip to Help: 1 tour → an item that starts it; 2+ → a sub-menu (the page's own tour first, ✓ when
+//                    done) + «كل الجولات», which opens the Help tours list in a Sheet in place. Below md: a second Bottom Sheet.
 //   useShowMe        «وريني في النظام» on a Help article that has a matching tour.
 //   ToursCard        Help › «جولات تعريفية»: my role's tours, grouped by module, with a module filter.
 //   IntroAlert       Dashboard, first sign-in: «ابدأ الجولة», until the user starts any tour or dismisses it.
@@ -15,9 +17,18 @@ import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { FilterChip } from '@/components/nabdi/filter-chip'
 import { ActionGroup } from '@/components/nabdi/page-header'
+import {
+  ResponsiveDialog,
+  ResponsiveDialogBody,
+  ResponsiveDialogContent,
+  ResponsiveDialogDescription,
+  ResponsiveDialogHeader,
+  ResponsiveDialogTitle,
+} from '@/components/nabdi/responsive-dialog'
 import { ListRow, ListRows } from '@/components/supply/list-row'
 import { NAV_GROUPS } from '@/components/supply/nav-config'
 import { useTours, useTourText } from './tour-host'
+import { sectionOf } from './logic'
 import { TOURS } from './registry'
 
 const NAV = NAV_GROUPS.flatMap((g) => g.items)
@@ -27,14 +38,74 @@ const moduleIcon = (m) => NAV.find((i) => i.module === m)?.icon ?? 'routing-2'
 /** The intro tour (flow 1, Dashboard). Until it exists, the first tour the role can run. */
 export const INTRO_TOUR = 'dashboard.read'
 
-/** Render prop: children(menuItems) with «جولة سريعة» when this page has a tour for the user. */
+/** A tour's title from its module namespace (menu labels are nodes, so each row reads its own copy). */
+function TourTitle({ tour }) {
+  return useTourText(tour).title
+}
+
+/**
+ * Render prop: children(menuItems) with «جولة سريعة» when this page's module has tours for the user (v1.4).
+ * One tour → a plain item. Several → a sub-menu of the module's flows + «كل الجولات» (AllToursSheet, in place).
+ */
 export function QuickTourItems({ children }) {
   const tours = useTours()
   const t = useTranslations('common.tours')
   const pathname = usePathname()
-  const tour = tours?.ready ? tours.forPage(pathname) : null
-  const items = tour ? [{ key: 'quick-tour', label: t('quickTour'), icon: 'routing-2', onSelect: () => tours.start(tour.id) }] : []
-  return children(items)
+  const [allOpen, setAllOpen] = React.useState(false)
+  const list = tours?.ready ? tours.forModule(pathname) : []
+  let items = []
+  if (list.length === 1) {
+    items = [{ key: 'quick-tour', label: t('quickTour'), icon: 'routing-2', tour: 'quick-tour', onSelect: () => tours.start(list[0].id) }]
+  } else if (list.length > 1) {
+    const rows = list.map((tour) => {
+      const done = tours.state(tour.id) === 'done'
+      return {
+        key: tour.id,
+        tour: `quick-tour-${tour.id}`,
+        label: <TourTitle tour={tour} />,
+        icon: done ? 'tick-circle' : 'routing-2',
+        iconClassName: done ? 'text-success' : 'text-primary',
+        onSelect: () => tours.start(tour.id),
+      }
+    })
+    items = [
+      {
+        key: 'quick-tour',
+        label: t('quickTour'),
+        icon: 'routing-2',
+        tour: 'quick-tour',
+        sub: {
+          title: t('quickTour'),
+          description: t('quickTourDesc'),
+          items: [...rows, { key: 'all', label: t('allTours'), icon: 'menu-1', tour: 'quick-tour-all', separatorBefore: true, onSelect: () => setAllOpen(true) }],
+        },
+      },
+    ]
+  }
+  return (
+    <>
+      {children(items)}
+      {tours?.ready && <AllToursSheet open={allOpen} onOpenChange={setAllOpen} />}
+    </>
+  )
+}
+
+/** «كل الجولات» from the account menu: Help › «جولات تعريفية» in a Sheet, so nobody leaves the page for it. */
+export function AllToursSheet({ open, onOpenChange }) {
+  const t = useTranslations('common.tours')
+  const pathname = usePathname()
+  const close = () => onOpenChange(false)
+  return (
+    <ResponsiveDialog kind="sheet" open={open} onOpenChange={onOpenChange}>
+      <ResponsiveDialogContent size="lg" data-slot="all-tours-sheet">
+        <ResponsiveDialogHeader>
+          <ResponsiveDialogTitle>{t('card.title')}</ResponsiveDialogTitle>
+          <ResponsiveDialogDescription>{t('card.description')}</ResponsiveDialogDescription>
+        </ResponsiveDialogHeader>
+        <ResponsiveDialogBody>{open && <ToursCard bare onStart={close} initialModule={sectionOf(pathname) || 'all'} />}</ResponsiveDialogBody>
+      </ResponsiveDialogContent>
+    </ResponsiveDialog>
+  )
 }
 
 /** «وريني في النظام» for a Help article: a PageHeader action, or null when no tour matches it. */
@@ -61,7 +132,7 @@ function RoleBadges({ tour }) {
   )
 }
 
-function TourRow({ tour }) {
+function TourRow({ tour, onStart }) {
   const tours = useTours()
   const t = useTranslations('common.tours')
   const text = useTourText(tour)
@@ -97,7 +168,12 @@ function TourRow({ tour }) {
         </span>
       }
       trailing={
-        <Button variant="outline" size="sm" className="max-md:min-h-11" onClick={() => tours.start(tour.id)} aria-label={`${state === 'new' ? t('card.start') : t('card.again')} · ${text.title}`}>
+        <Button variant="outline" size="sm" className="max-md:min-h-11" onClick={() => {
+            if (!onStart) return tours.start(tour.id)
+            onStart() // close the Sheet first, then start, so the first step isn't under it
+            window.setTimeout(() => tours.start(tour.id), 0)
+          }}
+          aria-label={`${state === 'new' ? t('card.start') : t('card.again')} · ${text.title}`}>
           <Icon name={state === 'new' ? 'play' : 'refresh'} size={16} />
           {state === 'new' ? t('card.start') : t('card.again')}
         </Button>
@@ -106,22 +182,40 @@ function TourRow({ tour }) {
   )
 }
 
-/** Help › «جولات تعريفية» (id="tours"): my role's tours by module, filter chips per module. */
-export function ToursCard() {
+const TourCardShell = ({ children }) => (
+  <Card id="tours" className="scroll-mt-24 gap-4" data-tour="help-tours-card">
+    {children}
+  </Card>
+)
+const BareList = ({ children }) => (
+  <div className="flex flex-col gap-4" data-tour="all-tours-list">
+    {children}
+  </div>
+)
+
+/**
+ * Help › «جولات تعريفية» (id="tours"): my role's tours by module, filter chips per module.
+ * bare: the list without the Card (inside AllToursSheet); onStart: called before a tour starts (closes that Sheet).
+ */
+export function ToursCard({ bare = false, onStart, initialModule = 'all' }) {
   const tours = useTours()
   const locale = useLocale()
   const t = useTranslations('common.tours')
-  const [only, setOnly] = React.useState('all')
+  const [picked, setOnly] = React.useState(initialModule)
   if (!tours?.ready) return null
   const groups = tours.byModule()
   if (!groups.length) return null
+  const only = groups.some((g) => g.module === picked) ? picked : 'all' // that module has no tours for this role
   const shown = only === 'all' ? groups : groups.filter((g) => g.module === only)
+  const Wrap = bare ? BareList : TourCardShell
   return (
-    <Card id="tours" className="scroll-mt-24 gap-4" data-tour="help-tours-card">
-      <CardHeader>
-        <CardTitle as="h2">{t('card.title')}</CardTitle>
-        <CardDescription>{t('card.description')}</CardDescription>
-      </CardHeader>
+    <Wrap>
+      {!bare && (
+        <CardHeader>
+          <CardTitle as="h2">{t('card.title')}</CardTitle>
+          <CardDescription>{t('card.description')}</CardDescription>
+        </CardHeader>
+      )}
       {groups.length > 1 && (
         <div role="group" aria-label={t('card.filter')} className="flex flex-wrap items-center gap-2">
           <FilterChip selected={only === 'all'} aria-pressed={only === 'all'} onSelectedChange={() => setOnly('all')}>
@@ -143,13 +237,13 @@ export function ToursCard() {
             </h3>
             <ListRows>
               {g.tours.map((tour) => (
-                <TourRow key={tour.id} tour={tour} />
+                <TourRow key={tour.id} tour={tour} onStart={onStart} />
               ))}
             </ListRows>
           </section>
         ))}
       </div>
-    </Card>
+    </Wrap>
   )
 }
 

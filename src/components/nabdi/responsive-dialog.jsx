@@ -49,6 +49,9 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 
@@ -151,12 +154,22 @@ function useResponsiveDialogIsMobile() {
 }
 
 /**
- * ResponsiveMenu: items = [{ key, label, icon, onSelect, variant: 'destructive', disabled, separatorBefore }]
+ * ResponsiveMenu: items = [{ key, label, icon, iconClassName, onSelect, variant: 'destructive', disabled, separatorBefore, tour,
+ *   sub?: { title, description, items: [same shape] } }]
  * trigger = the element (Icon Button with aria-label). title = Bottom Sheet title (and menu label if `showLabel`).
+ * An item with `sub` opens a sub-menu at ≥768 (DropdownMenuSub) and a second Bottom Sheet below (48 px rows).
  */
 function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel = false, mode = 'auto', contentClassName }) {
   const desktop = useDesktop(mode)
   const [open, setOpen] = React.useState(false)
+  const [subOf, setSubOf] = React.useState(null)
+  const sub = items.find((it) => it.key === subOf)?.sub
+  const entry = (it) => (
+    <>
+      {it.icon && <Icon name={it.icon} size={16} className={it.iconClassName} />}
+      {it.label}
+    </>
+  )
   if (desktop) {
     return (
       <DropdownMenu open={open} onOpenChange={setOpen}>
@@ -166,10 +179,28 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
           {items.map((it, i) => (
             <React.Fragment key={it.key ?? i}>
               {it.separatorBefore && <DropdownMenuSeparator />}
-              <DropdownMenuItem variant={it.variant} disabled={it.disabled} onSelect={it.onSelect} data-tour={it.tour}>
-                {it.icon && <Icon name={it.icon} size={16} />}
-                {it.label}
-              </DropdownMenuItem>
+              {it.sub ? (
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger disabled={it.disabled} data-tour={it.tour}>
+                    {entry(it)}
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="max-h-[min(70dvh,480px)] w-72 overflow-y-auto">
+                    {it.sub.title && <DropdownMenuLabel>{it.sub.title}</DropdownMenuLabel>}
+                    {it.sub.items.map((s, j) => (
+                      <React.Fragment key={s.key ?? j}>
+                        {s.separatorBefore && <DropdownMenuSeparator />}
+                        <DropdownMenuItem variant={s.variant} disabled={s.disabled} onSelect={s.onSelect} data-tour={s.tour} className="items-start whitespace-normal">
+                          {entry(s)}
+                        </DropdownMenuItem>
+                      </React.Fragment>
+                    ))}
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+              ) : (
+                <DropdownMenuItem variant={it.variant} disabled={it.disabled} onSelect={it.onSelect} data-tour={it.tour}>
+                  {entry(it)}
+                </DropdownMenuItem>
+              )}
             </React.Fragment>
           ))}
         </DropdownMenuContent>
@@ -177,7 +208,8 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
     )
   }
   return (
-    <Drawer open={open} onOpenChange={setOpen}>
+    <>
+      <Drawer open={open} onOpenChange={setOpen}>
       <DrawerTrigger asChild>{trigger}</DrawerTrigger>
       <DrawerContent className="bg-card pb-8">
         <DrawerHeader className="px-4 pt-2 text-start">
@@ -194,7 +226,8 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
                 data-tour={it.tour}
                 onClick={() => {
                   setOpen(false)
-                  it.onSelect?.()
+                  if (it.sub) window.setTimeout(() => setSubOf(it.key), 0)
+                  else it.onSelect?.()
                 }}
                 className={cn(
                   'flex h-12 items-center gap-3 rounded-md px-3 text-start type-body text-foreground outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50',
@@ -202,13 +235,44 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
                 )}
               >
                 {it.icon && <Icon name={it.icon} size={20} className={it.variant === 'destructive' ? 'text-destructive' : 'text-muted-foreground'} />}
-                {it.label}
+                <span className="min-w-0 flex-1">{it.label}</span>
+                {it.sub && <Icon name="arrow-right-2" size={16} className="text-muted-foreground" />}
               </button>
             </React.Fragment>
           ))}
         </div>
       </DrawerContent>
-    </Drawer>
+      </Drawer>
+      <Drawer open={!!sub} onOpenChange={(o) => !o && setSubOf(null)}>
+        <DrawerContent className="max-h-[90dvh] bg-card pb-8" data-slot="responsive-submenu">
+          <DrawerHeader className="gap-1 px-4 pt-2 text-start">
+            <DrawerTitle className="type-title text-foreground">{sub?.title}</DrawerTitle>
+            <DrawerDescription className={cn('type-body-sm text-muted-foreground', !sub?.description && 'sr-only')}>{sub?.description ?? sub?.title}</DrawerDescription>
+          </DrawerHeader>
+          <div role="menu" className="flex flex-col overflow-y-auto px-2">
+            {sub?.items.map((s, j) => (
+              <React.Fragment key={s.key ?? j}>
+                {s.separatorBefore && <div role="separator" className="my-1 h-px bg-border" />}
+                <button
+                  type="button"
+                  role="menuitem"
+                  disabled={s.disabled}
+                  data-tour={s.tour}
+                  onClick={() => {
+                    setSubOf(null)
+                    window.setTimeout(() => s.onSelect?.(), 0)
+                  }}
+                  className="flex min-h-12 items-center gap-3 rounded-md px-3 py-2 text-start type-body text-foreground outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:opacity-50"
+                >
+                  {s.icon && <Icon name={s.icon} size={20} className={s.iconClassName ?? 'text-muted-foreground'} />}
+                  <span className="min-w-0 flex-1">{s.label}</span>
+                </button>
+              </React.Fragment>
+            ))}
+          </div>
+        </DrawerContent>
+      </Drawer>
+    </>
   )
 }
 

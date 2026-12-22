@@ -4,7 +4,7 @@ import path from 'node:path'
 import {
   advanceRun, applyProgress, backRun, canPressNext, clickCompletes, dockSide, isFilled, matchPage, matchRoute, onMissing,
   pillSpot, placeCard, progressOf, restoreRun, showIntro, showRing, stepAside, targetSelector, tourAccess, tourForArticle,
-  stepsFor, tourForPage, tourProblems, tourState, toursByModule,
+  stepsFor, tourForPage, tourProblems, tourState, toursByModule, moduleTours, sectionOf,
 } from '@/components/tours/logic'
 import { TOURS } from '@/components/tours/registry'
 
@@ -113,6 +113,20 @@ describe('roles and access', () => {
     expect(tourForPage(tours, env('role-purchasing'), '/rfq/new')?.id).toBe('rfq.send')
     expect(tourForArticle(tours, 'art-rfq')?.id).toBe('rfq.send')
     expect(tourForArticle(tours, 'nope')).toBe(null)
+  })
+  it('lists the module tours for the account menu, page tour first (v1.4)', () => {
+    const list = [
+      T({ id: 'rfq.send', pages: ['/rfq/new'] }),
+      T({ id: 'rfq.offer', key: 'offer', pages: ['/rfq/incoming'], roles: ['role-sales', 'role-admin'] }),
+      T({ id: 'rfq.close', key: 'close', pages: ['/rfq/:id'] }),
+      T({ id: 'settings.invite', module: 'settings', pages: ['/settings/users'], roles: ['role-admin'] }),
+    ]
+    expect(sectionOf('/rfq/RFQ-1?x=1')).toBe('rfq')
+    expect(sectionOf('/')).toBe('')
+    expect(moduleTours(list, env('role-admin'), '/rfq/incoming').map((t) => t.id)).toEqual(['rfq.offer', 'rfq.send', 'rfq.close'])
+    expect(moduleTours(list, env('role-admin'), '/rfq/RFQ-1').map((t) => t.id)).toEqual(['rfq.close', 'rfq.send', 'rfq.offer'])
+    expect(moduleTours(list, env('role-purchasing'), '/rfq').map((t) => t.id)).toEqual(['rfq.send', 'rfq.close'])
+    expect(moduleTours(list, env('role-purchasing'), '/settings/users')).toEqual([])
   })
   it('prefers exact pages over :id patterns on the quick tour', () => {
     const list = [T({ id: 'so.accept', pages: ['/so', '/so/:id'] }), T({ id: 'so.ship', pages: ['/so/in-progress'] })]
