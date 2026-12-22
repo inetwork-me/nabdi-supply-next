@@ -37,6 +37,9 @@ export function isApiUrl(url) {
   }
 }
 
+/** Writes that change nothing a page shows. */
+const QUIET = ['/api/actions/tours/']
+
 export async function callRoute(url, { method = 'GET', body } = {}) {
   const { u, path } = apiPath(url)
   const hit = match(path)
@@ -50,7 +53,9 @@ export async function callRoute(url, { method = 'GET', body } = {}) {
     body: method === 'GET' || method === 'HEAD' ? undefined : JSON.stringify(body ?? {}),
   })
   const res = await handler(request, { params: Promise.resolve(hit.params) })
-  if (method !== 'GET' && res.ok) window.dispatchEvent(new Event(DATA_EVENT))
+  // A write re-reads every page (like router.refresh()). Tour progress is bookkeeping, not page data: re-reading on each
+  // tour step hid an open sheet for a moment, and the tour took that as "closed without saving" (v1.4).
+  if (method !== 'GET' && res.ok && !QUIET.some((q) => path.startsWith(q))) window.dispatchEvent(new Event(DATA_EVENT))
   return res
 }
 

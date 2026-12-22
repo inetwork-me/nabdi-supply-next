@@ -103,8 +103,8 @@ export const STOCK_TOURS = [
   },
   {
     // v1.4. Upload Excel: template → the user's own file (a manual step: the tour can't pick a file) → the check → import.
-    // Without a file (or with no good rows) the check and import steps are skipped (`optional`: an explained step would
-    // stay a pill while the dialog is open) and the tour ends on Movements.
+    // Without a file (or with no good rows) the check and import steps are explained (their `missing` copy, with Next,
+    // beside the open dialog: tour engine v1.4) and the tour ends on Movements.
     id: 'stock.importExcel',
     ns: 'stock',
     key: 'importExcel',
@@ -117,8 +117,8 @@ export const STOCK_TOURS = [
       { key: 'template', target: 'stock-import-template', advanceOn: 'manual' },
       // The drop zone, then (once a file is read) the check summary that replaces it, so Next stays on the card.
       { key: 'file', target: '[data-tour="stock-import-drop"], [data-tour="stock-import-summary"]', advanceOn: 'manual' },
-      { key: 'check', target: 'stock-import-summary', advanceOn: 'manual', optional: true, waitFor: 2500 },
-      { key: 'import', target: 'stock-import-submit', advanceOn: 'gone', optional: true, waitFor: 2500 },
+      { key: 'check', target: 'stock-import-summary', advanceOn: 'manual', waitFor: 2500 },
+      { key: 'import', target: 'stock-import-submit', advanceOn: 'gone', waitFor: 2500 },
       { key: 'result', route: '/stock/movements', target: 'stock-movements-table', advanceOn: 'manual' },
     ],
   },

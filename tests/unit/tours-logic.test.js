@@ -4,7 +4,7 @@ import path from 'node:path'
 import {
   advanceRun, applyProgress, backRun, canPressNext, clickCompletes, dockSide, isFilled, matchPage, matchRoute, onMissing,
   pillSpot, placeCard, progressOf, restoreRun, showIntro, showRing, stepAside, targetSelector, tourAccess, tourForArticle,
-  stepsFor, tourForPage, tourProblems, tourState, toursByModule, moduleTours, sectionOf,
+  stepsFor, tourForPage, tourProblems, tourState, toursByModule, moduleTours, sectionOf, cardMode,
 } from '@/components/tours/logic'
 import { TOURS } from '@/components/tours/registry'
 
@@ -113,6 +113,12 @@ describe('roles and access', () => {
     expect(tourForPage(tours, env('role-purchasing'), '/rfq/new')?.id).toBe('rfq.send')
     expect(tourForArticle(tours, 'art-rfq')?.id).toBe('rfq.send')
     expect(tourForArticle(tours, 'nope')).toBe(null)
+  })
+  it('keeps Next on screen when a sheet is open but the step needs it (v1.4)', () => {
+    expect(cardMode(true, false, true)).toBe('card')
+    expect(cardMode(true, true, true)).toBe('pill') // close the sheet / act: the pill says «ننتظرك تسويها…»
+    expect(cardMode(true, true, false)).toBe('aside') // explained or read-only: full card with Next, beside the sheet
+    expect(cardMode(false, true, false)).toBe('card') // done / denied cards
   })
   it('lists the module tours for the account menu, page tour first (v1.4)', () => {
     const list = [

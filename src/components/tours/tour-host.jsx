@@ -30,6 +30,7 @@ import {
   isFilled,
   matchRoute,
   onMissing,
+  cardMode,
   pillSpot,
   placeCard,
   progressOf,
@@ -362,6 +363,7 @@ function TourRunner({ run, tour, set, end }) {
     const wait = live.current.run.quick ? Math.min(1500, step.waitFor ?? 6000) : step.waitFor ?? 6000
     let seen = false
     let goneTicks = 0
+    let lostAt = 0 // when a target that was on screen went away (not a `gone` step)
     let wasOn = false
     let scrolled = false
     let initial = null
@@ -419,9 +421,16 @@ function TourRunner({ run, tour, set, end }) {
         // Steps without a target (route/open/manual explanations) never go missing.
         // Not there (no data for it): the step is explained instead, and the tour carries on.
         if (sel && !seen && live.current.run.explain !== live.current.run.i && Date.now() - started > wait) set(onMissing(live.current.run, tour))
+        // Seen, then gone without the step finishing (the page moved on some other way): after the same wait it is
+        // explained too, so the card always has Next and the tour never stalls on «ندوّر على المكان…» (v1.4).
+        if (sel && seen && step.advanceOn !== 'gone') {
+          lostAt ||= Date.now()
+          if (live.current.run.explain !== live.current.run.i && Date.now() - lostAt > wait) set(onMissing(live.current.run, tour))
+        }
         return
       }
       seen = true
+      lostAt = 0
       goneTicks = 0
       // A click step whose button is disabled (nothing to mark, order short): optional steps move on, others say so.
       // Only when it has been disabled since the step began: a button that turns disabled after its own click (mark
@@ -571,7 +580,12 @@ function TourRunner({ run, tour, set, end }) {
   // Explained step: its data isn't there right now, so the card says what happens here and Next carries on.
   const explaining = active && run.explain === run.i
   const waitingForUser = !explaining && step.advanceOn !== 'manual' && !(step.advanceOn === 'input' && filled)
-  const pill = aside && active
+  // A sheet or dialog is open and the step's target isn't in it: shrink to the pill only while the user has something
+  // to do (close the sheet, then act). An explained step (its data isn't there) or a read-only step needs Next, so it
+  // keeps the full card, moved to a corner clear of the open layer (v1.4: no Next button used to strand the user).
+  const mode = cardMode(active, aside, waitingForUser)
+  const pill = mode === 'pill'
+  const asideCard = mode === 'aside'
   const ring = ringShows(active, !!rect, aside, covered)
   const titleId = React.useId()
   const bodyId = React.useId()
@@ -580,6 +594,10 @@ function TourRunner({ run, tour, set, end }) {
   let style = {}
   let place = ''
   if (pill) style = pillSpot(avoid, cardW, cardH, vp.w, vp.h, rtl, mobile)
+  else if (asideCard) {
+    place = mobile ? 'w-[calc(100vw-24px)]' : 'w-85'
+    style = pillSpot(avoid, mobile ? vp.w - 24 : CARD_W, cardH, vp.w, vp.h, rtl, mobile)
+  }
   else if (!active) place = mobile ? 'inset-x-3 bottom-3' : 'top-1/2 left-1/2 w-95 -translate-x-1/2 -translate-y-1/2'
   else if (mobile) place = dockSide(rect && boxOf(rect), keep, cardH, vp.h) === 'top' ? 'inset-x-3 top-3' : 'inset-x-3 bottom-3'
   else if (!rect) place = 'bottom-6 w-85 end-6'

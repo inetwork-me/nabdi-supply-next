@@ -319,6 +319,13 @@ export function dockSide(target, avoid, h, vh, m = 12) {
  */
 export const stepAside = (layers) => layers.some((l) => !l.holdsTarget)
 
+/**
+ * How the card shows (v1.4). 'pill' = a sheet/dialog is open without the target and the user has something to do there
+ * (close it, then act); 'aside' = same layer, but the step needs Next (explained, or read-only): full card in a clear
+ * corner; 'card' = normal.
+ */
+export const cardMode = (active, aside, waitingForUser) => (!active || !aside ? 'card' : waitingForUser ? 'pill' : 'aside')
+
 /** The ring (and dim) shows only for an active step with a target on screen, not stepping aside and not covered. */
 export const showRing = (active, hasRect, aside, covered) => active && hasRect && !aside && !covered
 

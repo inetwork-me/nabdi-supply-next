@@ -502,11 +502,13 @@
         },
         "check": {
           "title": "The check",
-          "text": "Here’s how many rows are ready and how many have errors. Rows with errors aren’t imported; you can download them to fix. Press Next."
+          "text": "Here’s how many rows are ready and how many have errors. Rows with errors aren’t imported; you can download them to fix. Press Next.",
+          "missing": "Once you upload a file, we check it here and show how many rows are ready and how many have errors. You haven’t uploaded one now, so press Next."
         },
         "import": {
           "title": "Import",
-          "text": "Press the Import button below to add the ready rows."
+          "text": "Press the Import button below to add the ready rows.",
+          "missing": "After the check you press Import and the ready rows are added to your stock. Press Next to see where they show up."
         },
         "result": {
           "title": "See Movements",

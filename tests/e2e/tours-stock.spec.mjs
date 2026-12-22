@@ -96,10 +96,14 @@ for (const locale of LOCALES) {
     await expectStep(page, 'menu')
     // the card takes focus when a step starts; a menu opened in that same instant would close again (a person is slower)
     await page.waitForTimeout(600)
-    await page.locator('[data-tour="stock-expiry-row"] [aria-haspopup]:visible').first().click()
-    // the menu is open: the tour steps aside until the dialog opens
-    await expect(page.locator('[data-tour-card="pill"]')).toBeVisible()
-    await page.locator('[role=menuitem]:visible').filter({ hasText: locale === 'ar' ? 'سجّل إتلاف' : 'Record write-off' }).first().click()
+    // The filter pill just changed the URL: on a slow dev compile the rows re-render a moment later and close a menu
+    // opened in between. Open it again until the item can be picked, as a person would.
+    await expect(async () => {
+      if (!(await page.locator('[role=menuitem]:visible').count())) await page.locator('[data-tour="stock-expiry-row"] [aria-haspopup]:visible').first().click()
+      // the menu is open: the tour steps aside until the dialog opens
+      await expect(page.locator('[data-tour-card="pill"]')).toBeVisible({ timeout: 2000 })
+      await page.locator('[role=menuitem]:visible').filter({ hasText: locale === 'ar' ? 'سجّل إتلاف' : 'Record write-off' }).first().click({ timeout: 2000 })
+    }).toPass({ timeout: 30000 })
 
     await expectStep(page, 'batch')
     const batch = (await visibleTarget(page, 'stock-writeoff-batch').innerText()).match(/B-\d{4}-\d{4}/)?.[0]
@@ -337,7 +341,7 @@ for (const locale of LOCALES) {
   })
 }
 
-test('stock.importExcel without a file skips the check and import steps and ends on Movements', async ({ page, request }) => {
+test('stock.importExcel without a file explains the check and import steps (full card with Next beside the dialog) and ends on Movements', async ({ page, request }) => {
   const errors = trackErrors(page)
   await resetData(request)
   await asUser(request, STOCK_USER)
@@ -348,10 +352,19 @@ test('stock.importExcel without a file skips the check and import steps and ends
   await next(page)
   await expectStep(page, 'file')
   await next(page)
+  // v1.4 engine: the target isn't there while the dialog is open → a full explained card (not the «ننتظرك» pill), with Next.
+  for (const key of ['check', 'import']) {
+    await expectStep(page, key)
+    await expect(card(page)).not.toHaveAttribute('data-tour-card', 'pill')
+    await expect(card(page).locator('[data-tour-explain]')).toBeVisible()
+    await expect(page.locator('[data-tour="stock-import-template"]:visible')).toBeVisible() // the dialog is still open
+    // In Arabic the card sits in the bottom-left corner, under the Next.js dev badge (dev only): click the button itself.
+    await card(page).locator('button').filter({ hasText: /^(التالي|Next)$/ }).dispatchEvent('click')
+  }
   await expectStep(page, 'result')
   await expect(page).toHaveURL(/\/stock\/movements/)
   await next(page)
-  await expectDone(page, request, 'ar', 'stock.importExcel')
+  await expectDone(page, request, 'ar', 'stock.importExcel', { partial: true })
   expect(errors).toEqual([])
   await resetData(request)
 })

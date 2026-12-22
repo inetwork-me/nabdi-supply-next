@@ -125,16 +125,27 @@ function useResolved(Root, props, key) {
   const messages = useMessages()
   setIntl({ locale, messages })
   const [state, setState] = React.useState({ tree: null, fallback: null, notFound: false })
+  const shown = React.useRef(null) // the key + locale of the tree on screen
   React.useEffect(() => {
     installApi()
     let live = true
+    // Re-read after a write on the same page (not a page change): it refreshes data only. Its redirects are skipped,
+    // because the action that wrote already sends the user on (checkout → placed; a re-read of the emptied checkout
+    // used to win that race and land on the cart).
+    const reread = shown.current === `${key}|${locale}`
     ;(async () => {
       const top = await Root(props)
       if (live && React.isValidElement(top) && top.type === React.Suspense) setState((s) => (s.tree ? s : { ...s, fallback: top.props.fallback ?? null }))
       const tree = await resolve(top)
-      if (live) setState({ tree, fallback: null, notFound: false })
+      // A transition: when part of the new tree suspends, React keeps the current screen (an open sheet, the tour on it)
+      // instead of hiding it behind a fallback, like router.refresh() does in the real app.
+      if (live) {
+        shown.current = `${key}|${locale}`
+        React.startTransition(() => setState({ tree, fallback: null, notFound: false }))
+      }
     })().catch((e) => {
       const c = asControl(e)
+      if (c instanceof Redirect && reread) return
       if (c instanceof Redirect && c.url) router.replace(c.url.startsWith(BASE) ? c.url.slice(BASE.length) || '/' : c.url)
       else if (c === 'notFound') {
         if (live) setState({ tree: null, fallback: null, notFound: true })
