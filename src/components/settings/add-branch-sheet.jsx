@@ -73,34 +73,34 @@ function AddBranchForm({ managers, onCancel, onAdded }) {
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
         <SettingsField id="br-name-ar" label={t(s('nameAr'))} required error={errors.nameAr}>
-          <Input id="br-name-ar" size={size} dir="rtl" value={v.nameAr} maxLength={60} aria-invalid={!!errors.nameAr || undefined} onChange={(e) => edit('nameAr')(e.target.value)} />
+          <Input id="br-name-ar" data-tour="set-branch-name-ar" size={size} dir="rtl" value={v.nameAr} maxLength={60} aria-invalid={!!errors.nameAr || undefined} onChange={(e) => edit('nameAr')(e.target.value)} />
         </SettingsField>
         <SettingsField id="br-name-en" label={t(s('nameEn'))} required error={errors.nameEn}>
-          <LtrInput id="br-name-en" size={size} value={v.nameEn} maxLength={60} aria-invalid={!!errors.nameEn || undefined} onChange={(e) => edit('nameEn')(e.target.value)} />
+          <LtrInput id="br-name-en" data-tour="set-branch-name-en" size={size} value={v.nameEn} maxLength={60} aria-invalid={!!errors.nameEn || undefined} onChange={(e) => edit('nameEn')(e.target.value)} />
         </SettingsField>
         <SettingsField id="br-district" label={t(s('district'))}>
           <Input id="br-district" size={size} value={v.district} maxLength={60} onChange={(e) => edit('district')(e.target.value)} />
         </SettingsField>
         <SettingsField id="br-city" label={t(s('city'))} required error={errors.city}>
           <ResponsiveSelect
-            id="br-city" size={size} className="w-full" value={v.city} onValueChange={edit('city')} title={t(s('city'))}
+            id="br-city" data-tour="set-branch-city" size={size} className="w-full" value={v.city} onValueChange={edit('city')} title={t(s('city'))}
             options={CITIES.map((k) => ({ value: k, label: t(`company.cities_proposed.${k}`) }))}
           />
         </SettingsField>
         <SettingsField id="br-manager" label={t(s('manager'))} required error={errors.manager}>
           <ResponsiveSelect
-            id="br-manager" size={size} className="w-full" value={v.manager || undefined} onValueChange={edit('manager')} title={t(s('manager'))} invalid={!!errors.manager}
+            id="br-manager" data-tour="set-branch-manager" size={size} className="w-full" value={v.manager || undefined} onValueChange={edit('manager')} title={t(s('manager'))} invalid={!!errors.manager}
             options={managers.map((u) => ({ value: u.id, label: f.pick(u.name) }))}
           />
         </SettingsField>
-        <ChoiceRow control="switch" label={t('branches.modulesCard.buying')} description={t('branches.modulesCard.buyingHint')} checked={v.buy} onCheckedChange={(x) => edit('buy')(x === true)} />
+        <ChoiceRow control="switch" label={t('branches.modulesCard.buying')} description={t('branches.modulesCard.buyingHint')} controlProps={{ 'data-tour': 'set-branch-buy' }} checked={v.buy} onCheckedChange={(x) => edit('buy')(x === true)} />
         <ChoiceRow control="switch" label={t('branches.modulesCard.selling')} description={t('branches.modulesCard.sellingHint')} checked={v.sell} onCheckedChange={(x) => edit('sell')(x === true)} />
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
         <Button type="button" variant="outline" onClick={onCancel}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending}>
+        <Button type="submit" loading={pending} disabled={pending} data-tour="set-branch-save">
           {t('actions.addBranchConfirm_proposed')}
         </Button>
       </ResponsiveDialogFooter>

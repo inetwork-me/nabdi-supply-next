@@ -26,7 +26,7 @@ export function TopicView({ data }) {
       <div className="grid items-start gap-4 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
           {data.groups.map((g) => (
-            <Card key={g.id} className="gap-2" data-topic={g.id}>
+            <Card key={g.id} className="gap-2" data-topic={g.id} data-tour="help-topic-articles">
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary" aria-hidden="true">

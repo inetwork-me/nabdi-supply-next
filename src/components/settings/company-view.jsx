@@ -120,7 +120,7 @@ export function CompanyView({ data }) {
                 {t('company.onNabdi', { year: org.onNabdiSince, count: org.branchCount })}
               </p>
             </div>
-            <Button type="button" variant="outline" size="sm" loading={logoPending} onClick={() => fileRef.current?.click()} aria-describedby="logo-hint">
+            <Button type="button" variant="outline" size="sm" loading={logoPending} onClick={() => fileRef.current?.click()} aria-describedby="logo-hint" data-tour="set-logo">
               <Icon name="gallery" size={16} />
               {t('actions.changeLogo')}
             </Button>
@@ -130,13 +130,13 @@ export function CompanyView({ data }) {
           </div>
           <div className="grid gap-4 lg:grid-cols-2">
             <SettingsField id="co-name" label={t('company.fields.businessName')} required error={errors.name}>
-              <Input id="co-name" value={draft.name} maxLength={80} autoComplete="organization" aria-invalid={!!errors.name || undefined} onChange={(e) => edit('name')(e.target.value)} />
+              <Input id="co-name" data-tour="set-co-name" value={draft.name} maxLength={80} autoComplete="organization" aria-invalid={!!errors.name || undefined} onChange={(e) => edit('name')(e.target.value)} />
             </SettingsField>
             <SettingsField id="co-type" label={t('company.fields.businessType')} required error={errors.type}>
               <ResponsiveSelect id="co-type" className="w-full" value={draft.type || undefined} onValueChange={edit('type')} options={typeOptions} title={t('company.fields.businessType')} invalid={!!errors.type} />
             </SettingsField>
             <SettingsField id="co-cr" label={t('company.fields.cr')} required error={errors.cr}>
-              <LtrInput id="co-cr" inputMode="numeric" value={draft.cr} maxLength={10} aria-invalid={!!errors.cr || undefined} onChange={(e) => edit('cr')(e.target.value.replace(/\D/g, ''))} />
+              <LtrInput id="co-cr" data-tour="set-co-cr" inputMode="numeric" value={draft.cr} maxLength={10} aria-invalid={!!errors.cr || undefined} onChange={(e) => edit('cr')(e.target.value.replace(/\D/g, ''))} />
             </SettingsField>
             <SettingsField id="co-vat" label={t('company.fields.vatNo')} required error={errors.vatNo}>
               <LtrInput id="co-vat" inputMode="numeric" value={draft.vatNo} maxLength={15} aria-invalid={!!errors.vatNo || undefined} onChange={(e) => edit('vatNo')(e.target.value.replace(/\D/g, ''))} />
@@ -151,12 +151,12 @@ export function CompanyView({ data }) {
               <PhoneInput id="co-mobile" value={draft.mobile} maxLength={12} aria-label={t('company.fields.contactMobile')} aria-invalid={!!errors.mobile || undefined} onChange={(e) => edit('mobile')(e.target.value.replace(/[^\d ]/g, ''))} />
             </SettingsField>
             <SettingsField id="co-email" label={t('company.fields.purchasingEmail')} error={errors.purchasingEmail}>
-              <LtrInput id="co-email" type="email" inputMode="email" autoComplete="email" value={draft.purchasingEmail} maxLength={120} aria-invalid={!!errors.purchasingEmail || undefined} onChange={(e) => edit('purchasingEmail')(e.target.value)} />
+              <LtrInput id="co-email" data-tour="set-co-email" type="email" inputMode="email" autoComplete="email" value={draft.purchasingEmail} maxLength={120} aria-invalid={!!errors.purchasingEmail || undefined} onChange={(e) => edit('purchasingEmail')(e.target.value)} />
             </SettingsField>
           </div>
         </SettingsCard>
         <SettingsCard title={t('company.documents.title')}>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5" data-tour="set-co-docs">
             <ChoiceRow control="switch" label={t('company.documents.printLogo')} checked={draft.printLogo} onCheckedChange={(v) => edit('printLogo')(v === true)} />
             <ChoiceRow control="switch" label={t('company.documents.hijriFirst')} description={t('company.documents.hijriFirstHint')} checked={draft.hijriFirst} onCheckedChange={(v) => edit('hijriFirst')(v === true)} />
           </div>

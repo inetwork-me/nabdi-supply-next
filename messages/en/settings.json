@@ -387,6 +387,174 @@
           "text": "These are your new limits. Come back here to change them any time."
         }
       }
+    },
+    "company": {
+      "title": "Update your company details and logo",
+      "summary": "Update your business name, numbers and logo, and choose what prints on documents. This saves real changes on the demo data.",
+      "done": "Your company details are saved. New invoices and purchase orders carry the new name, numbers and logo.",
+      "steps": {
+        "logo": {
+          "title": "Logo",
+          "text": "To change the logo, press Change logo and pick a PNG, JPG or SVG up to 1 MB; it saves at once. Press Next."
+        },
+        "name": {
+          "title": "Business name",
+          "text": "Edit the Business name if needed, then press Next."
+        },
+        "ids": {
+          "title": "CR and VAT number",
+          "text": "Check the Commercial registration and VAT number; they print on every invoice. Press Next."
+        },
+        "contact": {
+          "title": "Contact",
+          "text": "Providers reach you on the Contact mobile and Purchasing email. Edit them if needed, then press Next."
+        },
+        "docs": {
+          "title": "Documents",
+          "text": "Choose whether the logo prints on invoices and purchase orders, and whether the Hijri date comes first. Press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "These are your company details now. Come back here to change them any time."
+        }
+      }
+    },
+    "branch": {
+      "title": "Add a branch",
+      "summary": "Add a branch with its name, city and manager, and choose its modules. This adds a real branch on the demo data.",
+      "done": "The branch is added: it’s under Your branches with its modules below. You can now invite its staff.",
+      "steps": {
+        "open": {
+          "title": "Add branch",
+          "text": "Press Add branch."
+        },
+        "nameAr": {
+          "title": "Arabic name",
+          "text": "Type the Branch name (Arabic), then press Next."
+        },
+        "nameEn": {
+          "title": "English name",
+          "text": "Type the Branch name (English), then press Next."
+        },
+        "city": {
+          "title": "City",
+          "text": "Pick the City (Riyadh is set), and add the District if you like. Press Next."
+        },
+        "manager": {
+          "title": "Branch manager",
+          "text": "Pick the Branch manager from your active staff, then press Next."
+        },
+        "modules": {
+          "title": "Branch modules",
+          "text": "Marketplace and buying and Selling on Nabdi start on. Turn off what it doesn’t need, then press Next."
+        },
+        "save": {
+          "title": "Add the branch",
+          "text": "Press Add branch."
+        },
+        "result": {
+          "title": "Branch modules",
+          "text": "These are the new branch’s modules. Turn them on or off here any time."
+        }
+      }
+    },
+    "modules": {
+      "title": "Turn a branch’s modules on or off",
+      "summary": "Pick a branch and turn its modules on or off, like Selling on Nabdi. It saves at once on the demo data.",
+      "done": "The branch’s modules changed. Open orders carry on; the branch just can’t start new ones in a module that’s off.",
+      "steps": {
+        "pick": {
+          "title": "Pick a branch",
+          "text": "Press a branch in Your branches."
+        },
+        "card": {
+          "title": "Its modules",
+          "text": "These are the modules of the branch you picked. Press Next."
+        },
+        "toggle": {
+          "title": "Turn on or off",
+          "text": "Press a module’s switch to turn it on or off. It saves at once."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "Saved. Turning a module off breaks nothing; turn it back on any time."
+        }
+      }
+    },
+    "role": {
+      "title": "Change a user’s role",
+      "summary": "Change a team member’s role so they see different sections. This saves a real change on the demo data.",
+      "done": "The role is changed. They see their new role’s sections from their next sign-in.",
+      "steps": {
+        "menu": {
+          "title": "User options",
+          "text": "Press ⋯ next to a user and choose Change role."
+        },
+        "role": {
+          "title": "New role",
+          "text": "Pick their new Role."
+        },
+        "save": {
+          "title": "Save role",
+          "text": "Press Save role."
+        },
+        "result": {
+          "title": "Users",
+          "text": "This is Users. The new role applies from their next sign-in."
+        }
+      }
+    },
+    "resend": {
+      "title": "Send an invite again",
+      "summary": "Someone hasn’t opened their invite? Send it again on the same channels. This sends a real invite on the demo data.",
+      "done": "The invite went out again; its link is valid for 7 days from now.",
+      "steps": {
+        "row": {
+          "title": "Pending invite",
+          "text": "This user is Invite pending: they haven’t opened it yet. Press Next.",
+          "missing": "No one has a pending invite right now; everyone has opened theirs."
+        },
+        "menu": {
+          "title": "Send it again",
+          "text": "Press ⋯ on their row and choose Send the invite again.",
+          "missing": "No one has a pending invite right now, so there’s nothing to send."
+        },
+        "result": {
+          "title": "Sent",
+          "text": "The invite went out on the same channels. They stay Invite pending until they open it."
+        }
+      }
+    },
+    "payment": {
+      "title": "Set payment and VAT",
+      "summary": "Check your VAT number and pick the payment methods you accept and your collection account. This saves real changes on the demo data.",
+      "done": "Your payment settings are saved. Buyers see the methods you picked, and invoices carry your IBAN.",
+      "steps": {
+        "vat": {
+          "title": "VAT",
+          "text": "Check the VAT number. The rate is statutory and can’t be changed here. Press Next."
+        },
+        "methods": {
+          "title": "Payment methods",
+          "text": "Turn on the methods you accept from buyers; at least one stays on. Press Next."
+        },
+        "iban": {
+          "title": "IBAN",
+          "text": "Check the IBAN and Account holder; your sales money is paid into it. Press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "These are the payment methods you accept now. Change them here any time."
+        }
+      }
     }
   }
 }

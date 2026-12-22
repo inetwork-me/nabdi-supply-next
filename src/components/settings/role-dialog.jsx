@@ -48,14 +48,14 @@ function RoleForm({ user, roles, onDone }) {
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody>
         <SettingsField id="cr-role" label={t('invite.fields.role')} required>
-          <ResponsiveSelect id="cr-role" size={size} className="w-full" value={roleId} onValueChange={setRoleId} title={t('invite.fields.role')} options={roles.map((r) => ({ value: r.id, label: f.pick(r.name) }))} />
+          <ResponsiveSelect id="cr-role" data-tour="set-role-select" size={size} className="w-full" value={roleId} onValueChange={setRoleId} title={t('invite.fields.role')} options={roles.map((r) => ({ value: r.id, label: f.pick(r.name) }))} />
         </SettingsField>
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
         <Button type="button" variant="outline" onClick={onDone}>
           {t('actions.cancel')}
         </Button>
-        <Button type="submit" loading={pending} disabled={pending || roleId === user.roleId}>
+        <Button type="submit" loading={pending} disabled={pending || roleId === user.roleId} data-tour="set-role-save">
           {t('roleDialog_proposed.save')}
         </Button>
       </ResponsiveDialogFooter>

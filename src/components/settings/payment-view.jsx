@@ -77,7 +77,7 @@ export function PaymentView({ data }) {
         <SettingsCard title={t('payment.vat.title')}>
           <div className="grid gap-4 lg:grid-cols-2">
             <SettingsField id="pay-vat" label={t('payment.vat.vatNo')} required error={errors.vatNo}>
-              <LtrInput id="pay-vat" inputMode="numeric" value={draft.vatNo} maxLength={15} aria-invalid={!!errors.vatNo || undefined} onChange={(e) => edit('vatNo')(e.target.value.replace(/\D/g, ''))} />
+              <LtrInput id="pay-vat" data-tour="set-pay-vat" inputMode="numeric" value={draft.vatNo} maxLength={15} aria-invalid={!!errors.vatNo || undefined} onChange={(e) => edit('vatNo')(e.target.value.replace(/\D/g, ''))} />
             </SettingsField>
             <SettingsField id="pay-rate" label={t('payment.vat.vatRate')} required description={t('payment.vat.vatRateFixed_proposed')}>
               <ReadOnlyInput id="pay-rate" value={rate} />
@@ -89,7 +89,7 @@ export function PaymentView({ data }) {
           </div>
         </SettingsCard>
         <SettingsCard title={t('payment.methods.title')}>
-          <div className="flex flex-col gap-5" role="group" aria-label={t('payment.methods.title')}>
+          <div className="flex flex-col gap-5" role="group" aria-label={t('payment.methods.title')} data-tour="set-pay-methods">
             <ChoiceRow control="switch" label={t('payment.methods.bankTransfer')} description={t('payment.methods.bankTransferHint')} checked={draft.bankTransfer} onCheckedChange={(v) => edit('bankTransfer', 'methods')(v === true)} />
             <ChoiceRow control="switch" label={t('payment.methods.card')} description={t('payment.methods.cardHint')} checked={draft.card} onCheckedChange={(v) => edit('card', 'methods')(v === true)} />
             <ChoiceRow
@@ -103,7 +103,7 @@ export function PaymentView({ data }) {
         <SettingsCard title={t('payment.account.title')}>
           <div className="grid gap-4 lg:grid-cols-2">
             <SettingsField id="pay-iban" label={t('payment.account.iban')} required error={errors.iban}>
-              <LtrInput id="pay-iban" value={draft.iban} maxLength={29} autoCapitalize="characters" aria-invalid={!!errors.iban || undefined} onChange={(e) => edit('iban')(e.target.value.toUpperCase())} />
+              <LtrInput id="pay-iban" data-tour="set-pay-iban" value={draft.iban} maxLength={29} autoCapitalize="characters" aria-invalid={!!errors.iban || undefined} onChange={(e) => edit('iban')(e.target.value.toUpperCase())} />
             </SettingsField>
             <SettingsField id="pay-holder" label={t('payment.account.holder')} required error={errors.holder}>
               <Input id="pay-holder" value={draft.holder} maxLength={80} aria-invalid={!!errors.holder || undefined} onChange={(e) => edit('holder')(e.target.value)} />
