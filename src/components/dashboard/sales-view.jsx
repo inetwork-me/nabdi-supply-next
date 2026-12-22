@@ -42,7 +42,7 @@ export async function SalesView({ data, locale }) {
 
   return (
     <>
-      <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" data-testid="kpis">
+      <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6" data-testid="kpis" data-tour="dash-sales-kpis">
         <KpiLink
           href={LINKS.reports}
           label={t('sales.kpi.salesValue')}
@@ -118,12 +118,13 @@ export async function SalesView({ data, locale }) {
           )}
         </SectionCard>
 
-        <SectionCard gap="gap-2" title={t('sales.shipping.title')} subtitle={t('sales.shipping.subtitle')}>
+        <SectionCard data-tour="dash-shipping" gap="gap-2" title={t('sales.shipping.title')} subtitle={t('sales.shipping.subtitle')}>
           <ShippingRows t={t} shipping={shipping} today={today} locale={locale} />
         </SectionCard>
       </section>
 
       <SectionCard
+        data-tour="dash-so-table"
         title={t('sales.orders.title')}
         action={
           <OutlineLink href={LINKS.salesOrders} arrow>

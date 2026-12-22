@@ -152,12 +152,12 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
           <ResponsiveMenu
             title={t('actions.more')}
             items={[
-              { key: 'new', label: t('pageMenu.newProduct'), icon: 'additem', onSelect: () => actions.newProduct() },
-              { key: 'upload', label: t('pageMenu.uploadExcel'), icon: 'document-upload', onSelect: () => actions.importExcel() },
+              { key: 'new', label: t('pageMenu.newProduct'), icon: 'additem', onSelect: () => actions.newProduct(), tour: 'stock-menu-new-product' },
+              { key: 'upload', label: t('pageMenu.uploadExcel'), icon: 'document-upload', onSelect: () => actions.importExcel(), tour: 'stock-menu-upload' },
               { key: 'template', label: t('pageMenu.downloadTemplate'), icon: 'document-download', onSelect: () => actions.downloadTemplate() },
             ]}
             trigger={
-              <Button variant="outline" size="icon-sm" aria-label={t('actions.more')} className="max-md:size-11">
+              <Button variant="outline" size="icon-sm" aria-label={t('actions.more')} className="max-md:size-11" data-tour="stock-more">
                 <Icon name="more" size={16} />
               </Button>
             }
@@ -165,11 +165,11 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
         </span>,
       ].filter(Boolean)}
       actions={[
-        <Button key="new" variant="outline" onClick={() => actions.newProduct()}>
+        <Button key="new" variant="outline" onClick={() => actions.newProduct()} data-tour="stock-new-product">
           <Icon name="additem" size={16} />
           {t('actions.newProduct')}
         </Button>,
-        <Button key="upload" variant="outline" onClick={() => actions.importExcel()}>
+        <Button key="upload" variant="outline" onClick={() => actions.importExcel()} data-tour="stock-upload-excel">
           <Icon name="document-upload" size={16} />
           {t('actions.uploadExcel')}
         </Button>,

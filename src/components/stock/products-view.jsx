@@ -141,6 +141,7 @@ function ProductsInner({ data }) {
             <DataTable
               columns={columns} rows={pg.rows} caption={t('tabs.products')}
               rowHref={(r) => `/stock/products/${r.id}`} rowLabel={(r) => f.pick(r.name)} actionsHeader={t('actions.more')}
+              rowTour={(r, i) => (i === 0 ? 'stock-product-row' : undefined)}
               rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}
             />
             <TableFooter text={t('pagination.showingProducts', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />

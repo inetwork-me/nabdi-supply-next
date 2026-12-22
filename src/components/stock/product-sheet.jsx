@@ -51,9 +51,9 @@ export function ProductSheet({ open, onOpenChange, mode = 'new', product = null,
 }
 
 /** Group heading (Label sm muted, outside) + «Form / Group» card (rounded-xl, border, p-4, gap-4). */
-function Group({ id, title, card = true, children }) {
+function Group({ id, title, card = true, tour, children }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-2">
+    <section aria-labelledby={id} className="flex flex-col gap-2" data-tour={tour}>
       <h3 id={id} className="type-label-sm text-muted-foreground">
         {title}
       </h3>
@@ -167,9 +167,9 @@ function ProductForm({ mode, product, form, onDone }) {
   /** Help line under a field: the error replaces the description. */
   const help = (k, text) =>
     errors[k] ? <FieldError id={`${ID[k]}-d`}>{errors[k]}</FieldError> : text ? <FieldDescription id={`${ID[k]}-d`}>{text}</FieldDescription> : null
-  const numberInput = (k) => (
+  const numberInput = (k, tour) => (
     <Input
-      id={ID[k]} size={size} inputMode="numeric" autoComplete="off" dir="ltr" value={v[k]} placeholder={isEdit ? undefined : t(`placeholders.${PLACEHOLDER[k]}`)}
+      id={ID[k]} data-tour={tour} size={size} inputMode="numeric" autoComplete="off" dir="ltr" value={v[k]} placeholder={isEdit ? undefined : t(`placeholders.${PLACEHOLDER[k]}`)}
       aria-required="true" aria-invalid={inv(k)} aria-describedby={`${ID[k]}-d`} onChange={(e) => set(k)(digits(e.target.value))}
       className="text-start tabular-nums rtl:text-end"
     />
@@ -199,7 +199,7 @@ function ProductForm({ mode, product, form, onDone }) {
           <Field data-invalid={inv('nameAr')}>
             <FieldLabel required htmlFor={ID.nameAr}>{t('fields.nameAr')}</FieldLabel>
             <Input
-              id={ID.nameAr} size={size} dir="rtl" lang="ar" autoComplete="off" value={v.nameAr}
+              id={ID.nameAr} data-tour="stock-product-name-ar" size={size} dir="rtl" lang="ar" autoComplete="off" value={v.nameAr}
               placeholder={isEdit || errors.nameAr ? t('placeholders.nameArEmpty') : t('placeholders.nameAr')}
               aria-required="true" aria-invalid={inv('nameAr')} aria-describedby={`${ID.nameAr}-d`} onChange={(e) => set('nameAr')(e.target.value)}
               className="font-arabic"
@@ -210,7 +210,7 @@ function ProductForm({ mode, product, form, onDone }) {
           <Field data-invalid={inv('nameEn')}>
             <FieldLabel required htmlFor={ID.nameEn}>{t('fields.nameEn')}</FieldLabel>
             <Input
-              id={ID.nameEn} size={size} dir="ltr" autoComplete="off" value={v.nameEn} placeholder={isEdit ? undefined : t('placeholders.nameEn')}
+              id={ID.nameEn} data-tour="stock-product-name-en" size={size} dir="ltr" autoComplete="off" value={v.nameEn} placeholder={isEdit ? undefined : t('placeholders.nameEn')}
               aria-required="true" aria-invalid={inv('nameEn')} aria-describedby={`${ID.nameEn}-d`} onChange={(e) => set('nameEn')(e.target.value)}
               className="text-start rtl:text-end"
             />
@@ -220,7 +220,7 @@ function ProductForm({ mode, product, form, onDone }) {
           <Field data-invalid={inv('category')}>
             <FieldLabel required htmlFor={ID.category}>{t('fields.category')}</FieldLabel>
             <ResponsiveSelect
-              id={ID.category} size={size} value={v.category || undefined} onValueChange={set('category')} placeholder={t('placeholders.category')}
+              id={ID.category} data-tour="stock-product-category" size={size} value={v.category || undefined} onValueChange={set('category')} placeholder={t('placeholders.category')}
               title={t('fields.category')} invalid={!!errors.category} options={categories.map(opt)}
             />
             {help('category')}
@@ -231,7 +231,7 @@ function ProductForm({ mode, product, form, onDone }) {
           <Field data-invalid={inv('code')}>
             <FieldLabel required htmlFor={ID.code}>{t('fields.code')}</FieldLabel>
             <Input
-              id={ID.code} size={size} dir="ltr" autoComplete="off" value={v.code} placeholder={isEdit ? undefined : t('placeholders.code')}
+              id={ID.code} data-tour="stock-product-code" size={size} dir="ltr" autoComplete="off" value={v.code} placeholder={isEdit ? undefined : t('placeholders.code')}
               aria-required="true" aria-invalid={inv('code')} aria-describedby={`${ID.code}-d`} onChange={(e) => set('code')(e.target.value.toUpperCase())}
               className="text-start rtl:text-end"
             />
@@ -281,7 +281,7 @@ function ProductForm({ mode, product, form, onDone }) {
           </div>
         </Group>
 
-        <Group id="ps-g-packing" title={t('groups.packing')}>
+        <Group id="ps-g-packing" title={t('groups.packing')} tour="stock-product-packing">
           <Field data-invalid={inv('unit')}>
             <FieldLabel required htmlFor={ID.unit}>{t('fields.unit')}</FieldLabel>
             <ResponsiveSelect
@@ -305,7 +305,7 @@ function ProductForm({ mode, product, form, onDone }) {
           </div>
         </Group>
 
-        <Group id="ps-g-reorder" title={t('groups.reorder')}>
+        <Group id="ps-g-reorder" title={t('groups.reorder')} tour="stock-product-reorder">
           <Field data-invalid={inv('leadTimeDays')}>
             <FieldLabel required htmlFor={ID.leadTimeDays}>{t('fields.leadTime')}</FieldLabel>
             {numberInput('leadTimeDays')}
@@ -316,7 +316,7 @@ function ProductForm({ mode, product, form, onDone }) {
             <FieldLabel required htmlFor={ID.reorderPoint}>
               {isEdit ? t('fields.reorderPoint', { unit: unitMany }) : t('fields.reorderPointNew')}
             </FieldLabel>
-            {numberInput('reorderPoint')}
+            {numberInput('reorderPoint', 'stock-product-reorder-point')}
             {help('reorderPoint', t('fields.reorderPointHint'))}
           </Field>
         </Group>

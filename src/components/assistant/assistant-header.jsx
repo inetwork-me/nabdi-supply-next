@@ -42,7 +42,7 @@ export function AssistantHeader() {
         <Tabs value={tab} onValueChange={(v) => router.push(ASSISTANT_TABS.find((x) => x.key === v).href)} activationMode="manual">
           <TabsList aria-label={t('tabs.label')}>
             {ASSISTANT_TABS.map((x) => (
-              <TabsTrigger key={x.key} value={x.key} data-tour={x.key === 'history' ? 'assist-tab-history' : undefined}>{t(`tabs.${x.key}`)}</TabsTrigger>
+              <TabsTrigger key={x.key} value={x.key} data-tour={x.key === 'history' ? 'assist-tab-history' : x.key === 'analysis' ? 'assist-tab-analysis' : undefined}>{t(`tabs.${x.key}`)}</TabsTrigger>
             ))}
           </TabsList>
         </Tabs>

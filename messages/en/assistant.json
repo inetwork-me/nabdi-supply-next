@@ -397,6 +397,92 @@
           "text": "The first row is the recommendation you dismissed, marked Dismissed."
         }
       }
+    },
+    "reorder": {
+      "title": "Request quotes from a reorder tip",
+      "summary": "Open a Reorder recommendation, read its math and accept it: the assistant drafts a quote request for you. Makes a real draft on the demo data.",
+      "done": "You accepted the recommendation, and a quote request for the suggested quantity is waiting as a draft in RFQs. Review it and send it to providers when you’re ready.",
+      "steps": {
+        "type": {
+          "title": "Reorder tips",
+          "text": "Press Reorder to see the products running low."
+        },
+        "card": {
+          "title": "The recommendation",
+          "text": "This is a reorder tip: the suggested quantity and how many days your stock lasts. Press Next.",
+          "missing": "There are no open reorder tips right now. They show up here when a product is running low."
+        },
+        "math": {
+          "title": "See the math",
+          "text": "Press See the math to see how the quantity was worked out."
+        },
+        "read": {
+          "title": "The math",
+          "text": "Here are daily sales and the days to cover, minus your stock, rounded up to cartons. Press Next."
+        },
+        "accept": {
+          "title": "Request quotes",
+          "text": "Press Request quotes below."
+        },
+        "history": {
+          "title": "Open History",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Here’s the tip you accepted, with the quote request number under Impact."
+        }
+      }
+    },
+    "analysis": {
+      "title": "Read the product analysis",
+      "summary": "See how the assistant works out cover for each product, and open one product’s math. Changes nothing in the data.",
+      "done": "You read the product analysis: how much each product sells a day, how many days its stock lasts, and what the assistant recommends.",
+      "steps": {
+        "tab": {
+          "title": "Open Product analysis",
+          "text": "Press Product analysis."
+        },
+        "alert": {
+          "title": "How the assistant calculates",
+          "text": "Cover = stock ÷ daily sales, compared with the cover target from assistant settings. Press Next."
+        },
+        "table": {
+          "title": "One row per product",
+          "text": "Each product has Daily sales, Cover, Status and Recommendation. Press Next."
+        },
+        "row": {
+          "title": "Open a product",
+          "text": "Press the first product to see its math."
+        },
+        "read": {
+          "title": "The product’s math",
+          "text": "Here’s the math for this product. If it has an open recommendation, you can accept it from here."
+        }
+      }
+    },
+    "history": {
+      "title": "Review the recommendation history",
+      "summary": "See every decision on the assistant’s recommendations: who made it, what happened and its impact. Changes nothing in the data.",
+      "done": "You read the history and opened a decision’s math. You can filter the history by branch, period and outcome.",
+      "steps": {
+        "tab": {
+          "title": "Open History",
+          "text": "Press History."
+        },
+        "table": {
+          "title": "The decisions",
+          "text": "Each row is a recommendation: Who and what, Outcome and Impact, such as profit or a quote request number. Press Next."
+        },
+        "row": {
+          "title": "Open a decision",
+          "text": "Press the newest row to see its math."
+        },
+        "read": {
+          "title": "The decision’s math",
+          "text": "This is the math the assistant based the recommendation on."
+        }
+      }
     }
   }
 }

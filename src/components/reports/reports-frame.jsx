@@ -9,6 +9,9 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { REPORT_TABS } from '@/lib/domain/reports-view'
 
+/** v1.4 guided tours: a `data-tour` id per tab. */
+const TAB_TOUR = { pnl: 'rep-tab-pnl', ageing: 'rep-tab-ageing', expiry: 'rep-tab-expiry' }
+
 export function ReportsPageTop({ tab, onExport }) {
   const t = useTranslations('reports')
   const router = useRouter()
@@ -39,7 +42,7 @@ export function ReportsPageTop({ tab, onExport }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {REPORT_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={TAB_TOUR[s.key]}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

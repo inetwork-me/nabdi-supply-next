@@ -412,6 +412,139 @@
           "text": "Movements are newest first; your write-off is here as Write-off, with a negative quantity."
         }
       }
+    },
+    "newProduct": {
+      "title": "Add a new product",
+      "summary": "Fill in a new product card: Arabic and English names, category, code, packing and reorder point. Adds a real product to the demo data.",
+      "done": "The product is now in Products with no stock yet. Add a batch with Add batch or from an Excel file; the assistant works with the reorder point you set.",
+      "steps": {
+        "open": {
+          "title": "Open the product form",
+          "text": "Press New product. On smaller screens it’s under ⋯ More options."
+        },
+        "nameAr": {
+          "title": "Arabic name",
+          "text": "Type the Name in Arabic as buyers will see it, then press Next."
+        },
+        "nameEn": {
+          "title": "English name",
+          "text": "Type the Name in English, then press Next."
+        },
+        "category": {
+          "title": "Category",
+          "text": "Choose the Category that fits the product."
+        },
+        "code": {
+          "title": "Product code",
+          "text": "Type the Product code (SKU) you use. It can’t match another product. Then press Next."
+        },
+        "packing": {
+          "title": "Unit and packing",
+          "text": "Choose the Unit, fill in Pack size and Carton size, then press Next."
+        },
+        "reorder": {
+          "title": "Reordering",
+          "text": "Fill in Supplier lead time (days) and Reorder point: when stock drops below it, the assistant suggests reordering. Then press Next."
+        },
+        "save": {
+          "title": "Add the product",
+          "text": "Press Add product. If a field is missing, we show you what to fix."
+        }
+      }
+    },
+    "editProduct": {
+      "title": "Edit a product",
+      "summary": "Open a product’s page and change its name and reorder point. Saves a real change to the demo data.",
+      "done": "Your changes to the product are saved. The new reorder point now shows under What the assistant says on the product page.",
+      "steps": {
+        "row": {
+          "title": "Open the product",
+          "text": "Press the first product in the list to open its page."
+        },
+        "edit": {
+          "title": "Edit the product",
+          "text": "Press Edit product."
+        },
+        "name": {
+          "title": "Name",
+          "text": "We filled in the current name. Change it if you like, then press Next."
+        },
+        "reorder": {
+          "title": "Reorder point",
+          "text": "Change the Reorder point to the number that suits you, then press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes. If a field is missing, we show you what to fix."
+        },
+        "result": {
+          "title": "See the change",
+          "text": "Here’s the Reorder point with the new number you saved."
+        }
+      }
+    },
+    "importExcel": {
+      "title": "Upload batches from Excel",
+      "summary": "Download the import template, upload your file, read the check and import the good rows. Adds real batches to the demo data.",
+      "done": "You imported the good rows from your file: each one is a new batch or tops up an existing one. You’ll find them in Movements as Added by hand.",
+      "steps": {
+        "open": {
+          "title": "Open the upload",
+          "text": "Press Upload Excel. On smaller screens it’s under ⋯ More options."
+        },
+        "template": {
+          "title": "Import template",
+          "text": "No file yet? Press Download template and fill it in, one batch per row. Then press Next."
+        },
+        "file": {
+          "title": "Choose your file",
+          "text": "Drag your file here or press Choose file. We check it right away; then press Next. No file? Press Next and we’ll show you where imported batches go."
+        },
+        "check": {
+          "title": "The check",
+          "text": "Here’s how many rows are ready and how many have errors. Rows with errors aren’t imported; you can download them to fix. Press Next."
+        },
+        "import": {
+          "title": "Import",
+          "text": "Press the Import button below to add the ready rows."
+        },
+        "result": {
+          "title": "See Movements",
+          "text": "Every batch you import shows here as Added by hand, newest first."
+        }
+      }
+    },
+    "movements": {
+      "title": "Track stock movements",
+      "summary": "Filter movements by type and open a write-off document to see its details. Changes nothing in the data.",
+      "done": "You filtered the movements and opened a stock document from its row. Every receipt, sale, write-off and transfer is logged here.",
+      "steps": {
+        "tab": {
+          "title": "Open Movements",
+          "text": "Press Movements."
+        },
+        "type": {
+          "title": "Filter by type",
+          "text": "In Movement type, choose Write-off. On smaller screens it’s inside Filters."
+        },
+        "table": {
+          "title": "The write-offs",
+          "text": "Each write-off is here with its batch, branch and date; the quantity is negative. Press Next."
+        },
+        "menu": {
+          "title": "Open the document",
+          "text": "Press ⋯ on the row and choose Open reference.",
+          "missing": "There’s no stock document on this page. Try a longer Period."
+        },
+        "doc": {
+          "title": "The write-off document",
+          "text": "Here are the document’s details: branch, who recorded it, the reason and its batches. Press Next."
+        },
+        "close": {
+          "title": "Close it",
+          "text": "Press Close when you’re done."
+        }
+      }
     }
   },
   "pageMenu": {

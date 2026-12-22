@@ -82,3 +82,97 @@ test('role filtering: Stock does not see reports.batch', async ({ page, request 
   await expect(page.locator('[data-tour-row="reports.batch"]')).toHaveCount(0)
   await resetData(request)
 })
+
+// ─── v1.4: one tour per report ───────────────────────────────────────────────────────────────────────────────────────
+const EXPLAINED = /شرحناها لك بس|only explained/
+const L14 = {
+  ar: { value: 'الأعلى قيمة', date: 'الأقرب انتهاءً' },
+  en: { value: 'Highest value', date: 'Nearest expiry' },
+}
+
+async function doneFull(page, request, locale, id) {
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect(card(page)).not.toContainText(EXPLAINED)
+  await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await card(page).locator(`button[aria-label="${locale === 'ar' ? 'إغلاق' : 'Close'}"]`).click()
+  await expect(card(page)).toHaveCount(0)
+}
+
+for (const locale of LOCALES) {
+  test(`reports.product runs every step (${locale})`, async ({ page, request }) => {
+    const errors = trackErrors(page)
+    await resetData(request)
+    await asUser(request, USER)
+    await startFromHelp(page, locale, 'reports.product')
+
+    await expectStep(page, 'row')
+    await shot(page, `reports.product__${locale}__first`)
+    // The row opens the report with a client-side push: right after the tour opens /reports the page may not be
+    // hydrated yet, so press again until the product report shows (the first press already finishes the step).
+    await expect(async () => {
+      if (!/\/reports\/products\//.test(page.url())) await page.locator('[data-tour="rep-row-first"]:visible').first().click()
+      await expect(page).toHaveURL(/\/reports\/products\//, { timeout: 2000 })
+    }).toPass({ timeout: 20000 })
+    await expectStep(page, 'kpis')
+    await nextAny(page)
+    await expectStep(page, 'table')
+    await shot(page, `reports.product__${locale}__middle`)
+    await nextAny(page)
+    await expectStep(page, 'summary')
+    await nextAny(page)
+    await expectStep(page, 'export')
+    await visibleTarget(page, 'rep-export').click()
+    await expectStep(page, 'download')
+    // At 768 the step card can sit over the format radios (it keeps only the Export button clear): pick by keyboard.
+    await page.getByRole('radio', { name: L[locale].excel }).focus()
+    await page.keyboard.press('Space')
+    await expect(page.getByRole('radio', { name: L[locale].excel })).toBeChecked()
+    await shot(page, `reports.product__${locale}__last`)
+    const download = page.waitForEvent('download')
+    await visibleTarget(page, 'rep-export-submit').click()
+    expect((await download).suggestedFilename()).toMatch(/\.csv$/)
+    await doneFull(page, request, locale, 'reports.product')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  for (const [id, tab, sort, sortParam] of [
+    ['reports.ageing', 'rep-tab-ageing', 'value', /sort=value/],
+    ['reports.expiry', 'rep-tab-expiry', 'date', /sort=date/],
+  ]) {
+    test(`${id} runs every step (${locale})`, async ({ page, request }) => {
+      const errors = trackErrors(page)
+      await resetData(request)
+      await asUser(request, USER)
+      await startFromHelp(page, locale, id)
+
+      await expectStep(page, 'tab')
+      await shot(page, `${id}__${locale}__first`)
+      await visibleTarget(page, tab).click()
+      await expectStep(page, 'kpis')
+      await nextAny(page)
+      await expectStep(page, 'charts')
+      await shot(page, `${id}__${locale}__middle`)
+      await nextAny(page)
+      await expectStep(page, 'sort')
+      await pick(page, locale, 'rep-view', L14[locale][sort])
+      await closeFilters(page, locale)
+      await expectStep(page, 'table')
+      await expect(page).toHaveURL(sortParam)
+      await shot(page, `${id}__${locale}__last`)
+      await nextAny(page)
+      await doneFull(page, request, locale, id)
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}
+
+test('role filtering: Stock does not see the v1.4 report tours', async ({ page, request }) => {
+  await resetData(request)
+  await asUser(request, ROLE_USER['role-stock'])
+  await page.goto('/ar/help')
+  await expect(page.locator('[data-tour="help-tours-card"]')).toBeVisible()
+  for (const id of ['reports.product', 'reports.ageing', 'reports.expiry']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  await resetData(request)
+})

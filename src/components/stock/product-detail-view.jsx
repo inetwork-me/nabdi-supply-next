@@ -107,7 +107,7 @@ function ProductInner({ data }) {
       />
       <PageHeader
         title={f.pick(p.name)}
-        secondary={{ label: t('actions.editProduct'), icon: 'edit-2', onClick: () => actions.editProduct(p.id) }}
+        secondary={{ label: t('actions.editProduct'), icon: 'edit-2', onClick: () => actions.editProduct(p.id), tour: 'stock-edit-product' }}
         primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(p.id) }}
       />
 
@@ -145,7 +145,7 @@ function ProductInner({ data }) {
           footer={last ? t('product.chart.footer', { month: t(`product.chart.monthsLong.${last.month}`), qty: f.n(last.qty), unit: u(last.qty) }) : undefined}
           className="lg:p-6"
         />
-        <Card className="h-full gap-4">
+        <Card className="h-full gap-4" data-tour="stock-product-assistant">
           <CardHeader>
             <CardTitle>{t('product.assistant.title')}</CardTitle>
             <CardDescription>{t('product.assistant.subtitle')}</CardDescription>
@@ -193,7 +193,7 @@ function ProductInner({ data }) {
       </TableCard>
 
       <ActionRow>
-        <Button variant="outline" onClick={() => actions.editProduct(p.id)}>
+        <Button variant="outline" onClick={() => actions.editProduct(p.id)} data-tour="stock-edit-product">
           <Icon name="edit-2" size={16} />
           {t('actions.editProduct')}
         </Button>

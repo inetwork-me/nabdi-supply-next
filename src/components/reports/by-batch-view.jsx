@@ -113,9 +113,9 @@ export function ByBatchView({ data }) {
       />
       <PageHeader
         title={t('byBatch.title', { product: name })}
-        primary={{ label: t('actions.export'), icon: 'document-download', onClick: exp.show }}
+        primary={{ label: t('actions.export'), icon: 'document-download', onClick: exp.show, tour: 'rep-export' }}
       />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="rep-product-kpis">
         <StatCard
           label={t('byBatch.sold')} icon="box" value={box ? t('byBatch.soldValue', { qty: f.n(s.qty) }) : f.qty(s.qty, u)} delta={f.n(data.batchesSold)} tone="secondary"
           caption={t('cells.fromBatches', { count: data.batchesSold })}
@@ -141,7 +141,7 @@ export function ByBatchView({ data }) {
           </AlertDescription>
         </Alert>
       )}
-      <Card className="min-w-0 gap-4">
+      <Card className="min-w-0 gap-4" data-tour="rep-product-batches">
         <CardHeader>
           <CardTitle>{t('byBatch.cardTitle')}</CardTitle>
           <CardDescription>{t('byBatch.cardSubtitle')}</CardDescription>
@@ -160,7 +160,7 @@ export function ByBatchView({ data }) {
         )}
       </Card>
       <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
-        <Card className="h-full gap-4">
+        <Card className="h-full gap-4" data-tour="rep-product-summary">
           <CardHeader>
             <CardTitle>{t('byBatch.summaryTitle')}</CardTitle>
             <CardDescription>{range}</CardDescription>

@@ -25,9 +25,9 @@ export function useDebouncedSearch(value, commit) {
   return { value: text, onChange }
 }
 
-/** A filter Select (DS ResponsiveSelect) with an accessible name. */
-export function FilterSelect({ label, value, onChange, options, className }) {
-  return <ResponsiveSelect aria-label={label} title={label} value={value} onValueChange={onChange} options={options} className={className} />
+/** A filter Select (DS ResponsiveSelect) with an accessible name. `tour` = guided-tour `data-tour` id. */
+export function FilterSelect({ label, value, onChange, options, className, tour }) {
+  return <ResponsiveSelect aria-label={label} title={label} value={value} onValueChange={onChange} options={options} className={className} data-tour={tour} />
 }
 
 /** variant 'desktop' (≥1024) | 'mobile' (<1024). Place each where its frame puts it. */

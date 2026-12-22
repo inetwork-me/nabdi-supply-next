@@ -81,7 +81,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
         chips={chips}
       />
 
-      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm md:p-6">
+      <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 text-card-foreground shadow-sm md:p-6" data-tour="assist-history-table">
         <DataTable
           columns={columns}
           rows={rows}

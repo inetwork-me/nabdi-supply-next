@@ -63,7 +63,7 @@ function MovementsInner({ data }) {
         options={PERIODS.map((p) => ({ value: p, label: t(`filters.${PERIOD_KEY[p]}`) }))}
       />,
       <FilterSelect
-        key="t" label={t('filters.type')} value={query.get('type')} onChange={(v) => query.set({ type: v })}
+        key="t" label={t('filters.type')} value={query.get('type')} onChange={(v) => query.set({ type: v })} tour="stock-movements-type"
         options={[{ value: 'all', label: t('filters.allMovements') }, ...MOVEMENT_TYPES.map((s) => ({ value: s, label: t(`movements.types.${s}`) }))]}
       />,
     ],
@@ -97,6 +97,8 @@ function MovementsInner({ data }) {
     else if (m.refType === 'stockDoc' && data.stockDocs?.[m.docId]) query.set({ doc: m.docId, page: pg.page })
   }
   const hasRef = (m) => (REF_ROUTE[m.refType] && m.refId) || (m.refType === 'stockDoc' && !!data.stockDocs?.[m.docId])
+  // v1.4 tours: the first row on this page that opens a stock document (write-off, adjustment, transfer, by hand).
+  const docRow = pg.rows.find((m) => m.refType === 'stockDoc' && !!data.stockDocs?.[m.docId])
   const docId = query.get('doc')
   const doc = docId !== 'all' ? data.stockDocs?.[docId] ?? null : null
   const menu = (m) => [
@@ -133,6 +135,7 @@ function MovementsInner({ data }) {
           <>
             <DataTable
               columns={columns} rows={pg.rows} caption={t('tabs.movements')} actionsHeader={t('actions.more')}
+              rowTour={(m) => (m === docRow ? 'stock-doc-row' : undefined)}
               rowActions={(m) => <RowMenu title={m.refId ?? m.batchId} items={menu(m)} />}
             />
             <TableFooter text={t('pagination.showingMovements', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />

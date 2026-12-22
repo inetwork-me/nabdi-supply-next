@@ -86,3 +86,46 @@ for (const [roleId, userId] of Object.entries(ROLE_USER)) {
     await resetData(request)
   })
 }
+
+// ─── v1.4: the Purchasing and Sales tabs in depth ────────────────────────────────────────────────────────────────────
+const EXPLAINED = /شرحناها لك بس|only explained/
+const DEPTH = {
+  'dashboard.purchasing': { user: ROLE_USER['role-purchasing'], tab: 'dash-tab-purchasing', steps: ['kpis', 'decisions', 'alerts', 'orders'] },
+  'dashboard.sales': { user: ROLE_USER['role-sales'], tab: 'dash-tab-sales', steps: ['kpis', 'incoming', 'shipping', 'orders'] },
+}
+
+for (const locale of LOCALES) {
+  for (const [id, d] of Object.entries(DEPTH)) {
+    test(`${id} runs every step (${locale})`, async ({ page, request }) => {
+      const errors = trackErrors(page)
+      await resetData(request)
+      await asUser(request, d.user)
+      await startFromHelp(page, locale, id)
+      await expectStep(page, 'tab')
+      await shot(page, `${id}__${locale}__first`)
+      await visibleTarget(page, d.tab).click()
+      for (const [i, key] of d.steps.entries()) {
+        await expectStep(page, key)
+        await expect(page.locator('[data-tour-ring]')).toBeVisible()
+        if (i === 1) await shot(page, `${id}__${locale}__middle`)
+        if (i === d.steps.length - 1) await shot(page, `${id}__${locale}__last`)
+        await nextAny(page)
+      }
+      await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+      await expect(card(page)).not.toContainText(EXPLAINED)
+      await expect.poll(() => progressDone(request, d.user, id)).not.toBeNull()
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}
+
+test('dashboard.purchasing and dashboard.sales are open to the Accountant too', async ({ page, request }) => {
+  await resetData(request)
+  await asUser(request, ROLE_USER['role-accountant'])
+  await page.goto('/en/help')
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('[data-tour-row="dashboard.purchasing"]')).toHaveCount(1)
+  await expect(page.locator('[data-tour-row="dashboard.sales"]')).toHaveCount(1)
+  await resetData(request)
+})
