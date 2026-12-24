@@ -413,6 +413,262 @@
           "text": "Payment shows the terms, the open balance and anything overdue."
         }
       }
+    },
+    "suppliers": {
+      "title": "Read the list of providers you buy from",
+      "summary": "Understand the I buy from numbers and table: dealings, performance, status and purchases. Changes nothing in the data.",
+      "done": "You can read I buy from. Press any provider to open its page and your dealings history.",
+      "steps": {
+        "kpis": {
+          "title": "The numbers",
+          "text": "How many providers and preferred ones, your purchases, on-time delivery and your average rating. Press Next."
+        },
+        "table": {
+          "title": "Providers",
+          "text": "Each row: purchase orders, rating and on-time share, status, and how much you bought in the period."
+        }
+      }
+    },
+    "search": {
+      "title": "Find a provider",
+      "summary": "Type a provider’s name and the list filters. Changes nothing in the data.",
+      "done": "You found the provider. The same search is in They buy from me and Nabdi directory.",
+      "steps": {
+        "search": {
+          "title": "Type the name",
+          "text": "Type part of the name in Search provider name, then press Next."
+        },
+        "results": {
+          "title": "Results",
+          "text": "The table now shows only the providers whose names match."
+        }
+      }
+    },
+    "clearFilters": {
+      "title": "Clear filters when nothing shows",
+      "summary": "When nothing matches, bring the whole list back with Clear filters. Changes nothing in the data.",
+      "done": "The full list is back. Clear filters clears the search and every filter at once.",
+      "steps": {
+        "search": {
+          "title": "Search for something missing",
+          "text": "Type a word no provider matches, for example zzz."
+        },
+        "clear": {
+          "title": "Clear filters",
+          "text": "Nothing matched. Press Clear filters."
+        },
+        "result": {
+          "title": "The list is back",
+          "text": "Every provider is back in the table."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter providers by status and period",
+      "summary": "Show preferred providers only, and your purchases from them over all time. Changes nothing in the data.",
+      "done": "The list is filtered. Clear them with Clear filters next to the filters.",
+      "steps": {
+        "status": {
+          "title": "Status",
+          "text": "Open All statuses and choose Preferred. (On smaller screens the filters are behind the Filters button.)"
+        },
+        "period": {
+          "title": "Period",
+          "text": "Open Last 6 months and choose All time."
+        },
+        "result": {
+          "title": "The filtered list",
+          "text": "Only preferred providers, and the purchases column covers all time."
+        }
+      }
+    },
+    "buyersFilter": {
+      "title": "See buyers who pay late",
+      "summary": "Filter They buy from me to buyers with overdue invoices. Changes nothing in the data.",
+      "done": "These are the late payers. Remind them to pay from Invoices.",
+      "steps": {
+        "tab": {
+          "title": "They buy from me",
+          "text": "Press They buy from me."
+        },
+        "status": {
+          "title": "Status",
+          "text": "Open All statuses and choose Late payer."
+        },
+        "result": {
+          "title": "Late payers",
+          "text": "The Payment column shows how many days late and how much."
+        }
+      }
+    },
+    "directoryFilter": {
+      "title": "See every provider on Nabdi",
+      "summary": "The directory shows providers that cover your products first; you can see them all. Changes nothing in the data.",
+      "done": "You see every Nabdi provider. Go back to the ones covering your products with the same filter.",
+      "steps": {
+        "tab": {
+          "title": "Nabdi directory",
+          "text": "Press Nabdi directory."
+        },
+        "covers": {
+          "title": "Covering your products",
+          "text": "Open Cover my products and choose All providers."
+        },
+        "result": {
+          "title": "All providers",
+          "text": "Every provider on Nabdi, with verification and how many products they list."
+        }
+      }
+    },
+    "export": {
+      "title": "Export the provider list",
+      "summary": "Download the list in front of you as a CSV file that opens in Excel. Changes nothing in the data.",
+      "done": "The file downloaded with the same columns and filters you had.",
+      "steps": {
+        "export": {
+          "title": "Export list",
+          "text": "Press Export list.",
+          "missing": "Export list is in the page top on larger screens."
+        },
+        "result": {
+          "title": "Downloaded",
+          "text": "The file has the same rows as the table, after the filters."
+        }
+      }
+    },
+    "detail": {
+      "title": "Open a provider’s page",
+      "summary": "See a provider’s numbers, your dealings history, their rating in detail and their details. Changes nothing in the data.",
+      "done": "You saw the whole provider page. From here you request prices or rate an order you received.",
+      "steps": {
+        "open": {
+          "title": "Open a provider",
+          "text": "Press any provider in the table."
+        },
+        "stats": {
+          "title": "The numbers",
+          "text": "Purchase orders, your purchases, on-time delivery and their Nabdi rating. Press Next."
+        },
+        "history": {
+          "title": "Dealings history",
+          "text": "Every purchase order from them, with arrival, invoice and your rating. Press Next."
+        },
+        "rating": {
+          "title": "Their rating in detail",
+          "text": "Their rating for on time, quality, prices and response. Press Next."
+        },
+        "about": {
+          "title": "About the provider",
+          "text": "CR, VAT number, warehouses, payment terms and who to talk to."
+        }
+      }
+    },
+    "contact": {
+      "title": "Contact a provider",
+      "summary": "See who to talk to at the provider and how to reach them. The tour sends nothing.",
+      "done": "You know how to reach the provider. Message them opens WhatsApp, email or a call on your device.",
+      "steps": {
+        "about": {
+          "title": "Who to talk to",
+          "text": "About the provider shows the contact person and their mobile. Press Next."
+        },
+        "message": {
+          "title": "Message them",
+          "text": "Press Message them and choose WhatsApp, Email or Call; it opens on your device."
+        }
+      }
+    },
+    "requestPrices": {
+      "title": "Request prices from a provider",
+      "summary": "Start a new price request with the provider already picked. Nothing is sent unless you send it yourself.",
+      "done": "A new price request is open with the provider picked. Add the products and send it.",
+      "steps": {
+        "open": {
+          "title": "Request prices",
+          "text": "Press Request prices."
+        },
+        "form": {
+          "title": "The price request",
+          "text": "A new price request with the provider picked. Add products and quantities, then send it."
+        }
+      }
+    },
+    "removePreferred": {
+      "title": "Remove a provider from preferred",
+      "summary": "Turn a preferred provider back into a regular one. Changes the provider for real on the demo data.",
+      "done": "The provider is no longer preferred and the Preferred badge is gone. Add it back from the same menu with Add to preferred.",
+      "steps": {
+        "kpi": {
+          "title": "Preferred",
+          "text": "This shows how many preferred providers you have. Press Next."
+        },
+        "menu": {
+          "title": "Remove it",
+          "text": "Press ⋯ next to a preferred provider, and choose Remove from preferred."
+        },
+        "result": {
+          "title": "One less preferred",
+          "text": "The preferred count went down by one."
+        }
+      }
+    },
+    "history": {
+      "title": "Open a purchase order from the dealings history",
+      "summary": "From a provider’s page, open any purchase order from them. Changes nothing in the data.",
+      "done": "You opened the purchase order. Its page shows the items, status and receiving.",
+      "steps": {
+        "history": {
+          "title": "Dealings history",
+          "text": "Every purchase order from this provider. Press Next."
+        },
+        "row": {
+          "title": "Open an order",
+          "text": "Press any purchase order in the table."
+        },
+        "po": {
+          "title": "The purchase order",
+          "text": "This is the order’s status. The items and history are below."
+        }
+      }
+    },
+    "invoice": {
+      "title": "Open an invoice from the dealings history",
+      "summary": "From a provider’s page, open a purchase order’s invoice. Changes nothing in the data.",
+      "done": "You opened the invoice. Its page shows the payment status and lets you record a payment.",
+      "steps": {
+        "history": {
+          "title": "Dealings history",
+          "text": "The Invoice column shows each invoice number and status. Press Next."
+        },
+        "menu": {
+          "title": "Open the invoice",
+          "text": "Press ⋯ next to an order with an invoice, and choose Invoice ….",
+          "missing": "The first order has no invoice. Press ⋯ next to an order that has one."
+        },
+        "invoice": {
+          "title": "The invoice",
+          "text": "This is the invoice’s payment status and what is left to pay."
+        }
+      }
+    },
+    "buyerOrder": {
+      "title": "Open a sales order from a buyer’s page",
+      "summary": "Open a buyer, then any sales order of theirs. Changes nothing in the data.",
+      "done": "You opened the sales order. Follow packing and delivery from its page.",
+      "steps": {
+        "open": {
+          "title": "Open a buyer",
+          "text": "Press any buyer."
+        },
+        "row": {
+          "title": "Orders history",
+          "text": "Press any sales order in Orders history."
+        },
+        "so": {
+          "title": "The sales order",
+          "text": "This is the order’s status; the items are below."
+        }
+      }
     }
   }
 }

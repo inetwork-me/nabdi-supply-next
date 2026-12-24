@@ -83,7 +83,7 @@ export function NoRows({ onClear }) {
       description={t('states.noResultsBody_proposed')}
       action={
         onClear && (
-          <Button variant="outline" onClick={onClear}>
+          <Button variant="outline" onClick={onClear} data-tour="prov-clear-filters">
             <Icon name="refresh" size={16} />
             {t('actions.clearFilters')}
           </Button>
@@ -114,7 +114,7 @@ export function MessageMenu({ contact, title, className }) {
       title={title}
       items={items}
       trigger={
-        <Button variant="outline" className={className}>
+        <Button variant="outline" className={className} data-tour="prov-message">
           <Icon name="message" size={16} />
           {t('actions.message')}
         </Button>

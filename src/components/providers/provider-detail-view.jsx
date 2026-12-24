@@ -127,6 +127,7 @@ function SupplierStats({ data, f }) {
   const s = data.stats
   return (
     <StatGrid
+      tour="prov-stats"
       cards={[
         { label: t('detail.pos'), icon: 'receipt-2', value: f.n(s.poCount), delta: f.n(s.poInWindow), caption: t('detail.posInWindow', { count: s.poInWindow }) },
         { label: t('detail.purchasesFrom'), icon: 'shopping-cart', value: f.money(s.purchasesHalalas), delta: '6', caption: t('detail.last6') },
@@ -321,7 +322,7 @@ function RatingCard({ data, f }) {
   const city = f.pick(p.city)
   const avg = p.cityAverageRating
   return (
-    <Card className="h-full gap-4">
+    <Card className="h-full gap-4" data-tour="prov-rating">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.ratingTitle')}</CardTitle>
         <CardDescription>{mine ? t('detail.ratingSubtitle', { count: p.ratingsCount, mine }) : t('detail.fromBusinesses', { count: p.ratingsCount })}</CardDescription>
@@ -380,7 +381,7 @@ function AboutCard({ data, f, className }) {
     c?.phone && { k: 'mob', label: t('detail.mobile'), value: <bdi dir="ltr">{c.phone}</bdi> },
   ].filter(Boolean)
   return (
-    <Card className={cn('h-full gap-4', className)}>
+    <Card className={cn('h-full gap-4', className)} data-tour="prov-about">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.aboutTitle')}</CardTitle>
         <CardDescription>{t('detail.aboutSubtitle')}</CardDescription>

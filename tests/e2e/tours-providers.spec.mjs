@@ -206,3 +206,218 @@ test('providers.directory leaves out «Request prices» for the Accountant (no R
   await done(page, request, 'en', user, 'providers.directory')
   await resetData(request)
 })
+
+// v1.5: every other Providers flow (docs/tours-inventory/providers.md). As Purchasing unless the flow needs another module.
+const ACCOUNTANT = 'u-nouf'
+const OPT = {
+  preferred: { ar: 'مفضّل', en: 'Preferred' },
+  all: { ar: 'كل الفترات', en: 'All time' },
+  late: { ar: 'متأخر بالسداد', en: 'Late payer' },
+  allProviders: { ar: 'كل المزوّدين', en: 'All providers' },
+}
+const SHOW = { ar: 'اعرض النتائج', en: 'Show results' }
+
+async function begin(page, request, locale, id, user = USER) {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, user)
+  await startFromHelp(page, locale, id)
+  return errors
+}
+
+/** Pick a filter option: the Select from lg up, else the Filter Bar's Filters sheet (left open, as a person would). */
+async function pickFilter(page, id, name) {
+  const button = page.locator('[data-slot="filter-bar"][class~="lg:hidden"] button[aria-haspopup="dialog"]:visible')
+  await expect(page.locator(`[data-tour="${id}"]:visible`).or(button).first()).toBeVisible()
+  if (await button.count()) await page.locator('[data-slot="filter-bar"][class~="lg:hidden"] button[aria-haspopup="dialog"]:visible').click()
+  await page.locator(`[data-tour="${id}"]:visible`).first().click()
+  await page.getByRole('option', { name, exact: true }).click()
+}
+async function closeFilters(page, locale) {
+  const show = page.getByRole('button', { name: SHOW[locale] })
+  if (await show.isVisible()) await show.click()
+}
+const search = (page) => page.locator('[data-slot=filter-bar] input[type=search]:visible').first()
+
+for (const locale of LOCALES) {
+  test(`providers.suppliers runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.suppliers')
+    await expectStep(page, 'kpis')
+    await next(page)
+    await expectStep(page, 'table')
+    await done(page, request, locale, USER, 'providers.suppliers')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.search runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.search')
+    await expectStep(page, 'search')
+    await search(page).fill(locale === 'ar' ? 'الواحة' : 'Waha')
+    await next(page)
+    await expectStep(page, 'results')
+    await expect(page).toHaveURL(/q=/)
+    await done(page, request, locale, USER, 'providers.search')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.clearFilters runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.clearFilters')
+    await expectStep(page, 'search')
+    await search(page).fill('zzz')
+    await expectStep(page, 'clear')
+    await visibleTarget(page, 'prov-clear-filters').click()
+    await expectStep(page, 'result')
+    await expect(page).not.toHaveURL(/q=/)
+    await done(page, request, locale, USER, 'providers.clearFilters')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.filter runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.filter')
+    await expectStep(page, 'status')
+    await pickFilter(page, 'prov-filter-status', OPT.preferred[locale])
+    await expectStep(page, 'period')
+    await pickFilter(page, 'prov-filter-period', OPT.all[locale])
+    await expectStep(page, 'result')
+    await closeFilters(page, locale)
+    await done(page, request, locale, USER, 'providers.filter')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.buyersFilter runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.buyersFilter')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'prov-tab-buyers').click()
+    await expectStep(page, 'status')
+    await pickFilter(page, 'prov-filter-status', OPT.late[locale])
+    await expectStep(page, 'result')
+    await closeFilters(page, locale)
+    await done(page, request, locale, USER, 'providers.buyersFilter')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.directoryFilter runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.directoryFilter')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'prov-tab-directory').click()
+    await expectStep(page, 'covers')
+    await pickFilter(page, 'prov-filter-covers', OPT.allProviders[locale])
+    await expectStep(page, 'result')
+    await closeFilters(page, locale)
+    await done(page, request, locale, USER, 'providers.directoryFilter')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.export runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.export')
+    await expectStep(page, 'export')
+    await expect(visibleTarget(page, 'prov-kpis')).toBeVisible()
+    const button = page.locator('[data-tour="prov-export"]:visible')
+    if (await button.count()) {
+      const download = page.waitForEvent('download')
+      await button.click()
+      expect((await download).suggestedFilename()).toBe('providers-suppliers.csv')
+    } else {
+      await next(page) // below lg the step is explained
+    }
+    await expectStep(page, 'result')
+    await done(page, request, locale, USER, 'providers.export')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.detail runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.detail')
+    await expectStep(page, 'open')
+    await page.locator('[data-tour="prov-row-regular"]:visible, [data-tour="prov-row-preferred"]:visible').first().locator('a').first().click()
+    await expectStep(page, 'stats')
+    await expect(page).toHaveURL(/\/providers\/prv-/, { timeout: 15000 })
+    await next(page)
+    await expectStep(page, 'history')
+    await next(page)
+    await expectStep(page, 'rating')
+    await next(page)
+    await expectStep(page, 'about')
+    await done(page, request, locale, USER, 'providers.detail')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.contact runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.contact')
+    await expectStep(page, 'about')
+    await expect(page).toHaveURL(/\/providers\/prv-al-waha/)
+    await next(page)
+    await expectStep(page, 'message')
+    await expect(visibleTarget(page, 'prov-message')).toBeVisible()
+    await done(page, request, locale, USER, 'providers.contact')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.requestPrices runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.requestPrices')
+    await expectStep(page, 'open')
+    await visibleTarget(page, 'prov-request-prices').click()
+    await expectStep(page, 'form')
+    await expect(page).toHaveURL(/\/rfq\/new\?provider=prv-al-waha/)
+    await done(page, request, locale, USER, 'providers.requestPrices')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.removePreferred runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.removePreferred')
+    await expectStep(page, 'kpi')
+    const before = await visibleTarget(page, 'prov-kpi-suppliers').innerText()
+    await next(page)
+    await expectStep(page, 'menu')
+    await page.waitForTimeout(600)
+    await page.locator('[data-tour="prov-row-preferred"] [aria-haspopup]:visible').first().click()
+    await page.locator('[role=menuitem]:visible').filter({ hasText: locale === 'ar' ? 'شيل من المفضّلين' : 'Remove from preferred' }).first().click()
+    await expectStep(page, 'result')
+    await expect(visibleTarget(page, 'prov-kpi-suppliers')).not.toHaveText(before)
+    await done(page, request, locale, USER, 'providers.removePreferred')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`providers.history runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.history')
+    await expectStep(page, 'history')
+    await next(page)
+    await expectStep(page, 'row')
+    await page.locator('[data-tour="prov-history"] [data-slot="data-table"] a:visible').first().click()
+    await expectStep(page, 'po')
+    await expect(page).toHaveURL(/\/purchase-orders\/PO-/)
+    await done(page, request, locale, USER, 'providers.history')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.invoice runs every step as Accountant (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.invoice', ACCOUNTANT)
+    await expectStep(page, 'history')
+    await next(page)
+    await expectStep(page, 'menu')
+    await page.waitForTimeout(600)
+    const label = locale === 'ar' ? 'فاتورة' : 'Invoice'
+    // the first order of the seeded history has an invoice (PO-1448-125 · WH-INV-20931); retry if the menu closed at once
+    await expect(async () => {
+      if (!(await page.locator('[role=menu]:visible').count())) await page.locator('[data-tour="prov-history"] [aria-haspopup]:visible').first().click()
+      await page.locator('[role=menuitem]:visible').filter({ hasText: label }).first().click({ timeout: 2000 })
+    }).toPass({ timeout: 15000 })
+    await expectStep(page, 'invoice')
+    await expect(page).toHaveURL(/\/invoices\//)
+    await done(page, request, locale, ACCOUNTANT, 'providers.invoice')
+    expect(errors).toEqual([])
+  })
+
+  test(`providers.buyerOrder runs every step as Accountant (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'providers.buyerOrder', ACCOUNTANT)
+    await expectStep(page, 'open')
+    await visibleTarget(page, 'prov-row-buyer').locator('a').first().click()
+    await expectStep(page, 'row')
+    await expect(page).toHaveURL(/\/providers\/prv-/, { timeout: 15000 })
+    await page.locator('[data-tour="prov-history"] [data-slot="data-table"] a:visible').first().click()
+    await expectStep(page, 'so')
+    await expect(page).toHaveURL(/\/sales-orders\//)
+    await done(page, request, locale, ACCOUNTANT, 'providers.buyerOrder')
+    expect(errors).toEqual([])
+  })
+}
