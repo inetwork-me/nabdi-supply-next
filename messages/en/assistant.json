@@ -483,6 +483,324 @@
           "text": "This is the math the assistant based the recommendation on."
         }
       }
+    },
+    "overview": {
+      "title": "Read the Recommendations page",
+      "summary": "Learn the assistant’s numbers at the top, the recommendation types, what’s on a card and how to refresh. Changes nothing in the data.",
+      "done": "You know Recommendations now: the numbers at the top, the type pills, and each card with its numbers, confidence, reason and buttons.",
+      "steps": {
+        "stats": {
+          "title": "The assistant’s numbers",
+          "text": "Open recommendations, expected profit if you accept them, avoidable loss, and the acceptance rate. Press Next."
+        },
+        "types": {
+          "title": "Recommendation types",
+          "text": "List for surplus, Reorder for shortages, and Near expiry for discounts and write-offs. Press Next."
+        },
+        "card": {
+          "title": "A card",
+          "text": "Each card has its numbers, Confidence and reason, the Dismiss, Edit and main buttons, and See the math. Press Next."
+        },
+        "more": {
+          "title": "Show more",
+          "text": "Press Show … more below to see the rest."
+        },
+        "refresh": {
+          "title": "Refresh",
+          "text": "Press Refresh to read the recommendations again."
+        }
+      }
+    },
+    "filter": {
+      "title": "Search and filter recommendations",
+      "summary": "Filter recommendations by confidence, remove the filter, and search a product or batch. Changes nothing in the data.",
+      "done": "You tried a filter and the search. Branch works the same way, and Clear filters brings every recommendation back.",
+      "steps": {
+        "confidence": {
+          "title": "Filter by confidence",
+          "text": "In Confidence, choose High. On smaller screens it’s inside Filters."
+        },
+        "filtered": {
+          "title": "High confidence",
+          "text": "You see high-confidence recommendations only, with a chip for the filter above. Press Next."
+        },
+        "chip": {
+          "title": "Remove the filter",
+          "text": "Press ✕ on the confidence chip to see every recommendation again."
+        },
+        "search": {
+          "title": "Search",
+          "text": "Type a product name or batch number, such as “gloves”, and press Next."
+        },
+        "found": {
+          "title": "The results",
+          "text": "These recommendations match your search. If nothing shows, press Clear filters."
+        }
+      }
+    },
+    "editList": {
+      "title": "Edit a list recommendation before listing",
+      "summary": "Change the quantity or price of a List recommendation, then list it. Publishes a real listing in the demo data.",
+      "done": "You listed the product at the quantity and price you chose. The decision is in History as Edited, and the listing is in My listings.",
+      "steps": {
+        "type": {
+          "title": "List recommendations",
+          "text": "Press List."
+        },
+        "edit": {
+          "title": "Edit",
+          "text": "Press Edit on the first card."
+        },
+        "fields": {
+          "title": "Quantity and price",
+          "text": "Change the quantity or Price per box within the limits under them, and check the profit in the summary. Press Next."
+        },
+        "submit": {
+          "title": "List it",
+          "text": "Press List on market."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "editReorder": {
+      "title": "Edit a reorder quantity",
+      "summary": "Change the quantity of a Reorder recommendation, then request quotes. Makes a real draft quote request in the demo data.",
+      "done": "We made a draft quote request with your quantity. It’s in RFQs, and the decision is in History as Edited.",
+      "steps": {
+        "type": {
+          "title": "Reorder recommendations",
+          "text": "Press Reorder."
+        },
+        "edit": {
+          "title": "Edit",
+          "text": "Press Edit on the first card."
+        },
+        "fields": {
+          "title": "Quantity",
+          "text": "Change the quantity and check the expected cost in the summary. Press Next."
+        },
+        "submit": {
+          "title": "Request quotes",
+          "text": "Press Request quotes."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "applyDiscount": {
+      "title": "Discount a batch near expiry",
+      "summary": "Apply the assistant’s discount to a batch straight from its card. Changes the batch’s price in the demo data.",
+      "done": "You applied the discount and the batch’s price went down; if it was listed, its listing price went down too. The decision is in History as Accepted.",
+      "steps": {
+        "type": {
+          "title": "Near expiry",
+          "text": "Press Near expiry."
+        },
+        "card": {
+          "title": "A discount card",
+          "text": "A discount card: the new price, and the result if it sells and if it doesn’t. Press Next."
+        },
+        "apply": {
+          "title": "Apply the discount",
+          "text": "Press Apply discount on the card."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "sellFirst": {
+      "title": "Sell the older batch first",
+      "summary": "Read the math of a List it first recommendation and accept it, so the batch nearer expiry sells before the newer one. Publishes a real listing in the demo data.",
+      "done": "You accepted it, and the batch nearer expiry sells first now. The decision is in History as Accepted.",
+      "steps": {
+        "type": {
+          "title": "Near expiry",
+          "text": "Press Near expiry."
+        },
+        "card": {
+          "title": "A sell-first card",
+          "text": "You have an older and a newer batch of the same product. The assistant suggests selling the older one first. Press Next."
+        },
+        "math": {
+          "title": "See the math",
+          "text": "Press See the math on the card."
+        },
+        "read": {
+          "title": "The math",
+          "text": "How long until it expires, how much you can sell before then, and the price. Press Next."
+        },
+        "accept": {
+          "title": "List it first",
+          "text": "Press List it first."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "writeOff": {
+      "title": "Write off from an assistant card",
+      "summary": "Accept a recommendation to write off an expired batch, from its card. Records a real write-off in the demo data.",
+      "done": "You recorded the write-off and the expired batch left the stock. It’s in Stock › Movements, and the decision is in History.",
+      "steps": {
+        "type": {
+          "title": "Near expiry",
+          "text": "Press Near expiry."
+        },
+        "card": {
+          "title": "A write-off card",
+          "text": "An expired batch: the quantity and the loss at cost. Press Next."
+        },
+        "confirm": {
+          "title": "Record it",
+          "text": "Press Record write-off on the card."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "settings": {
+      "title": "Open the assistant settings",
+      "summary": "Open the settings the assistant works its recommendations out from. Changes nothing unless you save.",
+      "done": "You opened the assistant settings. Anything you save here changes the math of the next recommendations.",
+      "steps": {
+        "open": {
+          "title": "Settings",
+          "text": "Press Assistant settings.",
+          "missing": "This button shows on wide screens. Make the window wider and try again."
+        },
+        "page": {
+          "title": "The assistant’s numbers",
+          "text": "Here you turn recommendation types on and off, and set the numbers it works from."
+        }
+      }
+    },
+    "analysisFilter": {
+      "title": "Search and filter product analysis",
+      "summary": "Filter the analysis by status, remove the filter, and search a product. Changes nothing in the data.",
+      "done": "You tried the status filter and the search in Product analysis. Branch works the same way.",
+      "steps": {
+        "tab": {
+          "title": "Open the analysis",
+          "text": "Press Product analysis."
+        },
+        "status": {
+          "title": "Filter by status",
+          "text": "In Status, choose Short. On smaller screens it’s inside Filters."
+        },
+        "filtered": {
+          "title": "Short products",
+          "text": "These products don’t have enough stock; each one’s recommendation is in the last column. Press Next."
+        },
+        "chip": {
+          "title": "Remove the filter",
+          "text": "Press ✕ on the Short chip."
+        },
+        "search": {
+          "title": "Search",
+          "text": "Type a product name or SKU, and press Next."
+        },
+        "found": {
+          "title": "The results",
+          "text": "These products match your search. Press Next."
+        }
+      }
+    },
+    "analysisProduct": {
+      "title": "Open a product from the analysis",
+      "summary": "From an analysis row’s ⋯, open the product’s Stock page. Changes nothing in the data.",
+      "done": "You opened the product page from the analysis. It has the same assistant advice, with its batches and sales.",
+      "steps": {
+        "tab": {
+          "title": "Open the analysis",
+          "text": "Press Product analysis."
+        },
+        "menu": {
+          "title": "Open the product",
+          "text": "Press ⋯ on the first row and choose Open product."
+        },
+        "product": {
+          "title": "The product page",
+          "text": "This is What the assistant says on the product page: the same numbers as the analysis."
+        }
+      }
+    },
+    "historyFilter": {
+      "title": "Filter the recommendation history",
+      "summary": "Filter the history by outcome and period, and remove the filter. Changes nothing in the data.",
+      "done": "You tried the History filters. Branch works the same way, and Clear filters goes back to the last 30 days.",
+      "steps": {
+        "tab": {
+          "title": "Open History",
+          "text": "Press History."
+        },
+        "outcome": {
+          "title": "Filter by outcome",
+          "text": "In Outcome, choose Dismissed. On smaller screens it’s inside Filters."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose Last 90 days."
+        },
+        "table": {
+          "title": "Dismissed recommendations",
+          "text": "Every dismissed recommendation, who dismissed it and when. Press any row to see its math. Press Next."
+        },
+        "chip": {
+          "title": "Remove the filter",
+          "text": "Press ✕ on the Dismissed chip."
+        }
+      }
+    },
+    "historyRfq": {
+      "title": "Open a quote request from the history",
+      "summary": "From a reorder decision’s ⋯, open the quote request it made. Changes nothing in the data.",
+      "done": "You opened the quote request the recommendation made, and you can follow its offers from here.",
+      "steps": {
+        "tab": {
+          "title": "Open History",
+          "text": "Press History."
+        },
+        "menu": {
+          "title": "Open the request",
+          "text": "Press ⋯ on a reorder row and choose Open quote request.",
+          "missing": "There’s no reorder decision with a quote request on this page. Try All time in Period."
+        },
+        "rfq": {
+          "title": "The quote request",
+          "text": "This is the request the recommendation made: its status and the offers that came in."
+        }
+      }
     }
   }
 }

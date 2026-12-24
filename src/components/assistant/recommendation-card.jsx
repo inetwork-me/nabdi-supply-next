@@ -145,11 +145,11 @@ export function RecommendationCard({ rec, f, onPrimary, onEdit, onDismiss, onMat
           <Button variant="outline" size="sm" onClick={onDismiss} disabled={busy} data-tour="assist-card-dismiss">
             {t('card.dismiss')}
           </Button>
-          <Button variant="outline" size="sm" onClick={onEdit} disabled={busy}>
+          <Button variant="outline" size="sm" onClick={onEdit} disabled={busy} data-tour="assist-card-edit">
             <Icon name="edit-2" size={16} />
             {t('card.edit')}
           </Button>
-          <Button variant={s.primaryVariant ?? 'default'} size="sm" onClick={onPrimary} loading={busy}>
+          <Button variant={s.primaryVariant ?? 'default'} size="sm" onClick={onPrimary} loading={busy} data-tour="assist-card-accept">
             {!busy && <Icon name={s.primaryIcon} size={16} />}
             {t(`card.primary.${rec.type}`)}
           </Button>

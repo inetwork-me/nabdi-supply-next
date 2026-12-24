@@ -38,6 +38,8 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
   const period = url.get('period', '30d')
   const [mathId, setMathId] = useState(null)
   const current = mathId ? rows.find((r) => r.id === mathId) : null
+  // v1.5 tours: the first row on this page whose decision made a quote request.
+  const rfqRow = rows.find((r) => r.outcome?.rfqId)
 
   const branchOptions = [{ value: 'all', label: t('filters.allBranches') }, ...branches.map((b) => ({ value: b.id, label: f.branchName(b) }))]
   const periodOptions = PERIODS.map((p) => ({ value: p, label: t(`history.period.${p}`) }))
@@ -72,8 +74,8 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
         search={{ value: search.value, onChange: search.onChange, placeholder: t('history.search') }}
         controls={[
           <ResponsiveSelect key="b" value={branch} onValueChange={(v) => url.set({ branch: v, page: null })} options={branchOptions} aria-label={t('filters.branch')} title={t('filters.branch')} />,
-          <ResponsiveSelect key="p" value={period} onValueChange={(v) => url.set({ period: v === '30d' ? null : v, page: null })} options={periodOptions} aria-label={t('history.periodLabel')} title={t('history.periodLabel')} />,
-          <ResponsiveSelect key="o" value={outcome} onValueChange={(v) => url.set({ outcome: v, page: null })} options={outcomeOptions} aria-label={t('history.outcomeLabel')} title={t('history.outcomeLabel')} />,
+          <ResponsiveSelect key="p" data-tour="assist-history-period" value={period} onValueChange={(v) => url.set({ period: v === '30d' ? null : v, page: null })} options={periodOptions} aria-label={t('history.periodLabel')} title={t('history.periodLabel')} />,
+          <ResponsiveSelect key="o" data-tour="assist-history-outcome" value={outcome} onValueChange={(v) => url.set({ outcome: v, page: null })} options={outcomeOptions} aria-label={t('history.outcomeLabel')} title={t('history.outcomeLabel')} />,
         ]}
         slotClassNames={['w-[180px]', 'w-[200px]', 'w-[160px]']}
         onReset={clear}
@@ -87,7 +89,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
           rows={rows}
           caption={t('tabs.history')}
           onRowClick={(r) => setMathId(r.id)}
-          rowTour={(r, i) => (i === 0 ? 'assist-history-newest' : undefined)}
+          rowTour={(r, i) => (i === 0 ? 'assist-history-newest' : r === rfqRow ? 'assist-history-rfq' : undefined)}
           empty={<Empty icon="search-status" title={t('history.empty')} />}
           rowActions={(r) => (
             <DropdownMenu>
@@ -101,7 +103,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
                   <Icon name="chart" size={16} />{t('history.menu.math')}
                 </DropdownMenuItem>
                 {r.outcome?.rfqId && (
-                  <DropdownMenuItem onSelect={() => router.push(`/rfq/${r.outcome.rfqId}`)}>
+                  <DropdownMenuItem onSelect={() => router.push(`/rfq/${r.outcome.rfqId}`)} data-tour="assist-history-open-rfq">
                     <Icon name="document-text" size={16} />{t('history.menu.rfq')}
                   </DropdownMenuItem>
                 )}

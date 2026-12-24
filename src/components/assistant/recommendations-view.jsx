@@ -78,7 +78,7 @@ export function RecommendationsView({ items, counts, total, stats, branches, mar
 
   return (
     <div className="flex flex-col gap-4 lg:gap-6">
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="assist-stats">
         <StatCard label={t('stats.open')} icon="box" value={f.num(stats.open - gone, 0)} delta={stats.newToday ? `+${f.num(stats.newToday, 0)}` : null} trend="up" caption={t('stats.openNewToday', { count: f.num(stats.newToday, 0) })} />
         <StatCard label={t('stats.expectedProfit')} icon="money" value={formatAmount(stats.expectedProfitHalalas, { decimals: false })} trend="neutral" caption={t('stats.expectedProfitCaption')} />
         <StatCard label={t('stats.avoidableLoss')} icon="shield-tick" value={formatAmount(stats.avoidableLossHalalas, { decimals: false })} delta={t('stats.avoidableLossBadge', { count: stats.nearExpiryBatches, n: f.num(stats.nearExpiryBatches, 0) })} trend="neutral" caption={t('stats.avoidableLossCaption')} />
@@ -89,7 +89,7 @@ export function RecommendationsView({ items, counts, total, stats, branches, mar
         search={{ value: search.value, onChange: search.onChange, placeholder: t('filters.search') }}
         controls={[
           <ResponsiveSelect key="b" value={branch} onValueChange={(v) => url.set({ branch: v })} options={branchOptions} aria-label={t('filters.branch')} title={t('filters.branch')} />,
-          <ResponsiveSelect key="c" value={confidence} onValueChange={(v) => url.set({ confidence: v })} options={confOptions} aria-label={t('filters.confidence')} title={t('filters.confidence')} />,
+          <ResponsiveSelect key="c" data-tour="assist-filter-confidence" value={confidence} onValueChange={(v) => url.set({ confidence: v })} options={confOptions} aria-label={t('filters.confidence')} title={t('filters.confidence')} />,
         ]}
         slotClassNames={['w-[180px]', 'w-[160px]']}
         onReset={clear}
@@ -98,16 +98,16 @@ export function RecommendationsView({ items, counts, total, stats, branches, mar
       />
 
       <Tabs value={type} onValueChange={(v) => url.set({ type: v })}>
-        <TabsList variant="pill" aria-label={t('filters.typeLabel')}>
+        <TabsList variant="pill" aria-label={t('filters.typeLabel')} data-tour="assist-types">
           {TYPE_GROUPS.map((g) => (
-            <TabsTrigger key={g} value={g} data-tour={g === 'list' ? 'assist-type-list' : g === 'reorder' ? 'assist-type-reorder' : undefined}>{t(`types.${g}`, { count: f.num(pillCount(g), 0) })}</TabsTrigger>
+            <TabsTrigger key={g} value={g} data-tour={g === 'list' ? 'assist-type-list' : g === 'reorder' ? 'assist-type-reorder' : g === 'nearExpiry' ? 'assist-type-near-expiry' : undefined}>{t(`types.${g}`, { count: f.num(pillCount(g), 0) })}</TabsTrigger>
           ))}
         </TabsList>
       </Tabs>
 
       {list.length === 0 ? (
         <div className="rounded-xl border border-border bg-card shadow-sm">
-          <Empty icon="search-status" title={t('empty.filtered')} action={<Button variant="outline" onClick={clear}>{t('filters.clear')}</Button>} />
+          <Empty icon="search-status" title={t('empty.filtered')} action={<Button variant="outline" onClick={clear} data-tour="assist-clear">{t('filters.clear')}</Button>} />
         </div>
       ) : (
         <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
@@ -130,7 +130,7 @@ export function RecommendationsView({ items, counts, total, stats, branches, mar
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="type-body-sm text-muted-foreground">{t('list.showing', { shown: f.num(list.length, 0), total: f.num(totalNow, 0) })}</span>
           {list.length < visible.length && (
-            <Button variant="outline" onClick={() => setPaging({ key: filterKey, shown: shown + REC_MORE })}>
+            <Button variant="outline" data-tour="assist-more" onClick={() => setPaging({ key: filterKey, shown: shown + REC_MORE })}>
               {t('list.more', { count: f.num(Math.min(REC_MORE, visible.length - list.length), 0) })}
             </Button>
           )}
