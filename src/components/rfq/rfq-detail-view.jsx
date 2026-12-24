@@ -152,8 +152,8 @@ export function RfqDetailView({ data }) {
           <CardDescription>{t('detail.itemsSubtitle', { products: f.products(data.items.length) })}</CardDescription>
         </CardHeader>
         <DataTable
-          columns={itemCols} rows={data.items} getRowKey={(i) => i.productId} caption={t('detail.itemsTitle')} actionsHeader={t('actions.more')}
-          rowActions={(i) => <RowMenu title={f.pick(i.product?.name)} label={t('actions.more')} items={[{ key: 'p', label: t('menu_proposed.viewProduct'), icon: 'box', onSelect: () => router.push(`/stock/products/${i.productId}`) }]} />}
+          columns={itemCols} rows={data.items} getRowKey={(i) => i.productId} caption={t('detail.itemsTitle')} actionsHeader={t('actions.more')} rowTour={(i, n) => (n === 0 ? 'rfq-item-row' : undefined)}
+          rowActions={(i) => <RowMenu title={f.pick(i.product?.name)} label={t('actions.more')} items={[{ key: 'p', label: t('menu_proposed.viewProduct'), icon: 'box', onSelect: () => router.push(`/stock/products/${i.productId}`), tour: 'rfq-view-product' }]} />}
         />
       </Card>
 
@@ -187,7 +187,7 @@ export function RfqDetailView({ data }) {
           <div className="mt-auto pt-1">{compareBtn('w-full', 'rfq-compare')}</div>
         </Card>
 
-        <Card className="h-full gap-3">
+        <Card className="h-full gap-3" data-tour="rfq-detail-terms">
           <CardHeader>
             <CardTitle>{t('detail.detailsTitle')}</CardTitle>
           </CardHeader>

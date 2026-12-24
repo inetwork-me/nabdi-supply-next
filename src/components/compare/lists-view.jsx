@@ -111,7 +111,7 @@ export function AwaitingView({ data }) {
   ]
   const menu = (r) => [
     { key: 'c', label: t('actions.compareOffers_proposed'), icon: 'arrow-swap-horizontal', onSelect: () => router.push(href(r)) },
-    { key: 'v', label: t('actions.viewRfq_proposed'), icon: 'eye', onSelect: () => router.push(`/rfq/${r.id}`) },
+    { key: 'v', label: t('actions.viewRfq_proposed'), icon: 'eye', onSelect: () => router.push(`/rfq/${r.id}`), tour: 'cmp-menu-rfq' },
   ]
   const onExport = () => {
     const head = [t('table.rfq'), t('table.offers'), t('table.offersClose'), t('table.status'), t('table.expectedSaving')]
@@ -122,7 +122,7 @@ export function AwaitingView({ data }) {
     <>
       <ComparePageTop tab="awaiting" onExport={onExport} />
       <StockFilters variant="mobile" {...filterProps} />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="cmp-kpis">
         <StatCard label={t('kpi.awaiting')} icon="timer-1" value={f.n(k.awaiting)} delta={k.past ? f.n(k.past) : undefined} caption={k.past ? t('kpi.pastDeadline', { count: k.past }) : undefined} />
         <StatCard label={t('kpi.expectedSaving')} icon="wallet-money" value={f.money(k.expectedSaving)} delta={k.expectedCount ? f.n(k.expectedCount) : undefined} caption={t('kpi.ifAwardBest')} />
         <StatCard label={t('kpi.averageSaving')} icon="chart" value={k.avgSaving != null ? pct(k.avgSaving) : '—'} delta={signed(k.avgSavingDelta, pct)} caption={t('kpi.last90Days')} />
@@ -134,7 +134,7 @@ export function AwaitingView({ data }) {
         />
       </div>
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="cmp-table">
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (
@@ -208,7 +208,7 @@ export function AwardedView({ data }) {
   ]
   const menu = (r) => [
     { key: 'c', label: t('actions.viewComparison_proposed'), icon: 'arrow-swap-horizontal', onSelect: () => router.push(href(r)) },
-    r.poId && { key: 'po', label: t('actions.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${r.poId}`) },
+    r.poId && { key: 'po', label: t('actions.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${r.poId}`), tour: 'cmp-menu-po' },
   ].filter(Boolean)
   const onExport = () => {
     const head = [t('table.rfq'), t('table.awardedTo'), t('table.awardedOn'), t('table.purchaseOrder'), t('table.saved')]
@@ -219,7 +219,7 @@ export function AwardedView({ data }) {
     <>
       <ComparePageTop tab="awarded" onExport={onExport} />
       <StockFilters variant="mobile" {...filterProps} />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="cmp-kpis">
         <StatCard label={t('kpi.awarded')} icon="tick-circle" value={f.n(k.awarded)} delta={signed(k.awardedDelta, f.n)} caption={t('kpi.last90Days')} />
         <StatCard data-tour="cmp-kpi-saved" label={t('kpi.saved')} icon="wallet-money" value={f.money(k.saved)} delta={signed(k.savedDeltaPct != null ? Math.round(k.savedDeltaPct) : null, (v) => pct(v))} caption={t('kpi.vsLastPrice')} />
         <StatCard label={t('kpi.averageSaving')} icon="chart" value={k.avgSaving != null ? pct(k.avgSaving) : '—'} delta={signed(k.avgSavingDelta, pct)} caption={t('kpi.last90Days')} />
@@ -232,7 +232,7 @@ export function AwardedView({ data }) {
         />
       </div>
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="cmp-table">
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (

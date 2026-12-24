@@ -55,24 +55,24 @@ export function PoDetailView({ data }) {
   const primary = isDraft
     ? { label: t('actions.resubmit_proposed'), icon: 'send-2', onClick: () => submit(po.id), tour: 'po-resubmit' }
     : canApprove
-    ? { label: t('actions.approveOrder'), icon: 'tick-circle', onClick: () => query.set({ approve: po.id }) }
+    ? { label: t('actions.approveOrder'), icon: 'tick-circle', onClick: () => query.set({ approve: po.id }), tour: 'po-approve' }
     : receivable
       ? { label: t('actions.receiveShipment'), icon: 'tick-circle', href: `/receiving/${po.id}`, tour: 'po-receive' }
       : null
   const print = () => (typeof window !== 'undefined' ? window.print() : null)
   const headerActions = [
-    <Button key="print" variant="outline" onClick={print}>
+    <Button key="print" variant="outline" onClick={print} data-tour="po-print">
       <Icon name="printer" size={16} />
       {t('actions.printOrder')}
     </Button>,
     canApprove && (
-      <Button key="back" variant="outline" onClick={() => sendBack(po.id)}>
+      <Button key="back" variant="outline" onClick={() => sendBack(po.id)} data-tour="po-send-back-order">
         <Icon name="arrow-swap-horizontal" size={16} />
         {t('actions.sendBack_proposed')}
       </Button>
     ),
     isDraft && (
-      <Button key="cancel" variant="outline" onClick={() => setCancelOpen(true)}>
+      <Button key="cancel" variant="outline" onClick={() => setCancelOpen(true)} data-tour="po-cancel-order">
         <Icon name="close-circle" size={16} />
         {t('actions.cancelOrder_proposed')}
       </Button>
@@ -119,18 +119,18 @@ export function PoDetailView({ data }) {
         <DeliveryCard data={data} f={f} className="order-1 lg:order-3" />
       </div>
       <ActionRow>
-        <Button variant="outline" onClick={print}>
+        <Button variant="outline" onClick={print} data-tour="po-print">
           <Icon name="printer" size={16} />
           {t('actions.printOrder')}
         </Button>
         {isDraft && (
-          <Button variant="outline" onClick={() => setCancelOpen(true)}>
+          <Button variant="outline" onClick={() => setCancelOpen(true)} data-tour="po-cancel-order">
             <Icon name="close-circle" size={16} />
             {t('actions.cancelOrder_proposed')}
           </Button>
         )}
         {canApprove && (
-          <Button variant="outline" onClick={() => sendBack(po.id)}>
+          <Button variant="outline" onClick={() => sendBack(po.id)} data-tour="po-send-back-order">
             <Icon name="arrow-swap-horizontal" size={16} />
             {t('actions.sendBack_proposed')}
           </Button>
@@ -240,11 +240,11 @@ function ItemsCard({ data, f }) {
         <CardDescription>{subtitle}</CardDescription>
       </div>
       <DataTable
-        columns={columns} rows={data.lines} getRowKey={(l) => l.key} caption={t('detail.items.title')} actionsHeader={t('actions.more')}
+        columns={columns} rows={data.lines} getRowKey={(l) => l.key} caption={t('detail.items.title')} actionsHeader={t('actions.more')} rowTour={(l, i) => (i === 0 ? 'po-item-row' : undefined)}
         rowActions={(l) => (
           <RowMenu
             title={f.pick(l.name)}
-            items={[{ key: 'v', label: t('actions.viewProduct_proposed'), icon: 'eye', onSelect: () => router.push(`/stock/products/${l.productId}`) }]}
+            items={[{ key: 'v', label: t('actions.viewProduct_proposed'), icon: 'eye', onSelect: () => router.push(`/stock/products/${l.productId}`), tour: 'po-view-product' }]}
           />
         )}
       />
@@ -303,7 +303,7 @@ function ProviderCard({ provider, f, className }) {
   const meta = t('detail.provider.meta', { rating: Number(provider.rating ?? 0).toFixed(1), count: f.n(provider.ordersFulfilled ?? 0), city: f.pick(provider.city) })
   const star = meta.indexOf('★')
   return (
-    <Card className={cn('h-full gap-3', className)}>
+    <Card className={cn('h-full gap-3', className)} data-tour="po-provider">
       <CardTitle as="h2">{t('detail.provider.title')}</CardTitle>
       <ListRow
         icon="shop" title={f.pick(provider.name)}
@@ -317,7 +317,7 @@ function ProviderCard({ provider, f, className }) {
       {/* No contact number → no action (hidden rather than a dead button). */}
       {provider.whatsapp && (
         <div className="mt-auto pt-3">
-          <Button variant="outline" className="w-full" asChild>
+          <Button variant="outline" className="w-full" asChild data-tour="po-message">
             <a href={provider.whatsapp} target="_blank" rel="noopener noreferrer">
               <Icon name="message" size={16} />
               {t('actions.messageProvider')}
@@ -349,7 +349,7 @@ function DeliveryCard({ data, f, className }) {
           label={t('detail.delivery.invoice')}
           value={
             data.invoice ? (
-              <Link href={`/invoices/${encodeURIComponent(data.invoice.id)}`} className="text-primary underline-offset-4 hover:underline">
+              <Link href={`/invoices/${encodeURIComponent(data.invoice.id)}`} className="text-primary underline-offset-4 hover:underline" data-tour="po-invoice">
                 <bdi dir="ltr">{data.invoice.id}</bdi>
               </Link>
             ) : (

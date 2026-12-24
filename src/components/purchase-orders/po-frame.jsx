@@ -32,8 +32,8 @@ export function PoPageTop({ tab, onExport }) {
   return (
     <PageHeader
       title={t('title')}
-      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport }}
-      primary={{ label: t('actions.newPo'), icon: 'add', href: NEW_PO_HREF }}
+      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport, tour: 'po-export' }}
+      primary={{ label: t('actions.newPo'), icon: 'add', href: NEW_PO_HREF, tour: 'po-new' }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>

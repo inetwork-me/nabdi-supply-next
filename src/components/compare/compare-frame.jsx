@@ -91,13 +91,13 @@ export function ComparePageTop({ tab, onExport, showExport = true }) {
           </TabsList>
         </Tabs>
       }
-      extra={showExport ? [{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport }] : undefined}
+      extra={showExport ? [{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport, tour: 'cmp-export-list' }] : undefined}
     />
   )
 }
 
-export function TableCard({ className, children }) {
-  return <Card className={cn('min-w-0 gap-4', className)}>{children}</Card>
+export function TableCard({ className, children, ...props }) {
+  return <Card {...props} className={cn('min-w-0 gap-4', className)}>{children}</Card>
 }
 
 export function RowMenu({ title, items }) {

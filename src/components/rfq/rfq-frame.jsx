@@ -54,16 +54,16 @@ export function RfqPageTop({ tab, onExport, showExport = true }) {
           </TabsList>
         </Tabs>
       }
-      extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport }] : undefined}
-      secondary={{ label: t('actions.fromAssistant'), href: '/assistant?type=reorder' }}
+      extra={showExport ? [{ label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport, tour: 'rfq-export' }] : undefined}
+      secondary={{ label: t('actions.fromAssistant'), href: '/assistant?type=reorder', tour: 'rfq-from-assistant' }}
       primary={{ label: t('actions.newRfq'), icon: 'add', href: '/rfq/new', tour: 'rfq-new-button' }}
     />
   )
 }
 
 /** Card frame for the tables (DS Card, gap-4). */
-export function TableCard({ className, children }) {
-  return <Card className={cn('min-w-0 gap-4', className)}>{children}</Card>
+export function TableCard({ className, children, ...props }) {
+  return <Card {...props} className={cn('min-w-0 gap-4', className)}>{children}</Card>
 }
 
 /** Ghost sm `more` icon button opening the row menu (DropdownMenu ≥768, Bottom Sheet below). */

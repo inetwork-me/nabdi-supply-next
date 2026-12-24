@@ -72,17 +72,17 @@ export function PoListView({ data }) {
   const closeApprove = () => query.set({ approve: null })
 
   const menu = (r) => {
-    const items = [{ key: 'o', label: t('actions.openOrder_proposed'), icon: 'eye', onSelect: () => router.push(`/purchase-orders/${r.id}`) }]
+    const items = [{ key: 'o', label: t('actions.openOrder_proposed'), icon: 'eye', onSelect: () => router.push(`/purchase-orders/${r.id}`), tour: 'po-open' }]
     if (r.approval?.canApprove) {
       items.push({ key: 'a', label: t('actions.approveOrder'), icon: 'tick-circle', onSelect: () => openApprove(r.id) })
       items.push({ key: 'b', label: t('actions.sendBack_proposed'), icon: 'arrow-swap-horizontal', onSelect: () => sendBack(r.id), tour: 'po-send-back' })
     }
     if (r.status === 'draft') {
-      items.push({ key: 's', label: t('actions.resubmit_proposed'), icon: 'send-2', onSelect: () => submit(r.id) })
+      items.push({ key: 's', label: t('actions.resubmit_proposed'), icon: 'send-2', onSelect: () => submit(r.id), tour: 'po-resubmit-menu' })
       items.push({ key: 'c', label: t('actions.cancelOrder_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => setCancelId(r.id), tour: 'po-cancel' })
     }
-    if (RECEIVABLE.includes(r.status)) items.push({ key: 'r', label: t('actions.receiveShipment'), icon: 'truck-fast', onSelect: () => router.push(`/receiving/${r.id}`) })
-    if (tab === 'completed' && r.status !== 'cancelled') items.push({ key: 'p', label: t('actions.repeatOrder_proposed'), icon: 'repeat', onSelect: () => router.push(repeatHref(r)) })
+    if (RECEIVABLE.includes(r.status)) items.push({ key: 'r', label: t('actions.receiveShipment'), icon: 'truck-fast', onSelect: () => router.push(`/receiving/${r.id}`), tour: 'po-receive-menu' })
+    if (tab === 'completed' && r.status !== 'cancelled') items.push({ key: 'p', label: t('actions.repeatOrder_proposed'), icon: 'repeat', onSelect: () => router.push(repeatHref(r)), tour: 'po-repeat' })
     return items
   }
 
@@ -152,6 +152,10 @@ export function PoListView({ data }) {
   // v1.4 tours (purchase-orders.track): an order on its way, else the first one that opens its detail page.
   const trackRow = tab === 'inProgress' ? (pg.rows.find((x) => x.status === 'shipped') ?? pg.rows.find((x) => !x.approval?.canApprove)) : null
   const emptyTitle = { inProgress: 'states.emptyInProgress_proposed', approval: 'states.emptyApproval_proposed', completed: 'states.emptyCompleted_proposed' }[tab]
+  // v1.5 tours: an approvable order over my limit (approveOverLimit), a finished order to repeat / open its invoice.
+  const approvableRow = pg.rows.find((x) => x.approval?.canApprove && !x.approval?.overLimit) ?? pg.rows.find((x) => x.approval?.canApprove)
+  const overLimitRow = pg.rows.find((x) => x.approval?.canApprove && x.approval?.overLimit)
+  const doneRow = tab === 'completed' ? pg.rows.find((x) => x.status !== 'cancelled') : null
   const filtered = [...query.sp.keys()].some((k) => !['page', 'approve'].includes(k))
 
   return (
@@ -161,7 +165,7 @@ export function PoListView({ data }) {
       {/* 1024+: Desktop Filter Bar; below (the 768 frames): Mobile Filter Bar (search + filters sheet). */}
       <FilterBar mode="desktop" className="max-lg:hidden" {...filterProps} />
       <FilterBar mode="mobile" className="lg:hidden" {...filterProps} />
-      <Card className="min-w-0 gap-4">
+      <Card className="min-w-0 gap-4" data-tour="po-table">
         {pg.total === 0 ? (
           filtered ? <NoRows title={t('states.noResults_proposed')} onClear={() => query.clear()} /> : <NoRows title={t(emptyTitle)} />
         ) : (
@@ -172,7 +176,7 @@ export function PoListView({ data }) {
               rowLabel={(r) => `${r.id} · ${f.pick(r.provider)}`}
               actionsHeader={t('actions.more')}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
-              rowTour={(r) => (r === pg.rows.find((x) => x.status === 'draft') ? 'po-row-draft' : r === pg.rows.find((x) => x.approval?.canApprove) ? 'po-row-approve' : r === trackRow ? 'po-row-track' : undefined)}
+              rowTour={(r) => (r === pg.rows.find((x) => x.status === 'draft') ? 'po-row-draft' : r === approvableRow ? 'po-row-approve' : r === overLimitRow ? 'po-row-over-limit' : r === trackRow ? 'po-row-track' : r === doneRow ? 'po-row-completed' : undefined)}
             />
             <TableFooter text={t('table.showing', { from: pg.from, to: pg.to, count: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>
@@ -233,5 +237,5 @@ function Kpis({ tab, k, f }) {
       <StatCard key="4" label={t('kpi.withReceivingNotes')} icon="danger" value={f.n(k.withNotes)} delta={f.n(k.withNotes)} tone={k.withNotes ? 'warning' : 'secondary'} caption={t('kpi.shortagesOrDamage')} />,
     ]
   }
-  return <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">{cards}</div>
+  return <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="po-kpis">{cards}</div>
 }

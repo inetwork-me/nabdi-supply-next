@@ -5,6 +5,11 @@
  * «رسّي على الأفضل» orders what is left and closes the RFQ (lib/domain/compare.js awardPlan). The list row is the
  * request with the most offers (RFQ-1448-058 in the demo data: 3 full + 2 partial offers).
  */
+const ROLES = ['role-purchasing', 'role-admin']
+// v1.5: filter steps target the visible Filter Bar and advance on the URL; «مسح الفلاتر» carries `filter-reset`.
+const FILTER_BAR = '[data-slot=filter-bar]'
+const SEARCH = '[data-slot=filter-bar] input[type=search]'
+
 export const COMPARE_TOURS = [
   {
     id: 'compare.award',
@@ -83,6 +88,206 @@ export const COMPARE_TOURS = [
       { key: 'row', target: 'cmp-awarded-row', advanceOn: 'open', selector: '[data-tour="cmp-awarded"]' },
       { key: 'result', target: 'cmp-awarded', advanceOn: 'manual' },
       { key: 'po', target: 'cmp-open-po', advanceOn: 'manual' },
+    ],
+  },
+  // v1.5: every other flow of the module (docs/tours-inventory/compare.md).
+  {
+    // Read Awaiting award: counters (awaiting, expected saving, average saving, time to award), the table, the row ⋯.
+    id: 'compare.list',
+    ns: 'compare',
+    key: 'list',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare'],
+    articles: [],
+    steps: [
+      { key: 'kpis', route: '/compare', target: 'cmp-kpis', advanceOn: 'manual' },
+      { key: 'table', target: 'cmp-table', advanceOn: 'manual' },
+      { key: 'menu', target: '[data-tour="cmp-row"] button[aria-haspopup]', advanceOn: 'manual', optional: true },
+    ],
+  },
+  {
+    id: 'compare.search',
+    ns: 'compare',
+    key: 'search',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare'],
+    articles: [],
+    steps: [
+      { key: 'search', route: '/compare', target: SEARCH, advanceOn: 'input', match: '\\S{2,}' },
+      { key: 'results', target: 'cmp-table', advanceOn: 'manual' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'compare.filter',
+    ns: 'compare',
+    key: 'filter',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare'],
+    articles: [],
+    steps: [
+      { key: 'status', route: '/compare', target: FILTER_BAR, advanceOn: 'route', path: '/compare?status=ready' },
+      { key: 'period', target: FILTER_BAR, advanceOn: 'route', path: '/compare?period=30d' },
+      { key: 'branch', target: FILTER_BAR, advanceOn: 'route', path: '/compare?branch=br-nakheel' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'compare.export',
+    ns: 'compare',
+    key: 'export',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare'],
+    articles: [],
+    steps: [
+      { key: 'list', route: '/compare', target: 'cmp-table', advanceOn: 'manual' },
+      { key: 'export', target: 'cmp-export-list', advanceOn: 'click' },
+    ],
+  },
+  {
+    // Row ⋯ › «شوف الطلب»: the RFQ behind a comparison (RFQ module).
+    id: 'compare.viewRfq',
+    ns: 'compare',
+    key: 'viewRfq',
+    module: 'compare',
+    alsoModules: ['rfq'],
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare'],
+    articles: [],
+    steps: [
+      { key: 'menu', route: '/compare', target: '[data-tour="cmp-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="cmp-menu-rfq"]' },
+      { key: 'pick', target: 'cmp-menu-rfq', advanceOn: 'click' },
+      { key: 'rfq', target: 'rfq-detail-status', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // «رسّي على الأفضل» straight away: the assistant's pick gets the order (no split first). Writes a PO.
+    id: 'compare.awardBest',
+    ns: 'compare',
+    key: 'awardBest',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/compare/:id'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/compare', target: 'cmp-row', advanceOn: 'open', selector: '[data-tour="cmp-award-best"]' },
+      { key: 'pick', target: 'cmp-pick', advanceOn: 'manual' },
+      { key: 'award', target: 'cmp-award-best', advanceOn: 'open', selector: '[data-tour="cmp-award-confirm"]' },
+      { key: 'notify', target: 'cmp-award-notify', advanceOn: 'manual', optional: true },
+      { key: 'confirm', target: 'cmp-award-confirm', advanceOn: 'gone' },
+      { key: 'awarded', target: '[data-tour="cmp-awarded"], [data-tour="cmp-orders"]', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // A partial offer's ⋯ › «اطلب تسعير للناقص»: a new RFQ for the products it doesn't cover (RFQ module). Sends it.
+    id: 'compare.requestMissing',
+    ns: 'compare',
+    key: 'requestMissing',
+    module: 'compare',
+    alsoModules: ['rfq'],
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/compare/:id'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/compare', target: 'cmp-row', advanceOn: 'open', selector: '[data-tour="cmp-partial"]' },
+      { key: 'menu', target: '[data-tour="cmp-partial-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="cmp-request-missing"]' },
+      { key: 'pick', target: 'cmp-request-missing', advanceOn: 'click' },
+      { key: 'lines', target: 'rfq-line-product', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'send', target: 'rfq-send', advanceOn: 'open', selector: '[data-tour="rfq-send-confirm"]' },
+      { key: 'confirm', target: 'rfq-send-confirm', advanceOn: 'route', path: '/rfq' },
+      { key: 'sent', route: '/rfq', target: 'rfq-list-newest', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // «صدّر المقارنة»: one CSV, a column per offer, a row per product, then totals and terms.
+    id: 'compare.exportComparison',
+    ns: 'compare',
+    key: 'exportComparison',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare/:id'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/compare', target: 'cmp-row', advanceOn: 'open', selector: '[data-tour="cmp-export"]' },
+      { key: 'export', target: 'cmp-export', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'compare.awardedSearch',
+    ns: 'compare',
+    key: 'awardedSearch',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare/awarded'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/compare', target: 'cmp-tab-awarded', advanceOn: 'route', path: '/compare/awarded' },
+      { key: 'search', route: '/compare/awarded', target: SEARCH, advanceOn: 'input', match: '\\S{2,}' },
+      { key: 'results', target: 'cmp-table', advanceOn: 'manual' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'compare.awardedFilter',
+    ns: 'compare',
+    key: 'awardedFilter',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare/awarded'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/compare', target: 'cmp-tab-awarded', advanceOn: 'route', path: '/compare/awarded' },
+      { key: 'status', route: '/compare/awarded', target: FILTER_BAR, advanceOn: 'route', path: '/compare/awarded?status=inProgress' },
+      { key: 'period', target: FILTER_BAR, advanceOn: 'route', path: '/compare/awarded?period=year' },
+      { key: 'branch', target: FILTER_BAR, advanceOn: 'route', path: '/compare/awarded?branch=br-nakheel' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'compare.awardedExport',
+    ns: 'compare',
+    key: 'awardedExport',
+    module: 'compare',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare/awarded'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/compare', target: 'cmp-tab-awarded', advanceOn: 'route', path: '/compare/awarded' },
+      { key: 'list', route: '/compare/awarded', target: 'cmp-table', advanceOn: 'manual' },
+      { key: 'export', target: 'cmp-export-list', advanceOn: 'click' },
+    ],
+  },
+  {
+    // Awarded row ⋯ › «افتح أمر الشراء» (the PO badge in the row does the same).
+    id: 'compare.openPo',
+    ns: 'compare',
+    key: 'openPo',
+    module: 'compare',
+    alsoModules: ['purchase-orders'],
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/compare/awarded'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/compare', target: 'cmp-tab-awarded', advanceOn: 'route', path: '/compare/awarded' },
+      { key: 'menu', route: '/compare/awarded', target: '[data-tour="cmp-awarded-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="cmp-menu-po"]' },
+      { key: 'pick', target: 'cmp-menu-po', advanceOn: 'click' },
+      { key: 'po', target: 'po-status', advanceOn: 'manual', waitFor: 10000 },
     ],
   },
 ]

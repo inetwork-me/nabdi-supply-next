@@ -134,7 +134,7 @@ export function ComparisonView({ data }) {
   const partialMenu = (p) => [
     { key: 'a', label: t('actions.awardThis'), icon: 'tick-circle', disabled: !p.canAward, onSelect: () => setAward(p.id), tour: 'cmp-award-partial' },
     ...(p.status === 'awarded' && orderOf(p.id) ? [{ key: 'po', label: t('actions.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${orderOf(p.id).poId}`) }] : []),
-    { key: 'm', label: t('actions.requestMissing_proposed'), icon: 'add', onSelect: () => router.push(`/rfq/new?from=${encodeURIComponent(r.id)}&missing=${encodeURIComponent(p.missingIds.join(','))}`) },
+    { key: 'm', label: t('actions.requestMissing_proposed'), icon: 'add', onSelect: () => router.push(`/rfq/new?from=${encodeURIComponent(r.id)}&missing=${encodeURIComponent(p.missingIds.join(','))}`), tour: 'cmp-request-missing' },
   ]
 
   const orderOf = (offerId) => data.orders.find((o) => o.offerId === offerId)

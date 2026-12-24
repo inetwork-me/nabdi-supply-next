@@ -85,7 +85,7 @@ export function FilterBar({
             </div>
           ))}
           {onReset && (
-            <Button variant="outline" onClick={onReset} className="shrink-0">
+            <Button variant="outline" onClick={onReset} className="shrink-0" data-tour="filter-reset">
               <Icon name="refresh" size={16} />
               {t('reset')}
             </Button>
@@ -135,7 +135,7 @@ export function FilterBar({
               </ResponsiveDialogBody>
               <ResponsiveDialogFooter>
                 {onReset && (
-                  <Button variant="outline" onClick={onReset}>
+                  <Button variant="outline" onClick={onReset} data-tour="filter-reset">
                     <Icon name="refresh" size={16} />
                     {t('reset')}
                   </Button>

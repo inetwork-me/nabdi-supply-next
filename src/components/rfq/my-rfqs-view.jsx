@@ -86,7 +86,9 @@ export function MyRfqsView({ data }) {
   // v1.4 tours: the newest draft (rfq.draft) and the first open request with offers, else sent (rfq.track / rfq.close).
   const draftId = data.rows.reduce((m, r) => (r.status === 'draft' && String(r.id) > String(m ?? '') ? r.id : m), null)
   const openId = (pg.rows.find((r) => r.status === 'offers-in') ?? pg.rows.find((r) => r.status === 'sent'))?.id
-  const rowTour = (r) => (r.id === newestId ? 'rfq-list-newest' : r.id === draftId ? 'rfq-row-draft' : r.id === openId ? 'rfq-row-open' : undefined)
+  // v1.5 tours: the first awarded request with a purchase order (rfq.openPo).
+  const awardedId = pg.rows.find((r) => r.status === 'awarded' && r.poId)?.id
+  const rowTour = (r) => (r.id === awardedId ? 'rfq-row-awarded' : r.id === newestId ? 'rfq-list-newest' : r.id === draftId ? 'rfq-row-draft' : r.id === openId ? 'rfq-row-open' : undefined)
   const k = data.kpis
 
   const scopeText = (r) => {
@@ -129,9 +131,9 @@ export function MyRfqsView({ data }) {
     r.status === 'draft'
       ? { key: 'e', label: t('menu_proposed.editDraft'), icon: 'edit-2', onSelect: () => router.push(rowHref(r)) }
       : { key: 'v', label: t('menu_proposed.view'), icon: 'eye', onSelect: () => router.push(rowHref(r)) },
-    r.status === 'offers-in' && { key: 'c', label: t('menu_proposed.compare'), icon: 'arrow-swap-horizontal', onSelect: () => router.push(`/compare/${r.id}`) },
-    r.poId && { key: 'po', label: t('menu_proposed.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${r.poId}`) },
-    (r.status === 'sent' || r.status === 'offers-in') && { key: 'x', label: t('menu_proposed.close'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: () => router.push(`/rfq/${r.id}?close=1`) },
+    r.status === 'offers-in' && { key: 'c', label: t('menu_proposed.compare'), icon: 'arrow-swap-horizontal', onSelect: () => router.push(`/compare/${r.id}`), tour: 'rfq-menu-compare' },
+    r.poId && { key: 'po', label: t('menu_proposed.openPo'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${r.poId}`), tour: 'rfq-menu-po' },
+    (r.status === 'sent' || r.status === 'offers-in') && { key: 'x', label: t('menu_proposed.close'), icon: 'close-circle', variant: 'destructive', separatorBefore: true, onSelect: () => router.push(`/rfq/${r.id}?close=1`), tour: 'rfq-menu-close' },
   ].filter(Boolean)
 
   const columns = [
@@ -153,14 +155,14 @@ export function MyRfqsView({ data }) {
       <RfqPageTop tab="mine" onExport={onExport} />
       {/* 768: the filter bar comes before the stats (frame order). */}
       <StockFilters variant="mobile" {...filterProps} />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="rfq-kpis">
         <StatCard data-tour="rfq-kpi-open" label={t('kpi.openRfqs')} icon="document-text" value={f.n(k.open)} delta={k.closingWeek ? f.n(k.closingWeek) : undefined} caption={k.closingWeek ? t('kpi.closingThisWeek', { count: f.n(k.closingWeek) }) : undefined} />
         <StatCard label={t('kpi.offersReceived')} icon="calendar-tick" trend="up" value={f.n(k.offers30)} delta={k.offers7 ? `+${f.n(k.offers7)}` : undefined} caption={t('kpi.last30Days')} />
         <StatCard label={t('kpi.averageSaving')} icon="wallet-money" trend="up" value={k.avgSaving != null ? formatPercent(k.avgSaving, { locale: 'en' }) : '—'} delta={signedPct(k.avgSavingDelta)} tone={k.avgSavingDelta != null && k.avgSavingDelta < 0 ? 'destructive' : undefined} caption={t('kpi.vsLastPrice')} />
         <StatCard label={t('kpi.awaitingAward')} icon="tick-circle" value={f.n(k.awaiting)} delta={k.awaitingPast ? f.n(k.awaitingPast) : undefined} caption={t('kpi.readyToCompare')} />
       </div>
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="rfq-table">
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (
