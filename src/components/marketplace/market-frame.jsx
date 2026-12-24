@@ -46,11 +46,11 @@ export function MarketPageTop({ tab, cartCount = 0 }) {
   return (
     <PageHeader
       title={t('title')}
-      secondary={{ label: t('actions.requestPrices'), icon: 'document-text', href: RFQ_HREF }}
+      secondary={{ label: t('actions.requestPrices'), icon: 'document-text', href: RFQ_HREF, tour: 'mkt-request-prices' }}
       primary={{ label: cartCount ? t('actions.cart', { count: cartCount }) : t('crumbs.cart'), icon: 'shopping-cart', href: CART_HREF, tour: 'mkt-cart' }}
       tabs={
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
-          <TabsList aria-label={t('tabs.label')}>
+          <TabsList aria-label={t('tabs.label')} data-tour="mkt-tabs">
             {MARKET_TABS.map((s) => (
               <TabsTrigger key={s.key} value={s.key} data-tour={TAB_TOUR[s.key]}>
                 {t(`tabs.${s.key}`)}
@@ -126,7 +126,7 @@ export function MarketEmpty({ tab = 'all', q = '', filtered = false, onClear }) 
         ? { icon: 'receipt-2', title: t('states.noHistoryTitle_proposed'), body: t('states.noHistoryBody_proposed') }
         : { icon: 'box', title: t('states.emptyTitle'), body: t('states.emptyBody') }
   return (
-    <Card className="min-h-[416px] items-center justify-center">
+    <Card className="min-h-[416px] items-center justify-center" data-tour="mkt-empty">
       <Empty
         icon={copy.icon}
         title={copy.title}
@@ -145,7 +145,7 @@ export function MarketEmpty({ tab = 'all', q = '', filtered = false, onClear }) 
                 <Link href="/marketplace">{t('tabs.all')}</Link>
               </Button>
             ) : (
-              <Button asChild>
+              <Button asChild data-tour="mkt-empty-rfq">
                 <Link href={q ? `${RFQ_HREF}?q=${encodeURIComponent(q)}` : RFQ_HREF}>
                   <Icon name="document-text" size={16} />
                   {t('actions.requestPrices')}
@@ -162,7 +162,7 @@ export function MarketEmpty({ tab = 'all', q = '', filtered = false, onClear }) 
 /** Pagination row: summary at the start, pager at the end (768: summary hidden, pager centred). */
 export function MarketPager({ text, page, pages, hrefFor }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 max-lg:justify-center">
+    <div className="flex flex-wrap items-center justify-between gap-3 max-lg:justify-center" data-tour="mkt-pager">
       <span className="type-body-sm text-muted-foreground max-lg:hidden">{text}</span>
       {pages > 1 && <Pager variant="default" className="w-auto" page={page} pageCount={pages} getHref={(p) => hrefFor({ page: p })} linkAs={Link} />}
     </div>

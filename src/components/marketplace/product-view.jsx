@@ -95,7 +95,7 @@ export function ProductView({ data }) {
 
   const menu = (o) => [
     { key: 'c', label: t('actions.chooseOffer'), icon: 'tick-circle', onSelect: () => choose(o.id) },
-    { key: 'p', label: t('actions.viewProvider_proposed'), icon: 'profile-2-user', onSelect: () => router.push(`/providers/${encodeURIComponent(o.provider?.id ?? o.providerId)}`) },
+    { key: 'p', label: t('actions.viewProvider_proposed'), icon: 'profile-2-user', tour: 'mkt-view-provider', onSelect: () => router.push(`/providers/${encodeURIComponent(o.provider?.id ?? o.providerId)}`) },
   ]
 
   return (

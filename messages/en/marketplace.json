@@ -428,6 +428,354 @@
           "text": "Here is the total with VAT. When you’re ready, press Continue to checkout. Press Finish."
         }
       }
+    },
+    "browse": {
+      "title": "Read the All products page",
+      "summary": "Learn what each product card shows, the assistant tip and moving between pages. Nothing in the data changes.",
+      "done": "You can read the marketplace cards now: lowest price, providers and rating, delivery time and stock available.",
+      "steps": {
+        "tabs": {
+          "title": "Marketplace sections",
+          "text": "All products has everything on sale, Near-expiry deals has discounted batches, and Bought before has what you ordered before. Press Next."
+        },
+        "card": {
+          "title": "A product card",
+          "text": "It shows the lowest box price, how many providers sell it and the top rating, how soon it arrives and the quantity available. Press the name to compare offers. Press Next."
+        },
+        "tip": {
+          "title": "Assistant tip",
+          "text": "The assistant tells you here when a product is running low, with the cheapest offer and a quantity. Press it to open the product, or press Next.",
+          "missing": "No tip right now: nothing is running low at your branch. Press Next."
+        },
+        "pager": {
+          "title": "More products",
+          "text": "Below are the product count and the page numbers. Press a page number to see the rest. Press Finish."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter products by delivery and provider",
+      "summary": "Pick a delivery time and a provider to narrow the list, then bring all products back. Nothing in the data changes.",
+      "done": "You filtered the products by delivery and provider. Filters are kept in the link, so a shared link opens the same results.",
+      "steps": {
+        "delivery": {
+          "title": "Delivery time",
+          "text": "In Any delivery time, pick Delivers within 2 days. Below 1024 px the filters are behind the Filters button."
+        },
+        "provider": {
+          "title": "Provider",
+          "text": "In All providers, pick Gulf Medical Depot."
+        },
+        "results": {
+          "title": "Results",
+          "text": "These are only the products this provider delivers within 2 days; the count is above the list. Press Next.",
+          "missing": "No product matches these filters. Press Next."
+        },
+        "reset": {
+          "title": "All products again",
+          "text": "Press Clear filters to see all products again."
+        }
+      }
+    },
+    "categories": {
+      "title": "Pick a product category",
+      "summary": "Add a category from All categories; it shows as a chip you remove when you're done. Nothing in the data changes.",
+      "done": "You tried the category filter: add more than one category, remove each chip with one press, or use Clear all.",
+      "steps": {
+        "add": {
+          "title": "Add a category",
+          "text": "In All categories, pick Protection. Below 1024 px the filters are behind the Filters button."
+        },
+        "chip": {
+          "title": "Category chip",
+          "text": "The category shows as a chip above the list, and the list has only protection products. You can add another category the same way. Press Next."
+        },
+        "remove": {
+          "title": "Remove the category",
+          "text": "Press the × on the chip to remove it."
+        },
+        "all": {
+          "title": "All categories again",
+          "text": "The category is gone and the list shows all products. With several categories, Clear all removes them at once. Press Finish."
+        }
+      }
+    },
+    "notFound": {
+      "title": "Request prices for a product you can't find",
+      "summary": "Search for a product the marketplace doesn't have and request prices from providers on the same page. It opens a new request without sending it.",
+      "done": "You opened a new price request with what you searched for. Finish it and send it to providers from RFQs.",
+      "steps": {
+        "search": {
+          "title": "Search for it",
+          "text": "Type a product we don't sell, like MRI scanner, and press Next."
+        },
+        "empty": {
+          "title": "Nothing found",
+          "text": "No product with that name is on the marketplace. You can request prices for it from providers. Press Next.",
+          "missing": "We found products with that name. Go back to the search and type another one, or press Next."
+        },
+        "rfq": {
+          "title": "Request prices",
+          "text": "Press Request prices. We open a new price request with your search."
+        },
+        "next": {
+          "title": "Finish the request",
+          "text": "This is the new price request. Add the quantity and products and send it to providers. Press Finish."
+        }
+      }
+    },
+    "tip": {
+      "title": "Order from the assistant tip",
+      "summary": "Open the assistant tip about a product running low and add the suggested quantity to the cart. It changes the shared cart on the demo data.",
+      "done": "You added the product to the cart at the cheapest offer and the quantity the assistant suggested. Check out from the cart when you're ready.",
+      "steps": {
+        "tip": {
+          "title": "Assistant tip",
+          "text": "The assistant says how many days the product lasts, the cheapest offer now and the quantity it suggests. Press Next.",
+          "missing": "No tip right now: nothing is running low at your branch. Press Next."
+        },
+        "open": {
+          "title": "Open the tip",
+          "text": "Press the tip to open the product."
+        },
+        "qty": {
+          "title": "Suggested quantity",
+          "text": "We chose the cheapest offer and filled in the quantity the assistant suggests. Change it if you want, then press Next."
+        },
+        "add": {
+          "title": "Add it to the cart",
+          "text": "Press Add to cart."
+        }
+      }
+    },
+    "requestPrices": {
+      "title": "Request prices from the marketplace",
+      "summary": "The Request prices button above the marketplace pages opens a new price request for providers. Nothing is sent.",
+      "done": "You opened a new price request. Add products and quantities, send it to providers and compare their offers when they arrive.",
+      "steps": {
+        "open": {
+          "title": "Request prices",
+          "text": "Press Request prices at the top. Use it for large quantities or products you can't find on the marketplace."
+        },
+        "next": {
+          "title": "The price request",
+          "text": "This is a new price request. Add products and quantities and send it. Press Finish."
+        }
+      }
+    },
+    "rfqLarger": {
+      "title": "Request prices for a larger quantity",
+      "summary": "On a product page, type a quantity larger than the offers and request prices for it from providers. It opens a request without sending it.",
+      "done": "You opened a price request with the product and the quantity you typed. Send it to providers to get a better price for a large quantity.",
+      "steps": {
+        "open": {
+          "title": "Open a product",
+          "text": "Press the first product's name to open its page."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the quantity you need, like 1000, and press Next."
+        },
+        "larger": {
+          "title": "Request prices",
+          "text": "Press Request prices for a larger quantity. We open a price request with the product and quantity."
+        },
+        "next": {
+          "title": "The price request",
+          "text": "The product and quantity are in the request. Finish it and send it to providers. Press Finish."
+        }
+      }
+    },
+    "viewProvider": {
+      "title": "View a provider from a product page",
+      "summary": "From a product's offers, open the provider's page to check their rating and terms before you buy. Nothing in the data changes.",
+      "done": "You opened the provider's page: their rating, orders delivered and payment and delivery terms.",
+      "steps": {
+        "open": {
+          "title": "Open a product",
+          "text": "Press the first product's name to open its page."
+        },
+        "menu": {
+          "title": "Offer options",
+          "text": "Press More options (⋯) on an offer row."
+        },
+        "provider": {
+          "title": "View provider",
+          "text": "Press View provider."
+        }
+      }
+    },
+    "dealsFilter": {
+      "title": "Filter deals by shelf life",
+      "summary": "Pick near-expiry deals with enough shelf life left for you. Nothing in the data changes.",
+      "done": "You filtered the deals by shelf life. Always pick a time you can use the quantity in before it expires.",
+      "steps": {
+        "tab": {
+          "title": "Open the deals",
+          "text": "Press Near-expiry deals."
+        },
+        "expiry": {
+          "title": "Shelf life",
+          "text": "In Any expiry date, pick Expires in 60+ days. Below 1024 px the filters are behind the Filters button."
+        },
+        "results": {
+          "title": "Matching deals",
+          "text": "These deals have 60 days or more left. Press Next.",
+          "missing": "No deal has 60 days or more left. Press Next."
+        },
+        "reset": {
+          "title": "All deals again",
+          "text": "Press Clear filters to see all deals again."
+        }
+      }
+    },
+    "boughtFilter": {
+      "title": "Change the Bought before period",
+      "summary": "Pick a longer or shorter period for the products you bought and compare their price now. Nothing in the data changes.",
+      "done": "You changed the period: the list has everything you bought in the last year, with the last price and the best price now.",
+      "steps": {
+        "tab": {
+          "title": "Bought before",
+          "text": "Press Bought before."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Last 90 days, pick Last year. Below 1024 px the filters are behind the Filters button."
+        },
+        "table": {
+          "title": "Read the list",
+          "text": "Each row has the last order and last price; Vs now shows if the price is now lower or higher. Press Finish.",
+          "missing": "You bought nothing in this period. Press Finish."
+        }
+      }
+    },
+    "viewOffers": {
+      "title": "View offers for a product you bought",
+      "summary": "From Bought before, open a product's offers to compare providers before ordering. Nothing in the data changes.",
+      "done": "You opened the product's offers: each provider with their price, batch and delivery date. Choose one and add it to the cart when you're ready.",
+      "steps": {
+        "tab": {
+          "title": "Bought before",
+          "text": "Press Bought before."
+        },
+        "menu": {
+          "title": "Product options",
+          "text": "Press More options (⋯) on a product row."
+        },
+        "offers": {
+          "title": "View offers",
+          "text": "Press View offers. Pressing the row opens them too."
+        },
+        "read": {
+          "title": "The product's offers",
+          "text": "These are the providers' offers for the product; the cheapest is marked. Press Finish."
+        }
+      }
+    },
+    "cartRemove": {
+      "title": "Remove a product from the cart",
+      "summary": "Remove a line from the shared cart and go back to shopping. It changes the shared cart on the demo data.",
+      "done": "You removed the product from the cart; the total and the number of purchase orders were updated. The cart is shared, so your colleagues see the change too.",
+      "steps": {
+        "open": {
+          "title": "Open the cart",
+          "text": "Press Cart at the top."
+        },
+        "remove": {
+          "title": "Remove the product",
+          "text": "Press the Remove from cart bin on the first product."
+        },
+        "result": {
+          "title": "The total is updated",
+          "text": "The product is gone and the Order summary is updated. If the cart is empty, you get a Continue shopping button. Press Next.",
+          "missing": "The cart is empty now. Press Next."
+        },
+        "shop": {
+          "title": "Continue shopping",
+          "text": "Press Continue shopping to go back to the marketplace."
+        }
+      }
+    },
+    "checkoutDetails": {
+      "title": "Change the delivery details",
+      "summary": "Change the delivery branch, date and note on the checkout page. They're saved for next time; no order is placed.",
+      "done": "We saved the delivery details in the cart, and you'll find them the same when you come back to check out. No purchase order was created.",
+      "steps": {
+        "open": {
+          "title": "Continue to checkout",
+          "text": "Press Continue to checkout."
+        },
+        "branch": {
+          "title": "Delivery branch",
+          "text": "Delivery branch lists your branches. If you have more than one, pick where the order goes, then press Next."
+        },
+        "date": {
+          "title": "Deliver by",
+          "text": "Deliver by starts at the earliest provider date. Press it to change the date, then press Next."
+        },
+        "note": {
+          "title": "Note for providers",
+          "text": "Type anything providers need at delivery in Note for providers (optional), or leave it and press Next."
+        },
+        "saved": {
+          "title": "Saved as you go",
+          "text": "Every change here is saved right away. No order is placed until you press Confirm and create purchase orders. Press Finish."
+        }
+      }
+    },
+    "payCard": {
+      "title": "Order and pay by mada or card",
+      "summary": "Check out, pay by mada or credit card and open the purchase order it creates. It creates real purchase orders on the demo data.",
+      "done": "You placed the order paying by card: one purchase order per provider, and you opened one to follow its status.",
+      "steps": {
+        "open": {
+          "title": "Continue to checkout",
+          "text": "Press Continue to checkout."
+        },
+        "card": {
+          "title": "mada or card",
+          "text": "Choose mada or credit card. You pay now, and the order goes out right after approval."
+        },
+        "place": {
+          "title": "Confirm the order",
+          "text": "Press Confirm and create purchase orders."
+        },
+        "placed": {
+          "title": "Your order is in",
+          "text": "These are the purchase orders created; the total shows mada or card. Press Next."
+        },
+        "po": {
+          "title": "Open a purchase order",
+          "text": "Press the provider's name to open its purchase order."
+        }
+      }
+    },
+    "payBank": {
+      "title": "Order and pay by bank transfer",
+      "summary": "Check out by bank transfer and follow the purchase orders. It creates real purchase orders on the demo data.",
+      "done": "You placed the order by bank transfer: one purchase order per provider, confirmed once the transfer arrives. Follow them in Purchase orders.",
+      "steps": {
+        "open": {
+          "title": "Continue to checkout",
+          "text": "Press Continue to checkout."
+        },
+        "bank": {
+          "title": "Bank transfer",
+          "text": "Choose Bank transfer. The order is confirmed once the transfer reaches us."
+        },
+        "place": {
+          "title": "Confirm the order",
+          "text": "Press Confirm and create purchase orders."
+        },
+        "placed": {
+          "title": "Your order is in",
+          "text": "These are the purchase orders created; the total shows Bank transfer. Press Next."
+        },
+        "track": {
+          "title": "Track purchase orders",
+          "text": "Press Track purchase orders."
+        }
+      }
     }
   }
 }
