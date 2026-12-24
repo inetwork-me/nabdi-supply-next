@@ -321,6 +321,278 @@
           "text": "Open purchase order takes you to the order so you can follow it. Press Finish."
         }
       }
+    },
+    "list": {
+      "title": "Read Awaiting award",
+      "summary": "What the counters at the top and the table columns mean, and where each RFQ's options are. Read only: nothing changes.",
+      "done": "You can read Awaiting award now: how many RFQs wait for you, and how much you save if you award the best. Press any RFQ to compare its offers.",
+      "steps": {
+        "kpis": {
+          "title": "The counters",
+          "text": "Awaiting award, Expected saving, Average saving and Time to award. Press Next."
+        },
+        "table": {
+          "title": "The RFQs",
+          "text": "Each RFQ: the offers in and the best total, the deadline, the status and the expected saving. Press Next."
+        },
+        "menu": {
+          "title": "RFQ options",
+          "text": "RFQ options (⋯) lets you compare the offers or view the RFQ itself. Press Finish."
+        }
+      }
+    },
+    "search": {
+      "title": "Find an RFQ awaiting award",
+      "summary": "Find an RFQ by its number or a product in it, then bring the full list back. Read only: nothing changes.",
+      "done": "You found the RFQ and brought the full list back.",
+      "steps": {
+        "search": {
+          "title": "Type a search",
+          "text": "Type an RFQ number (like 058) or a product name in Search by RFQ number or product, then press Next."
+        },
+        "results": {
+          "title": "The results",
+          "text": "The table now shows only the RFQs that match. Press Next."
+        },
+        "clear": {
+          "title": "Show all RFQs",
+          "text": "Press Clear filters.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter RFQs awaiting award",
+      "summary": "Show only the RFQs ready to compare, a shorter period or one branch, then clear the filters. Read only: nothing changes.",
+      "done": "You filtered the list and cleared it. Ready to compare shows the RFQs whose deadline hasn't passed.",
+      "steps": {
+        "status": {
+          "title": "Status",
+          "text": "In Status, choose Ready to compare. On a small screen it's under Filters."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose Last 30 days."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "In Branch, choose Al Nakheel branch."
+        },
+        "clear": {
+          "title": "Clear the filters",
+          "text": "Press Clear filters.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "export": {
+      "title": "Export the RFQs awaiting award",
+      "summary": "Download the list as a CSV file for Excel. Nothing in the data changes.",
+      "done": "compare-awaiting.csv downloaded with the RFQs you see: number, offers, deadline, status and expected saving.",
+      "steps": {
+        "list": {
+          "title": "What gets exported",
+          "text": "The file has the RFQs you see right now, after search and filters. Press Next."
+        },
+        "export": {
+          "title": "Export",
+          "text": "Press Export list."
+        }
+      }
+    },
+    "viewRfq": {
+      "title": "See the RFQ behind a comparison",
+      "summary": "From the RFQ's options, open the RFQ itself: its status, products and details. Read only: nothing changes.",
+      "done": "You opened the RFQ. See who viewed it and how long is left, and get back to the comparison with Compare offers.",
+      "steps": {
+        "menu": {
+          "title": "RFQ options",
+          "text": "Press RFQ options (⋯) on the highlighted RFQ."
+        },
+        "pick": {
+          "title": "View RFQ",
+          "text": "Choose View RFQ."
+        },
+        "rfq": {
+          "title": "The RFQ",
+          "text": "The RFQ's status, with its products, offers and details below. Press Finish."
+        }
+      }
+    },
+    "awardBest": {
+      "title": "Award the best offer",
+      "summary": "Award the assistant's pick in one go and its purchase order is created. Creates a real purchase order on the demo data.",
+      "done": "You awarded the best offer: the provider's purchase order was created. You'll find it in Purchase orders; over the approval limit, it waits for approval.",
+      "steps": {
+        "open": {
+          "title": "Open the comparison",
+          "text": "Press the highlighted RFQ."
+        },
+        "pick": {
+          "title": "The assistant's pick",
+          "text": "The assistant tells you which offer is best and why: price, saving, delivery and shelf life. Press Next."
+        },
+        "award": {
+          "title": "Award the best",
+          "text": "Press Award the best."
+        },
+        "notify": {
+          "title": "Tell the others",
+          "text": "Keep this ticked so the other providers know their offers weren't chosen. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm the award",
+          "text": "Check the total and delivery, then press Award and create PO."
+        },
+        "awarded": {
+          "title": "Awarded",
+          "text": "This is the provider you awarded and the purchase order number. Press Finish."
+        }
+      }
+    },
+    "requestMissing": {
+      "title": "Request quotes for the missing products",
+      "summary": "A partial offer doesn't cover every product? Ask for prices on the missing ones only. Sends a real request on the demo data.",
+      "done": "You sent a new RFQ with only the missing products. It's in My RFQs as Sent.",
+      "steps": {
+        "open": {
+          "title": "Open the comparison",
+          "text": "Press the highlighted RFQ."
+        },
+        "menu": {
+          "title": "A partial offer",
+          "text": "In Partial offers, press RFQ options (⋯) on the highlighted offer."
+        },
+        "pick": {
+          "title": "Request the missing items",
+          "text": "Choose Request quotes for the missing items."
+        },
+        "lines": {
+          "title": "We filled the RFQ",
+          "text": "A new RFQ with the products the offer doesn't cover, with their quantities. Change what you like, then press Next."
+        },
+        "send": {
+          "title": "Send the RFQ",
+          "text": "Press Send RFQ."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Check the summary and press Send RFQ."
+        },
+        "sent": {
+          "title": "Your RFQ is out",
+          "text": "This is your new RFQ in My RFQs. Press Finish."
+        }
+      }
+    },
+    "exportComparison": {
+      "title": "Export an offer comparison",
+      "summary": "Download the comparison as a CSV: a column per offer and a row per product. Nothing in the data changes.",
+      "done": "The comparison file downloaded: each product's price in each offer, the totals, delivery, shelf life and payment terms.",
+      "steps": {
+        "open": {
+          "title": "Open the comparison",
+          "text": "Press the highlighted RFQ."
+        },
+        "export": {
+          "title": "Export comparison",
+          "text": "Press Export comparison."
+        }
+      }
+    },
+    "awardedSearch": {
+      "title": "Search awarded RFQs",
+      "summary": "Find an awarded RFQ by its number or a product, then bring the full list back. Read only: nothing changes.",
+      "done": "You found the RFQ and brought the full list back.",
+      "steps": {
+        "tab": {
+          "title": "Awarded",
+          "text": "Press Awarded."
+        },
+        "search": {
+          "title": "Type a search",
+          "text": "Type an RFQ number (like 052) or a product name in Search by RFQ number or product, then press Next."
+        },
+        "results": {
+          "title": "The results",
+          "text": "The table now shows only the RFQs that match. Press Next."
+        },
+        "clear": {
+          "title": "Show all RFQs",
+          "text": "Press Clear filters.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "awardedFilter": {
+      "title": "Filter awarded RFQs",
+      "summary": "Show only those whose purchase order is in progress, another period or one branch, then clear the filters. Read only: nothing changes.",
+      "done": "You filtered the list and cleared it. Status here is the status of the purchase order the award created.",
+      "steps": {
+        "tab": {
+          "title": "Awarded",
+          "text": "Press Awarded."
+        },
+        "status": {
+          "title": "Status",
+          "text": "In Status, choose In progress. On a small screen it's under Filters."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose This year."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "In Branch, choose Al Nakheel branch."
+        },
+        "clear": {
+          "title": "Clear the filters",
+          "text": "Press Clear filters.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "awardedExport": {
+      "title": "Export awarded RFQs",
+      "summary": "Download Awarded as a CSV file for Excel. Nothing in the data changes.",
+      "done": "compare-awarded.csv downloaded with the RFQ, provider, award date, purchase order and saving.",
+      "steps": {
+        "tab": {
+          "title": "Awarded",
+          "text": "Press Awarded."
+        },
+        "list": {
+          "title": "What gets exported",
+          "text": "The file has the RFQs you see right now, after search and filters. Press Next."
+        },
+        "export": {
+          "title": "Export",
+          "text": "Press Export list."
+        }
+      }
+    },
+    "openPo": {
+      "title": "Open the purchase order of an awarded RFQ",
+      "summary": "From Awarded, open the purchase order the award created. Read only: nothing changes.",
+      "done": "You opened the purchase order. Follow its approval, shipping and receiving there.",
+      "steps": {
+        "tab": {
+          "title": "Awarded",
+          "text": "Press Awarded."
+        },
+        "menu": {
+          "title": "RFQ options",
+          "text": "Press RFQ options (⋯) on the first RFQ."
+        },
+        "pick": {
+          "title": "Open purchase order",
+          "text": "Choose Open purchase order."
+        },
+        "po": {
+          "title": "The purchase order",
+          "text": "The order's status: approval, provider acceptance, preparing, shipping and receiving. Press Finish."
+        }
+      }
     }
   }
 }
