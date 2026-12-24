@@ -2,6 +2,12 @@
  * RFQ tours (v1.2; map flows 6–7). Copy: messages/<loc>/rfq.json › tours.<key>. Roles from the code: actionSession('rfq')
  * → roles with the rfq module (Admin, Purchasing, Sales: user decision 2026-12-15).
  */
+const ROLES = ['role-purchasing', 'role-sales', 'role-admin']
+// v1.5: the Filter Bar (desktop row ≥1024, search + «الفلاتر» sheet below) writes every filter to the URL, so filter
+// steps target the visible bar and advance on the URL; «مسح الفلاتر» (desktop row or the sheet) carries `filter-reset`.
+const FILTER_BAR = '[data-slot=filter-bar]'
+const SEARCH = '[data-slot=filter-bar] input[type=search]'
+
 export const RFQ_TOURS = [
   {
     id: 'rfq.send',
@@ -82,6 +88,7 @@ export const RFQ_TOURS = [
       { key: 'status', target: 'rfq-detail-status', advanceOn: 'manual' },
       { key: 'items', target: 'rfq-detail-items', advanceOn: 'manual' },
       { key: 'offers', target: 'rfq-detail-offers', advanceOn: 'manual' },
+      { key: 'details', target: 'rfq-detail-terms', advanceOn: 'manual' },
       { key: 'compare', target: 'rfq-compare', advanceOn: 'manual' },
     ],
   },
@@ -118,6 +125,288 @@ export const RFQ_TOURS = [
       { key: 'row', target: 'rfq-incoming-sent', advanceOn: 'open', selector: '[data-tour="rfq-offer-terms"]' },
       { key: 'line', target: 'rfq-offer-line', advanceOn: 'manual' },
       { key: 'terms', target: 'rfq-offer-terms', advanceOn: 'manual' },
+    ],
+  },
+  // v1.5: every other flow of the module (docs/tours-inventory/rfq.md).
+  {
+    // Read My RFQs: the four counters, the table (status, offers, deadline) and the row ⋯ menu. Read only.
+    id: 'rfq.list',
+    ns: 'rfq',
+    key: 'list',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'kpis', route: '/rfq', target: 'rfq-kpis', advanceOn: 'manual' },
+      { key: 'table', target: 'rfq-table', advanceOn: 'manual' },
+      { key: 'menu', target: '[data-tour="rfq-row-open"] button[aria-haspopup]', advanceOn: 'manual', optional: true },
+    ],
+  },
+  {
+    id: 'rfq.search',
+    ns: 'rfq',
+    key: 'search',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'search', route: '/rfq', target: SEARCH, advanceOn: 'input', match: '\\S{2,}' },
+      { key: 'results', target: 'rfq-table', advanceOn: 'manual' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    // Status › Offers in, Period › Last 30 days, Branch › Al Nakheel, then Clear filters.
+    id: 'rfq.filter',
+    ns: 'rfq',
+    key: 'filter',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'status', route: '/rfq', target: FILTER_BAR, advanceOn: 'route', path: '/rfq?status=offers-in' },
+      { key: 'period', target: FILTER_BAR, advanceOn: 'route', path: '/rfq?period=d30' },
+      { key: 'branch', target: FILTER_BAR, advanceOn: 'route', path: '/rfq?branch=br-nakheel' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'rfq.export',
+    ns: 'rfq',
+    key: 'export',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'list', route: '/rfq', target: 'rfq-table', advanceOn: 'manual' },
+      { key: 'export', target: 'rfq-export', advanceOn: 'click' },
+    ],
+  },
+  {
+    // «من توصيات المساعد» opens the assistant's reorder tips (the Outline button shows from 1024; below it the step is
+    // explained and Next opens the page).
+    id: 'rfq.fromAssistant',
+    ns: 'rfq',
+    key: 'fromAssistant',
+    module: 'rfq',
+    alsoModules: ['assistant'],
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/rfq', target: 'rfq-from-assistant', advanceOn: 'route', path: '/assistant?type=reorder' },
+      { key: 'tips', target: 'assist-card', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // Several products in one request: add a line, pick its product and quantity, set a minimum shelf life, remove a
+    // line. Nothing is sent: the last step points at «أرسل الطلب».
+    id: 'rfq.lines',
+    ns: 'rfq',
+    key: 'lines',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/rfq/new'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/rfq', target: 'rfq-new-button', advanceOn: 'route', path: '/rfq/new' },
+      { key: 'product', route: '/rfq/new', target: 'rfq-line-product', advanceOn: 'input' },
+      { key: 'qty', target: 'rfq-line-qty', advanceOn: 'input', match: '^[1-9]\\d*$' },
+      { key: 'shelf', target: 'rfq-line-shelf', advanceOn: 'input' },
+      { key: 'add', target: 'rfq-add-line', advanceOn: 'click' },
+      { key: 'product2', target: 'rfq-line-product-2', advanceOn: 'input' },
+      { key: 'qty2', target: 'rfq-line-qty-2', advanceOn: 'input', match: '^[1-9]\\d*$' },
+      { key: 'remove', target: 'rfq-line-remove', advanceOn: 'click' },
+      { key: 'finish', target: 'rfq-send', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // Send to chosen providers only: «مزوّدين محددين» → the provider picker (search + ticks) → send. Writes an RFQ.
+    id: 'rfq.chosen',
+    ns: 'rfq',
+    key: 'chosen',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 3,
+    pages: ['/rfq/new'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/rfq', target: 'rfq-new-button', advanceOn: 'route', path: '/rfq/new' },
+      { key: 'product', route: '/rfq/new', target: 'rfq-line-product', advanceOn: 'input' },
+      { key: 'qty', target: 'rfq-line-qty', advanceOn: 'input', match: '^[1-9]\\d*$' },
+      { key: 'scope', target: 'rfq-scope-chosen', advanceOn: 'click' },
+      { key: 'choose', target: 'rfq-choose-providers', advanceOn: 'open', selector: '[data-tour="rfq-picker-done"]' },
+      { key: 'pick', target: 'rfq-picker-list', advanceOn: 'click' },
+      { key: 'done', target: 'rfq-picker-done', advanceOn: 'gone' },
+      { key: 'send', target: 'rfq-send', advanceOn: 'open', selector: '[data-tour="rfq-send-confirm"]' },
+      { key: 'confirm', target: 'rfq-send-confirm', advanceOn: 'route', path: '/rfq' },
+      { key: 'sent', route: '/rfq', target: 'rfq-list-newest', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // Delivery and terms of a new request: branch, dates, payment terms, a note. Nothing is sent.
+    id: 'rfq.terms',
+    ns: 'rfq',
+    key: 'terms',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/rfq/new'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/rfq', target: 'rfq-new-button', advanceOn: 'route', path: '/rfq/new' },
+      { key: 'branch', route: '/rfq/new', target: 'rfq-branch', advanceOn: 'input' },
+      { key: 'deliverBy', target: 'rfq-deliver-by', advanceOn: 'manual' },
+      { key: 'closes', target: 'rfq-closes', advanceOn: 'manual' },
+      { key: 'payment', target: 'rfq-payment', advanceOn: 'input' },
+      { key: 'note', target: 'rfq-note', advanceOn: 'input', optional: true },
+      { key: 'finish', target: 'rfq-send', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // Row ⋯ › «قارن العروض» on a request with offers → its comparison (Compare is Admin + Purchasing only).
+    id: 'rfq.menuCompare',
+    ns: 'rfq',
+    key: 'menuCompare',
+    module: 'rfq',
+    alsoModules: ['compare'],
+    roles: ['role-purchasing', 'role-admin'],
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'menu', route: '/rfq', target: '[data-tour="rfq-row-open"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rfq-menu-compare"]' },
+      { key: 'pick', target: 'rfq-menu-compare', advanceOn: 'click' },
+      { key: 'compare', target: 'cmp-export', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // Row ⋯ › «أغلق الطلب»: the request opens with the close confirm already up (rfq/close).
+    id: 'rfq.menuClose',
+    ns: 'rfq',
+    key: 'menuClose',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'menu', route: '/rfq', target: '[data-tour="rfq-row-open"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rfq-menu-close"]' },
+      { key: 'pick', target: 'rfq-menu-close', advanceOn: 'open', selector: '[data-tour="rfq-close-confirm"]' },
+      { key: 'confirm', target: 'rfq-close-confirm', advanceOn: 'route', path: '/rfq' },
+      { key: 'closed', target: 'rfq-kpi-open', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // An awarded request's purchase order: My RFQs filtered to «ترسية», row ⋯ › «افتح أمر الشراء».
+    id: 'rfq.openPo',
+    ns: 'rfq',
+    key: 'openPo',
+    module: 'rfq',
+    alsoModules: ['purchase-orders'],
+    roles: ['role-purchasing', 'role-admin'],
+    minutes: 1,
+    pages: ['/rfq'],
+    articles: [],
+    steps: [
+      { key: 'menu', route: '/rfq?status=awarded', target: '[data-tour="rfq-row-awarded"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rfq-menu-po"]' },
+      { key: 'pick', target: 'rfq-menu-po', advanceOn: 'click' },
+      { key: 'po', target: 'po-status', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // A requested product's stock page: the request's products table, row ⋯ › «شوف المنتج».
+    id: 'rfq.viewProduct',
+    ns: 'rfq',
+    key: 'viewProduct',
+    module: 'rfq',
+    alsoModules: ['stock'],
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq/:id'],
+    articles: [],
+    steps: [
+      { key: 'open', route: '/rfq', target: 'rfq-row-open', advanceOn: 'open', selector: '[data-tour="rfq-detail-items"]' },
+      { key: 'menu', target: '[data-tour="rfq-item-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rfq-view-product"]' },
+      { key: 'pick', target: 'rfq-view-product', advanceOn: 'click' },
+      { key: 'product', target: 'stock-product-assistant', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    id: 'rfq.incomingSearch',
+    ns: 'rfq',
+    key: 'incomingSearch',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq/incoming'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/rfq', target: 'rfq-tab-incoming', advanceOn: 'route', path: '/rfq/incoming' },
+      { key: 'search', route: '/rfq/incoming', target: SEARCH, advanceOn: 'input', match: '\\S{2,}' },
+      { key: 'results', target: 'rfq-incoming-table', advanceOn: 'manual' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'rfq.incomingFilter',
+    ns: 'rfq',
+    key: 'incomingFilter',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq/incoming'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/rfq', target: 'rfq-tab-incoming', advanceOn: 'route', path: '/rfq/incoming' },
+      { key: 'status', route: '/rfq/incoming', target: FILTER_BAR, advanceOn: 'route', path: '/rfq/incoming?status=awaiting' },
+      { key: 'period', target: FILTER_BAR, advanceOn: 'route', path: '/rfq/incoming?period=d30' },
+      { key: 'branch', target: FILTER_BAR, advanceOn: 'route', path: '/rfq/incoming?branch=br-nakheel' },
+      { key: 'clear', target: 'filter-reset', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'rfq.incomingExport',
+    ns: 'rfq',
+    key: 'incomingExport',
+    module: 'rfq',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/rfq/incoming'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/rfq', target: 'rfq-tab-incoming', advanceOn: 'route', path: '/rfq/incoming' },
+      { key: 'list', route: '/rfq/incoming', target: 'rfq-incoming-table', advanceOn: 'manual' },
+      { key: 'export', target: 'rfq-export', advanceOn: 'click' },
+    ],
+  },
+  {
+    // A request awarded to you: Incoming filtered to «انتهى», the row opens its sales order (Sales orders module:
+    // Admin + Sales).
+    id: 'rfq.openSo',
+    ns: 'rfq',
+    key: 'openSo',
+    module: 'rfq',
+    alsoModules: ['sales-orders'],
+    roles: ['role-sales', 'role-admin'],
+    minutes: 1,
+    pages: ['/rfq/incoming'],
+    articles: [],
+    steps: [
+      { key: 'tab', route: '/rfq', target: 'rfq-tab-incoming', advanceOn: 'route', path: '/rfq/incoming' },
+      { key: 'ended', route: '/rfq/incoming', target: FILTER_BAR, advanceOn: 'route', path: '/rfq/incoming?status=ended' },
+      { key: 'row', target: 'rfq-incoming-won', advanceOn: 'click' },
+      { key: 'so', target: 'so-status', advanceOn: 'manual', waitFor: 10000 },
     ],
   },
 ]

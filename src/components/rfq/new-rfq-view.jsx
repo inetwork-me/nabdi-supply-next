@@ -202,7 +202,7 @@ export function NewRfqView({ data }) {
                       <ResponsiveSelect
                         id={`rfq-p-${i}`} title={t('new.cols.product')} value={l.productId || undefined} onValueChange={(id) => pickProduct(i, id)}
                         placeholder={t('new.productPlaceholder_proposed')} options={productOptions(i)} invalid={!!e.productId} className="w-full"
-                        data-tour={i === 0 ? 'rfq-line-product' : undefined}
+                        data-tour={i === 0 ? 'rfq-line-product' : i === 1 ? 'rfq-line-product-2' : undefined}
                       />
                       {e.productId && <FieldError>{errText(e.productId)}</FieldError>}
                     </Field>
@@ -210,7 +210,7 @@ export function NewRfqView({ data }) {
                       <FieldLabel required htmlFor={`rfq-q-${i}`} className="md:sr-only md:!w-px">{t('new.cols.quantity')}</FieldLabel>
                       <Input
                         id={`rfq-q-${i}`} inputMode="numeric" autoComplete="off" value={l.qty} aria-invalid={!!e.qty || undefined}
-                        aria-describedby={p ? `rfq-u-${i}` : undefined} data-tour={i === 0 ? 'rfq-line-qty' : undefined}
+                        aria-describedby={p ? `rfq-u-${i}` : undefined} data-tour={i === 0 ? 'rfq-line-qty' : i === 1 ? 'rfq-line-qty-2' : undefined}
                         onChange={(ev) => setLine(i, { qty: ev.target.value.replace(/[^\d]/g, '') })} className="tabular-nums"
                       />
                       {p && <span id={`rfq-u-${i}`} className="sr-only">{t('new.unitHint_proposed', { unit: f.unit(p.unit, 2) })}</span>}
@@ -223,10 +223,10 @@ export function NewRfqView({ data }) {
                     </Field>
                     <Field>
                       <FieldLabel htmlFor={`rfq-s-${i}`} className="md:sr-only md:!w-px">{t('new.cols.minShelfLife')}</FieldLabel>
-                      <ResponsiveSelect id={`rfq-s-${i}`} title={t('new.cols.minShelfLife')} value={l.shelf} onValueChange={(val) => setLine(i, { shelf: val })} options={shelfOptions} className="w-full" />
+                      <ResponsiveSelect id={`rfq-s-${i}`} title={t('new.cols.minShelfLife')} value={l.shelf} onValueChange={(val) => setLine(i, { shelf: val })} options={shelfOptions} className="w-full" data-tour={i === 0 ? 'rfq-line-shelf' : undefined} />
                     </Field>
                     <div className="flex items-end justify-end max-md:col-start-2 md:items-start">
-                      <Button type="button" variant="outline" size="icon" aria-label={`${t('actions.removeProduct')}${p ? ` · ${f.pick(p.name)}` : ''}`} disabled={v.lines.length === 1} onClick={() => removeLine(i)}>
+                      <Button type="button" variant="outline" size="icon" aria-label={`${t('actions.removeProduct')}${p ? ` · ${f.pick(p.name)}` : ''}`} disabled={v.lines.length === 1} onClick={() => removeLine(i)} data-tour={i === 1 ? 'rfq-line-remove' : undefined}>
                         <Icon name="trash" size={16} />
                       </Button>
                     </div>
@@ -235,7 +235,7 @@ export function NewRfqView({ data }) {
               })}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                 <span className="type-label text-foreground"><bdi>{t('new.estimatedTotal', { amount: f.money(estimate) })}</bdi></span>
-                <Button type="button" variant="outline" onClick={addLine}>
+                <Button type="button" variant="outline" onClick={addLine} data-tour="rfq-add-line">
                   <Icon name="add" size={16} />
                   {t('actions.addProduct')}
                 </Button>
@@ -249,11 +249,11 @@ export function NewRfqView({ data }) {
             </CardHeader>
             <RadioGroup value={v.scope} onValueChange={set('scope')} aria-label={t('new.recipientsTitle')} className="grid items-stretch gap-4 sm:grid-cols-2" data-tour="rfq-recipients">
               <RadioCard value="market" icon="global" title={t('new.marketTitle')} description={t('new.marketBody')} className="h-full" />
-              <RadioCard value="selected" icon="shop" title={t('new.chosenTitle')} description={t('new.chosenBody')} className="h-full" />
+              <RadioCard value="selected" data-tour="rfq-scope-chosen" icon="shop" title={t('new.chosenTitle')} description={t('new.chosenBody')} className="h-full" />
             </RadioGroup>
             {v.scope === 'selected' && (
               <div className="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="outline" onClick={() => setPickerOpen(true)} aria-invalid={!!errors.invitedProviderIds || undefined}>
+                <Button type="button" variant="outline" onClick={() => setPickerOpen(true)} aria-invalid={!!errors.invitedProviderIds || undefined} data-tour="rfq-choose-providers">
                   <Icon name="shop" size={16} />
                   {t('new.chooseProviders_proposed')}
                 </Button>
@@ -282,25 +282,25 @@ export function NewRfqView({ data }) {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
             <Field className="order-1">
               <FieldLabel required htmlFor="rfq-branch">{t('new.deliverTo')}</FieldLabel>
-              <ResponsiveSelect id="rfq-branch" title={t('new.deliverTo')} value={v.branchId} onValueChange={set('branchId')} options={data.branches.map((b) => ({ value: b.id, label: f.pick(b.shortName) }))} className="w-full" />
+              <ResponsiveSelect id="rfq-branch" title={t('new.deliverTo')} value={v.branchId} onValueChange={set('branchId')} options={data.branches.map((b) => ({ value: b.id, label: f.pick(b.shortName) }))} className="w-full" data-tour="rfq-branch" />
             </Field>
             <Field className="order-3 lg:order-2" data-invalid={!!errors.deliverBy || undefined}>
               <FieldLabel required htmlFor="rfq-by">{t('new.deliverBy')}</FieldLabel>
-              <DateField id="rfq-by" value={v.deliverBy} onChange={set('deliverBy')} today={data.today} minDate={addDays(data.today, 1)} invalid={!!errors.deliverBy} />
+              <DateField id="rfq-by" data-tour="rfq-deliver-by" value={v.deliverBy} onChange={set('deliverBy')} today={data.today} minDate={addDays(data.today, 1)} invalid={!!errors.deliverBy} />
               {errors.deliverBy && <FieldError>{errText(errors.deliverBy)}</FieldError>}
             </Field>
             <Field className="order-4 lg:order-3" data-invalid={!!errors.closesAt || undefined}>
               <FieldLabel required htmlFor="rfq-close">{t('new.offersClose')}</FieldLabel>
-              <DateField id="rfq-close" value={v.closesAt} onChange={set('closesAt')} today={data.today} minDate={data.today} invalid={!!errors.closesAt} aria-describedby="rfq-close-d" />
+              <DateField id="rfq-close" data-tour="rfq-closes" value={v.closesAt} onChange={set('closesAt')} today={data.today} minDate={data.today} invalid={!!errors.closesAt} aria-describedby="rfq-close-d" />
               {errors.closesAt ? <FieldError id="rfq-close-d">{errText(errors.closesAt)}</FieldError> : <FieldDescription id="rfq-close-d">{t('new.offersCloseHelp')}</FieldDescription>}
             </Field>
             <Field className="order-2 lg:order-4">
               <FieldLabel htmlFor="rfq-pay">{t('new.paymentTerms')}</FieldLabel>
-              <ResponsiveSelect id="rfq-pay" title={t('new.paymentTerms')} value={v.paymentTerms} onValueChange={set('paymentTerms')} options={PAYMENT_TERMS.map((p) => ({ value: p.value, label: t(`options.paymentTerms.${p.key}`) }))} className="w-full" />
+              <ResponsiveSelect id="rfq-pay" title={t('new.paymentTerms')} value={v.paymentTerms} onValueChange={set('paymentTerms')} options={PAYMENT_TERMS.map((p) => ({ value: p.value, label: t(`options.paymentTerms.${p.key}`) }))} className="w-full" data-tour="rfq-payment" />
             </Field>
             <Field className="order-5 col-span-2 lg:col-span-1">
               <FieldLabel htmlFor="rfq-note">{t('new.note')}</FieldLabel>
-              <Textarea id="rfq-note" value={v.note} onChange={(e) => set('note')(e.target.value)} rows={1} className="min-h-9" maxLength={1000} />
+              <Textarea id="rfq-note" data-tour="rfq-note" value={v.note} onChange={(e) => set('note')(e.target.value)} rows={1} className="min-h-9" maxLength={1000} />
             </Field>
           </div>
         </Card>
@@ -381,7 +381,7 @@ function PickerBody({ suppliers, value, onDone }) {
         {rows.length === 0 ? (
           <p className="py-6 text-center type-body-sm text-muted-foreground">{t('picker_proposed.none')}</p>
         ) : (
-          <ul className="flex flex-col divide-y divide-border">
+          <ul className="flex flex-col divide-y divide-border" data-tour="rfq-picker-list">
             {rows.map((s) => (
               <li key={s.id}>
                 <label className="flex min-h-11 cursor-pointer items-center gap-3 py-2.5">
@@ -399,7 +399,7 @@ function PickerBody({ suppliers, value, onDone }) {
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
         <Button type="button" variant="outline" onClick={() => onDone(null)}>{t('actions.cancel')}</Button>
-        <Button type="button" onClick={() => onDone([...sel])}>{t('picker_proposed.done')}</Button>
+        <Button type="button" onClick={() => onDone([...sel])} data-tour="rfq-picker-done">{t('picker_proposed.done')}</Button>
       </ResponsiveDialogFooter>
     </div>
   )

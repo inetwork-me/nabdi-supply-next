@@ -111,7 +111,7 @@ export function IncomingView({ data }) {
         <StatCard label={t('kpi.winRate')} icon="tick-circle" value={k.winRate != null ? formatPercent(k.winRate, { decimals: 0, locale: 'en' }) : '—'} caption={k.decided ? t('kpi.wonOf', { won: f.n(k.won), total: f.n(k.decided) }) : undefined} />
       </div>
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="rfq-incoming-table">
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (
@@ -120,7 +120,7 @@ export function IncomingView({ data }) {
               columns={columns} rows={pg.rows} caption={t('tabs.incoming')}
               onRowClick={(r) => (canOpen(r) ? openOffer(r.id) : r.soId && router.push(`/sales-orders/${r.soId}`))}
               rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.buyer)}`} actionsHeader={t('actions.more')}
-              rowTour={(r) => (r === pg.rows.find((x) => x.group === 'awaiting') ? 'rfq-incoming-row' : r === pg.rows.find((x) => x.group === 'submitted') ? 'rfq-incoming-sent' : undefined)}
+              rowTour={(r) => (r === pg.rows.find((x) => x.group === 'awaiting') ? 'rfq-incoming-row' : r === pg.rows.find((x) => x.group === 'submitted') ? 'rfq-incoming-sent' : r === pg.rows.find((x) => x.soId) ? 'rfq-incoming-won' : undefined)}
               rowActions={(r) => (menu(r).length ? <RowMenu title={r.id} items={menu(r)} label={t('actions.more')} /> : null)}
             />
             <TableFooter text={t('table.showing', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />

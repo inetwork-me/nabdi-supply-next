@@ -358,7 +358,7 @@
         },
         "confirm": {
           "title": "Confirm",
-          "text": "Check the summary and press Send RFQ to send it to providers. You can't edit it after sending."
+          "text": "Check the summary and press Send RFQ to send it to providers. Want to change something? Press Back to edit. You can't edit it after sending."
         },
         "sent": {
           "title": "Your request is out",
@@ -456,6 +456,10 @@
         "compare": {
           "title": "Compare offers",
           "text": "When you’re ready to decide, press Compare offers to see them side by side and award. Press Finish."
+        },
+        "details": {
+          "title": "RFQ details",
+          "text": "Who can see it, where it's delivered, the dates and the payment terms. Press Next."
         }
       }
     },
@@ -506,6 +510,403 @@
         "terms": {
           "title": "Your terms",
           "text": "The delivery time and payment you offered. Press Finish."
+        }
+      }
+    },
+    "list": {
+      "title": "Read My RFQs",
+      "summary": "What the counters at the top and the table columns mean, and where each RFQ's options are. Read only: nothing changes.",
+      "done": "You can read My RFQs now: how many are open, how many offers came in, and where each RFQ stands. Press any RFQ to open it.",
+      "steps": {
+        "kpis": {
+          "title": "The counters",
+          "text": "Open RFQs, Offers received, Average saving and Awaiting award give you the picture at a glance. Press Next."
+        },
+        "table": {
+          "title": "Your RFQs",
+          "text": "Each RFQ: its number, the offers in and the best total, the offers deadline, the status and the estimated value. Press Next."
+        },
+        "menu": {
+          "title": "RFQ options",
+          "text": "More options (⋯) lets you view the RFQ, compare its offers, open its purchase order or close it. Press Finish."
+        }
+      }
+    },
+    "search": {
+      "title": "Find an RFQ",
+      "summary": "Find an RFQ by its number or a product in it, then bring the full list back. Read only: nothing changes.",
+      "done": "You found the RFQ and brought the full list back. Search looks in RFQ numbers and product names.",
+      "steps": {
+        "search": {
+          "title": "Type a search",
+          "text": "Type an RFQ number (like 058) or a product name in Search RFQ number or product, then press Next."
+        },
+        "results": {
+          "title": "The results",
+          "text": "The table now shows only the RFQs that match. Press Next."
+        },
+        "clear": {
+          "title": "Show all RFQs",
+          "text": "Press Clear filters to bring the full list back.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter your RFQs by status, period and branch",
+      "summary": "Show only the RFQs you care about: one status, a shorter period or one branch, then clear the filters. Read only: nothing changes.",
+      "done": "You filtered the list by status, period and branch, then cleared it. Filters are kept in the link, so a copied link opens the same view.",
+      "steps": {
+        "status": {
+          "title": "Status",
+          "text": "In Status, choose Offers in. On a small screen it's under Filters."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose Last 30 days."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "In Branch, choose Al Nakheel branch."
+        },
+        "clear": {
+          "title": "Clear the filters",
+          "text": "Press Clear filters to show every RFQ again.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "export": {
+      "title": "Export your RFQs",
+      "summary": "Download My RFQs as a CSV file for Excel. Nothing in the data changes.",
+      "done": "rfqs.csv downloaded with the RFQs you see after the filters: number, offers, deadline, status and value.",
+      "steps": {
+        "list": {
+          "title": "What gets exported",
+          "text": "The file has the RFQs you see right now, after search and filters. Press Next."
+        },
+        "export": {
+          "title": "Export",
+          "text": "Press Export list."
+        }
+      }
+    },
+    "fromAssistant": {
+      "title": "Request quotes from the assistant's tips",
+      "summary": "Open the assistant's reorder tips; from a tip you start a ready-made RFQ. Read only: nothing changes.",
+      "done": "You opened the assistant's tips. Accept any tip to get a ready RFQ to review and send.",
+      "steps": {
+        "open": {
+          "title": "Assistant tips",
+          "text": "Press From assistant tips.",
+          "missing": "This button shows on larger screens. Press Next and we open the tips for you."
+        },
+        "tips": {
+          "title": "The tips",
+          "text": "Each card is a product the assistant suggests you reorder, with the quantity and why. Press Finish."
+        }
+      }
+    },
+    "lines": {
+      "title": "Ask for several products in one RFQ",
+      "summary": "Add products to the request, set a minimum shelf life, and remove a product you don't need. Nothing is sent.",
+      "done": "You can add and remove products and set a minimum shelf life. The RFQ wasn't sent; press Send RFQ or Save draft when you're ready.",
+      "steps": {
+        "open": {
+          "title": "New RFQ",
+          "text": "Press New RFQ."
+        },
+        "product": {
+          "title": "First product",
+          "text": "In Product, choose the product."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity, then press Next."
+        },
+        "shelf": {
+          "title": "Min shelf life",
+          "text": "In Min shelf life, choose how many months must be left, or keep No condition and press Next."
+        },
+        "add": {
+          "title": "Add a product",
+          "text": "Press Add product to get a new line."
+        },
+        "product2": {
+          "title": "Second product",
+          "text": "Choose the second product in Product."
+        },
+        "qty2": {
+          "title": "Its quantity",
+          "text": "Type its quantity, then press Next."
+        },
+        "remove": {
+          "title": "Remove a product",
+          "text": "Changed your mind? Press the remove button (bin) next to the second product."
+        },
+        "finish": {
+          "title": "Send it when ready",
+          "text": "When you're done, press Send RFQ or Save draft. Press Finish."
+        }
+      }
+    },
+    "chosen": {
+      "title": "Send an RFQ to providers you choose",
+      "summary": "Instead of the whole market, only the providers you pick get the RFQ. Sends a real request on the demo data.",
+      "done": "You sent the RFQ to the providers you chose only. It's in My RFQs as Sent, and other providers don't see it.",
+      "steps": {
+        "open": {
+          "title": "New RFQ",
+          "text": "Press New RFQ."
+        },
+        "product": {
+          "title": "Product",
+          "text": "In Product, choose the product."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity, then press Next."
+        },
+        "scope": {
+          "title": "Chosen providers",
+          "text": "Under Who can send offers, choose Chosen providers."
+        },
+        "choose": {
+          "title": "Choose providers",
+          "text": "Press Choose providers."
+        },
+        "pick": {
+          "title": "Tick providers",
+          "text": "Tick one provider or more. You can search by name at the top."
+        },
+        "done": {
+          "title": "Use your selection",
+          "text": "Press Use selection."
+        },
+        "send": {
+          "title": "Send the RFQ",
+          "text": "Press Send RFQ."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "In the summary, Who can send offers now shows the providers you chose. Press Send RFQ."
+        },
+        "sent": {
+          "title": "Your RFQ is out",
+          "text": "This is your RFQ in My RFQs; under its number you see how many providers got it. Press Finish."
+        }
+      }
+    },
+    "terms": {
+      "title": "Set the delivery and terms of an RFQ",
+      "summary": "Choose the branch to deliver to, the dates and payment terms, and write a note to providers. Nothing is sent.",
+      "done": "You can set the delivery and terms. The RFQ wasn't sent; add the products and press Send RFQ.",
+      "steps": {
+        "open": {
+          "title": "New RFQ",
+          "text": "Press New RFQ."
+        },
+        "branch": {
+          "title": "Deliver to",
+          "text": "Choose the branch in Deliver to. It's filled with your branch, so if that's right press Next."
+        },
+        "deliverBy": {
+          "title": "Deliver by",
+          "text": "Deliver by is the last day you want the goods. Change it in the calendar if you like, then press Next."
+        },
+        "closes": {
+          "title": "Offers close",
+          "text": "After this date nobody can send an offer. Change it if you like, then press Next."
+        },
+        "payment": {
+          "title": "Payment terms",
+          "text": "Choose the Payment terms that suit you, or keep them and press Next."
+        },
+        "note": {
+          "title": "Note to providers",
+          "text": "Anything providers should know? Write it in Note to providers, then press Next."
+        },
+        "finish": {
+          "title": "Send it when ready",
+          "text": "Once you add the products, press Send RFQ. Press Finish."
+        }
+      }
+    },
+    "menuCompare": {
+      "title": "Compare an RFQ's offers from your list",
+      "summary": "From an RFQ's options in My RFQs, go straight to its offer comparison. Read only: nothing changes.",
+      "done": "You opened the RFQ's offer comparison. From there you award the offer that suits you.",
+      "steps": {
+        "menu": {
+          "title": "RFQ options",
+          "text": "Press More options (⋯) on the highlighted RFQ."
+        },
+        "pick": {
+          "title": "Compare offers",
+          "text": "Choose Compare offers."
+        },
+        "compare": {
+          "title": "The comparison",
+          "text": "The RFQ's offers side by side; from here you can export the comparison or award. Press Finish."
+        }
+      }
+    },
+    "menuClose": {
+      "title": "Close an RFQ from your list",
+      "summary": "Stop offers on an open RFQ from its options in My RFQs, without opening it first. Changes the RFQ's status on the demo data.",
+      "done": "You closed the RFQ: nobody can send offers on it, and the offers received are kept. It shows in My RFQs as Closed.",
+      "steps": {
+        "menu": {
+          "title": "RFQ options",
+          "text": "Press More options (⋯) on the highlighted RFQ."
+        },
+        "pick": {
+          "title": "Close RFQ",
+          "text": "Choose Close RFQ."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Close RFQ in the dialog."
+        },
+        "closed": {
+          "title": "Open RFQs",
+          "text": "You're back in My RFQs, and Open RFQs went down by one. Press Finish."
+        }
+      }
+    },
+    "openPo": {
+      "title": "Open the purchase order of an awarded RFQ",
+      "summary": "From an RFQ with the status Awarded, open the purchase order it created. Read only: nothing changes.",
+      "done": "You opened the purchase order from the award. Follow its approval, shipping and receiving there.",
+      "steps": {
+        "menu": {
+          "title": "An awarded RFQ",
+          "text": "We filtered My RFQs to Awarded. Press More options (⋯) on the highlighted RFQ."
+        },
+        "pick": {
+          "title": "Open purchase order",
+          "text": "Choose Open purchase order."
+        },
+        "po": {
+          "title": "The purchase order",
+          "text": "The order's status: approval, provider acceptance, preparing, shipping and receiving. Press Finish."
+        }
+      }
+    },
+    "viewProduct": {
+      "title": "See a product from an RFQ",
+      "summary": "From the RFQ's products, open the product's stock page: quantities and batches. Read only: nothing changes.",
+      "done": "You opened the product's stock page, with what you have, its batches and their expiry dates.",
+      "steps": {
+        "open": {
+          "title": "Open the RFQ",
+          "text": "Press the highlighted RFQ in My RFQs."
+        },
+        "menu": {
+          "title": "Product options",
+          "text": "In Requested products, press More options (⋯) on the first product."
+        },
+        "pick": {
+          "title": "View product",
+          "text": "Choose View product."
+        },
+        "product": {
+          "title": "The product page",
+          "text": "The product's stock page: what you have, its batches, and what the assistant suggests. Press Finish."
+        }
+      }
+    },
+    "incomingSearch": {
+      "title": "Search incoming RFQs",
+      "summary": "Find an incoming RFQ by its number or a product in it, then bring the full list back. Read only: nothing changes.",
+      "done": "You found the incoming RFQ and brought the full list back.",
+      "steps": {
+        "tab": {
+          "title": "Incoming RFQs",
+          "text": "Press Incoming RFQs."
+        },
+        "search": {
+          "title": "Type a search",
+          "text": "Type an RFQ number (like 059) or a product name in Search RFQ number or product, then press Next."
+        },
+        "results": {
+          "title": "The results",
+          "text": "The table now shows only the RFQs that match. Press Next."
+        },
+        "clear": {
+          "title": "Show all RFQs",
+          "text": "Press Clear filters.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "incomingFilter": {
+      "title": "Filter incoming RFQs",
+      "summary": "Show only the RFQs waiting for your offer, a shorter period or one branch, then clear the filters. Read only: nothing changes.",
+      "done": "You filtered incoming RFQs and cleared them. Awaiting your offer is the quickest way to see what needs a reply.",
+      "steps": {
+        "tab": {
+          "title": "Incoming RFQs",
+          "text": "Press Incoming RFQs."
+        },
+        "status": {
+          "title": "Status",
+          "text": "In Status, choose Awaiting your offer. On a small screen it's under Filters."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose Last 30 days."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "In Branch, choose Al Nakheel branch."
+        },
+        "clear": {
+          "title": "Clear the filters",
+          "text": "Press Clear filters.",
+          "missing": "On a small screen, open Filters and press Clear filters there."
+        }
+      }
+    },
+    "incomingExport": {
+      "title": "Export incoming RFQs",
+      "summary": "Download Incoming RFQs as a CSV file for Excel. Nothing in the data changes.",
+      "done": "rfqs-incoming.csv downloaded with the incoming RFQs you see: number, what you can supply, deadline, status and value.",
+      "steps": {
+        "tab": {
+          "title": "Incoming RFQs",
+          "text": "Press Incoming RFQs."
+        },
+        "list": {
+          "title": "What gets exported",
+          "text": "The file has the RFQs you see right now, after search and filters. Press Next."
+        },
+        "export": {
+          "title": "Export",
+          "text": "Press Export list."
+        }
+      }
+    },
+    "openSo": {
+      "title": "Open the sales order of an RFQ awarded to you",
+      "summary": "An incoming RFQ awarded to you creates a sales order; open it from Incoming RFQs. Read only: nothing changes.",
+      "done": "You opened the sales order from the award. Accept, prepare and ship it from there.",
+      "steps": {
+        "tab": {
+          "title": "Incoming RFQs",
+          "text": "Press Incoming RFQs."
+        },
+        "ended": {
+          "title": "Ended RFQs",
+          "text": "In Status, choose Ended. On a small screen it's under Filters."
+        },
+        "row": {
+          "title": "Awarded to you",
+          "text": "Under You can supply it says Awarded to you, with the sales order number. Press the RFQ to open it."
+        },
+        "so": {
+          "title": "The sales order",
+          "text": "The status of the sales order the award created. Accept, prepare and ship it from here. Press Finish."
         }
       }
     }

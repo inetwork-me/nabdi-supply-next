@@ -161,7 +161,7 @@ for (const locale of LOCALES) {
     await startFromHelp(page, locale, 'rfq.track')
     await expectStep(page, 'open')
     await visibleTarget(page, 'rfq-row-open').click()
-    for (const key of ['status', 'items', 'offers', 'compare']) {
+    for (const key of ['status', 'items', 'offers', 'details', 'compare']) {
       await expectStep(page, key)
       await notExplained(page)
       if (key === 'offers') await shot(page, `rfq.track__${locale}__middle`)
@@ -216,4 +216,143 @@ for (const locale of LOCALES) {
     expect(errors).toEqual([])
     await resetData(request)
   })
+}
+
+// v1.5 tours: every other RFQ flow (docs/tours-inventory/rfq.md). One table-driven runner: each step is a key and what
+// a user does on it ('next', a data-tour id to click, or a function).
+const FILTERS = { ar: /^الفلاتر/, en: /^Filters/ }
+const small = (page) => (page.viewportSize()?.width ?? 0) < 1024
+/** Open the Filters sheet below 1024 (the selects live there); no-op when it is open or on desktop. */
+async function openFilters(page, locale) {
+  if (!small(page) || (await page.locator('[role=dialog] [data-tour="filter-reset"]:visible').count())) return
+  await page.locator('[data-slot=filter-bar]:visible').getByRole('button', { name: FILTERS[locale] }).click()
+}
+/** Pick a filter option the way a user does: the select by its accessible name, then the option. */
+async function chooseFilter(page, locale, label, option) {
+  await openFilters(page, locale)
+  await page.locator(`[aria-label="${label}"]:visible`).first().click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+}
+async function clearFilters(page, locale) {
+  await openFilters(page, locale)
+  await page.locator('[data-tour="filter-reset"]:visible').first().dispatchEvent('click')
+}
+async function runTour(page, request, locale, { id, user = 'u-fahad-d', steps, explained = [] }) {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, user)
+  await startFromHelp(page, locale, id)
+  for (const [key, act] of steps) {
+    await expectStep(page, key)
+    if (!explained.includes(key)) await notExplained(page)
+    if (act === 'next') await nextText(page)
+    else if (typeof act === 'string') await visibleTarget(page, act).click()
+    else await act(page)
+  }
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  if (!explained.length) await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
+  await expect.poll(async () => (await (await request.get(`/api/users/${user}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+  expect(errors).toEqual([])
+  await resetData(request)
+}
+const L = {
+  status: { ar: 'الحالة', en: 'Status' },
+  period: { ar: 'الفترة', en: 'Period' },
+  branch: { ar: 'الفرع', en: 'Branch' },
+  offersIn: { ar: 'وصلت عروض', en: 'Offers in' },
+  d30: { ar: 'آخر 30 يوم', en: 'Last 30 days' },
+  nakheel: { ar: 'فرع النخيل', en: 'Al Nakheel branch' },
+  awaiting: { ar: 'بانتظار عرضك', en: 'Awaiting your offer' },
+  ended: { ar: 'انتهى', en: 'Ended' },
+}
+const rowMenu = (hook) => (page) => page.locator(`[data-tour="${hook}"]:visible button[aria-haspopup]`).first().click()
+const search = (text) => async (page) => {
+  await page.locator('[data-slot=filter-bar] input[type=search]:visible').first().fill(text)
+  await nextText(page)
+}
+const pickProduct = (hook) => async (page) => {
+  await visibleTarget(page, hook).click()
+  await pickFirstOption(page)
+}
+const fillNext = (hook, value) => async (page) => {
+  await visibleTarget(page, hook).fill(value)
+  await nextText(page)
+}
+const download = (hook) => async (page) => {
+  const dl = page.waitForEvent('download')
+  await visibleTarget(page, hook).click()
+  expect((await dl).suggestedFilename()).toMatch(/\.csv$/)
+}
+
+for (const locale of LOCALES) {
+  const f = (k, v) => (page) => chooseFilter(page, locale, L[k][locale], L[v][locale])
+  const clear = (page) => clearFilters(page, locale)
+  const TOURS = [
+    { id: 'rfq.list', steps: [['kpis', 'next'], ['table', 'next'], ['menu', 'next']] },
+    { id: 'rfq.search', steps: [['search', search('058')], ['results', async (page) => {
+      await expect(page.locator('[data-tour="rfq-table"]:visible')).toContainText('RFQ-1448-058')
+      await nextText(page)
+    }], ['clear', clear]] },
+    { id: 'rfq.filter', steps: [['status', f('status', 'offersIn')], ['period', f('period', 'd30')], ['branch', f('branch', 'nakheel')], ['clear', clear]] },
+    { id: 'rfq.export', steps: [['list', 'next'], ['export', download('rfq-export')]] },
+    { id: 'rfq.fromAssistant', steps: [['open', async (page) => {
+      if (small(page)) await nextText(page) // the Outline button shows from 1024: explained, Next opens the tips
+      else await visibleTarget(page, 'rfq-from-assistant').click()
+      await expect(page).toHaveURL(/\/assistant\?type=reorder/)
+    }], ['tips', 'next']] },
+    { id: 'rfq.lines', steps: [
+      ['open', 'rfq-new-button'], ['product', pickProduct('rfq-line-product')], ['qty', fillNext('rfq-line-qty', '50')], ['shelf', 'next'],
+      ['add', 'rfq-add-line'], ['product2', pickProduct('rfq-line-product-2')], ['qty2', fillNext('rfq-line-qty-2', '30')],
+      ['remove', async (page) => {
+        await visibleTarget(page, 'rfq-line-remove').click()
+        await expect(page.locator('[data-tour="rfq-line-product-2"]')).toHaveCount(0)
+      }],
+      ['finish', 'next'],
+    ] },
+    { id: 'rfq.chosen', steps: [
+      ['open', 'rfq-new-button'], ['product', pickProduct('rfq-line-product')], ['qty', fillNext('rfq-line-qty', '40')], ['scope', 'rfq-scope-chosen'],
+      ['choose', 'rfq-choose-providers'], ['pick', (page) => page.locator('[data-tour="rfq-picker-list"] label').first().click()],
+      ['done', 'rfq-picker-done'], ['send', 'rfq-send'], ['confirm', (page) => visibleTarget(page, 'rfq-send-confirm').dispatchEvent('click')],
+      ['sent', async (page) => {
+        await expect(visibleTarget(page, 'rfq-list-newest')).toContainText('RFQ-1448-064')
+        await nextText(page)
+      }],
+    ] },
+    { id: 'rfq.terms', steps: [
+      ['open', 'rfq-new-button'], ['branch', 'next'], ['deliverBy', 'next'], ['closes', 'next'], ['payment', 'next'],
+      ['note', fillNext('rfq-note', 'Cold chain please')], ['finish', 'next'],
+    ] },
+    { id: 'rfq.menuCompare', steps: [['menu', rowMenu('rfq-row-open')], ['pick', 'rfq-menu-compare'], ['compare', async (page) => {
+      await expect(page).toHaveURL(/\/compare\/RFQ-1448-\d+/)
+      await nextText(page)
+    }]] },
+    { id: 'rfq.menuClose', steps: [
+      ['menu', rowMenu('rfq-row-open')], ['pick', 'rfq-menu-close'], ['confirm', (page) => visibleTarget(page, 'rfq-close-confirm').dispatchEvent('click')], ['closed', 'next'],
+    ] },
+    { id: 'rfq.openPo', steps: [['menu', rowMenu('rfq-row-awarded')], ['pick', 'rfq-menu-po'], ['po', async (page) => {
+      await expect(page).toHaveURL(/\/purchase-orders\/PO-1448-\d+/)
+      await nextText(page)
+    }]] },
+    { id: 'rfq.viewProduct', steps: [['open', 'rfq-row-open'], ['menu', rowMenu('rfq-item-row')], ['pick', async (page) => {
+      await visibleTarget(page, 'rfq-view-product').click()
+      await expect(page).toHaveURL(/\/stock\/products\//, { timeout: 30000 })
+    }], ['product', 'next']] },
+    { id: 'rfq.incomingSearch', steps: [['tab', 'rfq-tab-incoming'], ['search', search('059')], ['results', 'next'], ['clear', clear]] },
+    { id: 'rfq.incomingFilter', steps: [['tab', 'rfq-tab-incoming'], ['status', f('status', 'awaiting')], ['period', f('period', 'd30')], ['branch', f('branch', 'nakheel')], ['clear', clear]] },
+    { id: 'rfq.incomingExport', steps: [['tab', 'rfq-tab-incoming'], ['list', 'next'], ['export', download('rfq-export')]] },
+    { id: 'rfq.openSo', user: 'u-majed', steps: [['tab', 'rfq-tab-incoming'], ['ended', f('status', 'ended')], ['row', async (page) => {
+      if (small(page)) await page.locator('[role=dialog]:visible').getByRole('button', { name: locale === 'ar' ? 'اعرض النتائج' : 'Show results' }).click() // close the Filters sheet
+      await visibleTarget(page, 'rfq-incoming-won').click()
+      await expect(page).toHaveURL(/\/sales-orders\/SO-1448-063/, { timeout: 30000 })
+    }], ['so', 'next']] },
+  ]
+  for (const t of TOURS) {
+    test(`${t.id} runs every step (${locale})`, async ({ page, request }, info) => {
+      test.setTimeout(90000)
+      const explained = t.id === 'rfq.fromAssistant' && info.project.name === 'tablet' ? ['open'] : []
+      await runTour(page, request, locale, { ...t, explained })
+    })
+  }
 }
