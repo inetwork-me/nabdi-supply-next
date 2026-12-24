@@ -25,10 +25,11 @@ import { notify } from '@/components/nabdi/notify'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { useMarketError, useMarketFormat } from './use-market'
 
+// `tour`: v1.5 guided tours hook on each Radio Card.
 const METHODS = [
-  { key: 'terms-30', icon: 'wallet-money', title: 'terms', help: 'termsHelp' },
-  { key: 'card', icon: 'card', title: 'card', help: 'cardHelp' },
-  { key: 'bank', icon: 'money', title: 'bank', help: 'bankHelp' },
+  { key: 'terms-30', icon: 'wallet-money', title: 'terms', help: 'termsHelp', tour: 'mkt-pay-terms' },
+  { key: 'card', icon: 'card', title: 'card', help: 'cardHelp', tour: 'mkt-pay-card' },
+  { key: 'bank', icon: 'money', title: 'bank', help: 'bankHelp', tour: 'mkt-pay-bank' },
 ]
 
 /** Save a checkout field between visits (silent: the order itself re-validates everything). */
@@ -105,7 +106,7 @@ export function CheckoutView({ data }) {
               <Field data-invalid={!!errors.branch || undefined}>
                 <FieldLabel required htmlFor="co-branch">{t('checkout.delivery.branch')}</FieldLabel>
                 <ResponsiveSelect
-                  id="co-branch" title={t('checkout.delivery.branch')} value={branchId ?? undefined} invalid={!!errors.branch}
+                  id="co-branch" data-tour="mkt-co-branch" title={t('checkout.delivery.branch')} value={branchId ?? undefined} invalid={!!errors.branch}
                   onValueChange={(v) => {
                     setBranchId(v)
                     setErrors((x) => ({ ...x, branch: null }))
@@ -118,7 +119,7 @@ export function CheckoutView({ data }) {
               <Field data-invalid={!!errors.date || undefined}>
                 <FieldLabel required htmlFor="co-date">{t('checkout.delivery.deliverBy')}</FieldLabel>
                 <DateField
-                  id="co-date" value={deliverBy} today={data.today} minDate={data.earliest} invalid={!!errors.date} aria-describedby="co-date-d"
+                  id="co-date" data-tour="mkt-co-date" value={deliverBy} today={data.today} minDate={data.earliest} invalid={!!errors.date} aria-describedby="co-date-d"
                   onChange={(v) => {
                     setDeliverBy(v)
                     setErrors((x) => ({ ...x, date: null }))
@@ -135,7 +136,7 @@ export function CheckoutView({ data }) {
             <Field>
               <FieldLabel htmlFor="co-note">{t('checkout.delivery.note')}</FieldLabel>
               <Textarea
-                id="co-note" rows={1} maxLength={500} className="min-h-0" value={note} placeholder={t('checkout.delivery.notePlaceholder_proposed')}
+                id="co-note" data-tour="mkt-co-note" rows={1} maxLength={500} className="min-h-0" value={note} placeholder={t('checkout.delivery.notePlaceholder_proposed')}
                 onChange={(e) => setNote(e.target.value)}
                 onBlur={() => saveDetails({ note: note.trim() || null })}
               />
@@ -153,7 +154,7 @@ export function CheckoutView({ data }) {
             >
               {METHODS.filter((m) => data.methods[m.key]).map((m) => (
                 <RadioCard
-                  key={m.key} value={m.key} icon={m.icon} title={t(`checkout.payment.${m.title}`)} description={methodHelp(m)}
+                  key={m.key} value={m.key} data-tour={m.tour} icon={m.icon} title={t(`checkout.payment.${m.title}`)} description={methodHelp(m)}
                   disabled={m.key === 'terms-30' && overLimit}
                 >
                   {m.key === 'terms-30' && overLimit && (

@@ -68,7 +68,7 @@ export function ExpiryView({ data }) {
   ]
   const byBatch = (id) => `/reports/products/${encodeURIComponent(id)}`
   const menu = (r) => [
-    { key: 'p', label: t('actions.viewByBatch_proposed'), icon: 'chart', onSelect: () => router.push(byBatch(r.productId)) },
+    { key: 'p', label: t('actions.viewByBatch_proposed'), icon: 'chart', tour: 'rep-expiry-by-batch', onSelect: () => router.push(byBatch(r.productId)) },
     { key: 'b', label: t('actions.viewBatch_proposed'), icon: 'box-search', onSelect: () => router.push(`/stock/batches?q=${encodeURIComponent(r.batchId)}`) },
   ]
   const top = data.bars[0]
@@ -127,6 +127,7 @@ export function ExpiryView({ data }) {
                   columns={columns} rows={pg.rows} getRowKey={(r) => r.key} caption={t('tabs.expiry')}
                   rowHref={(r) => (r.kind === 'deal' ? byBatch(r.productId) : `/stock/batches?q=${encodeURIComponent(r.batchId)}`)}
                   rowLabel={(r) => `${f.pick(p(r.productId)?.name)} · ${r.batchId}`}
+                  rowTour={(r, i) => (i === 0 ? 'rep-expiry-row' : undefined)}
                   actionsHeader={t('actions.more')}
                   rowActions={(r) => <RowMenu title={r.batchId} items={menu(r)} />}
                 />

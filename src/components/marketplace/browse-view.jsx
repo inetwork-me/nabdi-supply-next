@@ -128,6 +128,7 @@ function Tip({ tip, f }) {
     <Alert
       variant="info" icon="lamp-charge"
       className="cursor-pointer transition-shadow hover:shadow-sm"
+      data-tour="mkt-tip"
       onClick={(e) => {
         if (!e.target.closest('a')) router.push(href)
       }}
@@ -263,7 +264,7 @@ export function BoughtBeforeView({ data }) {
   ]
 
   const menu = (r) => {
-    const items = [{ key: 'v', label: t('actions.viewOffers_proposed'), icon: 'eye', onSelect: () => router.push(productHref(r.productId)) }]
+    const items = [{ key: 'v', label: t('actions.viewOffers_proposed'), icon: 'eye', tour: 'mkt-view-offers', onSelect: () => router.push(productHref(r.productId)) }]
     if (r.bestOfferId)
       items.push({
         key: 'b', label: t('actions.buyAgain_proposed'), icon: 'shopping-cart', tour: 'mkt-buy-again',

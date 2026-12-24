@@ -57,7 +57,7 @@ export function AgeingView({ data }) {
     { key: 'value', header: t('table.valueAtCost'), width: 150, mobile: 'amount', cell: (r) => <MoneyText halalas={r.value} f={f} /> },
   ]
   const menu = (r) => [
-    { key: 'b', label: t('actions.viewBatch_proposed'), icon: 'box-search', onSelect: () => router.push(`/stock/batches?q=${encodeURIComponent(r.batchId)}`) },
+    { key: 'b', label: t('actions.viewBatch_proposed'), icon: 'box-search', tour: 'rep-view-batch', onSelect: () => router.push(`/stock/batches?q=${encodeURIComponent(r.batchId)}`) },
     { key: 's', label: t('actions.viewInStock_proposed'), icon: 'box', onSelect: () => router.push(`/stock/products/${encodeURIComponent(r.productId)}`) },
   ]
   const top = data.bars[0]
@@ -118,6 +118,7 @@ export function AgeingView({ data }) {
                   columns={columns} rows={pg.rows} getRowKey={(r) => r.key} caption={t('tabs.ageing')}
                   rowHref={(r) => `/stock/batches?q=${encodeURIComponent(r.batchId)}`}
                   rowLabel={(r) => `${f.pick(p(r.productId)?.name)} · ${r.batchId}`}
+                  rowTour={(r, i) => (i === 0 ? 'rep-ageing-row' : undefined)}
                   actionsHeader={t('actions.more')}
                   rowActions={(r) => <RowMenu title={`${r.batchId}`} items={menu(r)} />}
                 />

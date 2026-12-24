@@ -36,7 +36,7 @@ export function CartView({ data }) {
       ]}
     />
   )
-  const shop = { label: t('actions.continueShopping'), icon: 'shop', href: '/marketplace' }
+  const shop = { label: t('actions.continueShopping'), icon: 'shop', href: '/marketplace', tour: 'mkt-continue' }
 
   if (!data.lineCount) {
     return (
@@ -117,7 +117,7 @@ export function CartView({ data }) {
         />
       </div>
       <ActionRow>
-        <Button variant="outline" asChild>
+        <Button variant="outline" asChild data-tour="mkt-continue">
           <Link href="/marketplace">
             <Icon name="shop" size={16} />
             {t('actions.continueShopping')}

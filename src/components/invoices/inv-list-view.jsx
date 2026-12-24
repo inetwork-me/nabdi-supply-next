@@ -100,9 +100,9 @@ export function InvListView({ data }) {
     ]
     rowItems = (r) => [
       { key: 'v', label: t('actions.viewInvoice_proposed'), icon: 'eye', onSelect: () => router.push(href(r.id)) },
-      { key: 's', label: t('actions.sendInvoice'), icon: 'send-2', onSelect: () => query.set({ send: r.id }) },
-      r.balance > 0 && { key: 'r', label: t('actions.recordPayment'), icon: 'wallet-money', onSelect: () => query.set({ record: 1, invoice: r.id }) },
-      { key: 'p', label: t('actions.downloadPdf_proposed'), icon: 'document-download', onSelect: () => router.push(href(r.id, '?print=1')) },
+      { key: 's', label: t('actions.sendInvoice'), icon: 'send-2', tour: 'inv-row-send', onSelect: () => query.set({ send: r.id }) },
+      r.balance > 0 && { key: 'r', label: t('actions.recordPayment'), icon: 'wallet-money', tour: 'inv-row-record', onSelect: () => query.set({ record: 1, invoice: r.id }) },
+      { key: 'p', label: t('actions.downloadPdf_proposed'), icon: 'document-download', tour: 'inv-row-pdf', onSelect: () => router.push(href(r.id, '?print=1')) },
     ].filter(Boolean)
   } else if (tab === 'purchases') {
     columns = [
@@ -113,9 +113,9 @@ export function InvListView({ data }) {
     ]
     rowItems = (r) => [
       { key: 'v', label: t('actions.viewInvoice_proposed'), icon: 'eye', onSelect: () => router.push(href(r.id)) },
-      r.balance > 0 && !r.pending && { key: 'p', label: t('actions.payInvoice_proposed'), icon: 'wallet-money', onSelect: () => query.set({ pay: r.id }) },
-      r.orderId && { key: 'o', label: t('actions.viewPo_proposed'), icon: 'document-text', onSelect: () => router.push(`/purchase-orders/${encodeURIComponent(r.orderId)}`) },
-      { key: 'd', label: t('actions.downloadPdf_proposed'), icon: 'document-download', onSelect: () => router.push(href(r.id, '?print=1')) },
+      r.balance > 0 && !r.pending && { key: 'p', label: t('actions.payInvoice_proposed'), icon: 'wallet-money', tour: 'inv-row-pay', onSelect: () => query.set({ pay: r.id }) },
+      r.orderId && { key: 'o', label: t('actions.viewPo_proposed'), icon: 'document-text', tour: 'inv-row-po', onSelect: () => router.push(`/purchase-orders/${encodeURIComponent(r.orderId)}`) },
+      { key: 'd', label: t('actions.downloadPdf_proposed'), icon: 'document-download', tour: 'inv-row-pdf', onSelect: () => router.push(href(r.id, '?print=1')) },
       DEV && r.pendingPaymentId && {
         key: 'c', label: t('dev_proposed.confirmTransfer'), icon: 'tick-circle', separatorBefore: true,
         onSelect: () => actions.confirm({ paymentId: r.pendingPaymentId, number: r.number }),
@@ -186,7 +186,7 @@ export function InvListView({ data }) {
           {/* 1024+: Desktop Filter Bar; below (the 768 frames): Mobile Filter Bar (search + filters sheet). */}
           <FilterBar mode="desktop" className="max-lg:hidden" {...filterProps} />
           <FilterBar mode="mobile" className="lg:hidden" {...filterProps} />
-          <Card className="min-w-0 gap-4">
+          <Card className="min-w-0 gap-4" data-tour="inv-table">
             {pg.total === 0 ? (
               <NoRows title={t('states.noResultsTitle_proposed')} description={t('states.noResultsBody_proposed')} onClear={() => query.clear()} />
             ) : (
@@ -227,7 +227,7 @@ function Kpis({ k, f }) {
     else nearest = t('kpi.nearestDue', { days: k.nearestDueDays })
   }
   return (
-    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="inv-kpis">
       <StatCard
         label={t('kpi.owed')} icon="wallet-money" value={f.money(k.owedToYou)} delta={f.n(k.owedCount)} tone="secondary"
         caption={k.owedCount ? t('kpi.owedCount', { count: k.owedCount }) : t('kpi.owedNone_proposed')}

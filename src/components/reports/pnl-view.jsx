@@ -37,7 +37,7 @@ export function PnlView({ data }) {
 
   const menu = (productId) => [
     { key: 'b', label: t('actions.viewByBatch_proposed'), icon: 'chart', onSelect: () => router.push(byBatchHref(productId)) },
-    { key: 's', label: t('actions.viewInStock_proposed'), icon: 'box', onSelect: () => router.push(`/stock/products/${encodeURIComponent(productId)}`) },
+    { key: 's', label: t('actions.viewInStock_proposed'), icon: 'box', tour: 'rep-view-stock', onSelect: () => router.push(`/stock/products/${encodeURIComponent(productId)}`) },
   ]
   const salesCost = (r) => (
     <TwoLine value={<bdi>{t('cells.sales', { amount: f.money2(r.revenue) })}</bdi>} caption={<bdi>{t('cells.cost', { amount: f.money2(r.cost) })}</bdi>} className="[&>span:first-child]:type-body-sm" />
@@ -80,7 +80,7 @@ export function PnlView({ data }) {
   return (
     <>
       <ReportsPageTop tab="pnl" onExport={exp.show} />
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="rep-pnl-kpis">
         <StatCard
           label={t('kpi.sales')} icon="money" value={f.money(k.sales)}
           delta={delta != null ? `${delta > 0 ? '+' : delta < 0 ? '−' : ''}${Math.abs(Math.round(delta))}%` : undefined}
@@ -106,7 +106,7 @@ export function PnlView({ data }) {
         <ReportsEmpty href="/reports" />
       ) : (
         <>
-          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
+          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6" data-tour="rep-pnl-charts">
             <ReportBar
               title={t('charts.profitByProduct')} period={t('charts.top5Thousands')} items={bars} f={f}
               footer={top ? t('charts.topProfit', { product: f.pick(p(top.productId)?.name), amount: f.money(top.value) }) : t('charts.noData_proposed')}

@@ -62,7 +62,7 @@ export function PlacedView({ data }) {
               <ListRow
                 icon="receipt-2"
                 title={
-                  <Link href={`/purchase-orders/${encodeURIComponent(r.id)}`} className="outline-none after:absolute after:inset-0 after:rounded-xl">
+                  <Link href={`/purchase-orders/${encodeURIComponent(r.id)}`} className="outline-none after:absolute after:inset-0 after:rounded-xl" data-tour={r === data.rows[0] ? 'mkt-placed-po' : undefined}>
                     {f.pick(r.provider?.name)}
                   </Link>
                 }
@@ -83,7 +83,7 @@ export function PlacedView({ data }) {
         </div>
         <ActionGroup className="justify-center max-md:flex-nowrap max-md:*:flex-1">
           {shop}
-          <Button key="p" asChild className="max-md:h-11">
+          <Button key="p" asChild className="max-md:h-11" data-tour="mkt-track">
             <Link href={data.pending ? '/purchase-orders/approval' : '/purchase-orders'}>
               <Icon name="receipt-2" size={16} />
               {t('actions.trackPos')}

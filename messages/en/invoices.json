@@ -465,6 +465,309 @@
           "text": "Payments lists every payment in and out; press one to open its invoice."
         }
       }
+    },
+    "sales": {
+      "title": "Read the sales invoices",
+      "summary": "Learn what the figures at the top mean and how to read the sales invoices table and statuses. Nothing in the data changes.",
+      "done": "You can read the sales invoices now: what buyers owe you, what's overdue and each invoice's status.",
+      "steps": {
+        "kpis": {
+          "title": "The figures at the top",
+          "text": "Owed to you by buyers and Overdue come from sales invoices, You owe providers from purchase invoices, and Collected, last 30 days is what you received. Press Next."
+        },
+        "table": {
+          "title": "The invoices table",
+          "text": "Each row is an invoice: buyer and number, order, issue and due dates, Invoice status and the total with VAT. Press Next."
+        },
+        "row": {
+          "title": "An unpaid invoice",
+          "text": "This invoice still has a balance. Press it to open it, or press More options (⋯) to send it, record a payment or download a PDF. Press Finish.",
+          "missing": "Every invoice here is paid. Press Finish."
+        }
+      }
+    },
+    "purchases": {
+      "title": "Read the purchase invoices",
+      "summary": "See the providers' invoices you owe, when they're due and each one's status. Nothing in the data changes.",
+      "done": "You can read the purchase invoices now: each is linked to its purchase order, with the status Awaiting payment, Transfer in progress or Paid.",
+      "steps": {
+        "tab": {
+          "title": "Purchase invoices",
+          "text": "Press Purchase invoices."
+        },
+        "owe": {
+          "title": "What you owe",
+          "text": "You owe providers is the total of unpaid purchase invoices, with when the nearest is due. Press Next."
+        },
+        "table": {
+          "title": "The invoices table",
+          "text": "Each row is a provider invoice: number, purchase order, received and due dates, and status. Press a row to open it and pay. Press Finish."
+        }
+      }
+    },
+    "payments": {
+      "title": "Read the payments",
+      "summary": "See every payment in or out, filter by direction and open its invoice. Nothing in the data changes.",
+      "done": "You can read the payments now: money in from buyers and out to providers, and each payment opens its invoice.",
+      "steps": {
+        "tab": {
+          "title": "Payments",
+          "text": "Press Payments."
+        },
+        "direction": {
+          "title": "Direction",
+          "text": "In In and out, pick In only to see the payments you received. Below 1024 px the filters are behind the Filters button."
+        },
+        "table": {
+          "title": "The payments",
+          "text": "Each row is a payment: party, method, invoice, date and amount. Press Next."
+        },
+        "open": {
+          "title": "Open a payment",
+          "text": "Press a payment to open its invoice."
+        },
+        "invoice": {
+          "title": "Payment status",
+          "text": "This is the invoice's Payment status: amount, paid and balance. Press Finish."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter the invoices",
+      "summary": "Filter the invoices by status, period and branch, then bring them all back. Nothing in the data changes.",
+      "done": "You filtered the invoices by status, period and branch. The figures at the top stay the same; only the table is filtered.",
+      "steps": {
+        "status": {
+          "title": "Status",
+          "text": "In All statuses, pick Overdue. Below 1024 px the filters are behind the Filters button."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Last 90 days, pick This year."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "In All branches, pick Al Nakheel branch."
+        },
+        "results": {
+          "title": "Results",
+          "text": "These are the overdue invoices at Al Nakheel this year; the count is above the table. Press Next.",
+          "missing": "No invoice matches the filters. Press Next."
+        },
+        "reset": {
+          "title": "All invoices again",
+          "text": "Press Clear filters to see all invoices again."
+        }
+      }
+    },
+    "search": {
+      "title": "Find an invoice",
+      "summary": "Search by invoice number or buyer name. Nothing in the data changes.",
+      "done": "You found the invoice with the search. The same search is on Purchase invoices and Payments.",
+      "steps": {
+        "search": {
+          "title": "Type in the search",
+          "text": "Type an invoice number or a buyer's name, like Shifa, and press Next."
+        },
+        "results": {
+          "title": "Results",
+          "text": "These are the invoices that match. Press a row to open it. Press Finish.",
+          "missing": "No invoice matches. Try another number. Press Finish."
+        }
+      }
+    },
+    "export": {
+      "title": "Export a statement",
+      "summary": "Download the invoices table as an Excel file with the filters you picked. Nothing in the data changes.",
+      "done": "The statement downloaded with the invoices for the filters you picked. Purchase invoices and Payments export the same way.",
+      "steps": {
+        "period": {
+          "title": "Pick the period",
+          "text": "The statement follows the filters. In Last 90 days, pick This year. Below 1024 px the filters are behind the Filters button."
+        },
+        "export": {
+          "title": "Export",
+          "text": "Press Export statement.",
+          "missing": "Export statement shows on wide screens only (1024 px and up). Press Next."
+        }
+      }
+    },
+    "recordFromRow": {
+      "title": "Record a payment from the invoice list",
+      "summary": "Record a payment you received from an invoice row's More options, without opening it. It records a real payment on the demo data.",
+      "done": "You recorded the payment, and Owed to you by buyers went down by the amount. Paid in full, the invoice turns Paid.",
+      "steps": {
+        "menu": {
+          "title": "Invoice options",
+          "text": "Press More options (⋯) on an unpaid invoice row."
+        },
+        "record": {
+          "title": "Record payment",
+          "text": "Press Record payment."
+        },
+        "amount": {
+          "title": "Amount",
+          "text": "Amount received is filled with the balance. Change it for a part payment, then press Next."
+        },
+        "method": {
+          "title": "Payment method",
+          "text": "Choose the Payment method, or leave it and press Next."
+        },
+        "submit": {
+          "title": "Save the payment",
+          "text": "Press Record payment."
+        },
+        "result": {
+          "title": "Figures updated",
+          "text": "Owed to you by buyers went down by the amount you recorded. Press Finish."
+        }
+      }
+    },
+    "sendFromRow": {
+      "title": "Send an invoice from the list",
+      "summary": "Send an invoice to the buyer from its row's More options. It really sends the invoice on the demo data.",
+      "done": "You sent the invoice to the buyer on the channels you chose; inside the invoice, Where it was sent shows them.",
+      "steps": {
+        "menu": {
+          "title": "Invoice options",
+          "text": "Press More options (⋯) on an invoice row."
+        },
+        "send": {
+          "title": "Send invoice",
+          "text": "Press Send invoice."
+        },
+        "channels": {
+          "title": "Where to send it",
+          "text": "Choose the channels: SMS, WhatsApp, email or printed. Press Next."
+        },
+        "submit": {
+          "title": "Send",
+          "text": "Press Send invoice at the bottom."
+        },
+        "result": {
+          "title": "Sent",
+          "text": "If it was Not sent, its status changes in the table. Press Finish."
+        }
+      }
+    },
+    "payMada": {
+      "title": "Pay a provider invoice by mada",
+      "summary": "Open a purchase invoice and pay it with the company mada card; it arrives instantly. It pays out a real payment on the demo data.",
+      "done": "You paid the invoice by mada and it reached the provider at once; the Balance in Payment status went down.",
+      "steps": {
+        "open": {
+          "title": "Open an invoice",
+          "text": "Press an unpaid purchase invoice to open it."
+        },
+        "pay": {
+          "title": "Pay",
+          "text": "Press Pay invoice."
+        },
+        "mada": {
+          "title": "mada card",
+          "text": "Choose Company mada card. The payment arrives instantly."
+        },
+        "amount": {
+          "title": "Amount",
+          "text": "Amount is filled with the balance. Change it to pay part, then press Next."
+        },
+        "submit": {
+          "title": "Pay",
+          "text": "Press the Pay button at the bottom."
+        },
+        "result": {
+          "title": "Payment status",
+          "text": "This is the Payment status: paid went up and the balance went down. Press Finish."
+        }
+      }
+    },
+    "payFromRow": {
+      "title": "Pay an invoice from the list",
+      "summary": "Pay a provider invoice from its row's More options, without opening it. It pays out a real payment on the demo data.",
+      "done": "You paid the provider. By bank transfer the invoice is Transfer in progress until the provider confirms it.",
+      "steps": {
+        "menu": {
+          "title": "Invoice options",
+          "text": "Press More options (⋯) on an unpaid invoice row."
+        },
+        "pay": {
+          "title": "Pay invoice",
+          "text": "Press Pay invoice."
+        },
+        "method": {
+          "title": "Payment method",
+          "text": "Bank transfer arrives within 1 business day; Company mada card arrives instantly. Choose one and press Next."
+        },
+        "submit": {
+          "title": "Pay",
+          "text": "Press the Pay button at the bottom."
+        },
+        "result": {
+          "title": "Figures updated",
+          "text": "You owe providers went down by the amount, and the invoice is Transfer in progress or Paid. Press Finish."
+        }
+      }
+    },
+    "pdf": {
+      "title": "Download an invoice PDF",
+      "summary": "Download the formal A4 invoice from More options: the print window opens so you save it as a PDF. Nothing in the data changes.",
+      "done": "You opened the invoice and the print window. Choose Save as PDF as the printer to download it.",
+      "steps": {
+        "menu": {
+          "title": "Invoice options",
+          "text": "Press More options (⋯) on an invoice row."
+        },
+        "pdf": {
+          "title": "Download PDF",
+          "text": "Press Download PDF."
+        },
+        "print": {
+          "title": "The print window",
+          "text": "The invoice opens with the print window for the formal A4 copy. Choose Save as PDF and save it, then press Finish."
+        }
+      }
+    },
+    "viewPo": {
+      "title": "View the purchase order of an invoice",
+      "summary": "From a purchase invoice, open its purchase order to match quantities and prices. Nothing in the data changes.",
+      "done": "You opened the purchase order linked to the invoice. Match the quantities and prices before you pay.",
+      "steps": {
+        "menu": {
+          "title": "Invoice options",
+          "text": "Press More options (⋯) on a purchase invoice row."
+        },
+        "po": {
+          "title": "View purchase order",
+          "text": "Press View purchase order."
+        }
+      }
+    },
+    "detail": {
+      "title": "Read an invoice",
+      "summary": "Open an invoice and learn each part: seller and buyer, lines and batches, payment status and where it was sent. Nothing in the data changes.",
+      "done": "You can read a whole invoice now. From the top you can send it or record a payment.",
+      "steps": {
+        "open": {
+          "title": "Open an invoice",
+          "text": "Press a sales invoice to open it."
+        },
+        "parties": {
+          "title": "Seller and buyer",
+          "text": "Seller and Buyer with their VAT number and commercial reg.; Invoice details has the dates and payment terms. Press Next."
+        },
+        "lines": {
+          "title": "Invoice lines",
+          "text": "Each product with its quantity, price, batch and VAT. The order number at the top opens the order. Press Next."
+        },
+        "payment": {
+          "title": "Payment status",
+          "text": "Amount, paid and balance; send a reminder from here when there's a balance. Press Next."
+        },
+        "sent": {
+          "title": "Where it was sent",
+          "text": "Every channel the invoice went out on, and when it was opened. Press Finish."
+        }
+      }
     }
   }
 }

@@ -6,6 +6,10 @@
  * payment from the page top (then Payments). The dev-only «confirm transfer» isn't a user flow: no tour.
  */
 const ROLES = ['role-accountant', 'role-admin']
+const FILTER_BAR = '[data-slot=filter-bar]'
+const FILTER_RESET = '[data-slot=filter-bar] > div:first-child > div:first-child > button:last-child'
+const SEARCH = '[data-slot=filter-bar] input[type=search]'
+const ROW_MENU = '[data-tour="inv-row-open"] button[aria-haspopup]'
 
 export const INVOICES_TOURS = [
   {
@@ -98,6 +102,208 @@ export const INVOICES_TOURS = [
       { key: 'submit', target: 'inv-record-submit', advanceOn: 'gone' },
       { key: 'payments', target: 'inv-tab-payments', advanceOn: 'route', path: '/invoices/payments' },
       { key: 'result', route: '/invoices/payments', target: 'inv-row-payment', advanceOn: 'manual' },
+    ],
+  },
+  // ─── v1.5: a tour for every invoices flow (docs/tours-inventory/invoices.md) ─────────────────────────────────────────
+  // Row ⋯ menus: the trigger of the first highlighted unpaid row (`inv-row-open`); each menu item has its own hook.
+  // Filters: as in Reports, the steps target the visible Filter Bar and advance on the URL the filters write.
+  {
+    id: 'invoices.sales',
+    ns: 'invoices',
+    key: 'sales',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/invoices'],
+    steps: [
+      { key: 'kpis', route: '/invoices', target: 'inv-kpis', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'table', target: 'inv-table', advanceOn: 'manual' },
+      { key: 'row', target: 'inv-row-open', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'invoices.purchases',
+    ns: 'invoices',
+    key: 'purchases',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/invoices/purchases'],
+    steps: [
+      { key: 'tab', route: '/invoices', target: 'inv-tab-purchases', advanceOn: 'route', path: '/invoices/purchases' },
+      { key: 'owe', target: 'inv-kpis', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'table', route: '/invoices/purchases', target: 'inv-table', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    id: 'invoices.payments',
+    ns: 'invoices',
+    key: 'payments',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: [],
+    steps: [
+      { key: 'tab', route: '/invoices', target: 'inv-tab-payments', advanceOn: 'route', path: '/invoices/payments' },
+      { key: 'direction', route: '/invoices/payments', target: FILTER_BAR, advanceOn: 'route', path: '/invoices/payments?status=in' },
+      { key: 'table', target: 'inv-table', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'open', target: 'inv-row-payment', advanceOn: 'open', selector: '[data-tour="inv-payment"]' },
+      { key: 'invoice', target: 'inv-payment', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    id: 'invoices.filter',
+    ns: 'invoices',
+    key: 'filter',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/invoices'],
+    steps: [
+      { key: 'status', route: '/invoices', target: FILTER_BAR, advanceOn: 'route', path: '/invoices?status=overdue' },
+      { key: 'period', target: FILTER_BAR, advanceOn: 'route', path: '/invoices?status=overdue&period=year' },
+      { key: 'branch', target: FILTER_BAR, advanceOn: 'route', path: '/invoices?status=overdue&period=year&branch=br-nakheel' },
+      { key: 'results', target: 'inv-table', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true, waitFor: 1500 },
+    ],
+  },
+  {
+    id: 'invoices.search',
+    ns: 'invoices',
+    key: 'search',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/invoices'],
+    steps: [
+      { key: 'search', route: '/invoices', target: SEARCH, advanceOn: 'input', match: '\\S' },
+      { key: 'results', target: 'inv-table', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // «صدّر كشف حساب» downloads the current tab as a spreadsheet, with the filters applied (1024+; dropped below).
+    id: 'invoices.export',
+    ns: 'invoices',
+    key: 'export',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/invoices', '/invoices/purchases', '/invoices/payments'],
+    steps: [
+      { key: 'period', route: '/invoices', target: FILTER_BAR, advanceOn: 'route', path: '/invoices?period=year' },
+      { key: 'export', target: 'inv-export', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'invoices.recordFromRow',
+    ns: 'invoices',
+    key: 'recordFromRow',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/invoices'],
+    steps: [
+      { key: 'menu', route: '/invoices', target: ROW_MENU, advanceOn: 'open', selector: '[data-tour="inv-row-record"]', waitFor: 10000 },
+      { key: 'record', target: 'inv-row-record', advanceOn: 'open', selector: '[data-tour="inv-record-submit"]' },
+      { key: 'amount', target: 'inv-record-amount', advanceOn: 'input', match: '\\d' },
+      { key: 'method', target: 'inv-record-method', advanceOn: 'manual' },
+      { key: 'submit', target: 'inv-record-submit', advanceOn: 'gone' },
+      { key: 'result', target: 'inv-kpis', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'invoices.sendFromRow',
+    ns: 'invoices',
+    key: 'sendFromRow',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/invoices'],
+    steps: [
+      { key: 'menu', route: '/invoices', target: ROW_MENU, advanceOn: 'open', selector: '[data-tour="inv-row-send"]', waitFor: 10000 },
+      { key: 'send', target: 'inv-row-send', advanceOn: 'open', selector: '[data-tour="inv-send-submit"]' },
+      { key: 'channels', target: 'inv-send-channels', advanceOn: 'manual' },
+      { key: 'submit', target: 'inv-send-submit', advanceOn: 'gone' },
+      { key: 'result', target: 'inv-table', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'invoices.payMada',
+    ns: 'invoices',
+    key: 'payMada',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/invoices/purchases'],
+    steps: [
+      { key: 'open', route: '/invoices/purchases', target: 'inv-row-open', advanceOn: 'click', waitFor: 10000 },
+      { key: 'pay', target: 'inv-pay', advanceOn: 'open', selector: '[data-tour="inv-pay-submit"]', waitFor: 10000 },
+      { key: 'mada', target: 'inv-pay-mada', advanceOn: 'click' },
+      { key: 'amount', target: 'inv-pay-amount', advanceOn: 'input', match: '\\d' },
+      { key: 'submit', target: 'inv-pay-submit', advanceOn: 'gone' },
+      { key: 'result', target: 'inv-payment', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'invoices.payFromRow',
+    ns: 'invoices',
+    key: 'payFromRow',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/invoices/purchases'],
+    steps: [
+      { key: 'menu', route: '/invoices/purchases', target: ROW_MENU, advanceOn: 'open', selector: '[data-tour="inv-row-pay"]', waitFor: 10000 },
+      { key: 'pay', target: 'inv-row-pay', advanceOn: 'open', selector: '[data-tour="inv-pay-submit"]' },
+      { key: 'method', target: 'inv-pay-method', advanceOn: 'manual' },
+      { key: 'submit', target: 'inv-pay-submit', advanceOn: 'gone' },
+      { key: 'result', target: 'inv-kpis', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // Row ⋯ › «نزّل PDF» opens the invoice and the browser's print window (save as PDF). Same on purchase rows.
+    id: 'invoices.pdf',
+    ns: 'invoices',
+    key: 'pdf',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/invoices/:id'],
+    steps: [
+      { key: 'menu', route: '/invoices', target: ROW_MENU, advanceOn: 'open', selector: '[data-tour="inv-row-pdf"]', waitFor: 10000 },
+      { key: 'pdf', target: 'inv-row-pdf', advanceOn: 'click' },
+      { key: 'print', target: 'inv-lines', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // Purchase row ⋯ › «شوف أمر الشراء» (purchase-orders module).
+    id: 'invoices.viewPo',
+    ns: 'invoices',
+    key: 'viewPo',
+    module: 'invoices',
+    alsoModules: ['purchase-orders'],
+    roles: ROLES,
+    minutes: 1,
+    pages: ['/invoices/purchases'],
+    steps: [
+      { key: 'menu', route: '/invoices/purchases', target: ROW_MENU, advanceOn: 'open', selector: '[data-tour="inv-row-po"]', waitFor: 10000 },
+      { key: 'po', target: 'inv-row-po', advanceOn: 'click' },
+    ],
+  },
+  {
+    id: 'invoices.detail',
+    ns: 'invoices',
+    key: 'detail',
+    module: 'invoices',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/invoices/:id'],
+    steps: [
+      { key: 'open', route: '/invoices', target: 'inv-row-open', advanceOn: 'click', waitFor: 10000 },
+      { key: 'parties', target: 'inv-parties', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'lines', target: 'inv-lines', advanceOn: 'manual' },
+      { key: 'payment', target: 'inv-payment', advanceOn: 'manual' },
+      { key: 'sent', target: 'inv-sent', advanceOn: 'manual' },
     ],
   },
 ]

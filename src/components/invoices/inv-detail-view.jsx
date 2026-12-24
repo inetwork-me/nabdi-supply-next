@@ -115,7 +115,7 @@ export function InvDetailView({ data }) {
             <AlertDescription>{t('detail.zatcaBody', { date: f.short(inv.zatcaReportedAt), time: f.time(inv.zatcaReportedAt) })}</AlertDescription>
           </Alert>
         )}
-        <div className="grid items-stretch gap-4 lg:grid-cols-3 lg:gap-6">
+        <div className="grid items-stretch gap-4 lg:grid-cols-3 lg:gap-6" data-tour="inv-parties">
           <PartyCard title={t('detail.seller')} p={data.seller} f={f} />
           <PartyCard title={t('detail.buyer')} p={data.buyer} f={f} />
           <DetailsCard data={data} f={f} />
@@ -223,7 +223,7 @@ function LinesCard({ data, f }) {
     },
   ]
   return (
-    <Card className="min-w-0 gap-4">
+    <Card className="min-w-0 gap-4" data-tour="inv-lines">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('lines.title')}</CardTitle>
         <CardDescription>

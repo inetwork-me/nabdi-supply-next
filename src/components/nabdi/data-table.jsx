@@ -51,7 +51,9 @@ function clickProps(onRowClick, row) {
   return {
     tabIndex: 0,
     onClick: (e) => {
-      // Clicks on the row's own controls (⋯ menu, checkbox, links) don't open the row.
+      // Clicks on the row's own controls (⋯ menu, checkbox, links) don't open the row. Clicks in a portal the row
+      // opened (the ⋯ menu's items) bubble here through React but aren't inside the row: ignore them too.
+      if (!e.currentTarget.contains(e.target)) return
       const hit = e.target.closest?.('button,a,input,label,[role=menuitem],[role=checkbox]')
       if (hit && hit !== e.currentTarget && e.currentTarget.contains(hit)) return
       onRowClick(row)

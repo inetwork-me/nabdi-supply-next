@@ -176,3 +176,166 @@ test('role filtering: Stock does not see the v1.4 report tours', async ({ page, 
   for (const id of ['reports.product', 'reports.ageing', 'reports.expiry']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
   await resetData(request)
 })
+
+// ─── v1.5: a tour for every reports flow (docs/tours-inventory/reports.md). As Accountant (Admin for the Stock links).
+const RL = {
+  ar: { month: 'حسب الشهر', custom: 'فترة تحددها', branch: ['الفرع', 'فرع العليا'], exBranch: 'فرع النخيل', query: 'قفازات' },
+  en: { month: 'By month', custom: 'Custom period', branch: ['Branch', 'Al Olaya branch'], exBranch: 'Al Nakheel branch', query: 'gloves' },
+}
+const wideRep = (page) => (page.viewportSize()?.width ?? 1440) >= 1024
+const stepRep = async (page, key) => {
+  await expectStep(page, key)
+  await expect(page.locator('[data-tour-host] [data-tour-explain]')).toHaveCount(0)
+}
+/** Any filter Select by its accessible name (inline at 1024+, inside the Filters sheet below). */
+async function pickByName(page, locale, name, option) {
+  if (!wideRep(page) && !(await page.getByRole('dialog', { name: L[locale].filters }).count())) {
+    await visibleTarget(page, 'rep-filters').getByRole('button', { name: L[locale].filters }).click()
+  }
+  await page.getByRole('combobox', { name, exact: true }).locator('visible=true').first().click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+}
+
+function repTour(id, body, { user = USER } = {}) {
+  for (const locale of LOCALES) {
+    test(`${id} runs every step (${locale})`, async ({ page, request }) => {
+      const errors = trackErrors(page)
+      await page.addInitScript(() => { window.print = () => { window.__printed = (window.__printed ?? 0) + 1 } })
+      await resetData(request)
+      await asUser(request, user)
+      await startFromHelp(page, locale, id)
+      await body(page, locale)
+      await expect(card(page)).toHaveAttribute('data-tour-card', 'done'), { timeout: 15000 }
+      await expect(card(page)).not.toContainText(EXPLAINED)
+      await expect.poll(async () => (await (await request.get(`/api/users/${user}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+      await card(page).locator(`button[aria-label="${locale === 'ar' ? 'إغلاق' : 'Close'}"]`).click()
+      await expect(card(page)).toHaveCount(0)
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}
+
+repTour('reports.pnl', async (page) => {
+  for (const key of ['kpis', 'charts', 'table']) {
+    await stepRep(page, key)
+    await nextAny(page)
+  }
+})
+
+repTour('reports.month', async (page, locale) => {
+  await stepRep(page, 'view')
+  await pick(page, locale, 'rep-view', RL[locale].month)
+  await closeFilters(page, locale)
+  await stepRep(page, 'table')
+  await expect(page).toHaveURL(/view=month/)
+  await nextAny(page)
+})
+
+repTour('reports.customPeriod', async (page, locale) => {
+  await stepRep(page, 'period')
+  await pick(page, locale, 'rep-period', RL[locale].custom)
+  await stepRep(page, 'from')
+  await nextAny(page)
+  await stepRep(page, 'to')
+  await nextAny(page)
+  await stepRep(page, 'apply')
+  await visibleTarget(page, 'rep-custom-apply').click()
+  await closeFilters(page, locale)
+  await stepRep(page, 'result')
+  await expect(page).toHaveURL(/period=custom/)
+  await nextAny(page)
+})
+
+repTour('reports.branch', async (page, locale) => {
+  await stepRep(page, 'branch')
+  await pickByName(page, locale, ...RL[locale].branch)
+  await closeFilters(page, locale)
+  await stepRep(page, 'figures')
+  await expect(page).toHaveURL(/branch=br-olaya/)
+  await nextAny(page)
+  if (wideRep(page)) {
+    await expectStep(page, 'reset')
+    await page.locator('[data-slot=filter-bar]:visible > div:first-child > div:first-child > button:last-child').click()
+    await expect(page).not.toHaveURL(/branch=/)
+  }
+})
+
+repTour('reports.search', async (page, locale) => {
+  await stepRep(page, 'search')
+  await page.locator('[data-slot=filter-bar] input[type=search]:visible').first().fill(RL[locale].query)
+  await expect(page).toHaveURL(/[?&]q=/)
+  await nextAny(page)
+  await stepRep(page, 'table')
+  await nextAny(page)
+})
+
+repTour('reports.exportPdf', async (page, locale) => {
+  await stepRep(page, 'export')
+  await visibleTarget(page, 'rep-export').click()
+  await stepRep(page, 'format')
+  await visibleTarget(page, 'rep-export-pdf').click()
+  await stepRep(page, 'dates')
+  await nextAny(page)
+  await stepRep(page, 'branch')
+  await visibleTarget(page, 'rep-export-branch').click()
+  await page.getByRole('option', { name: RL[locale].exBranch, exact: true }).click()
+  await stepRep(page, 'download')
+  const popup = page.waitForEvent('popup')
+  await visibleTarget(page, 'rep-export-submit').click()
+  const tab = await popup
+  await expect(tab).toHaveURL(/print=1/)
+  await tab.close()
+})
+
+repTour('reports.print', async (page) => {
+  await stepRep(page, 'doc')
+  await nextAny(page)
+  await stepRep(page, 'print')
+  await visibleTarget(page, 'rep-print').click()
+  await expect.poll(() => page.evaluate(() => window.__printed ?? 0)).toBeGreaterThan(0)
+  await stepRep(page, 'back')
+  await visibleTarget(page, 'rep-print-back').click()
+  await expect(page).toHaveURL(/\/reports$/)
+})
+
+repTour('reports.viewInStock', async (page) => {
+  await stepRep(page, 'menu')
+  await page.locator('[data-tour="rep-row-first"]:visible button[aria-haspopup]').first().click()
+  await stepRep(page, 'stock')
+  await visibleTarget(page, 'rep-view-stock').click()
+  await expect(page).toHaveURL(/\/stock\/products\//, { timeout: 30000 })
+}, { user: ROLE_USER['role-admin'] })
+
+repTour('reports.viewBatch', async (page) => {
+  await stepRep(page, 'tab')
+  await visibleTarget(page, 'rep-tab-ageing').click()
+  await stepRep(page, 'menu')
+  await page.locator('[data-tour="rep-ageing-row"]:visible button[aria-haspopup]').first().click()
+  await stepRep(page, 'batch')
+  await visibleTarget(page, 'rep-view-batch').click()
+  await expect(page).toHaveURL(/\/stock\/batches/, { timeout: 30000 })
+}, { user: ROLE_USER['role-admin'] })
+
+repTour('reports.expiryByBatch', async (page) => {
+  await stepRep(page, 'tab')
+  await visibleTarget(page, 'rep-tab-expiry').click()
+  await stepRep(page, 'menu')
+  await page.locator('[data-tour="rep-expiry-row"]:visible button[aria-haspopup]').first().click()
+  await stepRep(page, 'byBatch')
+  await visibleTarget(page, 'rep-expiry-by-batch').click()
+  await expect(page).toHaveURL(/\/reports\/products\//, { timeout: 30000 })
+  await expect(visibleTarget(page, 'rep-product-kpis')).toBeVisible({ timeout: 30000 })
+  await stepRep(page, 'kpis')
+  await nextAny(page)
+})
+
+test('role filtering: the Stock links tours are Admin only', async ({ page, request }) => {
+  await resetData(request)
+  await asUser(request, USER)
+  await page.goto('/en/help')
+  await expect(page.locator('[data-tour="help-tours-card"]')).toBeVisible()
+  await expect(page.locator('[data-tour-row="reports.pnl"]')).toHaveCount(1)
+  for (const id of ['reports.viewInStock', 'reports.viewBatch']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  await resetData(request)
+})

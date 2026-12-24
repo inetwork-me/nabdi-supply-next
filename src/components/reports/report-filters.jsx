@@ -59,11 +59,11 @@ export function PeriodDialog({ open, onOpenChange, initial, today, onApply, f })
           <div className="grid gap-4 sm:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="rp-from">{t('export.from')}</FieldLabel>
-              <DateField id="rp-from" value={from} onChange={setFrom} today={today} maxDate={today} aria-label={t('export.from')} />
+              <DateField id="rp-from" data-tour="rep-custom-from" value={from} onChange={setFrom} today={today} maxDate={today} aria-label={t('export.from')} />
             </Field>
             <Field>
               <FieldLabel htmlFor="rp-to">{t('export.to')}</FieldLabel>
-              <DateField id="rp-to" value={to} onChange={setTo} today={today} maxDate={today} minDate={from} invalid={!!error} aria-label={t('export.to')} />
+              <DateField id="rp-to" data-tour="rep-custom-to" value={to} onChange={setTo} today={today} maxDate={today} minDate={from} invalid={!!error} aria-label={t('export.to')} />
             </Field>
           </div>
           {error && (
@@ -76,7 +76,7 @@ export function PeriodDialog({ open, onOpenChange, initial, today, onApply, f })
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             {t('actions.cancel')}
           </Button>
-          <Button type="button" disabled={!from || !to || !!error} onClick={() => onApply({ from, to })}>
+          <Button type="button" disabled={!from || !to || !!error} onClick={() => onApply({ from, to })} data-tour="rep-custom-apply">
             {t('actions.apply_proposed')}
           </Button>
         </ResponsiveDialogFooter>
