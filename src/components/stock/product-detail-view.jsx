@@ -111,7 +111,7 @@ function ProductInner({ data }) {
         primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(p.id) }}
       />
 
-      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+      <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="stock-product-kpis">
         <StatCard
           label={t('product.kpi.available')} icon="calendar-tick" trend="up" value={f.n(k.available)}
           delta={k.received30 ? `+${f.n(k.received30)}` : undefined}
@@ -162,11 +162,11 @@ function ProductInner({ data }) {
             ))}
           </ListRows>
           <ActionGroup className="mt-auto">
-            <Button variant="outline" onClick={() => router.push(`/listings?sheet=new&product=${encodeURIComponent(p.id)}`)}>
+            <Button variant="outline" onClick={() => router.push(`/listings?sheet=new&product=${encodeURIComponent(p.id)}`)} data-tour="stock-list-discount">
               <Icon name="discount-shape" size={16} />
               {t('product.assistant.listAtDiscount')}
             </Button>
-            <Button onClick={() => router.push(rfqHref)}>
+            <Button onClick={() => router.push(rfqHref)} data-tour="stock-request-quotes">
               <Icon name="document-text" size={16} />
               {t('product.assistant.requestQuotes', { qty: f.n(a.suggestedQty ?? 0), unit: u(a.suggestedQty ?? 0) })}
             </Button>
@@ -174,12 +174,12 @@ function ProductInner({ data }) {
         </Card>
       </div>
 
-      <TableCard>
+      <TableCard data-tour="stock-product-batches">
         <CardHeader>
           <CardTitle>{t('product.batches.title')}</CardTitle>
           <CardDescription>{t('product.batches.subtitle')}</CardDescription>
           <CardAction>
-            <Button variant="outline" size="sm" onClick={() => actions.addBatch(p.id)}>
+            <Button variant="outline" size="sm" onClick={() => actions.addBatch(p.id)} data-tour="stock-product-add-batch">
               <Icon name="add" size={16} />
               {t('actions.addBatch')}
             </Button>
