@@ -18,7 +18,8 @@ export async function asUser(request, userId) {
 }
 
 /** The visible tour card (not the pill). */
-export const card = (page) => page.locator('[data-tour-host] [data-tour-card]')
+// Visible only: after a language switch Next keeps the old locale's page (and its tour card) hidden in <Activity>.
+export const card = (page) => page.locator('[data-tour-host] [data-tour-card]').locator('visible=true')
 export const visibleTarget = (page, id) => page.locator(`[data-tour="${id}"]:visible`).first()
 
 /** Start a tour from Help › Guided tours. */

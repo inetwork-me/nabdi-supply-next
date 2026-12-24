@@ -376,8 +376,12 @@ function TourRunner({ run, tour, set, end }) {
     const next = tour.steps[run.i + 1]
     const nextSel = next?.target ? targetSelector(next.target) : null
     const avoidSel = step.avoid ? targetSelector(step.avoid) : null
+    // A step with its own `route` counts its `path` only once the user has been on that route: started from the
+    // page the step should end on (Help › tours → a step that ends on /help), it must not finish before it began.
+    let arrived = !step.route
     const tick = () => {
-      if (step.advanceOn === 'route' && matchRoute(live.current.pathname, window.location.search, step.path)) return go(1)
+      if (!arrived && matchRoute(live.current.pathname, window.location.search, step.route)) arrived = true
+      if (step.advanceOn === 'route' && arrived && matchRoute(live.current.pathname, window.location.search, step.path)) return go(1)
       if (step.advanceOn === 'open' && find(step.selector)) return go(1)
       const el = sel ? find(sel) : null
       const layers = openLayers(el)
