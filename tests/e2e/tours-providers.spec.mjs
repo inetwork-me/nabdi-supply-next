@@ -229,7 +229,7 @@ async function begin(page, request, locale, id, user = USER) {
 async function pickFilter(page, id, name) {
   const button = page.locator('[data-slot="filter-bar"][class~="lg:hidden"] button[aria-haspopup="dialog"]:visible')
   await expect(page.locator(`[data-tour="${id}"]:visible`).or(button).first()).toBeVisible()
-  if (await button.count()) await page.locator('[data-slot="filter-bar"][class~="lg:hidden"] button[aria-haspopup="dialog"]:visible').click()
+  if (!(await page.locator(`[data-tour="${id}"]:visible`).count())) await page.locator('[data-slot="filter-bar"][class~="lg:hidden"] button[aria-haspopup="dialog"]:visible').click()
   await page.locator(`[data-tour="${id}"]:visible`).first().click()
   await page.getByRole('option', { name, exact: true }).click()
 }
