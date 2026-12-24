@@ -104,15 +104,19 @@ export function tourAccess(tour, env) {
 export const tourAvailable = (tour, env) => tourAccess(tour, env) === 'ok'
 
 /** Every available tour, grouped by module in registry order (Help › Guided tours). */
+/** Help list group of the app-wide tours (`shell: true`), listed first (v1.5). */
+export const SHELL_GROUP = 'shell'
+
 export function toursByModule(all, env) {
   const out = []
   for (const t of all) {
     if (!tourAvailable(t, env)) continue
-    const g = out.find((x) => x.module === t.module)
+    const key = t.shell ? SHELL_GROUP : t.module
+    const g = out.find((x) => x.module === key)
     if (g) g.tours.push(t)
-    else out.push({ module: t.module, tours: [t] })
+    else out.push({ module: key, tours: [t] })
   }
-  return out
+  return [...out.filter((g) => g.module === SHELL_GROUP), ...out.filter((g) => g.module !== SHELL_GROUP)]
 }
 
 /** The tour a Help article's «وريني في النظام» starts (even when the role can't: the card then says so). */

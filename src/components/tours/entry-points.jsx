@@ -28,12 +28,12 @@ import {
 import { ListRow, ListRows } from '@/components/supply/list-row'
 import { NAV_GROUPS } from '@/components/supply/nav-config'
 import { useTours, useTourText } from './tour-host'
-import { sectionOf } from './logic'
+import { SHELL_GROUP, sectionOf } from './logic'
 import { TOURS } from './registry'
 
 const NAV = NAV_GROUPS.flatMap((g) => g.items)
 const moduleLabel = (m, locale) => NAV.find((i) => i.module === m)?.label?.[locale] ?? m
-const moduleIcon = (m) => NAV.find((i) => i.module === m)?.icon ?? 'routing-2'
+const moduleIcon = (m) => (m === SHELL_GROUP ? 'global' : NAV.find((i) => i.module === m)?.icon ?? 'routing-2')
 
 /** The intro tour (flow 1, Dashboard). Until it exists, the first tour the role can run. */
 export const INTRO_TOUR = 'dashboard.read'
@@ -238,7 +238,7 @@ export function ToursCard({ bare = false, onStart, initialModule = 'all' }) {
           </FilterChip>
           {groups.map((g) => (
             <FilterChip key={g.module} selected={only === g.module} aria-pressed={only === g.module} onSelectedChange={() => setOnly(g.module)}>
-              {moduleLabel(g.module, locale)}
+              {g.module === SHELL_GROUP ? t('quickTourShell') : moduleLabel(g.module, locale)}
             </FilterChip>
           ))}
         </div>
@@ -248,7 +248,7 @@ export function ToursCard({ bare = false, onStart, initialModule = 'all' }) {
           <section key={g.module} aria-labelledby={`tours-${g.module}`} className="flex flex-col gap-1">
             <h3 id={`tours-${g.module}`} className="flex items-center gap-2 type-label text-muted-foreground">
               <Icon name={moduleIcon(g.module)} size={16} />
-              {moduleLabel(g.module, locale)}
+              {g.module === SHELL_GROUP ? t('quickTourShell') : moduleLabel(g.module, locale)}
             </h3>
             <ListRows>
               {g.tours.map((tour) => (

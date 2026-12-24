@@ -151,6 +151,10 @@ describe('roles and access', () => {
     expect(ids(quickTourGroups(list, env('role-admin'), '/rfq/incoming')).here).toEqual(['rfq.offer'])
     expect(ids(quickTourGroups(list, env('role-admin'), '/rfq/RFQ-1448-059')).here).toEqual(['rfq.detail'])
     expect(ids(quickTourGroups(list, env('role-admin'), '/help'))).toEqual({ here: ['help.topics'], module: [], shell: ['help.branch'] })
+    // Help › tours list: app-wide tours are a group of their own, first.
+    expect(toursByModule(list, env('role-admin')).map((g) => [g.module, g.tours.map((t) => t.id)])).toEqual([
+      ['shell', ['help.branch']], ['rfq', ['rfq.send', 'rfq.detail', 'rfq.offer', 'rfq.filter']], ['help', ['help.topics']],
+    ])
   })
   it('prefers exact pages over :id patterns on the quick tour', () => {
     const list = [T({ id: 'so.accept', pages: ['/so', '/so/:id'] }), T({ id: 'so.ship', pages: ['/so/in-progress'] })]
