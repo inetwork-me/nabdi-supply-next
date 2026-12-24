@@ -153,7 +153,7 @@ export function ProvidersListView({ data }) {
   if (tab === 'directory') {
     controls.push(
       <ResponsiveSelect
-        key="cv" aria-label={t('filters.coversMine')} title={t('filters.coversMine')} value={query.get('covers')} onValueChange={(v) => query.set({ covers: v })}
+        key="cv" data-tour="prov-filter-covers" aria-label={t('filters.coversMine')} title={t('filters.coversMine')} value={query.get('covers')} onValueChange={(v) => query.set({ covers: v })}
         options={[{ value: '1', label: t('filters.coversMine') }, { value: '0', label: t('filters.allProviders_proposed') }]}
       />,
     )
@@ -161,11 +161,11 @@ export function ProvidersListView({ data }) {
     const statuses = tab === 'suppliers' ? SUPPLIER_STATUSES : BUYER_STATUSES
     controls.push(
       <ResponsiveSelect
-        key="p" aria-label={t('filters.periodLabel_proposed')} title={t('filters.periodLabel_proposed')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
+        key="p" data-tour="prov-filter-period" aria-label={t('filters.periodLabel_proposed')} title={t('filters.periodLabel_proposed')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
         options={PERIODS.map((p) => ({ value: p, label: t(`filters.period.${p === 'm6' ? 'm6' : `${p}_proposed`}`) }))}
       />,
       <ResponsiveSelect
-        key="s" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
+        key="s" data-tour="prov-filter-status" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
         options={[{ value: 'all', label: t('filters.allStatuses') }, ...statuses.map((s) => ({ value: s, label: t(`status.${s}`) }))]}
       />,
     )
@@ -200,7 +200,7 @@ export function ProvidersListView({ data }) {
                 <DataTable
                   columns={columns} rows={pg.rows} caption={t(`tabs.${tab}`)}
                   rowHref={href} rowLabel={(r) => f.pick(r.name)}
-                  rowTour={(r) => (tab === 'suppliers' ? (r.preferred ? undefined : 'prov-row-regular') : tab === 'buyers' ? (r.alsoSupplier ? undefined : 'prov-row-buyer') : 'prov-row-directory')}
+                  rowTour={(r) => (tab === 'suppliers' ? (r.preferred ? 'prov-row-preferred' : 'prov-row-regular') : tab === 'buyers' ? (r.alsoSupplier ? undefined : 'prov-row-buyer') : 'prov-row-directory')}
                   actionsHeader={t('table.actions_proposed')}
                   rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}
                 />
@@ -266,7 +266,7 @@ function Kpis({ data, f, periodText }) {
     ]
   }
   return (
-    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="prov-kpis">
       {cards.map((c) => (
         <StatCard key={c.label} label={c.label} icon={c.icon} value={c.value} delta={c.delta} tone={c.tone ?? 'secondary'} caption={c.caption} data-tour={c.tour} />
       ))}

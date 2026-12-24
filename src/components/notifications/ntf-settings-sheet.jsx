@@ -83,7 +83,7 @@ function SettingsForm({ initial, canEdit, showAssistant, onDone }) {
             <AlertDescription>{t('sheet.readOnlyNote_proposed')}</AlertDescription>
           </Alert>
         )}
-        <fieldset className="flex flex-col gap-4" disabled={ro}>
+        <fieldset className="flex flex-col gap-4" disabled={ro} data-tour="ntf-prefs-types">
           <legend className="mb-4 type-label text-foreground">{t('sheet.whatLegend')}</legend>
           {shown.map((k) => (
             <ChoiceRow
@@ -128,6 +128,7 @@ function SettingsForm({ initial, canEdit, showAssistant, onDone }) {
         <ChoiceRow
           control="switch"
           label={t('sheet.quiet')}
+          controlProps={{ 'data-tour': 'ntf-prefs-quiet' }}
           description={t('sheet.quietHint', { from: clock(initial.quietHours.from), to: clock(initial.quietHours.to) })}
           checked={quiet}
           disabled={ro}
@@ -136,12 +137,12 @@ function SettingsForm({ initial, canEdit, showAssistant, onDone }) {
       </ResponsiveDialogBody>
       <ResponsiveDialogFooter>
         {ro ? (
-          <Button type="button" variant="outline" onClick={onDone}>
+          <Button type="button" variant="outline" onClick={onDone} data-tour="ntf-prefs-close">
             {t('actions.close_proposed')}
           </Button>
         ) : (
           [
-            <Button key="c" type="button" variant="outline" onClick={onDone}>
+            <Button key="c" type="button" variant="outline" onClick={onDone} data-tour="ntf-prefs-close">
               {t('actions.cancel')}
             </Button>,
             <Button key="s" type="submit" loading={pending} disabled={pending} data-tour="ntf-prefs-save">

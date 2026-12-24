@@ -10,6 +10,8 @@
 const BRANCHES_TABLE = '[data-slot="settings-panel"] [data-slot="data-table"]'
 const USER_ROW_MENU = '[data-tour="set-user-row"] [aria-haspopup]'
 const INVITED_ROW_MENU = '[data-tour="set-invited-row"] [aria-haspopup]'
+const USERS_TABLE = '[data-slot="settings-panel"] [data-slot="data-table"]'
+const ROLES_LIST = '[data-slot="settings-panel"] [data-slot="list-rows"]'
 
 export const SETTINGS_TOURS = [
   {
@@ -154,6 +156,125 @@ export const SETTINGS_TOURS = [
       { key: 'iban', target: 'set-pay-iban', advanceOn: 'manual' },
       { key: 'save', target: 'set-save', advanceOn: 'click' },
       { key: 'result', target: 'set-pay-methods', advanceOn: 'manual' },
+    ],
+  },
+  // v1.5: every other Settings flow gets its own tour (docs/tours-inventory/settings.md).
+  {
+    id: 'settings.sections',
+    ns: 'settings',
+    key: 'sections',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings', '/settings/company'],
+    articles: [],
+    steps: [
+      { key: 'nav', route: '/settings/company', target: '[data-slot="section-nav"]', advanceOn: 'manual' },
+      { key: 'users', target: '[data-slot="section-nav"]', advanceOn: 'route', path: '/settings/users' },
+      { key: 'result', route: '/settings/users', target: '[data-slot="settings-panel"]', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.logo',
+    ns: 'settings',
+    key: 'logo',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings/company'],
+    articles: ['art-001'],
+    steps: [
+      // The button opens the device's file picker, which a tour can't follow: the step explains it.
+      { key: 'button', route: '/settings/company', target: 'set-logo', advanceOn: 'manual' },
+      { key: 'print', target: 'set-co-docs', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.documents',
+    ns: 'settings',
+    key: 'documents',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings/company'],
+    articles: [],
+    steps: [
+      { key: 'docs', route: '/settings/company', target: 'set-co-docs', advanceOn: 'click' },
+      { key: 'save', target: 'set-save', advanceOn: 'click' },
+      { key: 'result', target: 'set-co-docs', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.cancel',
+    ns: 'settings',
+    key: 'cancel',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings/company', '/settings/payment', '/settings/assistant'],
+    articles: [],
+    steps: [
+      { key: 'edit', route: '/settings/company', target: 'set-co-name', advanceOn: 'input', match: '\\S' },
+      { key: 'cancel', target: 'set-cancel', advanceOn: 'click' },
+      { key: 'result', target: 'set-co-name', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.branchList',
+    ns: 'settings',
+    key: 'branchList',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings/branches'],
+    articles: ['art-004'],
+    steps: [
+      { key: 'table', route: '/settings/branches', target: BRANCHES_TABLE, advanceOn: 'manual' },
+      { key: 'card', target: 'set-branch-modules', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.users',
+    ns: 'settings',
+    key: 'users',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 2,
+    pages: ['/settings/users'],
+    articles: ['art-003'],
+    steps: [
+      { key: 'table', route: '/settings/users', target: USERS_TABLE, advanceOn: 'manual' },
+      { key: 'pager', target: 'set-users-pager', advanceOn: 'route', path: '/settings/users?page=2' },
+      { key: 'roles', route: '/settings/users?page=2', target: ROLES_LIST, advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.vatPrices',
+    ns: 'settings',
+    key: 'vatPrices',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings/payment'],
+    articles: ['art-049'],
+    steps: [
+      { key: 'switches', route: '/settings/payment', target: 'set-pay-vat-switches', advanceOn: 'click' },
+      { key: 'save', target: 'set-save', advanceOn: 'click' },
+      { key: 'result', target: 'set-pay-vat-switches', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'settings.invoiceNumbers',
+    ns: 'settings',
+    key: 'invoiceNumbers',
+    module: 'settings',
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: ['/settings/payment'],
+    articles: [],
+    steps: [
+      { key: 'prefix', route: '/settings/payment', target: 'set-pay-prefix', advanceOn: 'manual' },
+      { key: 'next', target: 'set-pay-next', advanceOn: 'manual' },
     ],
   },
 ]

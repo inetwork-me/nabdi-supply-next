@@ -167,3 +167,88 @@ test('role filtering: Stock does not see notifications.prefs', async ({ page, re
   await expect(page.locator('[data-tour-row="notifications.prefs"]')).toHaveCount(0)
   await resetData(request)
 })
+
+// v1.5: every other Notifications flow (docs/tours-inventory/notifications.md).
+async function begin(page, request, locale, id, user) {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, user)
+  await startFromHelp(page, locale, id)
+  return errors
+}
+async function finishAs(page, request, locale, user, id) {
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect.poll(() => done(request, user, id)).not.toBeNull()
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+}
+const STOCK = ROLE_USER['role-stock']
+const ADMIN = ROLE_USER['role-admin']
+
+for (const locale of LOCALES) {
+  test(`notifications.markAll runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'notifications.markAll', STOCK)
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'ntf-tab-orders').click()
+    await expectStep(page, 'mark')
+    await expect(page).toHaveURL(/\/notifications\/orders/)
+    await expect(visibleTarget(page, 'ntf-mark-all')).toBeEnabled()
+    await visibleTarget(page, 'ntf-mark-all').click()
+    await expectStep(page, 'result')
+    await expect(visibleTarget(page, 'ntf-list').locator('[data-unread]')).toHaveCount(0)
+    await nextAny(page)
+    await finishAs(page, request, locale, STOCK, 'notifications.markAll')
+    // the other tabs are still unread
+    await page.goto(`/${locale}/notifications/stock`)
+    await expect(visibleTarget(page, 'ntf-list').locator('[data-unread]').first()).toBeVisible()
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`notifications.channels runs every step as Stock (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'notifications.channels', STOCK)
+    await expectStep(page, 'card')
+    await nextAny(page)
+    await expectStep(page, 'edit')
+    await nextAny(page)
+    await finishAs(page, request, locale, STOCK, 'notifications.channels')
+    expect(errors).toEqual([])
+  })
+
+  for (const [who, user] of [['Stock', STOCK], ['Admin', ADMIN]]) {
+    test(`notifications.viewSettings runs every step as ${who} (${locale})`, async ({ page, request }) => {
+      const errors = await begin(page, request, locale, 'notifications.viewSettings', user)
+      await expectStep(page, 'open')
+      await visibleTarget(page, 'ntf-settings').click()
+      await expectStep(page, 'types')
+      await nextAny(page)
+      await expectStep(page, 'channels')
+      await nextAny(page)
+      await expectStep(page, 'close')
+      // the sheet footer can sit under the Next dev badge
+      await visibleTarget(page, 'ntf-prefs-close').dispatchEvent('click')
+      await finishAs(page, request, locale, user, 'notifications.viewSettings')
+      await expect(page.locator('[data-tour="ntf-prefs-close"]')).toHaveCount(0)
+      expect(errors).toEqual([])
+    })
+  }
+
+  for (const [id, step, hook] of [['notifications.types', 'types', '[data-tour="ntf-prefs-types"] [role=switch]'], ['notifications.quiet', 'quiet', '[data-tour="ntf-prefs-quiet"]']]) {
+    test(`${id} runs every step as Admin (${locale})`, async ({ page, request }) => {
+      const errors = await begin(page, request, locale, id, ADMIN)
+      await expectStep(page, 'open')
+      await visibleTarget(page, 'ntf-settings').click()
+      await expectStep(page, step)
+      await page.locator(`${hook}:visible`).last().click()
+      await expectStep(page, 'save')
+      const saved = page.waitForResponse((r) => r.url().includes('/api/actions/notifications/settings') && r.ok())
+      await visibleTarget(page, 'ntf-prefs-save').dispatchEvent('click')
+      await saved
+      await expectStep(page, 'result')
+      await nextAny(page)
+      await finishAs(page, request, locale, ADMIN, id)
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}

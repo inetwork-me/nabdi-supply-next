@@ -48,7 +48,7 @@ export function TopicView({ data }) {
         </div>
         <aside className="flex min-w-0 flex-col">
           <HelpBar
-            title={t('article.helpBarTitle')} subtitle={t('article.helpBarBody')} className="max-w-none"
+            title={t('article.helpBarTitle')} subtitle={t('article.helpBarBody')} className="max-w-none" data-tour="help-bar"
             onClick={() => overlay.open({ topic: single?.id })}
           />
         </aside>

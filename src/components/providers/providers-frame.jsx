@@ -38,7 +38,7 @@ export function ProvidersPageTop({ tab, onExport, onInvite }) {
     <PageHeader
       title={t('title')}
       actions={[
-        <Button key="e" variant="outline" onClick={onExport} disabled={!onExport}>
+        <Button key="e" variant="outline" onClick={onExport} disabled={!onExport} data-tour="prov-export">
           <Icon name="document-download" size={16} />
           {t('actions.exportList')}
         </Button>,

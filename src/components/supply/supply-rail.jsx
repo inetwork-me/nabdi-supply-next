@@ -37,14 +37,14 @@ export function SupplyRail({ hiddenModules = [], onExpand, canExpand = true, use
         <ProviderTile logo={providerLogo} />
         {canExpand && (
           <SimpleTooltip label={SHELL_T.expand[locale]} side={endSide}>
-            <Button variant="ghost" size="icon-sm" aria-label={SHELL_T.expand[locale]} aria-expanded={false} onClick={onExpand} className="text-muted-foreground">
+            <Button variant="ghost" size="icon-sm" aria-label={SHELL_T.expand[locale]} aria-expanded={false} onClick={onExpand} className="text-muted-foreground" data-tour="shell-expand">
               <Icon name="sidebar-left" size={16} />
             </Button>
           </SimpleTooltip>
         )}
       </div>
 
-      <nav aria-label={SHELL_T.nav[locale]} className="-mx-3 flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto px-3">
+      <nav aria-label={SHELL_T.nav[locale]} className="-mx-3 flex min-h-0 flex-1 flex-col items-center gap-4 overflow-y-auto px-3" data-tour="shell-nav">
         {groups.map((g) => (
           <div key={g.key} role="group" aria-label={g.label[locale]} className="flex flex-col items-center gap-0.5">
             {g.items.map((i) => (
@@ -65,6 +65,7 @@ export function SupplyRail({ hiddenModules = [], onExpand, canExpand = true, use
             <button
               type="button"
               aria-label={`${SHELL_T.accountMenu[locale]} · ${p(user.name)}`}
+              data-tour="shell-user"
               className="rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
               <Avatar size="sm">

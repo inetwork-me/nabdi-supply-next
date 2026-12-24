@@ -201,6 +201,324 @@
           "text": "Related articles take you on to others on the same topic."
         }
       }
+    },
+    "popular": {
+      "title": "Open a popular article",
+      "summary": "Open an article from Popular: under the search in one tap. Changes nothing in the data.",
+      "done": "You opened the article. Popular changes with what users search for.",
+      "steps": {
+        "chips": {
+          "title": "Popular:",
+          "text": "Press any of the articles under the search."
+        },
+        "read": {
+          "title": "The article",
+          "text": "This is the full article. Below it, tell us if it helped."
+        }
+      }
+    },
+    "faq": {
+      "title": "Read an answer from Top questions",
+      "summary": "Open a question in Top questions, read the answer, then the full article. Changes nothing in the data.",
+      "done": "You read the answer and the article. See all questions lists every article.",
+      "steps": {
+        "question": {
+          "title": "Top questions",
+          "text": "Press any question to open its answer."
+        },
+        "read": {
+          "title": "Read the full article",
+          "text": "Press Read the full article under the answer.",
+          "missing": "You closed the answer. Open any question to see Read the full article."
+        },
+        "article": {
+          "title": "The article",
+          "text": "This is the full article."
+        }
+      }
+    },
+    "allQuestions": {
+      "title": "See all questions",
+      "summary": "Open every Help article, grouped by topic. Changes nothing in the data.",
+      "done": "You saw every article. Press any one to read it.",
+      "steps": {
+        "all": {
+          "title": "See all questions",
+          "text": "Press See all questions."
+        },
+        "list": {
+          "title": "All articles",
+          "text": "Each topic with its articles below it."
+        }
+      }
+    },
+    "clearSearch": {
+      "title": "Clear the search",
+      "summary": "Search Help, then clear the search to go back to the Help home. Changes nothing in the data.",
+      "done": "You’re back on the Help home with topics and questions.",
+      "steps": {
+        "search": {
+          "title": "Search",
+          "text": "Type a word in the search and press Enter."
+        },
+        "clear": {
+          "title": "Clear search",
+          "text": "Press × at the end of the search field."
+        },
+        "result": {
+          "title": "Back",
+          "text": "The topics and questions are back."
+        }
+      }
+    },
+    "noResults": {
+      "title": "Open a ticket when nothing is found",
+      "summary": "When your search finds nothing, open a support ticket from the same page. Sends a real ticket on the demo data.",
+      "done": "Your ticket reached the Nabdi team; find it in My tickets on the Help page.",
+      "steps": {
+        "search": {
+          "title": "Search for something missing",
+          "text": "Type a word with no article, for example zzz, and press Enter."
+        },
+        "ticket": {
+          "title": "Open a support ticket",
+          "text": "Nothing found. Press Open a support ticket."
+        },
+        "topic": {
+          "title": "Topic",
+          "text": "Choose the ticket’s topic."
+        },
+        "problem": {
+          "title": "What’s the problem?",
+          "text": "Write what you were looking for, then press Next."
+        },
+        "send": {
+          "title": "Send",
+          "text": "Press Send ticket."
+        }
+      }
+    },
+    "contact": {
+      "title": "Talk to the Nabdi team",
+      "summary": "See the support hours and how to reach the Nabdi team by WhatsApp, phone or email. The tour sends nothing.",
+      "done": "You know how to reach the Nabdi team. Message us, Call and Send open on your device.",
+      "steps": {
+        "contact": {
+          "title": "Talk to the Nabdi team",
+          "text": "Here are the support hours, Message us on WhatsApp, Call, and Send an email. Press Next."
+        },
+        "ticket": {
+          "title": "Open a support ticket",
+          "text": "For a written reply, open a ticket here."
+        }
+      }
+    },
+    "tickets": {
+      "title": "Follow your tickets",
+      "summary": "See the support tickets you opened and the status of each. Changes nothing in the data.",
+      "done": "You know where to follow your tickets. Replies reach you on the channel you chose in the ticket.",
+      "steps": {
+        "tickets": {
+          "title": "My tickets",
+          "text": "Each ticket with its number, last reply and status. Press Next."
+        },
+        "new": {
+          "title": "Open a ticket",
+          "text": "Open a new ticket here."
+        }
+      }
+    },
+    "feedbackNo": {
+      "title": "Tell us an article didn’t help",
+      "summary": "Answer No on an article and open a ticket from the same place, with an attachment. Sends a real vote and ticket on the demo data.",
+      "done": "We got your feedback and your ticket. Find it in My tickets.",
+      "steps": {
+        "read": {
+          "title": "The article",
+          "text": "Read the article, then press Next."
+        },
+        "no": {
+          "title": "Was this article helpful?",
+          "text": "Press No.",
+          "missing": "You already answered for this article."
+        },
+        "ticket": {
+          "title": "Want to talk to us? Open a ticket",
+          "text": "Press Want to talk to us? Open a ticket."
+        },
+        "topic": {
+          "title": "Topic",
+          "text": "The topic comes from the article. Change it if you like, then press Next."
+        },
+        "problem": {
+          "title": "What’s the problem?",
+          "text": "Write what the article was missing, then press Next."
+        },
+        "attach": {
+          "title": "Attach a photo or file",
+          "text": "You can attach up to 3 files, under 5 MB each. Press Next."
+        },
+        "send": {
+          "title": "Send",
+          "text": "Press Send ticket."
+        }
+      }
+    },
+    "articleTicket": {
+      "title": "Open a ticket from an article",
+      "summary": "Open a support ticket from Didn’t find your answer? next to the article, with the topic picked. Nothing is sent unless you send it yourself.",
+      "done": "The ticket is open with the topic picked. Write the problem and press Send ticket.",
+      "steps": {
+        "bar": {
+          "title": "Didn’t find your answer?",
+          "text": "Press Didn’t find your answer?."
+        },
+        "topic": {
+          "title": "Topic",
+          "text": "The topic comes from the article you were reading."
+        }
+      }
+    },
+    "shellNav": {
+      "title": "Move around with the sidebar",
+      "summary": "Go to any section from the sidebar. Changes nothing in the data.",
+      "done": "You’re in the section. The sidebar shows where you are, and the numbers next to sections are what’s waiting for you.",
+      "steps": {
+        "nav": {
+          "title": "The sidebar",
+          "text": "Press any section in the sidebar."
+        },
+        "page": {
+          "title": "The section",
+          "text": "The section opens here."
+        }
+      }
+    },
+    "shellCollapse": {
+      "title": "Collapse and expand the sidebar",
+      "summary": "Fold the sidebar to icons for more room, then bring it back. Changes nothing in the data.",
+      "done": "You can collapse and expand the sidebar. On smaller screens it opens over the page.",
+      "steps": {
+        "collapse": {
+          "title": "Collapse sidebar",
+          "text": "Press Collapse sidebar next to the company name."
+        },
+        "expand": {
+          "title": "Expand sidebar",
+          "text": "Press Expand sidebar to bring the full sidebar back."
+        },
+        "result": {
+          "title": "The full sidebar",
+          "text": "The sidebar is back with the section names."
+        }
+      }
+    },
+    "shellSearch": {
+      "title": "Jump to any page from search",
+      "summary": "Type a page name in the search at the top and go straight there. Changes nothing in the data.",
+      "done": "You’re on the page. Open the search any time with ⌘K or Ctrl K.",
+      "steps": {
+        "search": {
+          "title": "Search",
+          "text": "Type a page name in the search at the top, for example Invoices.",
+          "missing": "On smaller screens press ⌘K or Ctrl K to open the search."
+        },
+        "type": {
+          "title": "Type",
+          "text": "Keep typing until the page shows, then press Next."
+        },
+        "pick": {
+          "title": "Pick the page",
+          "text": "Press the page in the list."
+        },
+        "page": {
+          "title": "The page",
+          "text": "The page you picked is open."
+        }
+      }
+    },
+    "shellLanguage": {
+      "title": "Change the language",
+      "summary": "Switch between Arabic and English and stay on the same page. Changes nothing in the data.",
+      "done": "The language changed. Press the same button at the top to switch back.",
+      "steps": {
+        "switch": {
+          "title": "العربية",
+          "text": "Press العربية at the top."
+        },
+        "result": {
+          "title": "Now in English",
+          "text": "The same page is now in English, and the button at the top says العربية."
+        }
+      }
+    },
+    "shellBell": {
+      "title": "Open notifications from the bell",
+      "summary": "Open notifications from the bell at the top; a red dot means something new. Changes nothing in the data.",
+      "done": "You opened your notifications. Press any one to go to its page.",
+      "steps": {
+        "bell": {
+          "title": "The bell",
+          "text": "Press the bell at the top. A red dot means new notifications."
+        },
+        "list": {
+          "title": "Notifications",
+          "text": "All your notifications; new ones show New."
+        }
+      }
+    },
+    "shellHelp": {
+      "title": "Open Help from your account menu",
+      "summary": "Reach Help from any page through your account menu. Changes nothing in the data.",
+      "done": "You opened Help: search, topics, tours and your tickets.",
+      "steps": {
+        "avatar": {
+          "title": "Your picture",
+          "text": "Your picture at the top opens your account menu. Press Next."
+        },
+        "menu": {
+          "title": "Your account menu",
+          "text": "Press your picture and choose Help."
+        },
+        "help": {
+          "title": "Help",
+          "text": "Search here, browse topics or open a ticket."
+        }
+      }
+    },
+    "shellAccount": {
+      "title": "Get to know your account menu",
+      "summary": "See what your account menu holds and where to open it. The tour presses nothing in it.",
+      "done": "You know your account menu. Sign out takes you out of the system.",
+      "steps": {
+        "menu": {
+          "title": "Your picture",
+          "text": "Your picture at the top opens My account, Settings, Help, Quick tour and Sign out. Press Next."
+        },
+        "card": {
+          "title": "The same menu",
+          "text": "The same menu opens from here in the sidebar."
+        }
+      }
+    },
+    "shellCrumbs": {
+      "title": "Go back up with the breadcrumb",
+      "summary": "Go to a page higher up from the path at the top. Changes nothing in the data.",
+      "done": "You’re back on Help. The path at the top shows where you are on every page.",
+      "steps": {
+        "path": {
+          "title": "The page path",
+          "text": "At the top you see where you are: Home › Help › …. Press Next."
+        },
+        "crumb": {
+          "title": "The path",
+          "text": "Press Help in the path at the top."
+        },
+        "result": {
+          "title": "Back",
+          "text": "This is the Help home."
+        }
+      }
     }
   }
 }

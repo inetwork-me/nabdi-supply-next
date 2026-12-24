@@ -124,7 +124,7 @@ function TicketForm({ form, topic, order, onDone }) {
         <div className="flex flex-col items-start gap-2">
           {/* DS gap: no file picker / file chip in the DS. The system picker stays hidden behind the Outline button. */}
           <input ref={picker} type="file" multiple hidden tabIndex={-1} aria-hidden="true" onChange={pickFiles} />
-          <Button type="button" variant="outline" size={size === 'xl' ? 'lg' : 'default'} onClick={() => picker.current?.click()} disabled={files.length >= MAX_FILES}>
+          <Button type="button" variant="outline" size={size === 'xl' ? 'lg' : 'default'} onClick={() => picker.current?.click()} disabled={files.length >= MAX_FILES} data-tour="help-ticket-attach">
             <Icon name="paperclip-2" size={16} />
             {t('actions.attach')}
           </Button>

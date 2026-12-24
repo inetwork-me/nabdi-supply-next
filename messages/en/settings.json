@@ -555,6 +555,146 @@
           "text": "These are the payment methods you accept now. Change them here any time."
         }
       }
+    },
+    "sections": {
+      "title": "Move between Settings sections",
+      "summary": "See what each Settings section holds and move between them. Changes nothing in the data.",
+      "done": "You know the five Settings sections. Each one saves on its own, so you can change one and leave.",
+      "steps": {
+        "nav": {
+          "title": "Settings sections",
+          "text": "There are five sections: Company, Branches, Users & roles, Payment & VAT and Assistant thresholds. Press Next."
+        },
+        "users": {
+          "title": "Open another section",
+          "text": "Press Users & roles."
+        },
+        "result": {
+          "title": "The new section",
+          "text": "The section opens here, and the list shows where you are."
+        }
+      }
+    },
+    "logo": {
+      "title": "Change the company logo",
+      "summary": "See how to upload a new logo and where it shows. The tour only explains; you pick the file from your device.",
+      "done": "You know how to change the logo. Once uploaded, it shows in the sidebar and on printed documents.",
+      "steps": {
+        "button": {
+          "title": "Change logo",
+          "text": "Press Change logo and pick a PNG, JPG or SVG image up to 1 MB. It saves at once. Press Next."
+        },
+        "print": {
+          "title": "The logo on documents",
+          "text": "With Print the logo on invoices and purchase orders on, the new logo is on every document you print."
+        }
+      }
+    },
+    "documents": {
+      "title": "Set how documents look",
+      "summary": "Choose whether the logo is printed and whether the Hijri date comes first. Changes the settings for real on the demo data.",
+      "done": "The document settings are saved. New invoices, purchase orders and reports follow them.",
+      "steps": {
+        "docs": {
+          "title": "Documents",
+          "text": "Turn Print the logo on invoices and purchase orders, or Hijri date first, Gregorian below it, on or off."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "A message says the changes are saved, and the switches keep your choice."
+        }
+      }
+    },
+    "cancel": {
+      "title": "Undo changes you haven’t saved",
+      "summary": "Change a field, then put it back with Cancel before saving. Changes nothing in the data.",
+      "done": "The saved values are back. Cancel works the same in Company, Payment & VAT and Assistant thresholds.",
+      "steps": {
+        "edit": {
+          "title": "Change a field",
+          "text": "Change something in Business name, or press Next."
+        },
+        "cancel": {
+          "title": "Cancel",
+          "text": "Press Cancel to put every field back to what is saved."
+        },
+        "result": {
+          "title": "Back as it was",
+          "text": "The name is back to the saved value, and nothing was saved."
+        }
+      }
+    },
+    "branchList": {
+      "title": "Read the branch list",
+      "summary": "See all your branches: manager, users, modules, status and stock value. Changes nothing in the data.",
+      "done": "You can read Your branches. Add one with Add branch, and change a branch’s modules by pressing its row.",
+      "steps": {
+        "table": {
+          "title": "Your branches",
+          "text": "Each row is a branch: Manager and users, the Modules that are on, Status and Stock value. Press Next."
+        },
+        "card": {
+          "title": "The selected branch’s modules",
+          "text": "Below the table are the modules of the branch you picked. Press another row above to switch."
+        }
+      }
+    },
+    "users": {
+      "title": "Browse users and roles",
+      "summary": "Read the user list and statuses, page through it, and see what each role can do. Changes nothing in the data.",
+      "done": "You saw every user and role. Invite someone with Invite a user, and change a role from ⋯ on their row.",
+      "steps": {
+        "table": {
+          "title": "Users",
+          "text": "Each row: User, Branches, Role, Status and Last sign-in. Press Next."
+        },
+        "pager": {
+          "title": "Page two",
+          "text": "Press 2 or Next to see the rest of the users."
+        },
+        "roles": {
+          "title": "Roles",
+          "text": "Here is every role, what it can do, and how many users have it."
+        }
+      }
+    },
+    "vatPrices": {
+      "title": "Set VAT on your prices",
+      "summary": "Choose whether your listed prices include VAT and whether invoices are e-invoices with a QR code. Changes the settings for real on the demo data.",
+      "done": "The VAT settings are saved. Your new offers and invoices follow them.",
+      "steps": {
+        "switches": {
+          "title": "VAT settings",
+          "text": "Turn My listed prices include VAT, or E-invoices with a QR code, on or off."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "A message says the changes are saved."
+        }
+      }
+    },
+    "invoiceNumbers": {
+      "title": "See how your invoices are numbered",
+      "summary": "See the invoice prefix and the next invoice number. Changes nothing in the data.",
+      "done": "You know how your invoices are numbered. The number goes up by itself with every invoice.",
+      "steps": {
+        "prefix": {
+          "title": "Invoice prefix",
+          "text": "Every invoice starts with this prefix. Press Next."
+        },
+        "next": {
+          "title": "Next invoice number",
+          "text": "The next invoice gets this number; it updates automatically."
+        }
+      }
     }
   }
 }
