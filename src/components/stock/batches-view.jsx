@@ -58,7 +58,7 @@ function BatchesInner({ data }) {
         options={[{ value: 'all', label: t('filters.allBranches') }, ...data.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
       />,
       <FilterSelect
-        key="s" label={t('filters.status')} value={query.get('status')} onChange={(v) => query.set({ status: v })}
+        key="s" label={t('filters.status')} tour="stock-filter-batch-status" value={query.get('status')} onChange={(v) => query.set({ status: v })}
         options={[{ value: 'all', label: t('filters.allStatuses') }, ...BATCH_STATUSES.map((s) => ({ value: s, label: t(`batchStatus.${s}`) }))]}
       />,
     ],
@@ -70,9 +70,12 @@ function BatchesInner({ data }) {
   const caption = (r) => t('cells.batchCaption', { product: f.pick(r.product?.name), qty: f.n(r.qtyOnHand), unit: f.unit(r.product?.unit, r.qtyOnHand), branch: f.branch(r.branchId) })
   const menu = (r) => [
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${r.productId}`) },
-    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', disabled: !r.live, onSelect: () => router.push(`/listings?sheet=new&product=${encodeURIComponent(r.productId)}&batch=${encodeURIComponent(r.id)}`) },
-    { key: 'w', label: t('menu.writeOff'), icon: 'trash', variant: 'destructive', separatorBefore: true, disabled: !r.live || r.max <= 0, onSelect: () => actions.writeOff(r.id) },
+    { key: 'l', label: t('menu.listOnMarket'), icon: 'tag', tour: 'stock-menu-list', disabled: !r.live, onSelect: () => router.push(`/listings?sheet=new&product=${encodeURIComponent(r.productId)}&batch=${encodeURIComponent(r.id)}`) },
+    { key: 'w', label: t('menu.writeOff'), icon: 'trash', variant: 'destructive', separatorBefore: true, disabled: !r.live || r.max <= 0, onSelect: () => actions.writeOff(r.id), tour: 'stock-menu-write-off' },
   ]
+
+  // v1.5 tours: the first batch on this page that can still be listed and written off.
+  const liveRow = pg.rows.find((r) => r.live && r.max > 0)
 
   const columns = [
     { key: 'batch', header: t('columns.batch'), mobile: 'title', cell: (r) => <TwoLine value={<bdi dir="ltr">{r.id}</bdi>} caption={caption(r)} /> },
@@ -99,7 +102,7 @@ function BatchesInner({ data }) {
       <StockPageTop tab="batches" onExport={onExport} />
       <StockFilters variant="mobile" {...filterProps} />
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="stock-batches-table">
         {pg.total === 0 ? (
           <NoResults onClear={() => query.clear()} />
         ) : (
@@ -107,6 +110,7 @@ function BatchesInner({ data }) {
             <DataTable
               columns={columns} rows={pg.rows} caption={t('tabs.batches')}
               rowHref={(r) => `/stock/products/${r.productId}`} rowLabel={(r) => `${ltr(r.id)} · ${f.pick(r.product?.name)}`} actionsHeader={t('actions.more')}
+              rowTour={(r) => (r === liveRow ? 'stock-batch-row' : undefined)}
               rowActions={(r) => <RowMenu title={r.id} items={menu(r)} />}
             />
             <TableFooter text={t('pagination.showingBatches', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />

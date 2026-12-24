@@ -223,7 +223,7 @@ function ImportFlow({ form, onClose }) {
   )
 
   const uploadAnother = (variant) => (
-    <Button key="another" type="button" variant={variant} size={xlBtn} onClick={reset}>
+    <Button key="another" type="button" variant={variant} size={xlBtn} onClick={reset} data-tour="stock-import-another">
       <Icon name="document-upload" size={mobile ? 20 : 16} />
       {t('uploadAnother')}
     </Button>
@@ -398,10 +398,10 @@ function ErrorRows({ rows, limit, title, download, onDownload, badge, reason, mo
   const shown = rows.slice(0, limit)
   const rest = rows.length - shown.length
   return (
-    <section className="overflow-hidden rounded-lg border border-border bg-card">
+    <section className="overflow-hidden rounded-lg border border-border bg-card" data-tour="stock-import-errors">
       <div className="flex flex-wrap items-center gap-3 bg-muted px-4 py-2.5">
         <h3 className="min-w-0 flex-1 type-label text-foreground">{title}</h3>
-        <Button type="button" variant="outline" size="sm" className={buttonClass} onClick={onDownload}>
+        <Button type="button" variant="outline" size="sm" className={buttonClass} onClick={onDownload} data-tour="stock-import-download-errors">
           <Icon name="document-download" size={16} />
           {download}
         </Button>

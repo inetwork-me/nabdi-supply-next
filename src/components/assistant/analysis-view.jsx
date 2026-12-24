@@ -71,7 +71,7 @@ export function AnalysisView({ rows, total, page, pageCount, from, to, branches,
         search={{ value: search.value, onChange: search.onChange, placeholder: t('analysis.search') }}
         controls={[
           <ResponsiveSelect key="b" value={branch} onValueChange={(v) => url.set({ branch: v, page: null })} options={branchOptions} aria-label={t('filters.branch')} title={t('filters.branch')} />,
-          <ResponsiveSelect key="s" value={status} onValueChange={(v) => url.set({ status: v, page: null })} options={statusOptions} aria-label={t('analysis.statusLabel')} title={t('analysis.statusLabel')} />,
+          <ResponsiveSelect key="s" data-tour="assist-analysis-status" value={status} onValueChange={(v) => url.set({ status: v, page: null })} options={statusOptions} aria-label={t('analysis.statusLabel')} title={t('analysis.statusLabel')} />,
         ]}
         slotClassNames={['w-[180px]', 'w-[160px]']}
         onReset={clear}
@@ -98,7 +98,7 @@ export function AnalysisView({ rows, total, page, pageCount, from, to, branches,
                 <DropdownMenuItem onSelect={() => setOverlay({ kind: 'math', id: r.id })}>
                   <Icon name="chart" size={16} />{t('analysis.menu.math')}
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => router.push(`/stock/products/${r.product.id}`)}>
+                <DropdownMenuItem onSelect={() => router.push(`/stock/products/${r.product.id}`)} data-tour="assist-analysis-open-product">
                   <Icon name="box" size={16} />{t('analysis.menu.product')}
                 </DropdownMenuItem>
               </DropdownMenuContent>

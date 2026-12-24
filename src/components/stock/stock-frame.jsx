@@ -25,6 +25,9 @@ export const STOCK_TABS = [
   { key: 'movements', href: '/stock/movements' },
 ]
 
+/** Guided-tour `data-tour` ids on the tab triggers. */
+const TAB_TOUR = { products: 'stock-tab-products', batches: 'stock-tab-batches', nearExpiry: 'stock-tab-near-expiry', movements: 'stock-tab-movements' }
+
 const noop = () => {}
 const Ctx = React.createContext({ addBatch: noop, writeOff: noop, newProduct: noop, editProduct: noop, importExcel: noop, downloadTemplate: noop })
 /**
@@ -139,7 +142,7 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {STOCK_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'nearExpiry' ? 'stock-tab-near-expiry' : s.key === 'movements' ? 'stock-tab-movements' : undefined}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={TAB_TOUR[s.key]}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}
@@ -147,7 +150,7 @@ export function StockPageTop({ tab, onExport, showExport = true }) {
         </Tabs>
       }
       extra={[
-        showExport && { label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport },
+        showExport && { label: t('actions.exportList'), icon: 'document-download', onClick: onExport, disabled: !onExport, tour: 'stock-export' },
         <span key="more" className="inline-flex lg:hidden">
           <ResponsiveMenu
             title={t('actions.more')}

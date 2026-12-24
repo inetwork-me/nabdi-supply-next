@@ -36,9 +36,9 @@ export async function DashboardTop({ tab, locale, top, hour, short = false }) {
       title={t('title')}
       greeting={greeting}
       tabs={<DashboardTabs tab={tab} />}
-      extra={action ? [{ label: t(`actions.${action.key}`), icon: action.icon, href: action.href }] : undefined}
-      primary={{ label: t('actions.newRfq'), icon: 'add', href: LINKS.newRfq }}
-      secondary={{ label: t('actions.uploadShortage'), icon: 'document-upload', href: LINKS.uploadShortage }}
+      extra={action ? [{ label: t(`actions.${action.key}`), icon: action.icon, href: action.href, tour: 'dash-tab-action' }] : undefined}
+      primary={{ label: t('actions.newRfq'), icon: 'add', href: LINKS.newRfq, tour: 'dash-new-rfq' }}
+      secondary={{ label: t('actions.uploadShortage'), icon: 'document-upload', href: LINKS.uploadShortage, tour: 'dash-upload-shortage' }}
     />
   )
 }

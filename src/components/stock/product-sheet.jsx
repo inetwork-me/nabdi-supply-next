@@ -243,7 +243,7 @@ function ProductForm({ mode, product, form, onDone }) {
               <Field data-invalid={inv('aliases')} className="min-w-0 flex-1">
                 <FieldLabel htmlFor={ID.aliases}>{t('fields.aliases')}</FieldLabel>
                 <Input
-                  id={ID.aliases} size={size} dir="ltr" autoComplete="off" value={alias} placeholder={t('placeholders.aliases')}
+                  id={ID.aliases} data-tour="stock-product-alias" size={size} dir="ltr" autoComplete="off" value={alias} placeholder={t('placeholders.aliases')}
                   aria-invalid={inv('aliases')} aria-describedby={errors.aliases ? `${ID.aliases}-d` : 'ps-alias-note'}
                   onChange={(e) => {
                     setAlias(e.target.value.toUpperCase())
@@ -258,14 +258,14 @@ function ProductForm({ mode, product, form, onDone }) {
                   className="text-start rtl:text-end"
                 />
               </Field>
-              <Button type="button" variant="outline" size={size} onClick={addAlias}>
+              <Button type="button" variant="outline" size={size} onClick={addAlias} data-tour="stock-product-alias-add">
                 <Icon name="add" />
                 {t('fields.aliasAdd')}
               </Button>
             </div>
             {errors.aliases && <FieldError id={`${ID.aliases}-d`}>{errors.aliases}</FieldError>}
             {v.aliases.length > 0 && (
-              <ul className="flex flex-wrap gap-2" aria-label={t('fields.aliases')}>
+              <ul className="flex flex-wrap gap-2" aria-label={t('fields.aliases')} data-tour="stock-product-aliases">
                 {v.aliases.map((c) => (
                   <li key={c}>
                     <FilterChip onRemove={() => removeAlias(c)} removeLabel={t('fields.aliasRemove', { code: c })}>

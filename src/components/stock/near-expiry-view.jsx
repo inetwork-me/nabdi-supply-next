@@ -58,7 +58,7 @@ function NearInner({ data }) {
         options={[{ value: 'all', label: t('filters.allBranches') }, ...data.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
       />,
       <FilterSelect
-        key="w" label={t('filters.window')} value={String(win)} onChange={(v) => query.set({ window: v })}
+        key="w" label={t('filters.window')} tour="stock-expiry-window" value={String(win)} onChange={(v) => query.set({ window: v })}
         options={NEAR_WINDOWS.map((d) => ({ value: String(d), label: t('filters.withinDays', { days: d }) }))}
       />,
     ],
@@ -118,15 +118,15 @@ function NearInner({ data }) {
       <StockFilters variant="mobile" {...filterProps} />
       <StockFilters variant="desktop" {...filterProps} />
       {(a.count > 0 || a.expired > 0) && (
-        <Alert variant="warning">
+        <Alert variant="warning" data-tour="stock-expiry-alert">
           <AlertTitle>{t('nearExpiry.alertTitle', { count: f.n(a.count), days: f.n(win), amount: f.money(a.valueHalalas) })}</AlertTitle>
           <AlertDescription>{t('nearExpiry.alertBody', { discount: f.n(a.discount), expired: f.n(a.expired) })}</AlertDescription>
         </Alert>
       )}
-      <TableCard>
+      <TableCard data-tour="stock-expiry-table">
         <div className="flex flex-wrap items-center justify-between gap-3 max-lg:flex-col max-lg:items-stretch">
           <Tabs value={pill} onValueChange={(v) => query.set({ pill: v })}>
-            <TabsList variant="pill" aria-label={t('nearExpiry.pills')}>
+            <TabsList variant="pill" aria-label={t('nearExpiry.pills')} data-tour="stock-expiry-pills">
               {PILLS.map((p) => (
                 <TabsTrigger key={p} value={p} data-tour={p === 'near' ? 'stock-expiry-pill-near' : undefined}>
                   {t(`nearExpiry.${PILL_KEY[p]}`, { count: f.n(data.counts[p]) })}
@@ -135,7 +135,7 @@ function NearInner({ data }) {
             </TabsList>
           </Tabs>
           <ActionGroup>
-            <Button variant="outline" size="sm" onClick={writeOffExpired} disabled={!expiredIds.length}>
+            <Button variant="outline" size="sm" onClick={writeOffExpired} disabled={!expiredIds.length} data-tour="stock-writeoff-expired">
               <Icon name="trash" size={16} />
               {t('nearExpiry.writeOffExpired')}
             </Button>
@@ -147,7 +147,7 @@ function NearInner({ data }) {
         </div>
         {picked.length > 0 && (
           <div
-            role="region" aria-label={t('nearExpiry.bulk.label')}
+            role="region" aria-label={t('nearExpiry.bulk.label')} data-tour="stock-bulk-bar"
             className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/20 bg-primary/5 px-4 py-2 max-lg:hidden"
           >
             <span className="type-label text-foreground">{t('nearExpiry.bulk.selected', { count: picked.length, n: f.n(picked.length) })}</span>
@@ -159,7 +159,7 @@ function NearInner({ data }) {
                 <Icon name="tag" size={16} />
                 {t('nearExpiry.bulk.listDiscounted')}
               </Button>
-              <Button variant="destructive" size="sm" onClick={() => actions.writeOff(pickedWritable[0] ?? null, pickedWritable)} disabled={!pickedWritable.length}>
+              <Button variant="destructive" size="sm" onClick={() => actions.writeOff(pickedWritable[0] ?? null, pickedWritable)} disabled={!pickedWritable.length} data-tour="stock-bulk-writeoff">
                 <Icon name="trash" size={16} />
                 {t('nearExpiry.bulk.writeOff')}
               </Button>

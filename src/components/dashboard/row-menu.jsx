@@ -34,9 +34,9 @@ export function RowMenu({ label, title, items = [], rec }) {
 
   const list = rec
     ? [
-        { key: 'accept', label: t('overview.recs.accept'), icon: 'tick-circle', onSelect: accept, disabled: busy },
-        { key: 'edit', label: t('overview.recs.edit'), icon: 'edit-2', onSelect: () => router.push(rec.links.edit) },
-        { key: 'dismiss', label: t('overview.recs.dismiss'), icon: 'close-circle', onSelect: () => router.push(rec.links.dismiss) },
+        { key: 'accept', label: t('overview.recs.accept'), icon: 'tick-circle', onSelect: accept, disabled: busy, tour: 'dash-rec-accept' },
+        { key: 'edit', label: t('overview.recs.edit'), icon: 'edit-2', onSelect: () => router.push(rec.links.edit), tour: 'dash-rec-edit' },
+        { key: 'dismiss', label: t('overview.recs.dismiss'), icon: 'close-circle', onSelect: () => router.push(rec.links.dismiss), tour: 'dash-rec-dismiss' },
         { key: 'math', label: t('overview.recs.seeMath'), icon: 'document-text', onSelect: () => router.push(rec.links.math), separatorBefore: true },
       ]
     : items.map((it) => ({ ...it, onSelect: () => router.push(it.href) }))

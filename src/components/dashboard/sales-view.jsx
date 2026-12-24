@@ -143,7 +143,7 @@ export async function SalesView({ data, locale }) {
               label={so.id}
               title={so.id}
               items={[
-                { key: 'open', label: t('sales.orders.open'), icon: 'document-text', href: LINKS.so(so.id) },
+                { key: 'open', label: t('sales.orders.open'), icon: 'document-text', href: LINKS.so(so.id), tour: 'dash-so-open' },
                 ...(so.display === 'ready' ? [{ key: 'waybill', label: t('sales.shipping.printWaybill'), icon: 'printer', href: LINKS.so(so.id) }] : []),
               ]}
             />

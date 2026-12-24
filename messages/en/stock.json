@@ -547,6 +547,519 @@
           "text": "Press Close when you’re done."
         }
       }
+    },
+    "products": {
+      "title": "Read the Products page",
+      "summary": "Learn the stock numbers at the top and what each column of the products table means. Changes nothing in the data.",
+      "done": "You can read Products now: value at cost, what’s near expiry, what needs a reorder, and each product’s status.",
+      "steps": {
+        "kpis": {
+          "title": "Stock numbers",
+          "text": "Stock value at cost, the number of Products and their batches, the Near expiry value, and what needs a Reorder. Press Next."
+        },
+        "table": {
+          "title": "The products table",
+          "text": "Each product with its stock, batch count, nearest expiry, status and value. What needs you first is at the top. Press Next."
+        },
+        "row": {
+          "title": "A product row",
+          "text": "Press the row to open the product’s page, or ⋯ to add a batch, request quotes or edit the product. Press Next."
+        }
+      }
+    },
+    "filterProducts": {
+      "title": "Search and filter products",
+      "summary": "Filter products by category, remove the filter, and search by name or code. Changes nothing in the data.",
+      "done": "You tried a filter and the search. Branch and Status work the same way, and Clear filters brings the whole list back.",
+      "steps": {
+        "category": {
+          "title": "Filter by category",
+          "text": "In Category, choose Protection. On smaller screens it’s inside Filters."
+        },
+        "filtered": {
+          "title": "One category",
+          "text": "The list shows Protection products only, with a chip for the filter above it. Press Next."
+        },
+        "chip": {
+          "title": "Remove the filter",
+          "text": "Press ✕ on the Protection chip to see every product again."
+        },
+        "search": {
+          "title": "Search",
+          "text": "Type a product name, code or batch number, such as “gloves”, and press Next."
+        },
+        "found": {
+          "title": "The results",
+          "text": "These products match your search. Clear the search to see the whole list. Press Next."
+        }
+      }
+    },
+    "exportList": {
+      "title": "Export the list",
+      "summary": "Download a CSV of the rows you see, after the filters. Changes nothing in the data.",
+      "done": "You downloaded the list. The same button on Batches, Near expiry and Movements downloads that section’s rows.",
+      "steps": {
+        "export": {
+          "title": "Export",
+          "text": "Press Export list to download the file."
+        },
+        "rows": {
+          "title": "What’s in the file",
+          "text": "The file has the same rows as here after the filters, and opens in Excel. Press Next."
+        }
+      }
+    },
+    "addBatchForProduct": {
+      "title": "Add a batch to one product",
+      "summary": "From a product row’s ⋯, add a batch with the product already picked. Adds a real batch to the demo data.",
+      "done": "You added the batch, and the product’s stock went up at the branch you chose. It’s in Movements as Added by hand.",
+      "steps": {
+        "menu": {
+          "title": "Product options",
+          "text": "Press ⋯ on the first product’s row and choose Add batch."
+        },
+        "product": {
+          "title": "Product picked",
+          "text": "We filled Product from the row you chose. Press Next."
+        },
+        "batchNo": {
+          "title": "Batch number",
+          "text": "Type the Batch number as printed on the carton, and press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the quantity you received, and press Next."
+        },
+        "cost": {
+          "title": "Cost",
+          "text": "Type the unit cost, and press Next."
+        },
+        "price": {
+          "title": "Selling price",
+          "text": "Type the selling price; it must be above the cost. Press Next."
+        },
+        "expiry": {
+          "title": "Expiry",
+          "text": "Pick the expiry date in the calendar."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save batch."
+        },
+        "movements": {
+          "title": "See the movements",
+          "text": "Press Movements."
+        },
+        "result": {
+          "title": "Your batch",
+          "text": "The batch you added is the first row in Movements, as Added by hand."
+        }
+      }
+    },
+    "productPage": {
+      "title": "Read a product page",
+      "summary": "Open a product and see its numbers, its sales, what the assistant says about it and its batches. Changes nothing in the data.",
+      "done": "You know the product page now: what’s available and its value, six months of sales, the assistant’s advice, and batches by nearest expiry.",
+      "steps": {
+        "row": {
+          "title": "Open a product",
+          "text": "Press the first product’s row."
+        },
+        "kpis": {
+          "title": "Product numbers",
+          "text": "Available now, Value at cost, Sales over the last 30 days, and Expected profit if it all sells. Press Next."
+        },
+        "chart": {
+          "title": "Product sales",
+          "text": "Its sales each month over the last 6 months. Point at a month to see its number. Press Next."
+        },
+        "assistant": {
+          "title": "What the assistant says",
+          "text": "Average daily sales, how long the stock lasts, the reorder point and the suggested quantity. Press Next."
+        },
+        "batches": {
+          "title": "Batches",
+          "text": "The product’s batches by nearest expiry, which sells first. From ⋯ you can list a batch on the market or record a write-off."
+        }
+      }
+    },
+    "productCodes": {
+      "title": "Add another code or barcode",
+      "summary": "Give a product another code so search finds it and Excel imports read it. Edits the product in the demo data.",
+      "done": "You added the extra code. Search finds the product by it now, and Excel imports read it too.",
+      "steps": {
+        "row": {
+          "title": "Open a product",
+          "text": "Press the first product’s row."
+        },
+        "edit": {
+          "title": "Edit the product",
+          "text": "Press Edit product."
+        },
+        "alias": {
+          "title": "The other code",
+          "text": "In Other codes and barcodes, type the code, such as the provider’s barcode."
+        },
+        "add": {
+          "title": "Add it",
+          "text": "Press Add next to the field."
+        },
+        "list": {
+          "title": "The codes",
+          "text": "The code is a chip here now. ✕ removes it. Press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes. If a field turns red as missing, such as Supplier lead time (days), fill it in first."
+        }
+      }
+    },
+    "requestQuotes": {
+      "title": "Request quotes from a product page",
+      "summary": "From the assistant’s advice, open a new quote request with the product and the suggested quantity. Sends nothing.",
+      "done": "You opened a new quote request with the product and the quantity the assistant suggested. Finish it and send it to providers when you’re ready.",
+      "steps": {
+        "row": {
+          "title": "Open a product",
+          "text": "Press the first product’s row."
+        },
+        "assistant": {
+          "title": "Suggested quantity",
+          "text": "The assistant works out the Suggested quantity from your sales and the supplier lead time. Press Next."
+        },
+        "request": {
+          "title": "Request quotes",
+          "text": "Press Request quotes under the advice."
+        },
+        "form": {
+          "title": "The quote request",
+          "text": "A new request with the product and quantity. Pick the providers and delivery, and send it when you’re ready."
+        }
+      }
+    },
+    "listAtDiscount": {
+      "title": "List a batch at a discount from a product page",
+      "summary": "From the assistant’s advice, list one of the product’s batches on the market at a lower price. Publishes a real listing in the demo data.",
+      "done": "You published the listing, and providers can order from it now. It’s first in My listings.",
+      "steps": {
+        "row": {
+          "title": "Open a product",
+          "text": "Press the first product’s row."
+        },
+        "discount": {
+          "title": "List at a discount",
+          "text": "Press List batch at a discount."
+        },
+        "product": {
+          "title": "Product",
+          "text": "This is the Product from its page. If it’s empty, choose a product you have at your branch, and press Next."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "We picked the earliest expiry. Change it if you like, and press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity listed, then press Next."
+        },
+        "price": {
+          "title": "Price",
+          "text": "Type the Price per box and check the expected profit below. Then press Next."
+        },
+        "publish": {
+          "title": "Publish",
+          "text": "Press List on the market."
+        },
+        "result": {
+          "title": "Your listing",
+          "text": "Your new listing is first in the list."
+        }
+      }
+    },
+    "batches": {
+      "title": "Read the Batches page",
+      "summary": "See every batch by nearest expiry, with its cost, price and profit, and filter by status. Changes nothing in the data.",
+      "done": "You know Batches now: nearest expiry first, each with its cost, price and expected profit, filtered by status or branch.",
+      "steps": {
+        "tab": {
+          "title": "Open Batches",
+          "text": "Press Batches."
+        },
+        "table": {
+          "title": "The batches table",
+          "text": "Each batch with its number, product, quantity and branch, Cost & price, Expiry and Expected profit. Nearest expiry first. Press Next."
+        },
+        "status": {
+          "title": "Filter by status",
+          "text": "In Status, choose Expired. On smaller screens it’s inside Filters."
+        },
+        "result": {
+          "title": "Expired batches",
+          "text": "These have expired. Their profit is negative: a loss at cost until you write them off. Press Next."
+        }
+      }
+    },
+    "listBatch": {
+      "title": "List a batch on the market from Batches",
+      "summary": "From a batch row’s ⋯, open the listing form for that batch and publish it. Publishes a real listing in the demo data.",
+      "done": "You published the batch’s listing, and providers can order from it now. It’s first in My listings.",
+      "steps": {
+        "tab": {
+          "title": "Open Batches",
+          "text": "Press Batches."
+        },
+        "menu": {
+          "title": "Batch options",
+          "text": "Press ⋯ on the first batch in stock and choose List on the market."
+        },
+        "product": {
+          "title": "Product",
+          "text": "This is the Product of the batch. If it’s empty, choose a product you have at your branch, and press Next."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "This is the Batch you chose. If it’s empty, choose one from your branch, and press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the Quantity listed, then press Next."
+        },
+        "price": {
+          "title": "Price",
+          "text": "Type the Price per box, then press Next."
+        },
+        "publish": {
+          "title": "Publish",
+          "text": "Press List on the market."
+        },
+        "result": {
+          "title": "Your listing",
+          "text": "Your new listing is first in the list."
+        }
+      }
+    },
+    "writeOffDamaged": {
+      "title": "Write off damaged stock",
+      "summary": "From any batch row’s ⋯, record a write-off of the damaged quantity with a reason. Records a real write-off in the demo data.",
+      "done": "You recorded the write-off, and the batch’s stock went down by your quantity. The loss is at cost, and it’s in Movements.",
+      "steps": {
+        "tab": {
+          "title": "Open Batches",
+          "text": "Press Batches."
+        },
+        "menu": {
+          "title": "Batch options",
+          "text": "Press ⋯ on the first batch in stock and choose Record write-off."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "This is the Batch you chose. Press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type how many units are damaged, then press Next."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "We picked Damaged. Change it if the reason is different, and press Next."
+        },
+        "confirm": {
+          "title": "Record it",
+          "text": "Check the loss at cost and press Record write-off."
+        },
+        "movements": {
+          "title": "See the movements",
+          "text": "Press Movements."
+        },
+        "result": {
+          "title": "Your write-off",
+          "text": "The write-off you recorded is the first row, with a negative quantity."
+        }
+      }
+    },
+    "nearExpiry": {
+      "title": "Read the Near expiry page",
+      "summary": "See the batches about to expire, change the expiry window, and learn what the assistant suggests for each. Changes nothing in the data.",
+      "done": "You know Near expiry now: the alert at the top, Expires within, the pills, and the assistant’s suggestion for each batch.",
+      "steps": {
+        "tab": {
+          "title": "Open Near expiry",
+          "text": "Press Near expiry."
+        },
+        "alert": {
+          "title": "The alert",
+          "text": "How many batches expire and what they’re worth, and what the assistant suggests: a discount or a write-off. Press Next."
+        },
+        "window": {
+          "title": "Expires within",
+          "text": "In Expires within, choose Within 30 days. On smaller screens it’s inside Filters."
+        },
+        "pills": {
+          "title": "The pills",
+          "text": "All, Near expiry and Expired, each with its count. Press Next."
+        },
+        "table": {
+          "title": "Suggested",
+          "text": "The Suggested column says what to do with each batch: a discount, list it first, or write it off."
+        }
+      }
+    },
+    "writeOffExpired": {
+      "title": "Write off expired batches",
+      "summary": "One button opens the write-off for expired batches only; record one of them. Records a real write-off in the demo data.",
+      "done": "You wrote off the expired batch and it left the stock. Repeat for the rest; they’re all in Movements.",
+      "steps": {
+        "tab": {
+          "title": "Open Near expiry",
+          "text": "Press Near expiry."
+        },
+        "open": {
+          "title": "Expired batches",
+          "text": "Press Write off expired.",
+          "missing": "There are no expired batches to write off right now."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "The list has expired batches only. Pick one and press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "We filled in all that’s left. Change it if you like, then press Next."
+        },
+        "confirm": {
+          "title": "Record it",
+          "text": "Press Record write-off."
+        },
+        "movements": {
+          "title": "See the movements",
+          "text": "Press Movements."
+        },
+        "result": {
+          "title": "Your write-off",
+          "text": "The write-off you recorded is the first row, with the reason Expired."
+        }
+      }
+    },
+    "bulkWriteOff": {
+      "title": "Write off selected batches",
+      "summary": "Tick rows on Near expiry and write them off from the selection bar. Records a real write-off in the demo data.",
+      "done": "You wrote off the batch from your selection and its stock went down. The write-off is in Movements.",
+      "steps": {
+        "tab": {
+          "title": "Open Near expiry",
+          "text": "Press Near expiry."
+        },
+        "tick": {
+          "title": "Select a batch",
+          "text": "Tick the box on the first batch’s row.",
+          "missing": "The tick boxes only show on wide screens. Make the window wider and try again."
+        },
+        "bar": {
+          "title": "The selection bar",
+          "text": "A bar shows how many are selected, with Clear selection, List at a discount and Record write-off. Press Next."
+        },
+        "open": {
+          "title": "Record write-off",
+          "text": "Press Record write-off in the bar."
+        },
+        "batch": {
+          "title": "Batch",
+          "text": "The list has the batches you selected only. Press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "We filled in the whole quantity. Change it if you like, then press Next."
+        },
+        "confirm": {
+          "title": "Record it",
+          "text": "Press Record write-off."
+        },
+        "movements": {
+          "title": "See the movements",
+          "text": "Press Movements."
+        },
+        "result": {
+          "title": "Your write-off",
+          "text": "The write-off you recorded is the first row, with a negative quantity."
+        }
+      }
+    },
+    "batchHistory": {
+      "title": "Follow one batch’s movements",
+      "summary": "Search a batch number and widen the period to see everything that happened to it. Changes nothing in the data.",
+      "done": "You saw the batch’s whole story: when it was received, what sold, and any write-off or transfer.",
+      "steps": {
+        "tab": {
+          "title": "Open Movements",
+          "text": "Press Movements."
+        },
+        "search": {
+          "title": "Search the batch",
+          "text": "Type a batch number, such as B-2605-0109, and press Next."
+        },
+        "period": {
+          "title": "Widen the period",
+          "text": "In Period, choose All time. On smaller screens it’s inside Filters."
+        },
+        "table": {
+          "title": "Its movements",
+          "text": "Every movement of the batch, newest first: receipts positive, sales and write-offs negative. Press Next."
+        }
+      }
+    },
+    "openOrder": {
+      "title": "Open the purchase order behind a receipt",
+      "summary": "Filter movements to receipts and open the purchase order the goods were received against. Changes nothing in the data.",
+      "done": "You opened the purchase order from a receipt. Every receipt links to its order, and every sale to its sales order.",
+      "steps": {
+        "tab": {
+          "title": "Open Movements",
+          "text": "Press Movements."
+        },
+        "type": {
+          "title": "Filter to receipts",
+          "text": "In Movement type, choose Received. On smaller screens it’s inside Filters."
+        },
+        "menu": {
+          "title": "Open the reference",
+          "text": "Press ⋯ on a receipt row and choose Open reference.",
+          "missing": "There’s no receipt against a purchase order on this page. Try a longer Period."
+        },
+        "order": {
+          "title": "The purchase order",
+          "text": "This is the purchase order the batch was received against: its status, provider and items."
+        }
+      }
+    },
+    "importErrors": {
+      "title": "Fix an Excel file with errors",
+      "summary": "Upload a file with errors, see the bad rows, download the error file and upload another file. Imports nothing.",
+      "done": "You know how to handle a file with errors: fix the rows in the error file and upload it again; the good rows can be imported right away.",
+      "steps": {
+        "open": {
+          "title": "Upload Excel",
+          "text": "Press Upload Excel. On smaller screens it’s in ⋯ More options."
+        },
+        "file": {
+          "title": "Choose your file",
+          "text": "Press Choose file and pick the file on your device, then press Next."
+        },
+        "errors": {
+          "title": "Rows with errors",
+          "text": "Each bad row with its number, the reason and the value in it. Press Next.",
+          "missing": "Your file has no errors, or no file was chosen. Upload a file with bad rows to see this list."
+        },
+        "download": {
+          "title": "Download the error file",
+          "text": "Press Download rows with errors. The file has the bad rows and a reason column.",
+          "missing": "This button shows when your file has bad rows."
+        },
+        "another": {
+          "title": "Upload another file",
+          "text": "Fix the rows, then press Upload another file to pick the fixed file.",
+          "missing": "This button shows once your file has been checked."
+        }
+      }
     }
   },
   "pageMenu": {

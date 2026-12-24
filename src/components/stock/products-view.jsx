@@ -58,7 +58,7 @@ function ProductsInner({ data }) {
         options={[{ value: 'all', label: t('filters.allStatuses') }, ...PRODUCT_STATUSES.map((s) => ({ value: s, label: t(`productStatus.${s}`) }))]}
       />,
       <FilterSelect
-        key="c" label={t('filters.category')} value={category} onChange={(v) => query.set({ category: v })}
+        key="c" label={t('filters.category')} tour="stock-filter-category" value={category} onChange={(v) => query.set({ category: v })}
         options={[{ value: 'all', label: t('filters.allCategories') }, ...data.categories.map((c) => ({ value: c.en, label: f.pick(c) }))]}
       />,
     ],
@@ -71,7 +71,7 @@ function ProductsInner({ data }) {
 
   const menu = (r) => [
     { key: 'v', label: t('menu.viewProduct'), icon: 'eye', onSelect: () => router.push(`/stock/products/${r.id}`) },
-    { key: 'a', label: t('menu.addBatch'), icon: 'add', onSelect: () => actions.addBatch(r.id) },
+    { key: 'a', label: t('menu.addBatch'), icon: 'add', onSelect: () => actions.addBatch(r.id), tour: 'stock-menu-add-batch' },
     { key: 'q', label: t('menu.requestQuotes'), icon: 'document-text', onSelect: () => router.push(`/rfq?productId=${r.id}`) },
     { key: 'e', label: t('menu.editProduct'), icon: 'edit-2', onSelect: () => actions.editProduct(r.id) },
   ]
@@ -112,7 +112,7 @@ function ProductsInner({ data }) {
   }
 
   const kpis = (
-    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="stock-kpis">
       <StatCard
         label={t('kpi.stockValue')} icon="box" value={f.money(k.valueHalalas)} trend={k.valueDeltaPct >= 0 ? 'up' : 'down'}
         delta={k.valueDeltaPct != null ? formatPercent(k.valueDeltaPct, { locale: 'en' }).replace(/^(?=\d)/, '+') : undefined} caption={t('kpi.atCost')}
@@ -129,7 +129,7 @@ function ProductsInner({ data }) {
       <StockFilters variant="mobile" {...filterProps} />
       {kpis}
       <StockFilters variant="desktop" {...filterProps} />
-      <TableCard>
+      <TableCard data-tour="stock-products-table">
         <CardHeader>
           <CardTitle as="h2">{t('tabs.products')}</CardTitle>
           <CardDescription>{t('filters.resultsProducts', { count: pg.total, n: f.n(pg.total) })}</CardDescription>

@@ -379,3 +379,374 @@ test('Accountant does not see the v1.4 stock tours', async ({ page, request }) =
   }
   await resetData(request)
 })
+
+// ─── v1.5: a tour for every Stock flow ───────────────────────────────────────────────────────────────────────────────
+const SALES_USER = 'u-majed'
+const BUYER_USER = 'u-fahad-d'
+const L15 = {
+  ar: {
+    filters: 'الفلاتر', show: 'اعرض النتائج', protection: 'وقاية', expired: 'منتهية', within30: 'خلال 30 يوم', allTime: 'كل الفترات',
+    received: 'استلام', addBatch: 'أضف تشغيلة', list: 'اعرضها بالسوق', writeOff: 'سجّل إتلاف', openRef: 'افتح المرجع', search: 'قفاز',
+  },
+  en: {
+    filters: 'Filters', show: 'Show results', protection: 'Protection', expired: 'Expired', within30: 'Within 30 days', allTime: 'All time',
+    received: 'Received', addBatch: 'Add batch', list: 'List on the market', writeOff: 'Record write-off', openRef: 'Open reference', search: 'glove',
+  },
+}
+const wide = (page) => (page.viewportSize()?.width ?? 1440) >= 1024
+
+/** Pick a Filter Bar Select option: inline from lg up, in the Filters sheet below it (then Show results). */
+async function pickFilter(page, locale, tour, option) {
+  await page.waitForTimeout(600)
+  if (!wide(page)) await page.locator('[data-slot="filter-bar"]:visible button[aria-haspopup="dialog"]').first().click()
+  await visibleTarget(page, tour).click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+  if (!wide(page)) {
+    const sheet = page.getByRole('dialog', { name: L15[locale].filters })
+    await sheet.getByRole('button', { name: L15[locale].show }).click()
+    await expect(sheet).toHaveCount(0)
+    await page.evaluate(() => document.activeElement?.blur())
+  }
+}
+
+/** Open a row ⋯ menu and pick an item; again until it sticks (a fresh render can close a menu opened in between). */
+async function menuItem(page, trigger, text) {
+  await page.waitForTimeout(600)
+  await expect(async () => {
+    if (!(await page.locator('[role=menuitem]:visible').count())) await page.locator(`${trigger}:visible`).first().click()
+    await page.locator('[role=menuitem]:visible').filter({ hasText: text }).first().click({ timeout: 2000 })
+  }).toPass({ timeout: 30000 })
+}
+
+/** Press a row link (client push) until the page changes: the first press may land before hydration. */
+async function openRow(page, tour, url) {
+  await expect(async () => {
+    if (!url.test(page.url())) await page.locator(`[data-tour="${tour}"]:visible`).first().click()
+    await expect(page).toHaveURL(url, { timeout: 5000 })
+  }).toPass({ timeout: 60000 }) // a page's first dev compile can take a while
+}
+
+const searchField = (page) => page.locator('[data-slot="filter-bar"] input:visible').first()
+
+async function done15(page, request, locale, user, id) {
+  await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+  await expect(card(page)).not.toContainText(EXPLAINED)
+  // the first save after a dev compile can take a moment
+  await expect.poll(async () => (await (await request.get(`/api/users/${user}`)).json()).tourProgress?.[id]?.doneAt ?? null, { timeout: 20000 }).not.toBeNull()
+  await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+  await expect(card(page)).toHaveCount(0)
+}
+
+/** Run one v1.5 tour from Help as `user`, then `steps(page, locale)`, then expect the full done card. */
+function tour15(id, user, steps, { onlyWide = false } = {}) {
+  for (const locale of LOCALES) {
+    test(`${id} runs every step (${locale})`, async ({ page, request }) => {
+      test.skip(onlyWide && !wide(page), 'wide screens only')
+      const errors = trackErrors(page)
+      await resetData(request)
+      await asUser(request, user)
+      await startFromHelp(page, locale, id)
+      try {
+        await steps(page, locale, L15[locale])
+      } catch (e) {
+        await page.screenshot({ path: `test-results/fail-${id}-${locale}.png` })
+        throw e
+      }
+      await done15(page, request, locale, user, id)
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}
+
+tour15('stock.products', STOCK_USER, async (page) => {
+  await expectStep(page, 'kpis')
+  await next(page)
+  await expectStep(page, 'table')
+  await next(page)
+  await expectStep(page, 'row')
+  await next(page)
+})
+
+tour15('stock.filterProducts', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'category')
+  await pickFilter(page, locale, 'stock-filter-category', l.protection)
+  await expectStep(page, 'filtered')
+  await expect(page).toHaveURL(/category=Protection/)
+  await next(page)
+  await expectStep(page, 'chip')
+  await page.locator('[data-slot="filter-bar"] [data-slot="filter-chip"] button:visible').first().click()
+  await expectStep(page, 'search')
+  await expect(page).not.toHaveURL(/category=/)
+  await searchField(page).fill(l.search)
+  await next(page)
+  await expectStep(page, 'found')
+  await next(page)
+})
+
+tour15('stock.exportList', STOCK_USER, async (page) => {
+  await expectStep(page, 'export')
+  const download = page.waitForEvent('download')
+  await visibleTarget(page, 'stock-export').click()
+  expect((await download).suggestedFilename()).toBe('stock-products.csv')
+  await expectStep(page, 'rows')
+  await next(page)
+})
+
+tour15('stock.addBatchForProduct', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'menu')
+  await menuItem(page, '[data-tour="stock-product-row"] [aria-haspopup]', l.addBatch)
+  await expectStep(page, 'product')
+  await next(page)
+  await expectStep(page, 'batchNo')
+  await visibleTarget(page, 'stock-batch-no').fill('B-2701-8888')
+  await next(page)
+  await expectStep(page, 'qty')
+  await visibleTarget(page, 'stock-batch-qty').fill('25')
+  await next(page)
+  await expectStep(page, 'cost')
+  await visibleTarget(page, 'stock-batch-cost').fill('10')
+  await next(page)
+  await expectStep(page, 'price')
+  await visibleTarget(page, 'stock-batch-price').fill('14')
+  await next(page)
+  await expectStep(page, 'expiry')
+  await visibleTarget(page, 'stock-batch-expiry').click()
+  await pickFutureDate(page, locale)
+  await expectStep(page, 'save')
+  await visibleTarget(page, 'stock-batch-save').click()
+  await expectStep(page, 'movements')
+  await visibleTarget(page, 'stock-tab-movements').click()
+  await expectStep(page, 'result')
+  await expect(visibleTarget(page, 'stock-movements-table')).toContainText('B-2701-8888')
+  await next(page)
+})
+
+tour15('stock.productPage', STOCK_USER, async (page) => {
+  await expectStep(page, 'row')
+  await openRow(page, 'stock-product-row', /\/stock\/products\//)
+  for (const key of ['kpis', 'chart', 'assistant', 'batches']) {
+    await expectStep(page, key)
+    await next(page)
+  }
+})
+
+tour15('stock.productCodes', STOCK_USER, async (page) => {
+  await expectStep(page, 'row')
+  await openRow(page, 'stock-product-row', /\/stock\/products\//)
+  await expectStep(page, 'edit')
+  await visibleTarget(page, 'stock-edit-product').click()
+  await expectStep(page, 'alias')
+  await visibleTarget(page, 'stock-product-alias').fill('TOUR-ALIAS-77')
+  await visibleTarget(page, 'stock-product-alias-add').click()
+  await expectStep(page, 'list')
+  await expect(visibleTarget(page, 'stock-product-aliases')).toContainText('TOUR-ALIAS-77')
+  await next(page)
+  await expectStep(page, 'save')
+  // Some demo products have no lead time or reorder point yet: the sheet asks for them on save, as it would a person.
+  for (const [id, v] of [['#ps-lead', '7'], ['#ps-reorder', '30']]) {
+    const field = page.locator(id + ':visible')
+    if (!(await field.inputValue())) await field.fill(v)
+  }
+  await visibleTarget(page, 'stock-product-save').click()
+})
+
+tour15('stock.requestQuotes', BUYER_USER, async (page) => {
+  await expectStep(page, 'row')
+  await openRow(page, 'stock-product-row', /\/stock\/products\//)
+  await expectStep(page, 'assistant')
+  await next(page)
+  await expectStep(page, 'request')
+  await visibleTarget(page, 'stock-request-quotes').click()
+  await expectStep(page, 'form')
+  await expect(page).toHaveURL(/\/rfq\/new/)
+  await next(page)
+})
+
+/** The sheet picks the product when it has stock to list at the user's branch; else the user picks one (and its batch). */
+async function pickProductAndBatch(page) {
+  await expectStep(page, 'product')
+  const product = visibleTarget(page, 'lst-sheet-product')
+  if (!(await product.innerText()).trim()) {
+    await product.click()
+    await pickFirstOption(page)
+  } else await next(page)
+  await expectStep(page, 'batch')
+  if ((await visibleTarget(page, 'lst-sheet-batch').innerText()).trim()) await next(page)
+  else {
+    await visibleTarget(page, 'lst-sheet-batch').click()
+    await pickFirstOption(page)
+  }
+}
+
+/** The listing sheet steps: batch (Next), qty and price (fill when empty, Next), publish, the new row. */
+async function listingSteps(page, { batch = true, price: setPrice = null } = {}) {
+  if (batch) {
+    await expectStep(page, 'batch')
+    await next(page)
+  }
+  await expectStep(page, 'qty')
+  const qty = visibleTarget(page, 'lst-sheet-qty')
+  if (!(await qty.inputValue())) await qty.fill('20')
+  await next(page)
+  await expectStep(page, 'price')
+  const price = visibleTarget(page, 'lst-sheet-price')
+  if (setPrice) await price.fill(setPrice)
+  else if (!(await price.inputValue())) await price.fill('30')
+  await next(page)
+  await expectStep(page, 'publish')
+  await visibleTarget(page, 'lst-sheet-submit').click()
+  await expectStep(page, 'result')
+  await expect(page).toHaveURL(/\/listings/)
+  await next(page)
+}
+
+tour15('stock.listAtDiscount', SALES_USER, async (page) => {
+  await expectStep(page, 'row')
+  await openRow(page, 'stock-product-row', /\/stock\/products\//)
+  await expectStep(page, 'discount')
+  await visibleTarget(page, 'stock-list-discount').click()
+  await pickProductAndBatch(page)
+  // A product picked by hand can come with a suggested price under the margin floor: a person types their own.
+  await listingSteps(page, { batch: false, price: '30' })
+})
+
+tour15('stock.batches', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-batches').click()
+  await expectStep(page, 'table')
+  await next(page)
+  await expectStep(page, 'status')
+  await pickFilter(page, locale, 'stock-filter-batch-status', l.expired)
+  await expectStep(page, 'result')
+  await expect(page).toHaveURL(/status=expired/)
+  await next(page)
+})
+
+tour15('stock.listBatch', SALES_USER, async (page, locale, l) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-batches').click()
+  await expectStep(page, 'menu')
+  await menuItem(page, '[data-tour="stock-batch-row"] [aria-haspopup]', l.list)
+  // The first live batch can sit at another branch (or be listed already): then the user picks theirs.
+  await pickProductAndBatch(page)
+  await listingSteps(page, { batch: false, price: '30' })
+})
+
+/** Write-off dialog steps from «batch» to the movements row (`reason`: the step is in the tour). */
+async function writeOffSteps(page, { reason = false, qty = null } = {}) {
+  await expectStep(page, 'batch')
+  const batch = (await visibleTarget(page, 'stock-writeoff-batch').innerText()).match(/B-\d{4}-\d{4}/)?.[0]
+  expect(batch).toBeTruthy()
+  await next(page)
+  await expectStep(page, 'qty')
+  if (qty) await visibleTarget(page, 'stock-writeoff-qty').fill(qty)
+  await next(page)
+  if (reason) {
+    await expectStep(page, 'reason')
+    await next(page)
+  }
+  await expectStep(page, 'confirm')
+  await visibleTarget(page, 'stock-writeoff-confirm').click()
+  await expectStep(page, 'movements')
+  await visibleTarget(page, 'stock-tab-movements').click()
+  await expectStep(page, 'result')
+  await expect(visibleTarget(page, 'stock-movements-table')).toContainText(batch)
+  await next(page)
+}
+
+tour15('stock.writeOffDamaged', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-batches').click()
+  await expectStep(page, 'menu')
+  await menuItem(page, '[data-tour="stock-batch-row"] [aria-haspopup]', l.writeOff)
+  await writeOffSteps(page, { reason: true, qty: '2' })
+})
+
+tour15('stock.nearExpiry', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-near-expiry').click()
+  await expectStep(page, 'alert')
+  await next(page)
+  await expectStep(page, 'window')
+  await pickFilter(page, locale, 'stock-expiry-window', l.within30)
+  await expectStep(page, 'pills')
+  await expect(page).toHaveURL(/window=30/)
+  await next(page)
+  await expectStep(page, 'table')
+  await next(page)
+})
+
+tour15('stock.writeOffExpired', STOCK_USER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-near-expiry').click()
+  await expectStep(page, 'open')
+  await visibleTarget(page, 'stock-writeoff-expired').click()
+  await writeOffSteps(page)
+})
+
+tour15('stock.bulkWriteOff', STOCK_USER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-near-expiry').click()
+  await expectStep(page, 'tick')
+  await page.waitForTimeout(600)
+  await page.locator('[data-tour="stock-expiry-row"] [role="checkbox"]:visible').first().click()
+  await expectStep(page, 'bar')
+  await next(page)
+  await expectStep(page, 'open')
+  await visibleTarget(page, 'stock-bulk-writeoff').click()
+  await writeOffSteps(page)
+}, { onlyWide: true })
+
+tour15('stock.batchHistory', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-movements').click()
+  await expectStep(page, 'search')
+  await searchField(page).fill('B-2605-0109')
+  await next(page)
+  await expectStep(page, 'period')
+  await pickFilter(page, locale, 'stock-movements-period', l.allTime)
+  await expectStep(page, 'table')
+  await expect(page).toHaveURL(/period=all/)
+  await expect(visibleTarget(page, 'stock-movements-table')).toContainText('B-2605-0109')
+  await next(page)
+})
+
+tour15('stock.openOrder', STOCK_USER, async (page, locale, l) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'stock-tab-movements').click()
+  await expectStep(page, 'type')
+  await pickFilter(page, locale, 'stock-movements-type', l.received)
+  await expectStep(page, 'menu')
+  await expect(page).toHaveURL(/type=receive/)
+  await menuItem(page, '[data-tour="stock-ref-row"] [aria-haspopup]', l.openRef)
+  await expectStep(page, 'order')
+  await expect(page).toHaveURL(/\/purchase-orders\//)
+  await next(page)
+})
+
+const BAD_CSV = [
+  'كود المنتج,رقم التشغيلة,الفرع,الكمية,تكلفة الوحدة,سعر البيع,تاريخ الانتهاء',
+  'NS-GLV-M100,B-2701-0711,فرع النخيل,60,18.5,24,1449/03/15',
+  'NS-GLV-M100,B-2701-0712,فرع النخيل,abc,18.5,24,1449/04/20',
+  'NS-GLV-M100,B-2701-0713,فرع النخيل,30,18.5,10,1449/04/20',
+].join('\r\n')
+
+tour15('stock.importErrors', STOCK_USER, async (page) => {
+  await expectStep(page, 'open')
+  await openFromPageTop(page, 'stock-upload-excel', 'stock-menu-upload', '[data-tour="stock-import-template"]:visible')
+  await expectStep(page, 'file')
+  await page.locator('[data-tour="stock-import-drop"]:visible input[type="file"]').setInputFiles({
+    name: 'tour-errors.csv', mimeType: 'text/csv', buffer: Buffer.from(`\uFEFF${BAD_CSV}`),
+  })
+  await expect(visibleTarget(page, 'stock-import-summary')).toBeVisible()
+  await next(page)
+  await expectStep(page, 'errors')
+  await next(page)
+  await expectStep(page, 'download')
+  const download = page.waitForEvent('download')
+  await visibleTarget(page, 'stock-import-download-errors').click()
+  await download
+  await expectStep(page, 'another')
+  await visibleTarget(page, 'stock-import-another').click()
+})

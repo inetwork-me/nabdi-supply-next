@@ -36,8 +36,8 @@ export function AssistantHeader() {
   return (
     <PageHeader
       title={t('title')}
-      primary={{ label: t('actions.refresh'), icon: 'refresh', onClick: refresh, disabled: pending }}
-      secondary={{ label: t('actions.settings'), icon: 'setting-2', href: '/settings/assistant' }}
+      primary={{ label: t('actions.refresh'), icon: 'refresh', onClick: refresh, disabled: pending, tour: 'assist-refresh' }}
+      secondary={{ label: t('actions.settings'), icon: 'setting-2', href: '/settings/assistant', tour: 'assist-settings' }}
       tabs={
         <Tabs value={tab} onValueChange={(v) => router.push(ASSISTANT_TABS.find((x) => x.key === v).href)} activationMode="manual">
           <TabsList aria-label={t('tabs.label')}>

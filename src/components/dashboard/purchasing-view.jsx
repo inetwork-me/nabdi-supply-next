@@ -112,7 +112,7 @@ export async function PurchasingView({ data, locale }) {
           subtitle={t('purchasing.alerts.subtitle', { count: stockAlerts.count })}
           action={
             stockAlerts.count > 0 && (
-              <OutlineLink href={LINKS.rfqFromReorder} icon="clipboard-text">
+              <OutlineLink href={LINKS.rfqFromReorder} icon="clipboard-text" tour="dash-rfq-all">
                 {t('purchasing.alerts.rfqAll')}
               </OutlineLink>
             )
@@ -162,7 +162,7 @@ export async function PurchasingView({ data, locale }) {
               label={po.id}
               title={po.id}
               items={[
-                { key: 'open', label: t('purchasing.orders.open'), icon: 'document-text', href: LINKS.po(po.id) },
+                { key: 'open', label: t('purchasing.orders.open'), icon: 'document-text', href: LINKS.po(po.id), tour: 'dash-po-open' },
                 ...(po.status === 'shipped' || po.status === 'delivered'
                   ? [{ key: 'receive', label: t('purchasing.orders.receive'), icon: 'box-tick', href: LINKS.receive(po.id) }]
                   : []),

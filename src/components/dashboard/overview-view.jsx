@@ -32,11 +32,11 @@ export function KpiMoney({ value, locale, compact = false }) {
 }
 
 /** A stretched link over an Alert: the whole banner goes to `href` (map 2.D #5: Figma alerts carry no action). */
-function LinkedAlert({ href, variant, title, children }) {
+function LinkedAlert({ href, variant, title, tour, children }) {
   return (
     <Alert variant={variant} className="relative h-full transition-shadow hover:shadow-md">
       <AlertTitle>
-        <Link href={href} className="text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50">
+        <Link href={href} data-tour={tour} className="text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:ring-[3px] focus-visible:after:ring-ring/50">
           {title}
         </Link>
       </AlertTitle>
@@ -52,7 +52,7 @@ export async function OverviewView({ data, locale }) {
 
   const alertNodes = [
     alerts.expiring.count > 0 && (
-      <LinkedAlert key="exp" href={LINKS.nearExpiry} variant="warning" title={t('overview.alerts.expiringTitle', { count: alerts.expiring.count })}>
+      <LinkedAlert key="exp" href={LINKS.nearExpiry} tour="dash-alert-expiring" variant="warning" title={t('overview.alerts.expiringTitle', { count: alerts.expiring.count })}>
         {t('overview.alerts.expiringText', { amount: money(alerts.expiring.value, locale) })}
       </LinkedAlert>
     ),
@@ -86,7 +86,7 @@ export async function OverviewView({ data, locale }) {
   return (
     <>
       {alertNodes.length > 0 && (
-        <section aria-label={t('overview.alerts.open')} className="grid items-stretch gap-4 lg:grid-cols-3">
+        <section aria-label={t('overview.alerts.open')} data-tour="dash-alerts" className="grid items-stretch gap-4 lg:grid-cols-3">
           {alertNodes}
         </section>
       )}
@@ -94,6 +94,7 @@ export async function OverviewView({ data, locale }) {
       <section className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" data-testid="kpis" data-tour="dash-kpis">
         <KpiLink
           href={LINKS.stock}
+          tour="dash-kpi-stock"
           label={t('overview.kpi.stockValue')}
           icon="box"
           value={<KpiMoney value={kpis.stockValue.value} locale={locale} compact />}
@@ -159,7 +160,7 @@ export async function OverviewView({ data, locale }) {
         title={t('overview.recs.title')}
         subtitle={t('overview.recs.subtitle')}
         action={
-          <OutlineLink href={LINKS.assistant} arrow>
+          <OutlineLink href={LINKS.assistant} arrow tour="dash-all-recs">
             {t('common.allRecommendations')}
           </OutlineLink>
         }
