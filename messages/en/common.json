@@ -151,7 +151,10 @@
       "start": "Start the tour",
       "dismiss": "Not now"
     },
-    "quickTourDesc": "Pick a task and the tour walks you through it step by step."
+    "quickTourDesc": "Pick a task and the tour walks you through it step by step.",
+    "quickTourHere": "On this page",
+    "quickTourModule": "More in {module}",
+    "quickTourShell": "Anywhere in the app"
   },
   "upload": {
     "dropTitle": "Drag a file here or choose one from your device",

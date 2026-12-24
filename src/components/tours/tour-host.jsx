@@ -43,7 +43,7 @@ import {
   tourAccess,
   tourForArticle,
   tourForPage,
-  moduleTours,
+  moduleTours, quickTourGroups,
   tourState,
   toursByModule,
 } from './logic'
@@ -140,6 +140,7 @@ export function TourProvider({ value, children }) {
       forArticle: (slug) => tourForArticle(TOURS, slug),
       forPage: (pathname) => tourForPage(TOURS, env, pathname),
       forModule: (pathname) => moduleTours(TOURS, env, pathname),
+      quickGroups: (pathname) => quickTourGroups(TOURS, env, pathname),
       state: (id) => tourState(progress, id),
       access: (id) => tourAccess(tourById(id), env),
       intro: showIntro(progress),

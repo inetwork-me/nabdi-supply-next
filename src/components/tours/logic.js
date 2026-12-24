@@ -122,7 +122,8 @@ export const tourForArticle = (all, slug) => all.find((t) => t.articles?.include
  * «جولة سريعة»: the first available tour for this page. Matches `pages` patterns first, then the first step's route.
  */
 export function tourForPage(all, env, pathname) {
-  const ok = all.filter((t) => tourAvailable(t, env))
+  // App-wide tours (shell) belong to no page: they never stand in for a page's own tour.
+  const ok = all.filter((t) => !t.shell && tourAvailable(t, env))
   // Exact pages first: '/sales-orders/:id' must not win '/sales-orders/in-progress' from the tour that names it.
   const exact = (p) => !p.includes(':') && !p.endsWith('*')
   return (
@@ -145,6 +146,26 @@ export function moduleTours(all, env, pathname) {
   const list = all.filter((t) => t.module === here && tourAvailable(t, env))
   const first = tourForPage(all, env, pathname)
   return first && list.includes(first) ? [first, ...list.filter((t) => t !== first)] : list
+}
+
+/**
+ * «جولة سريعة» groups (v1.5, a tour for every flow): { here, module, shell }.
+ * here   = this module's tours that start on this page (`pages`: exact pages first, then :id / * patterns);
+ * module = the module's other tours, registry order;
+ * shell  = app-wide tours (`shell: true`: branch switch, language, account menu…), on every page.
+ * A tour shows in one group only. Each list holds only tours the user can run.
+ */
+export function quickTourGroups(all, env, pathname) {
+  const here = sectionOf(pathname)
+  const ok = all.filter((t) => tourAvailable(t, env))
+  const shell = ok.filter((t) => t.shell)
+  const own = ok.filter((t) => !t.shell && t.module === here)
+  const exact = (p) => !p.includes(':') && !p.endsWith('*')
+  const onPage = (t, strict) => t.pages?.some((p) => (strict ? exact(p) : !exact(p)) && matchPage(pathname, p))
+  // '/rfq/:id' is an RFQ, not '/rfq/incoming': patterns count only on a page no tour names exactly.
+  const named = all.some((t) => t.pages?.some((p) => exact(p) && matchPage(pathname, p)))
+  const first = [...own.filter((t) => onPage(t, true)), ...(named ? [] : own.filter((t) => onPage(t, false)))]
+  return { here: first, module: own.filter((t) => !first.includes(t)), shell }
 }
 
 /**

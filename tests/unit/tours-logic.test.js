@@ -4,7 +4,7 @@ import path from 'node:path'
 import {
   advanceRun, applyProgress, backRun, canPressNext, clickCompletes, dockSide, isFilled, matchPage, matchRoute, onMissing,
   pillSpot, placeCard, progressOf, restoreRun, showIntro, showRing, stepAside, targetSelector, tourAccess, tourForArticle,
-  stepsFor, tourForPage, tourProblems, tourState, toursByModule, moduleTours, sectionOf, cardMode,
+  stepsFor, tourForPage, tourProblems, tourState, toursByModule, moduleTours, sectionOf, cardMode, quickTourGroups,
 } from '@/components/tours/logic'
 import { TOURS } from '@/components/tours/registry'
 
@@ -133,6 +133,24 @@ describe('roles and access', () => {
     expect(moduleTours(list, env('role-admin'), '/rfq/RFQ-1').map((t) => t.id)).toEqual(['rfq.close', 'rfq.send', 'rfq.offer'])
     expect(moduleTours(list, env('role-purchasing'), '/rfq').map((t) => t.id)).toEqual(['rfq.send', 'rfq.close'])
     expect(moduleTours(list, env('role-purchasing'), '/settings/users')).toEqual([])
+  })
+  it('groups the quick tour: this page, the rest of the module, app-wide (v1.5)', () => {
+    const list = [
+      T({ id: 'rfq.send', pages: ['/rfq', '/rfq/new'] }),
+      T({ id: 'rfq.detail', pages: ['/rfq/:id'] }),
+      T({ id: 'rfq.offer', pages: ['/rfq/incoming'] }),
+      T({ id: 'rfq.filter', pages: ['/rfq'] }),
+      T({ id: 'help.branch', module: 'help', shell: true, pages: ['*'], roles: ROLE_IDS }),
+      T({ id: 'help.topics', module: 'help', pages: ['/help'], roles: ROLE_IDS }),
+    ]
+    const ids = (g) => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v.map((t) => t.id)]))
+    expect(ids(quickTourGroups(list, env('role-admin'), '/rfq'))).toEqual({
+      here: ['rfq.send', 'rfq.filter'], module: ['rfq.detail', 'rfq.offer'], shell: ['help.branch'],
+    })
+    // Exact pages before patterns: '/rfq/incoming' is a page of its own, not an RFQ id.
+    expect(ids(quickTourGroups(list, env('role-admin'), '/rfq/incoming')).here).toEqual(['rfq.offer'])
+    expect(ids(quickTourGroups(list, env('role-admin'), '/rfq/RFQ-1448-059')).here).toEqual(['rfq.detail'])
+    expect(ids(quickTourGroups(list, env('role-admin'), '/help'))).toEqual({ here: ['help.topics'], module: [], shell: ['help.branch'] })
   })
   it('prefers exact pages over :id patterns on the quick tour', () => {
     const list = [T({ id: 'so.accept', pages: ['/so', '/so/:id'] }), T({ id: 'so.ship', pages: ['/so/in-progress'] })]

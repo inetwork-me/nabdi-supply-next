@@ -151,7 +151,10 @@
       "start": "ابدأ الجولة",
       "dismiss": "مو الحين"
     },
-    "quickTourDesc": "اختر المهمة، والجولة تمشي معك فيها خطوة بخطوة."
+    "quickTourDesc": "اختر المهمة، والجولة تمشي معك فيها خطوة بخطوة.",
+    "quickTourHere": "في هذي الصفحة",
+    "quickTourModule": "باقي جولات {module}",
+    "quickTourShell": "جولات عامة"
   },
   "upload": {
     "dropTitle": "اسحب الملف هنا أو اختره من جهازك",

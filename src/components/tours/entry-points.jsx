@@ -50,24 +50,39 @@ function TourTitle({ tour }) {
 export function QuickTourItems({ children }) {
   const tours = useTours()
   const t = useTranslations('common.tours')
+  const locale = useLocale()
   const pathname = usePathname()
   const [allOpen, setAllOpen] = React.useState(false)
-  const list = tours?.ready ? tours.forModule(pathname) : []
+  // v1.5: a tour for every flow, so the list is grouped: this page · the rest of the module · app-wide.
+  const groups = tours?.ready ? tours.quickGroups(pathname) : { here: [], module: [], shell: [] }
+  const list = [...groups.here, ...groups.module, ...groups.shell]
+  const row = (tour) => {
+    const done = tours.state(tour.id) === 'done'
+    return {
+      key: tour.id,
+      tour: `quick-tour-${tour.id}`,
+      label: <TourTitle tour={tour} />,
+      icon: done ? 'tick-circle' : 'routing-2',
+      iconClassName: done ? 'text-success' : 'text-primary',
+      onSelect: () => tours.start(tour.id),
+    }
+  }
   let items = []
   if (list.length === 1) {
     items = [{ key: 'quick-tour', label: t('quickTour'), icon: 'routing-2', tour: 'quick-tour', onSelect: () => tours.start(list[0].id) }]
   } else if (list.length > 1) {
-    const rows = list.map((tour) => {
-      const done = tours.state(tour.id) === 'done'
-      return {
-        key: tour.id,
-        tour: `quick-tour-${tour.id}`,
-        label: <TourTitle tour={tour} />,
-        icon: done ? 'tick-circle' : 'routing-2',
-        iconClassName: done ? 'text-success' : 'text-primary',
-        onSelect: () => tours.start(tour.id),
-      }
-    })
+    const section = sectionOf(pathname)
+    const parts = [
+      { key: 'here', heading: t('quickTourHere'), tours: groups.here },
+      { key: 'module', heading: groups.here.length ? t('quickTourModule', { module: moduleLabel(section, locale) }) : null, tours: groups.module },
+      { key: 'shell', heading: t('quickTourShell'), tours: groups.shell },
+    ].filter((g) => g.tours.length)
+    // One group only: no heading needed.
+    const headed = parts.length > 1
+    const rows = parts.flatMap((g, i) => [
+      ...(headed && g.heading ? [{ key: `h-${g.key}`, heading: g.heading, separatorBefore: i > 0 }] : []),
+      ...g.tours.map((tour, j) => ({ ...row(tour), separatorBefore: headed && !g.heading && i > 0 && j === 0 })),
+    ])
     items = [
       {
         key: 'quick-tour',

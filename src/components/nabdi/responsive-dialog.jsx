@@ -155,7 +155,7 @@ function useResponsiveDialogIsMobile() {
 
 /**
  * ResponsiveMenu: items = [{ key, label, icon, iconClassName, onSelect, variant: 'destructive', disabled, separatorBefore, tour,
- *   sub?: { title, description, items: [same shape] } }]
+ *   sub?: { title, description, items: [same shape, or { key, heading } = a group label row (v1.5)] } }]
  * trigger = the element (Icon Button with aria-label). title = Bottom Sheet title (and menu label if `showLabel`).
  * An item with `sub` opens a sub-menu at ≥768 (DropdownMenuSub) and a second Bottom Sheet below (48 px rows).
  */
@@ -189,9 +189,13 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
                     {it.sub.items.map((s, j) => (
                       <React.Fragment key={s.key ?? j}>
                         {s.separatorBefore && <DropdownMenuSeparator />}
-                        <DropdownMenuItem variant={s.variant} disabled={s.disabled} onSelect={s.onSelect} data-tour={s.tour} className="items-start whitespace-normal">
-                          {entry(s)}
-                        </DropdownMenuItem>
+                        {s.heading ? (
+                          <DropdownMenuLabel className="type-caption text-muted-foreground">{s.heading}</DropdownMenuLabel>
+                        ) : (
+                          <DropdownMenuItem variant={s.variant} disabled={s.disabled} onSelect={s.onSelect} data-tour={s.tour} className="items-start whitespace-normal">
+                            {entry(s)}
+                          </DropdownMenuItem>
+                        )}
                       </React.Fragment>
                     ))}
                   </DropdownMenuSubContent>
@@ -253,6 +257,9 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
             {sub?.items.map((s, j) => (
               <React.Fragment key={s.key ?? j}>
                 {s.separatorBefore && <div role="separator" className="my-1 h-px bg-border" />}
+                {s.heading ? (
+                  <div role="presentation" className="px-3 pt-3 pb-1 type-caption text-muted-foreground">{s.heading}</div>
+                ) : (
                 <button
                   type="button"
                   role="menuitem"
@@ -267,6 +274,7 @@ function ResponsiveMenu({ trigger, title, items = [], align = 'end', showLabel =
                   {s.icon && <Icon name={s.icon} size={20} className={s.iconClassName ?? 'text-muted-foreground'} />}
                   <span className="min-w-0 flex-1">{s.label}</span>
                 </button>
+                )}
               </React.Fragment>
             ))}
           </div>

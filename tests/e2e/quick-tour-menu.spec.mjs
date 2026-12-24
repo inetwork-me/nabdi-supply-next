@@ -8,6 +8,8 @@ test.describe.configure({ mode: 'serial' })
 const ACCOUNT = { ar: /^حسابي · /, en: /^My account · / }
 const QUICK = { ar: 'جولة سريعة', en: 'Quick tour' }
 const ALL = { ar: 'كل الجولات', en: 'All tours' }
+const HERE = { ar: 'في هذي الصفحة', en: 'On this page' }
+const MORE = { ar: /^باقي جولات /, en: /^More in / }
 
 test.beforeAll(async ({ request }) => {
   await resetData(request)
@@ -28,6 +30,23 @@ for (const locale of LOCALES) {
     await page.locator('[data-tour="quick-tour-rfq.send"]').click()
     await expect(card(page)).toBeVisible()
     await expect(page.locator('[data-tour-host] [data-tour-card]')).toHaveAttribute('data-tour-step', /.+/)
+    await page.keyboard.press('Escape')
+  })
+
+  test(`groups: this page first, then the rest of the module (v1.5) (${locale})`, async ({ page }) => {
+    await page.goto(`/${locale}/rfq/incoming`)
+    await page.waitForLoadState('networkidle')
+    await page.getByRole('button', { name: ACCOUNT[locale] }).click()
+    await page.getByRole('menuitem', { name: QUICK[locale] }).click()
+    const here = page.getByText(HERE[locale], { exact: true })
+    const more = page.getByText(MORE[locale])
+    await expect(here).toBeVisible()
+    await expect(more).toBeVisible()
+    // An incoming-offer tour sits under «this page», an RFQ-sending one under «more».
+    const y = async (l) => (await l.boundingBox()).y
+    expect(await y(page.locator('[data-tour="quick-tour-rfq.offer"]'))).toBeLessThan(await y(more))
+    expect(await y(page.locator('[data-tour="quick-tour-rfq.send"]'))).toBeGreaterThan(await y(more))
+    await page.screenshot({ path: `test-results/quick-tour-groups-${locale}.png` })
     await page.keyboard.press('Escape')
   })
 
