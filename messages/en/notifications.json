@@ -258,6 +258,110 @@
           "text": "You’re back to all your notifications; new ones carry New."
         }
       }
+    },
+    "markAll": {
+      "title": "Mark one type as read",
+      "summary": "Open one type of notification and mark it all as read; the others stay new. Changes the notifications for real on the demo data.",
+      "done": "The Orders notifications are read; the other types are as they were.",
+      "steps": {
+        "tab": {
+          "title": "Orders",
+          "text": "Press Orders."
+        },
+        "mark": {
+          "title": "Mark all as read",
+          "text": "Press Mark all as read. It marks this tab only.",
+          "missing": "Nothing in Orders is unread right now, so the button is off."
+        },
+        "result": {
+          "title": "Read",
+          "text": "The New badges are gone from the Orders notifications."
+        }
+      }
+    },
+    "channels": {
+      "title": "See where notifications reach you",
+      "summary": "Read the Where notifications reach you card: the channels that are on and the quiet hours. Changes nothing in the data.",
+      "done": "You know where notifications reach you. Change it with Edit notification settings.",
+      "steps": {
+        "card": {
+          "title": "Where notifications reach you",
+          "text": "Each channel shows On or Off, and quiet hours show below when set. Press Next."
+        },
+        "edit": {
+          "title": "Edit notification settings",
+          "text": "Open the settings here to change the channels."
+        }
+      }
+    },
+    "viewSettings": {
+      "title": "Look at notification settings",
+      "summary": "Open Notification settings to see what Nabdi alerts you about and where, then close without changing anything.",
+      "done": "You saw the settings and closed them without changes.",
+      "steps": {
+        "open": {
+          "title": "Open the settings",
+          "text": "Press Notification settings."
+        },
+        "types": {
+          "title": "What to alert you about",
+          "text": "Each type of notification and whether it’s on. Press Next."
+        },
+        "channels": {
+          "title": "Where to send them",
+          "text": "The channels notifications reach you on. Press Next."
+        },
+        "close": {
+          "title": "Close",
+          "text": "Press Close or Cancel to close without saving."
+        }
+      }
+    },
+    "types": {
+      "title": "Choose what Nabdi alerts you about",
+      "summary": "Turn a notification type (orders, stock, payments…) on or off. Changes the settings for real on the demo data.",
+      "done": "The notification types are saved. Only the types that are on reach you.",
+      "steps": {
+        "open": {
+          "title": "Open the settings",
+          "text": "Press Notification settings."
+        },
+        "types": {
+          "title": "What to alert you about",
+          "text": "Turn any type on or off, for example Payments."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "The new settings apply from now on."
+        }
+      }
+    },
+    "quiet": {
+      "title": "Turn on quiet hours",
+      "summary": "Stop non-urgent notifications at night. Changes the settings for real on the demo data.",
+      "done": "Quiet hours are saved. During them only urgent alerts reach you.",
+      "steps": {
+        "open": {
+          "title": "Open the settings",
+          "text": "Press Notification settings."
+        },
+        "quiet": {
+          "title": "Quiet hours",
+          "text": "Turn Quiet hours on or off."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save."
+        },
+        "result": {
+          "title": "Saved",
+          "text": "When on, the quiet hours show in this card."
+        }
+      }
     }
   }
 }
