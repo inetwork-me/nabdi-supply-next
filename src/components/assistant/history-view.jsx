@@ -74,7 +74,7 @@ export function HistoryView({ rows, total, page, pageCount, from, to, branches, 
         search={{ value: search.value, onChange: search.onChange, placeholder: t('history.search') }}
         controls={[
           <ResponsiveSelect key="b" value={branch} onValueChange={(v) => url.set({ branch: v, page: null })} options={branchOptions} aria-label={t('filters.branch')} title={t('filters.branch')} />,
-          <ResponsiveSelect key="p" data-tour="assist-history-period" value={period} onValueChange={(v) => url.set({ period: v === '30d' ? null : v, page: null })} options={periodOptions} aria-label={t('history.periodLabel')} title={t('history.periodLabel')} />,
+          <ResponsiveSelect key="p" data-tour="assist-history-period" value={period} onValueChange={(v) => url.set({ period: v === '30d' ? null : v, page: null }, { keep: ['period'] })} options={periodOptions} aria-label={t('history.periodLabel')} title={t('history.periodLabel')} />,
           <ResponsiveSelect key="o" data-tour="assist-history-outcome" value={outcome} onValueChange={(v) => url.set({ outcome: v, page: null })} options={outcomeOptions} aria-label={t('history.outcomeLabel')} title={t('history.outcomeLabel')} />,
         ]}
         slotClassNames={['w-[180px]', 'w-[200px]', 'w-[160px]']}

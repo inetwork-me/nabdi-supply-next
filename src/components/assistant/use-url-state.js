@@ -4,16 +4,20 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { usePathname, useRouter } from '@/i18n/navigation'
 
-/** Filters, search and page live in the URL (conventions). set({ key: value|null }) replaces the query, keeping the locale. */
+/**
+ * Filters, search and page live in the URL (conventions). set({ key: value|null }, { keep }) replaces the query, keeping
+ * the locale. 'all' is dropped (it's the default) unless the key is in `keep`: History's period defaults to 30 days, so
+ * «كل الفترات» has to stay in the URL.
+ */
 export function useUrlState() {
   const sp = useSearchParams()
   const pathname = usePathname()
   const router = useRouter()
   const get = useCallback((k, fallback = '') => sp.get(k) ?? fallback, [sp])
-  const set = useCallback((updates) => {
+  const set = useCallback((updates, { keep = [] } = {}) => {
     const q = Object.fromEntries(sp.entries())
     for (const [k, v] of Object.entries(updates)) {
-      if (v == null || v === '' || v === 'all') delete q[k]
+      if (v == null || v === '' || (v === 'all' && !keep.includes(k))) delete q[k]
       else q[k] = String(v)
     }
     router.replace({ pathname, query: q }, { scroll: false })

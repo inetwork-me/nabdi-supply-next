@@ -91,6 +91,18 @@ for (const locale of ['ar', 'en']) {
       await expect(page.locator('[data-slot="alert"][role="alert"]')).toContainText(t.error.title)
     })
 
+    // v1.5: «All time» stays picked (the hook used to drop 'all', so the period fell back to 30 days).
+    test('history period «all time» stays picked', async ({ page }) => {
+      await page.goto(`/${locale}/assistant/history`)
+      const rows = page.getByRole('table').getByRole('row')
+      await expect.poll(() => rows.count()).toBeGreaterThan(1)
+      const field = page.getByRole('combobox', { name: t.history.periodLabel })
+      await field.click()
+      await page.getByRole('option', { name: t.history.period.all }).click()
+      await expect(page).toHaveURL(/period=all/)
+      await expect(field).toContainText(t.history.period.all)
+    })
+
     test('analysis rows open the math sheet', async ({ page }) => {
       await page.goto(`/${locale}/assistant/analysis`)
       await page.getByRole('table').getByRole('row').nth(1).click()
