@@ -88,7 +88,7 @@ export function ArticleView({ data }) {
               </ListRows>
             </Card>
           )}
-          <HelpBar title={t('article.helpBarTitle')} subtitle={t('article.helpBarBody')} onClick={openTicket} className="max-w-none" />
+          <HelpBar title={t('article.helpBarTitle')} subtitle={t('article.helpBarBody')} onClick={openTicket} className="max-w-none" data-tour="help-bar" />
         </aside>
       </div>
       <TicketSheet form={data.ticketForm} />
@@ -114,7 +114,7 @@ function Feedback({ articleId, onTicket }) {
         <Icon name="tick-circle" size={16} className="text-success" />
         <span className="type-caption text-muted-foreground">{t('article.feedbackThanks_proposed')}</span>
         {voted === false && (
-          <Button variant="link" size="sm" onClick={onTicket} className="max-md:min-h-11">
+          <Button variant="link" size="sm" onClick={onTicket} className="max-md:min-h-11" data-tour="help-feedback-ticket">
             {t('article.feedbackNoTicket_proposed')}
           </Button>
         )}
@@ -127,7 +127,7 @@ function Feedback({ articleId, onTicket }) {
       <Button variant="outline" size="sm" disabled={pending} onClick={() => vote(true)}>
         {t('article.feedbackYes')}
       </Button>
-      <Button variant="outline" size="sm" disabled={pending} onClick={() => vote(false)}>
+      <Button variant="outline" size="sm" disabled={pending} onClick={() => vote(false)} data-tour="help-feedback-no">
         {t('article.feedbackNo')}
       </Button>
     </div>

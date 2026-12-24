@@ -74,7 +74,7 @@ export function SearchCard({ q, popular = [] }) {
           />
           {text && (
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs" aria-label={t('actions.clearSearch_proposed')} onClick={clear} className="max-md:size-11">
+              <InputGroupButton size="icon-xs" aria-label={t('actions.clearSearch_proposed')} onClick={clear} data-tour="help-search-clear" className="max-md:size-11">
                 <Icon name="nabdi-x" size={14} />
               </InputGroupButton>
             </InputGroupAddon>
@@ -82,7 +82,7 @@ export function SearchCard({ q, popular = [] }) {
         </InputGroup>
       </form>
       {popular.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2" data-tour="help-popular">
           <span className="type-caption text-muted-foreground">{t('search.popular')}</span>
           {popular.map((a) => (
             <FilterChip key={a.id} onSelectedChange={() => router.push(articleHref(a.id))} aria-pressed={undefined}>
@@ -130,7 +130,7 @@ export function FaqCard({ faq = [] }) {
   const f = useHelpFormat()
   const { t } = f
   return (
-    <Card className="h-full gap-4">
+    <Card className="h-full gap-4" data-tour="help-faq">
       <CardHeader>
         <CardTitle as="h2">{t('faq.title')}</CardTitle>
         <CardDescription>{t('faq.description')}</CardDescription>
@@ -142,7 +142,7 @@ export function FaqCard({ faq = [] }) {
               <AccordionTrigger>{f.pick(a.title)}</AccordionTrigger>
               <AccordionContent className="flex flex-col items-start gap-2">
                 <RichText text={f.pick(a.answer)} />
-                <Button variant="link" size="sm" asChild className="max-md:min-h-11">
+                <Button variant="link" size="sm" asChild className="max-md:min-h-11" data-tour="help-faq-read">
                   <Link href={articleHref(a.id)}>{t('actions.readArticle_proposed')}</Link>
                 </Button>
               </AccordionContent>
@@ -151,7 +151,7 @@ export function FaqCard({ faq = [] }) {
         </Accordion>
       )}
       <div className="mt-auto pt-2">
-        <Button variant="outline" asChild>
+        <Button variant="outline" asChild data-tour="help-all-questions">
           <Link href="/help/topics/all">{t('actions.seeAllQuestions')}</Link>
         </Button>
       </div>
@@ -171,7 +171,7 @@ export function ContactCard({ contact }) {
     </Button>
   )
   return (
-    <Card className="gap-4">
+    <Card className="gap-4" data-tour="help-contact">
       <CardHeader>
         <CardTitle as="h2">{t('contact.title')}</CardTitle>
         <CardDescription>{f.hours(contact.hours)}</CardDescription>
@@ -191,7 +191,7 @@ export function ContactCard({ contact }) {
           trailing={rowBtn(`mailto:${contact.email}`, t('contact.send'), `${t('contact.send')} · ${t('contact.email')}`)}
         />
       </ListRows>
-      <Button className="w-full max-md:h-11" onClick={() => overlay.open()}>
+      <Button className="w-full max-md:h-11" onClick={() => overlay.open()} data-tour="help-contact-ticket">
         <Icon name="ticket" size={16} />
         {t('actions.openSupportTicket')}
       </Button>
@@ -266,7 +266,7 @@ export function NoResultsCard({ q }) {
         title={t('search.noResultsTitle', { q })}
         description={t('search.noResultsBody')}
         className="max-w-[560px]"
-        action={<Button onClick={() => overlay.open()}>{t('actions.openSupportTicket')}</Button>}
+        action={<Button onClick={() => overlay.open()} data-tour="help-no-results-ticket">{t('actions.openSupportTicket')}</Button>}
       />
     </Card>
   )

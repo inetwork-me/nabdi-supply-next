@@ -110,13 +110,14 @@ export function SupplySidebar({
             aria-expanded={!collapsed}
             onClick={() => onCollapsedChange?.(!collapsed)}
             className="text-muted-foreground"
+            data-tour="shell-collapse"
           >
             <Icon name="sidebar-left" size={16} />
           </Button>
         </SimpleTooltip>
       </div>
 
-      <nav aria-label={SHELL_T.nav[locale]} className="-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3">
+      <nav aria-label={SHELL_T.nav[locale]} className="-mx-3 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-3" data-tour="shell-nav">
         {groups.map((g) => (
           <div key={g.key} role="group" aria-labelledby={`nav-${g.key}`} className="flex flex-col gap-0.5">
             <div id={`nav-${g.key}`} className="flex h-7 items-center px-3 py-1.5 type-caption text-muted-foreground">
@@ -138,7 +139,7 @@ export function SupplySidebar({
       </nav>
 
 
-      <div className="flex min-h-[54px] items-center gap-2.5 rounded-md border border-sidebar-border p-2">
+      <div className="flex min-h-[54px] items-center gap-2.5 rounded-md border border-sidebar-border p-2" data-tour="shell-user">
         <Avatar size="sm">
           <AvatarFallback>{p(user.initials)}</AvatarFallback>
         </Avatar>
