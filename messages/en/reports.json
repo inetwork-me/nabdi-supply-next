@@ -385,6 +385,206 @@
           "text": "Each batch with its expiry date and loss, nearest first."
         }
       }
+    },
+    "pnl": {
+      "title": "Read the profit & loss report",
+      "summary": "Learn what the figures at the top, the two charts and the profit-by-product table mean. Nothing in the data changes.",
+      "done": "You can read the profit & loss now: sales and cost from actual batches, and profit and margin for each product.",
+      "steps": {
+        "kpis": {
+          "title": "The figures at the top",
+          "text": "Sales, Cost of sales and Gross profit for the period, and Expiry losses from batches that expired before they sold. Press Next."
+        },
+        "charts": {
+          "title": "The two charts",
+          "text": "Profit by product for the top 5 products, and Profit by category shows which category earns you most. Press Next."
+        },
+        "table": {
+          "title": "The table",
+          "text": "Each row is a product: sales and cost, quantity sold and from how many batches, margin and profit. Press a row to see its profit by batch. Press Finish."
+        }
+      }
+    },
+    "month": {
+      "title": "See profit by month",
+      "summary": "Switch the view to By month to see each month's profit on its own. Nothing in the data changes.",
+      "done": "You saw the profit month by month. Go back to products with By month › By product.",
+      "steps": {
+        "view": {
+          "title": "View",
+          "text": "In By product, pick By month. Below 1024 px the filters are behind the Filters button."
+        },
+        "table": {
+          "title": "One row per month",
+          "text": "Each row is a month: sales and cost, margin and profit. Press Finish."
+        }
+      }
+    },
+    "customPeriod": {
+      "title": "Pick a custom period",
+      "summary": "Choose a start and end date for the report instead of the ready periods. Nothing in the data changes.",
+      "done": "You applied a custom period: all figures, charts and the table are for that period only.",
+      "steps": {
+        "period": {
+          "title": "Period",
+          "text": "In Last 6 months, pick Custom period. Below 1024 px the filters are behind the Filters button."
+        },
+        "from": {
+          "title": "From",
+          "text": "Press From and pick the start date, or leave it and press Next."
+        },
+        "to": {
+          "title": "To",
+          "text": "Press To and pick the end date, no later than today. Press Next."
+        },
+        "apply": {
+          "title": "Apply",
+          "text": "Press Apply."
+        },
+        "result": {
+          "title": "The report for the period",
+          "text": "The report is for the period you picked, shown in the period filter. Press Finish."
+        }
+      }
+    },
+    "branch": {
+      "title": "See one branch's report",
+      "summary": "Pick a branch to see its figures on their own. Nothing in the data changes.",
+      "done": "You saw Al Olaya's figures on their own. The branch applies to every report, and you set it back to all branches.",
+      "steps": {
+        "branch": {
+          "title": "Branch",
+          "text": "In All branches, pick Al Olaya branch. Below 1024 px the filters are behind the Filters button."
+        },
+        "figures": {
+          "title": "The branch's figures",
+          "text": "The figures, charts and table are now for Al Olaya only. Press Next.",
+          "missing": "There are no figures for this branch in the period. Press Next."
+        },
+        "reset": {
+          "title": "All branches again",
+          "text": "Press Clear filters to see all branches again."
+        }
+      }
+    },
+    "search": {
+      "title": "Find a product or batch",
+      "summary": "Search the report table by product name or batch number. Nothing in the data changes.",
+      "done": "You found the product with the search. The same search is on Stock age and Expiry losses.",
+      "steps": {
+        "search": {
+          "title": "Type in the search",
+          "text": "Type a product name or batch number, like gloves, and press Next."
+        },
+        "table": {
+          "title": "Results",
+          "text": "The table shows only what matches. Press Finish.",
+          "missing": "Nothing matches. Press Clear filters and try another name. Press Finish."
+        }
+      }
+    },
+    "exportPdf": {
+      "title": "Export the report as a formal PDF",
+      "summary": "Export the report as a formal A4 PDF for a period and branch you choose. It opens in a new tab; nothing in the data changes.",
+      "done": "You exported the report in a formal layout: business name, VAT number, period and page numbers. It opens in a new tab, ready to print.",
+      "steps": {
+        "export": {
+          "title": "Export report",
+          "text": "Press Export report."
+        },
+        "format": {
+          "title": "Formal PDF",
+          "text": "Choose Formal PDF."
+        },
+        "dates": {
+          "title": "Period",
+          "text": "From and To match the filters' period. Change them for another period, then press Next."
+        },
+        "branch": {
+          "title": "Branch",
+          "text": "In Branch, pick the branch you want, like Al Nakheel branch."
+        },
+        "download": {
+          "title": "Export",
+          "text": "Press Export. The report opens in a new tab."
+        }
+      }
+    },
+    "print": {
+      "title": "Print the formal report",
+      "summary": "See the formal A4 report an export opens, and print it or save it as a PDF. Nothing in the data changes.",
+      "done": "You printed the formal report or saved it as a PDF, and went back to the reports.",
+      "steps": {
+        "doc": {
+          "title": "The formal report",
+          "text": "At the top are the business name, VAT number and CR, then the period and branch, and the table with its totals. Page numbers print at the foot of each page. Press Next."
+        },
+        "print": {
+          "title": "Print",
+          "text": "Press Print or save as PDF. In the print window, choose a printer or Save as PDF."
+        },
+        "back": {
+          "title": "Back to reports",
+          "text": "Press Back to reports."
+        }
+      }
+    },
+    "viewInStock": {
+      "title": "View a report product in stock",
+      "summary": "From a profit & loss row, open the product in Stock to see its batches and quantities. Nothing in the data changes.",
+      "done": "You opened the product's stock page: the quantity at each branch, its batches and movements.",
+      "steps": {
+        "menu": {
+          "title": "Product options",
+          "text": "Press More options (⋯) on the first row."
+        },
+        "stock": {
+          "title": "View in stock",
+          "text": "Press View the product in stock."
+        }
+      }
+    },
+    "viewBatch": {
+      "title": "View a slow batch in stock",
+      "summary": "From Stock age, open a slow batch in Stock to decide what to do with it. Nothing in the data changes.",
+      "done": "You opened the batch in Stock. From there you can put it on a near-expiry offer or move it to another branch.",
+      "steps": {
+        "tab": {
+          "title": "Stock age",
+          "text": "Press Stock age."
+        },
+        "menu": {
+          "title": "Batch options",
+          "text": "Press More options (⋯) on the first row."
+        },
+        "batch": {
+          "title": "View the batch",
+          "text": "Press View the batch in stock. Pressing the row opens it too."
+        }
+      }
+    },
+    "expiryByBatch": {
+      "title": "See a product's loss by batch",
+      "summary": "From Expiry losses, open the product's profit by batch to see where you lost. Nothing in the data changes.",
+      "done": "You opened the product's profit by batch: each batch with its sales, cost and status, and the expired ones with their loss.",
+      "steps": {
+        "tab": {
+          "title": "Expiry losses",
+          "text": "Press Expiry losses."
+        },
+        "menu": {
+          "title": "Row options",
+          "text": "Press More options (⋯) on the first row."
+        },
+        "byBatch": {
+          "title": "By batch",
+          "text": "Press View by batch."
+        },
+        "kpis": {
+          "title": "The product's figures",
+          "text": "These are the product's sales, cost and profit in the period, with each batch below. Press Finish."
+        }
+      }
     }
   }
 }

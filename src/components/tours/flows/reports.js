@@ -4,6 +4,10 @@
  * below; the steps advance on the URL the filters write (?view=batch, ?period=m3), so both work. Read-only: exporting
  * downloads a file (Excel) or opens the formal PDF in a new tab; the demo data doesn't change.
  */
+const REP_ROLES = ['role-accountant', 'role-admin']
+const FILTER_RESET = '[data-slot=filter-bar] > div:first-child > div:first-child > button:last-child'
+const SEARCH = '[data-slot=filter-bar] input[type=search]'
+
 export const REPORTS_TOURS = [
   {
     id: 'reports.batch',
@@ -78,6 +82,157 @@ export const REPORTS_TOURS = [
       { key: 'charts', target: 'rep-expiry-charts', advanceOn: 'manual' },
       { key: 'sort', target: 'rep-filters', advanceOn: 'route', path: '/reports/expiry?sort=date' },
       { key: 'table', target: 'rep-expiry-table', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  // ─── v1.5: a tour for every reports flow (docs/tours-inventory/reports.md) ───────────────────────────────────────────
+  {
+    id: 'reports.pnl',
+    ns: 'reports',
+    key: 'pnl',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 1,
+    pages: ['/reports'],
+    steps: [
+      { key: 'kpis', route: '/reports', target: 'rep-pnl-kpis', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'charts', target: 'rep-pnl-charts', advanceOn: 'manual' },
+      { key: 'table', target: 'rep-table', advanceOn: 'manual' },
+    ],
+  },
+  {
+    id: 'reports.month',
+    ns: 'reports',
+    key: 'month',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 1,
+    pages: ['/reports'],
+    steps: [
+      { key: 'view', route: '/reports', target: 'rep-filters', advanceOn: 'route', path: '/reports?view=month' },
+      { key: 'table', target: 'rep-table', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // Period › «فترة تحددها» opens a From / To dialog; «طبّق» writes ?period=custom&from=…&to=….
+    id: 'reports.customPeriod',
+    ns: 'reports',
+    key: 'customPeriod',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 2,
+    pages: ['/reports', '/reports/*'],
+    steps: [
+      { key: 'period', route: '/reports', target: 'rep-filters', advanceOn: 'open', selector: '[data-tour="rep-custom-apply"]' },
+      { key: 'from', target: 'rep-custom-from', advanceOn: 'manual' },
+      { key: 'to', target: 'rep-custom-to', advanceOn: 'manual' },
+      { key: 'apply', target: 'rep-custom-apply', advanceOn: 'gone' },
+      { key: 'result', target: 'rep-table', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    id: 'reports.branch',
+    ns: 'reports',
+    key: 'branch',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 1,
+    pages: ['/reports', '/reports/*'],
+    steps: [
+      { key: 'branch', route: '/reports', target: 'rep-filters', advanceOn: 'route', path: '/reports?branch=br-olaya' },
+      { key: 'figures', target: 'rep-pnl-kpis', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true },
+    ],
+  },
+  {
+    id: 'reports.search',
+    ns: 'reports',
+    key: 'search',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 1,
+    pages: ['/reports', '/reports/*'],
+    steps: [
+      { key: 'search', route: '/reports', target: SEARCH, advanceOn: 'input', match: '\\S' },
+      { key: 'table', target: 'rep-table', advanceOn: 'manual', waitFor: 10000 },
+    ],
+  },
+  {
+    // The formal PDF (default format) opens the print view in a new tab; dates and branch can differ from the filters.
+    id: 'reports.exportPdf',
+    ns: 'reports',
+    key: 'exportPdf',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 2,
+    pages: ['/reports', '/reports/*'],
+    steps: [
+      { key: 'export', route: '/reports', target: 'rep-export', advanceOn: 'open', selector: '[data-tour="rep-export-submit"]' },
+      { key: 'format', target: 'rep-export-pdf', advanceOn: 'click' },
+      { key: 'dates', target: 'rep-export-dates', advanceOn: 'manual' },
+      { key: 'branch', target: 'rep-export-branch', advanceOn: 'input' },
+      { key: 'download', target: 'rep-export-submit', advanceOn: 'gone' },
+    ],
+  },
+  {
+    // The formal A4 view an export opens (?print=1): «اطبع أو احفظه PDF» and «ارجع للتقارير».
+    id: 'reports.print',
+    ns: 'reports',
+    key: 'print',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 1,
+    pages: [],
+    steps: [
+      { key: 'doc', route: '/reports?print=1&report=pnlProduct', target: 'rep-print-doc', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'print', target: 'rep-print', advanceOn: 'click' },
+      { key: 'back', target: 'rep-print-back', advanceOn: 'click' },
+    ],
+  },
+  {
+    // Row ⋯ › «شوف المنتج في المخزون» opens Stock: only for users with the stock module (Admin; the Accountant has none).
+    id: 'reports.viewInStock',
+    ns: 'reports',
+    key: 'viewInStock',
+    module: 'reports',
+    alsoModules: ['stock'],
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: [],
+    steps: [
+      { key: 'menu', route: '/reports', target: '[data-tour="rep-row-first"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rep-view-stock"]', waitFor: 10000 },
+      { key: 'stock', target: 'rep-view-stock', advanceOn: 'click' },
+    ],
+  },
+  {
+    // Stock age row ⋯ › «شوف التشغيلة في المخزون» (a row tap does the same): Stock › Batches, so stock module only.
+    id: 'reports.viewBatch',
+    ns: 'reports',
+    key: 'viewBatch',
+    module: 'reports',
+    alsoModules: ['stock'],
+    roles: ['role-admin'],
+    minutes: 1,
+    pages: [],
+    steps: [
+      { key: 'tab', route: '/reports', target: 'rep-tab-ageing', advanceOn: 'route', path: '/reports/ageing' },
+      { key: 'menu', route: '/reports/ageing', target: '[data-tour="rep-ageing-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rep-view-batch"]', waitFor: 10000 },
+      { key: 'batch', target: 'rep-view-batch', advanceOn: 'click' },
+    ],
+  },
+  {
+    // Expiry losses row ⋯ › «شوف حسب التشغيلة» → the product's report by batch.
+    id: 'reports.expiryByBatch',
+    ns: 'reports',
+    key: 'expiryByBatch',
+    module: 'reports',
+    roles: REP_ROLES,
+    minutes: 1,
+    pages: [],
+    steps: [
+      { key: 'tab', route: '/reports', target: 'rep-tab-expiry', advanceOn: 'route', path: '/reports/expiry' },
+      { key: 'menu', route: '/reports/expiry', target: '[data-tour="rep-expiry-row"] button[aria-haspopup]', advanceOn: 'open', selector: '[data-tour="rep-expiry-by-batch"]', waitFor: 10000 },
+      { key: 'byBatch', target: 'rep-expiry-by-batch', advanceOn: 'click' },
+      { key: 'kpis', target: 'rep-product-kpis', advanceOn: 'manual', waitFor: 10000 },
     ],
   },
 ]

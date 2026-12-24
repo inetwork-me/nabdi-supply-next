@@ -100,11 +100,11 @@ export function ExportDialog({ open, onOpenChange, defaults, branches, today, f 
           <fieldset className="flex flex-col gap-2" data-tour="rep-export-format">
             <legend className="sr-only">{t('export.formatLegend_proposed')}</legend>
             <RadioGroup value={format} onValueChange={setFormat} aria-label={t('export.formatLegend_proposed')} className="grid-cols-1 items-stretch sm:grid-cols-2">
-              <RadioCard value="pdf" icon="document-text" title={t('export.pdf')} description={t('export.pdfHint')} className="h-full" />
+              <RadioCard value="pdf" data-tour="rep-export-pdf" icon="document-text" title={t('export.pdf')} description={t('export.pdfHint')} className="h-full" />
               <RadioCard value="excel" icon="grid-1" title={t('export.excel')} description={t('export.excelHint')} className="h-full" />
             </RadioGroup>
           </fieldset>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2" data-tour="rep-export-dates">
             <Field>
               <FieldLabel htmlFor="rx-from">
                 {t('export.from')}
@@ -128,7 +128,7 @@ export function ExportDialog({ open, onOpenChange, defaults, branches, today, f 
           <Field>
             <FieldLabel htmlFor="rx-branch">{t('export.branch')}</FieldLabel>
             <ResponsiveSelect
-              id="rx-branch" title={t('export.branch')} aria-label={t('export.branch')} value={branch} onValueChange={setBranch}
+              id="rx-branch" data-tour="rep-export-branch" title={t('export.branch')} aria-label={t('export.branch')} value={branch} onValueChange={setBranch}
               options={[{ value: 'all', label: t('filters.allBranches') }, ...branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
             />
           </Field>

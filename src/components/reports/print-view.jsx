@@ -42,15 +42,15 @@ export function PrintView({ data }) {
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <ActionGroup>
           <Button variant="outline" asChild>
-            <Link href="/reports">{t('actions.backToReports_proposed')}</Link>
+            <Link href="/reports" data-tour="rep-print-back">{t('actions.backToReports_proposed')}</Link>
           </Button>
-          <Button onClick={() => window.print()}>
+          <Button onClick={() => window.print()} data-tour="rep-print">
             <Icon name="printer" size={16} />
             {t('actions.print_proposed')}
           </Button>
         </ActionGroup>
       </div>
-      <article data-testid="print-report" className="mx-auto flex w-full max-w-[210mm] flex-col gap-6 rounded-xl border border-border bg-card p-8 print:max-w-none print:rounded-none print:border-0 print:p-0">
+      <article data-testid="print-report" data-tour="rep-print-doc" className="mx-auto flex w-full max-w-[210mm] flex-col gap-6 rounded-xl border border-border bg-card p-8 print:max-w-none print:rounded-none print:border-0 print:p-0">
         <header className="flex flex-col gap-1 border-b border-border pb-4">
           <h1 className="type-h3 text-foreground">{pick(data.org.name, locale)}</h1>
           <p className="type-body-sm text-muted-foreground">
