@@ -52,7 +52,7 @@ export function ListingDetailView({ data }) {
   let headerActions = []
   let primary = null
   const outline = (key, label, icon, onClick) => (
-    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={{ p: 'lst-pause', r: 'lst-resume', x: 'lst-end', e: 'lst-edit-draft' }[key]}>
+    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={{ p: 'lst-pause', r: 'lst-resume', x: 'lst-end', e: 'lst-edit-draft', d: 'lst-delete' }[key]}>
       <Icon name={icon} size={16} />
       {label}
     </Button>
@@ -166,7 +166,7 @@ function BatchesCard({ data, f, unit }) {
     },
   ]
   return (
-    <Card className="min-w-0 gap-4">
+    <Card className="min-w-0 gap-4" data-tour="lst-batches">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.batches.title')}</CardTitle>
         <CardDescription>{t('detail.batches.caption')}</CardDescription>
@@ -196,7 +196,7 @@ function ResultCard({ data, f, unit }) {
       </Alert>
     )
   return (
-    <Card className="h-full gap-4">
+    <Card className="h-full gap-4" data-tour="lst-result">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.result.title')}</CardTitle>
         <CardDescription>{t('detail.result.caption', { qty: f.n(r.qty), unit: unit(r.qty) })}</CardDescription>
@@ -218,7 +218,7 @@ function MarketCard({ data, f, unit }) {
   const cheapest = m.cheapestOtherHalalas == null || m.priceHalalas < m.cheapestOtherHalalas
   const suggest = m.cheapestOtherHalalas != null ? Math.max(m.floorHalalas, m.cheapestOtherHalalas - 50) : m.priceHalalas
   return (
-    <Card className="h-full gap-4">
+    <Card className="h-full gap-4" data-tour="lst-market">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.market.title')}</CardTitle>
         <CardDescription>{t('detail.market.caption', { count: m.providers })}</CardDescription>
@@ -272,7 +272,7 @@ function SalesCard({ data, f, unit }) {
     },
   ]
   return (
-    <Card className="min-w-0 gap-4">
+    <Card className="min-w-0 gap-4" data-tour="lst-sales">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('detail.sales.title')}</CardTitle>
         <CardDescription>{caption}</CardDescription>

@@ -124,7 +124,7 @@ export function ReturnDetailSheet({ open, onOpenChange, detail, branches }) {
           <ResponsiveDialogTitle>{t('detail.retTitle_proposed', { id: d.id })}</ResponsiveDialogTitle>
           <ResponsiveDialogDescription>{t('detail.grnDescription_proposed', { provider: f.pick(d.providerName), date: f.hijri(d.createdAt) })}</ResponsiveDialogDescription>
         </ResponsiveDialogHeader>
-        <ResponsiveDialogBody>
+        <ResponsiveDialogBody data-tour="rcv-return-sheet">
           <SummaryBox
             lines={[
               d.grnId && { key: 'grn', label: t('detail.grn'), value: d.grnId },
@@ -171,7 +171,7 @@ export function ReturnDetailSheet({ open, onOpenChange, detail, branches }) {
             {t('actions.close')}
           </Button>
           {d.grnId && (
-            <Button type="button" onClick={() => router.push(`/receiving/receipts?grn=${encodeURIComponent(d.grnId)}`)}>
+            <Button type="button" onClick={() => router.push(`/receiving/receipts?grn=${encodeURIComponent(d.grnId)}`)} data-tour="rcv-return-view-receipt">
               {t('rowMenu_proposed.viewReceipt')}
             </Button>
           )}

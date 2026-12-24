@@ -92,7 +92,7 @@ export function ListingStats({ k, f }) {
   const { t } = f
   const s = k.sales
   return (
-    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="lst-stats">
       <StatCard
         label={t('kpi.listedValue')} icon="shop" value={f.money(k.listedValueHalalas)}
         delta={k.activeCount ? t('kpi.listingsBadge', { count: k.activeCount }) : undefined} tone="secondary"

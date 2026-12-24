@@ -357,7 +357,7 @@ function ListingForm({ mode, form, init, listing, onClose }) {
             {t('actions.cancel')}
           </Button>
         ) : (
-          <Button type="button" variant="outline" onClick={() => submit(false)} loading={pending === 'draft'} disabled={!!pending}>
+          <Button type="button" variant="outline" onClick={() => submit(false)} loading={pending === 'draft'} disabled={!!pending} data-tour="lst-sheet-draft">
             {t('actions.saveDraft')}
           </Button>
         )}

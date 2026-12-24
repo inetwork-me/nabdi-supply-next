@@ -91,7 +91,7 @@ function ReceiptsInner({ data }) {
     <>
       <ReceivingPageTop tab="receipts" onExport={onExport} />
       <KpiRow>
-        <StatCard label={t('kpi.receipts')} icon="document-text" value={f.n(k.count)} delta={signed(k.countDelta)} caption={t('kpi.last90Days')} />
+        <StatCard data-tour="rcv-kpi-receipts" label={t('kpi.receipts')} icon="document-text" value={f.n(k.count)} delta={signed(k.countDelta)} caption={t('kpi.last90Days')} />
         <StatCard
           label={t('kpi.matched')} icon="tick-circle" value={k.matchedPct == null ? '—' : formatPercent(k.matchedPct, { decimals: 0, locale: 'en' })}
           delta={signed(k.matchedDelta, '%')} caption={t('kpi.matchedOf', { count: f.n(k.matched), total: f.n(k.count) })}

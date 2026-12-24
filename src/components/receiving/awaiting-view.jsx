@@ -88,7 +88,7 @@ function AwaitingInner({ data }) {
     <>
       <ReceivingPageTop tab="awaiting" onExport={onExport} />
       <KpiRow>
-        <StatCard label={t('kpi.awaiting')} icon="box" value={f.n(k.count)} delta={f.n(k.today)} caption={t('kpi.arriveToday', { count: f.n(k.today) })} />
+        <StatCard data-tour="rcv-kpi-awaiting" label={t('kpi.awaiting')} icon="box" value={f.n(k.count)} delta={f.n(k.today)} caption={t('kpi.arriveToday', { count: f.n(k.today) })} />
         <StatCard label={t('kpi.theirValue')} icon="wallet-money" value={f.money(k.valueHalalas)} delta={f.n(k.count)} caption={t('kpi.withVat')} />
         <StatCard
           label={t('kpi.avgReceivingTime')} icon="timer-1" value={k.minutes == null ? '—' : t('kpi.minutes', { minutes: f.n(k.minutes) })}

@@ -33,12 +33,12 @@ export function SoPageTop({ tab, onExport }) {
     setPending(key)
     router.push(s.href)
   }
-  const exportAction = { label: t('actions.exportOrders'), icon: 'document-download', onClick: onExport, disabled: !onExport }
+  const exportAction = { label: t('actions.exportOrders'), icon: 'document-download', onClick: onExport, disabled: !onExport, tour: 'so-export' }
   return (
     <PageHeader
       title={t('title')}
       actions={[
-        <Button key="e" variant="outline" onClick={onExport} disabled={!onExport}>
+        <Button key="e" variant="outline" onClick={onExport} disabled={!onExport} data-tour="so-export">
           <Icon name="document-download" size={16} />
           {t('actions.exportOrders')}
         </Button>,
@@ -48,7 +48,7 @@ export function SoPageTop({ tab, onExport }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {SO_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'inProgress' ? 'so-tab-in-progress' : s.key === 'completed' ? 'so-tab-completed' : undefined}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'inProgress' ? 'so-tab-in-progress' : s.key === 'completed' ? 'so-tab-completed' : 'so-tab-new'}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

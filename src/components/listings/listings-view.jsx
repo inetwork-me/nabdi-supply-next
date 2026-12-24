@@ -57,7 +57,7 @@ export function useRowMenu({ onEdit, onPause, onEnd, onDelete }) {
       items.push({ key: 'p', label: t('actions.pauseListing'), icon: 'pause', onSelect: () => onPause(r) })
       items.push({ key: 'x', label: t('actions.endListing_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => onEnd(r) })
     } else if (r.status === 'paused') {
-      items.push({ key: 'r', label: t('actions.resumeListing_proposed'), icon: 'play', onSelect: () => actions.resume(r) })
+      items.push({ key: 'r', label: t('actions.resumeListing_proposed'), icon: 'play', onSelect: () => actions.resume(r), tour: 'lst-resume-item' })
       items.push({ key: 'e', label: t('actions.editListing'), icon: 'edit-2', onSelect: () => onEdit(r) })
       items.push({ key: 'x', label: t('actions.endListing_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => onEnd(r) })
     } else if (r.relistBatchId) {
@@ -167,15 +167,15 @@ export function ListingsView({ data }) {
     search: { ...search, placeholder: t('filters.search'), shortcut: true },
     controls: [
       <ResponsiveSelect
-        key="b" aria-label={t('filters.allBranches')} title={t('filters.allBranches')} value={query.get('branch')} onValueChange={(v) => query.set({ branch: v })}
+        key="b" data-tour="lst-filter-branch" aria-label={t('filters.allBranches')} title={t('filters.allBranches')} value={query.get('branch')} onValueChange={(v) => query.set({ branch: v })}
         options={[{ value: 'all', label: t('filters.allBranches') }, ...data.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
       />,
       <ResponsiveSelect
-        key="p" aria-label={t('filters.period.label')} title={t('filters.period.label')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
+        key="p" data-tour="lst-filter-period" aria-label={t('filters.period.label')} title={t('filters.period.label')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
         options={PERIODS.map((p) => ({ value: p, label: t(p === '30' ? 'filters.period.last30' : p === '90' ? 'filters.period.last90_proposed' : 'filters.period.all_proposed') }))}
       />,
       <ResponsiveSelect
-        key="s" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
+        key="s" data-tour="lst-filter-status" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
         options={[{ value: 'all', label: t('filters.allStatuses') }, ...data.statuses.map((s) => ({ value: s, label: f.status(s) }))]}
       />,
     ],
@@ -204,7 +204,7 @@ export function ListingsView({ data }) {
               rowTour={(r, i) => (r.status === 'paused' ? 'lst-row-paused' : r.status === 'draft' ? 'lst-row-draft' : r.status === 'ended' && r.relistBatchId ? 'lst-row-relist' : i === 0 ? 'lst-row-first' : undefined)}
               rowLabel={(r) => `${f.pick(r.name)} · ${r.id}`}
               actionsHeader={t('cols.actions')}
-              rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}
+              rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} tour={r.status === 'paused' && r.badge === 'paused' ? 'lst-resume-menu' : undefined} />}
             />
             <TableFooter text={t('pager', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>

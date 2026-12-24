@@ -142,7 +142,7 @@ function ReplyAlert({ data, f }) {
   const by = data.so.replyBy ?? (data.so.createdAt ? new Date(new Date(data.so.createdAt).getTime() + data.replyHours * 3600000).toISOString() : null)
   const title = late ? t('status.replyLate_proposed') : f.isToday(by, data.today) ? t('detail.replyTitle', { time: f.time(by) }) : `${f.hijri(by)} ${f.time(by)}`
   return (
-    <Alert variant={late ? 'destructive' : 'warning'} icon="danger">
+    <Alert variant={late ? 'destructive' : 'warning'} icon="danger" data-tour="so-reply">
       <AlertTitle>{title}</AlertTitle>
       <AlertDescription>{/* Figma's replyBody says the order cancels itself; v1 has no auto-cancel (decision 49), so the true copy is used. */}
       {t('detail.replyBody_proposed', { hours: data.replyHours })}</AlertDescription>
@@ -233,7 +233,7 @@ function BuyerCard({ data, f }) {
     ? last.status === 'delivered' ? t('detail.buyer.lastDelivered', { date: f.short(last.date) }) : `${f.status(last.display)} ${f.short(last.date)}`
     : '—'
   return (
-    <Card className="h-full gap-3">
+    <Card className="h-full gap-3" data-tour="so-buyer">
       <CardTitle as="h2">{t('detail.buyer.title')}</CardTitle>
       <ListRow
         icon="hospital" title={f.pick(b.name)}
@@ -304,7 +304,7 @@ function TotalsCard({ data, f }) {
   const x = data.totals
   const done = data.so.status === 'delivered'
   return (
-    <Card className="h-full gap-3">
+    <Card className="h-full gap-3" data-tour="so-totals">
       <CardTitle as="h2">{t('detail.totals.title')}</CardTitle>
       <SummaryBox
         lines={[

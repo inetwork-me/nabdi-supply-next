@@ -43,7 +43,7 @@ export function ListingsPageTop({ tab, onNew }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'ended' ? 'lst-tab-ended' : undefined}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'ended' ? 'lst-tab-ended' : s.key === 'pausedDrafts' ? 'lst-tab-paused' : 'lst-tab-active'}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

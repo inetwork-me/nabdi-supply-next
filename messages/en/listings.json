@@ -409,6 +409,10 @@
       "summary": "Open a saved draft, check it and list it on the market. Publishes a real listing on the demo data.",
       "done": "The draft is now an active listing and its quantity is held from the batches. Buyers can see it and order from it.",
       "steps": {
+        "status": {
+          "title": "Show paused ones",
+          "text": "In All statuses, choose Paused. On smaller screens it’s inside Filters."
+        },
         "open": {
           "title": "Open the draft",
           "text": "In Paused & drafts, press a draft to open it."
@@ -483,6 +487,239 @@
         "result": {
           "title": "Back on the market",
           "text": "Your new listing is here in Active."
+        }
+      }
+    },
+    "active": {
+      "title": "Read your active listings",
+      "summary": "Learn what the figures and each row of your listings on the market tell you. Read only, nothing changes.",
+      "done": "You can now read your listings: how much of each sold, views, status and price.",
+      "steps": {
+        "stats": {
+          "title": "The figures",
+          "text": "Listed value now, sales in the last 30 days, profit after deal losses, and views. Press Next."
+        },
+        "row": {
+          "title": "A listing row",
+          "text": "The product and batch, sold of listed, views and the last sale, the status and the price. Press Next.",
+          "missing": "You have no active listing right now. Press Next."
+        },
+        "tabs": {
+          "title": "Your other listings",
+          "text": "Paused ones and drafts are in Paused & drafts; sold out or removed ones in Ended. Press Finish."
+        }
+      }
+    },
+    "pausedDrafts": {
+      "title": "Read Paused & drafts",
+      "summary": "See drafts not on the market yet, and listings you paused or that paused themselves. Read only, nothing changes.",
+      "done": "You can now tell a draft from a paused listing, and who paused it.",
+      "steps": {
+        "tab": {
+          "title": "Paused & drafts",
+          "text": "Press Paused & drafts."
+        },
+        "draft": {
+          "title": "A draft",
+          "text": "Ready with its quantity but not on the market. It says Draft from the assistant when the assistant made it. Press Next.",
+          "missing": "You have no draft right now. Press Next."
+        },
+        "paused": {
+          "title": "Paused",
+          "text": "Buyers can’t order from it. It says Paused by you or Fell below safety stock. Press Finish.",
+          "missing": "You have no paused listing right now. Press Finish."
+        }
+      }
+    },
+    "ended": {
+      "title": "Read ended listings",
+      "summary": "See listings that sold out, expired or that you removed, and which can be listed again. Read only, nothing changes.",
+      "done": "You can now tell why each listing ended, and when you can list it again.",
+      "steps": {
+        "tab": {
+          "title": "Ended",
+          "text": "Press Ended."
+        },
+        "row": {
+          "title": "Why it ended",
+          "text": "The status says Sold out, Expired or Removed, and when. Press Next."
+        },
+        "relist": {
+          "title": "You can bring it back",
+          "text": "When the product still has a free batch in the branch, use List again on the listing. Press Finish.",
+          "missing": "No ended listing has a free batch right now. Press Finish."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter your listings",
+      "summary": "Filter listings by status and search by product or batch. Read only, nothing changes.",
+      "done": "You can now find a listing fast, and Clear filters brings the whole list back. Every section has the same filters.",
+      "steps": {
+        "status": {
+          "title": "Filter by status",
+          "text": "In All statuses, choose Active. On smaller screens it’s inside Filters."
+        },
+        "rows": {
+          "title": "The result",
+          "text": "Only listings with that status are listed. Press Next.",
+          "missing": "No listing has that status. Press Next."
+        },
+        "search": {
+          "title": "Search",
+          "text": "Type a product name or batch number, then press Next."
+        },
+        "clear": {
+          "title": "Back to the full list",
+          "text": "Clear filters removes the status, branch, period and search at once. Press Finish."
+        }
+      }
+    },
+    "detail": {
+      "title": "Read a listing",
+      "summary": "Open a listing to see its batches in selling order, its profit or loss, your price against the market, and its latest sales. Read only, nothing changes.",
+      "done": "You can now read any listing: what’s left, what you made, and whether your price competes.",
+      "steps": {
+        "row": {
+          "title": "Open a listing",
+          "text": "Press the first listing in the list."
+        },
+        "kpis": {
+          "title": "The figures",
+          "text": "Listed, sold, views, and the result so far. Press Next."
+        },
+        "batches": {
+          "title": "Batches in this listing",
+          "text": "Each batch with what’s left and its expiry. Sells first is the earliest expiry. Press Next."
+        },
+        "result": {
+          "title": "Profit and loss",
+          "text": "Sales minus the batch cost: your net result on the listing. Press Next."
+        },
+        "market": {
+          "title": "Your price and the market",
+          "text": "Your price against the median and the cheapest other provider, and the lowest price you can go to. Press Next."
+        },
+        "sales": {
+          "title": "Latest sales",
+          "text": "Who ordered and how much. Press a row to open the sales order. Press Finish."
+        }
+      }
+    },
+    "saveDraft": {
+      "title": "Save a listing as a draft",
+      "summary": "Prepare a new listing and save it as a draft without putting it on the market. Adds a real draft on the demo data.",
+      "done": "The draft is saved in Paused & drafts. No units are held, and you can list it on the market whenever you want.",
+      "steps": {
+        "open": {
+          "title": "List a product",
+          "text": "Press List a product."
+        },
+        "product": {
+          "title": "Product",
+          "text": "Choose the product to list."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type the quantity or keep the suggested one, then press Next."
+        },
+        "price": {
+          "title": "Price",
+          "text": "Type the unit price or keep the suggested one, then press Next."
+        },
+        "draft": {
+          "title": "Save draft",
+          "text": "Press Save draft instead of List on the market."
+        },
+        "result": {
+          "title": "The draft",
+          "text": "It’s here in Paused & drafts. Press Finish."
+        }
+      }
+    },
+    "pauseFromList": {
+      "title": "Pause a listing from the list",
+      "summary": "Pause an active listing from its options in the list, without opening it. Pauses a real listing on the demo data.",
+      "done": "You paused the listing: buyers can’t order from it, and orders already placed go ahead. Resume it from Paused & drafts.",
+      "steps": {
+        "menu": {
+          "title": "Listing options",
+          "text": "Press ⋯ on the first listing, then choose Pause listing."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Pause listing in the dialog."
+        },
+        "result": {
+          "title": "Paused",
+          "text": "The listing is here, marked Paused by you. Press Finish."
+        }
+      }
+    },
+    "resume": {
+      "title": "Resume a paused listing from the list",
+      "summary": "Pause a listing and put it back on the market from its options in Paused & drafts. Pauses and resumes a real listing on the demo data.",
+      "done": "The listing is back on the market right away, and buyers can order from it again.",
+      "steps": {
+        "pause": {
+          "title": "Pause one first",
+          "text": "To try it, press ⋯ on the first listing and choose Pause listing."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Pause listing in the dialog."
+        },
+        "menu": {
+          "title": "Bring it back",
+          "text": "Press ⋯ on the listing you paused.",
+          "missing": "You have no listing you paused yourself right now. Press Next."
+        },
+        "pick": {
+          "title": "Resume listing",
+          "text": "Choose Resume listing."
+        },
+        "tab": {
+          "title": "Where did it go?",
+          "text": "Press Active."
+        },
+        "result": {
+          "title": "Back on the market",
+          "text": "The listing is here with your active listings. Press Finish."
+        }
+      }
+    },
+    "deleteDraft": {
+      "title": "Delete a draft",
+      "summary": "Delete a listing draft you don’t need, from its options in the list. Deletes a real draft on the demo data.",
+      "done": "You deleted the draft. It was never listed and held no units, so your stock didn’t change.",
+      "steps": {
+        "menu": {
+          "title": "Draft options",
+          "text": "Press ⋯ on the first draft, then choose Delete draft.",
+          "missing": "You have no draft right now. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Delete draft in the dialog."
+        },
+        "result": {
+          "title": "Deleted",
+          "text": "The draft is gone from the list. Press Finish."
+        }
+      }
+    },
+    "viewBatch": {
+      "title": "See a listing’s batch",
+      "summary": "From a listing’s options, open its batch in Stock. Read only, nothing changes.",
+      "done": "You saw the batch the listing sells from: its quantity, expiry and branch.",
+      "steps": {
+        "menu": {
+          "title": "Listing options",
+          "text": "Press ⋯ on the first listing, then choose View batch."
+        },
+        "batches": {
+          "title": "The batch",
+          "text": "The search holds the batch number, and below are its quantity and expiry. Press Finish."
         }
       }
     }
