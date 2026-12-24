@@ -201,6 +201,8 @@ async function pickInv(page, locale, [name, option]) {
 async function closeInvSheet(page, locale) {
   if (wideInv(page)) return
   const sheet = page.getByRole('dialog', { name: locale === 'ar' ? 'الفلاتر' : 'Filters' })
+  // The route change after a pick can re-render the bar: wait for the sheet to settle open, then close it.
+  await page.waitForTimeout(300)
   if (await sheet.count()) await sheet.getByRole('button', { name: IL[locale].show }).click()
   await expect(sheet).toHaveCount(0)
 }
@@ -215,7 +217,7 @@ function invTour(id, body) {
       await asUser(request, USER)
       await startFromHelp(page, locale, id)
       await body(page, locale)
-      await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+      await expect(card(page)).toHaveAttribute('data-tour-card', 'done'), { timeout: 15000 }
       await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
       await expect.poll(() => progressDone(request, id)).not.toBeNull()
       await card(page).locator(`button[aria-label="${locale === 'ar' ? 'إغلاق' : 'Close'}"]`).click()

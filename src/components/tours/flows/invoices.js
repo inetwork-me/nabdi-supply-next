@@ -164,7 +164,7 @@ export const INVOICES_TOURS = [
       { key: 'period', target: FILTER_BAR, advanceOn: 'route', path: '/invoices?status=overdue&period=year' },
       { key: 'branch', target: FILTER_BAR, advanceOn: 'route', path: '/invoices?status=overdue&period=year&branch=br-nakheel' },
       { key: 'results', target: 'inv-table', advanceOn: 'manual', waitFor: 10000 },
-      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true },
+      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true, waitFor: 1500 },
     ],
   },
   {

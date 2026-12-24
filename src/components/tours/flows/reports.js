@@ -140,7 +140,7 @@ export const REPORTS_TOURS = [
     steps: [
       { key: 'branch', route: '/reports', target: 'rep-filters', advanceOn: 'route', path: '/reports?branch=br-olaya' },
       { key: 'figures', target: 'rep-pnl-kpis', advanceOn: 'manual', waitFor: 10000 },
-      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true },
+      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true, waitFor: 1500 },
     ],
   },
   {

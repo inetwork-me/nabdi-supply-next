@@ -145,7 +145,7 @@ export const MARKETPLACE_TOURS = [
       { key: 'delivery', route: '/marketplace', target: FILTER_BAR, advanceOn: 'route', path: '/marketplace?delivery=2' },
       { key: 'provider', target: FILTER_BAR, advanceOn: 'route', path: '/marketplace?delivery=2&provider=prv-gulf' },
       { key: 'results', target: 'mkt-product', advanceOn: 'manual', waitFor: 10000 },
-      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true },
+      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true, waitFor: 1500 },
     ],
   },
   {
@@ -256,7 +256,7 @@ export const MARKETPLACE_TOURS = [
       { key: 'tab', route: '/marketplace', target: 'mkt-tab-deals', advanceOn: 'route', path: '/marketplace/deals' },
       { key: 'expiry', target: FILTER_BAR, advanceOn: 'route', path: '/marketplace/deals?expiry=60' },
       { key: 'results', target: 'mkt-deal', advanceOn: 'manual', waitFor: 10000 },
-      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true },
+      { key: 'reset', target: FILTER_RESET, advanceOn: 'click', optional: true, waitFor: 1500 },
     ],
   },
   {

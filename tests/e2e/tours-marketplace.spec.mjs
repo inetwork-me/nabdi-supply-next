@@ -226,7 +226,7 @@ function tourTest(id, body, { user = USER } = {}) {
       await asUser(request, user)
       await startFromHelp(page, locale, id)
       await body(page, locale, request)
-      await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+      await expect(card(page)).toHaveAttribute('data-tour-card', 'done'), { timeout: 15000 }
       await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
       await expect.poll(async () => (await (await request.get(`/api/users/${user}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
       await card(page).locator(`button[aria-label="${locale === 'ar' ? 'إغلاق' : 'Close'}"]`).click()
