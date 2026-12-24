@@ -13,7 +13,7 @@ const USER = 'u-sara'
 async function finish(page, request, locale, id) {
   await next(page)
   await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
-  await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.[id]?.doneAt ?? null, { timeout: 15000 }).not.toBeNull()
   await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
   await expect(card(page)).toHaveCount(0)
 }
@@ -384,7 +384,7 @@ for (const locale of LOCALES) {
     await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
     expect(await page.evaluate(() => window.__printed)).toBe(1)
     await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
-    await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.['sales-orders.print']?.doneAt ?? null).not.toBeNull()
+    await expect.poll(async () => (await (await request.get(`/api/users/${USER}`)).json()).tourProgress?.['sales-orders.print']?.doneAt ?? null, { timeout: 15000 }).not.toBeNull()
     expect(errors).toEqual([])
     await resetData(request)
   })

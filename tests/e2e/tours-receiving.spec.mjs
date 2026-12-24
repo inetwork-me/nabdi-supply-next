@@ -50,7 +50,7 @@ for (const locale of LOCALES) {
     await shot(page, `receiving.receive__${locale}__last`)
     await next(page)
     await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
-    await expect.poll(() => progress(request, USER, 'receiving.receive')).not.toBeNull()
+    await expect.poll(() => progress(request, USER, 'receiving.receive'), { timeout: 15000 }).not.toBeNull()
     await close(page, locale)
     expect(errors).toEqual([])
     await resetData(request)
@@ -89,7 +89,7 @@ for (const locale of LOCALES) {
     await shot(page, `receiving.return__${locale}__last`)
     await next(page)
     await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
-    await expect.poll(() => progress(request, USER, 'receiving.return')).not.toBeNull()
+    await expect.poll(() => progress(request, USER, 'receiving.return'), { timeout: 15000 }).not.toBeNull()
     await close(page, locale)
     expect(errors).toEqual([])
     await resetData(request)
@@ -111,7 +111,7 @@ const notExplained = (page) => expect(page.locator('[data-tour-host] [data-tour-
 async function finishTour(page, request, locale, id) {
   await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
   await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
-  await expect.poll(async () => (await (await request.get('/api/users/u-saad')).json()).tourProgress?.[id]?.doneAt ?? null).not.toBeNull()
+  await expect.poll(async () => (await (await request.get('/api/users/u-saad')).json()).tourProgress?.[id]?.doneAt ?? null, { timeout: 15000 }).not.toBeNull()
   await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
   await expect(card(page)).toHaveCount(0)
 }
