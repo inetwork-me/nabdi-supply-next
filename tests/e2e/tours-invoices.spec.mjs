@@ -175,3 +175,209 @@ for (const locale of LOCALES) {
     await resetData(request)
   })
 }
+
+// ─── v1.5: a tour for every invoices flow (docs/tours-inventory/invoices.md). As Accountant. ───────────────────────
+const IL = {
+  ar: { filters: /^الفلاتر/, show: 'اعرض النتائج', status: ['الحالة', 'متأخرة'], period: ['الفترة', 'هالسنة'], branch: ['كل الفروع', 'فرع النخيل'], dir: ['الحالة', 'الداخل بس'], query: 'الشفاء' },
+  en: { filters: /^Filters/, show: 'Show results', status: ['Status', 'Overdue'], period: ['Period', 'This year'], branch: ['All branches', 'Al Nakheel branch'], dir: ['Status', 'In only'], query: 'Shifa' },
+}
+const wideInv = (page) => (page.viewportSize()?.width ?? 1440) >= 1024
+const noExplain = (page) => expect(page.locator('[data-tour-host] [data-tour-explain]')).toHaveCount(0)
+const stepOk = async (page, key) => {
+  await expectStep(page, key)
+  await noExplain(page)
+}
+const nextBtn = (page) => card(page).locator('button').filter({ hasText: /^(التالي|خلّصت|Next|Finish)$/ }).click()
+
+async function pickInv(page, locale, [name, option]) {
+  if (!wideInv(page)) {
+    const sheet = page.getByRole('dialog', { name: locale === 'ar' ? 'الفلاتر' : 'Filters' })
+    if (!(await sheet.count())) await page.locator('[data-slot=filter-bar]:visible').getByRole('button', { name: IL[locale].filters }).click()
+    await expect(sheet).toBeVisible()
+  }
+  await page.getByRole('combobox', { name, exact: true }).locator('visible=true').first().click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+}
+async function closeInvSheet(page, locale) {
+  if (wideInv(page)) return
+  const sheet = page.getByRole('dialog', { name: locale === 'ar' ? 'الفلاتر' : 'Filters' })
+  if (await sheet.count()) await sheet.getByRole('button', { name: IL[locale].show }).click()
+  await expect(sheet).toHaveCount(0)
+}
+const openRowMenu = (page) => page.locator('[data-tour="inv-row-open"]:visible button[aria-haspopup]').first().click()
+
+function invTour(id, body) {
+  for (const locale of LOCALES) {
+    test(`${id} runs every step (${locale})`, async ({ page, request }) => {
+      const errors = trackErrors(page)
+      await page.addInitScript(() => { window.print = () => { window.__printed = (window.__printed ?? 0) + 1 } })
+      await resetData(request)
+      await asUser(request, USER)
+      await startFromHelp(page, locale, id)
+      await body(page, locale)
+      await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+      await expect(card(page)).not.toContainText(locale === 'ar' ? 'بعض الخطوات شرحناها' : 'explained')
+      await expect.poll(() => progressDone(request, id)).not.toBeNull()
+      await card(page).locator(`button[aria-label="${locale === 'ar' ? 'إغلاق' : 'Close'}"]`).click()
+      await expect(card(page)).toHaveCount(0)
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}
+
+invTour('invoices.sales', async (page) => {
+  await stepOk(page, 'kpis')
+  await nextBtn(page)
+  await stepOk(page, 'table')
+  await nextBtn(page)
+  await stepOk(page, 'row')
+  await nextBtn(page)
+})
+
+invTour('invoices.purchases', async (page) => {
+  await stepOk(page, 'tab')
+  await visibleTarget(page, 'inv-tab-purchases').click()
+  await stepOk(page, 'owe')
+  await nextBtn(page)
+  await stepOk(page, 'table')
+  await expect(page).toHaveURL(/\/invoices\/purchases/)
+  await nextBtn(page)
+})
+
+invTour('invoices.payments', async (page, locale) => {
+  await stepOk(page, 'tab')
+  await visibleTarget(page, 'inv-tab-payments').click()
+  await stepOk(page, 'direction')
+  await pickInv(page, locale, IL[locale].dir)
+  await closeInvSheet(page, locale)
+  await stepOk(page, 'table')
+  await expect(page).toHaveURL(/status=in/)
+  await nextBtn(page)
+  await stepOk(page, 'open')
+  await visibleTarget(page, 'inv-row-payment').locator('a').first().click()
+  await stepOk(page, 'invoice')
+  await nextBtn(page)
+})
+
+invTour('invoices.filter', async (page, locale) => {
+  await stepOk(page, 'status')
+  await pickInv(page, locale, IL[locale].status)
+  await expectStep(page, 'period')
+  await pickInv(page, locale, IL[locale].period)
+  await expectStep(page, 'branch')
+  await pickInv(page, locale, IL[locale].branch)
+  await closeInvSheet(page, locale)
+  await stepOk(page, 'results')
+  await nextBtn(page)
+  if (wideInv(page)) {
+    await expectStep(page, 'reset')
+    await page.locator('[data-slot=filter-bar]:visible > div:first-child > div:first-child > button:last-child').click()
+    await expect(page).not.toHaveURL(/status=/)
+  }
+})
+
+invTour('invoices.search', async (page, locale) => {
+  await stepOk(page, 'search')
+  await page.locator('[data-slot=filter-bar] input[type=search]:visible').first().fill(IL[locale].query)
+  await expect(page).toHaveURL(/[?&]q=/)
+  await nextBtn(page)
+  await stepOk(page, 'results')
+  await nextBtn(page)
+})
+
+invTour('invoices.export', async (page, locale) => {
+  await stepOk(page, 'period')
+  await pickInv(page, locale, IL[locale].period)
+  await closeInvSheet(page, locale)
+  await expectStep(page, 'export')
+  if (wideInv(page)) {
+    const download = page.waitForEvent('download')
+    await visibleTarget(page, 'inv-export').click()
+    expect((await download).suggestedFilename()).toMatch(/\.csv$/)
+  } else await nextBtn(page) // below 1024 the page top drops Export: the step says so (missing copy)
+})
+
+invTour('invoices.recordFromRow', async (page) => {
+  await stepOk(page, 'menu')
+  await openRowMenu(page)
+  await stepOk(page, 'record')
+  await visibleTarget(page, 'inv-row-record').click()
+  await stepOk(page, 'amount')
+  await expect(visibleTarget(page, 'inv-record-amount')).not.toHaveValue('')
+  await nextBtn(page)
+  await stepOk(page, 'method')
+  await nextBtn(page)
+  await stepOk(page, 'submit')
+  await visibleTarget(page, 'inv-record-submit').click()
+  await stepOk(page, 'result')
+  await nextBtn(page)
+})
+
+invTour('invoices.sendFromRow', async (page) => {
+  await stepOk(page, 'menu')
+  await openRowMenu(page)
+  await stepOk(page, 'send')
+  await visibleTarget(page, 'inv-row-send').click()
+  await stepOk(page, 'channels')
+  await nextBtn(page)
+  await stepOk(page, 'submit')
+  await visibleTarget(page, 'inv-send-submit').click()
+  await stepOk(page, 'result')
+  await nextBtn(page)
+})
+
+invTour('invoices.payMada', async (page) => {
+  await stepOk(page, 'open')
+  await visibleTarget(page, 'inv-row-open').locator('a').first().click()
+  await stepOk(page, 'pay')
+  await visibleTarget(page, 'inv-pay').click()
+  await stepOk(page, 'mada')
+  await visibleTarget(page, 'inv-pay-mada').click()
+  await stepOk(page, 'amount')
+  await nextBtn(page)
+  await stepOk(page, 'submit')
+  await visibleTarget(page, 'inv-pay-submit').click()
+  await stepOk(page, 'result')
+  await nextBtn(page)
+})
+
+invTour('invoices.payFromRow', async (page) => {
+  await stepOk(page, 'menu')
+  await openRowMenu(page)
+  await stepOk(page, 'pay')
+  await visibleTarget(page, 'inv-row-pay').click()
+  await stepOk(page, 'method')
+  await nextBtn(page)
+  await stepOk(page, 'submit')
+  await visibleTarget(page, 'inv-pay-submit').click()
+  await stepOk(page, 'result')
+  await nextBtn(page)
+})
+
+invTour('invoices.pdf', async (page) => {
+  await stepOk(page, 'menu')
+  await openRowMenu(page)
+  await stepOk(page, 'pdf')
+  await visibleTarget(page, 'inv-row-pdf').click()
+  await stepOk(page, 'print')
+  await expect.poll(() => page.evaluate(() => window.__printed ?? 0)).toBeGreaterThan(0)
+  await nextBtn(page)
+})
+
+invTour('invoices.viewPo', async (page) => {
+  await stepOk(page, 'menu')
+  await openRowMenu(page)
+  await stepOk(page, 'po')
+  await visibleTarget(page, 'inv-row-po').click()
+  await expect(page).toHaveURL(/\/purchase-orders\//)
+})
+
+invTour('invoices.detail', async (page) => {
+  await stepOk(page, 'open')
+  await visibleTarget(page, 'inv-row-open').locator('a').first().click()
+  for (const key of ['parties', 'lines', 'payment', 'sent']) {
+    await stepOk(page, key)
+    await nextBtn(page)
+  }
+})

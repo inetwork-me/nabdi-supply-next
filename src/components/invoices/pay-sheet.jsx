@@ -86,7 +86,7 @@ function PayForm({ form, onDone }) {
           <legend className="mb-3 type-label-sm text-foreground">{t('payOut.methodLegend')}</legend>
           <RadioGroup value={method} onValueChange={setMethod} aria-label={t('payOut.methodLegend')}>
             <RadioCard value="bank-transfer" icon="wallet-money" title={t('payOut.bankTransfer')} description={t('payOut.bankTransferHint')} />
-            <RadioCard value="mada" icon="card" title={t('payOut.mada')} description={t('payOut.madaHint')} />
+            <RadioCard value="mada" data-tour="inv-pay-mada" icon="card" title={t('payOut.mada')} description={t('payOut.madaHint')} />
           </RadioGroup>
         </fieldset>
         {method !== 'mada' && account && (

@@ -11,6 +11,9 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { INVOICE_TABS } from '@/lib/domain/invoices-view'
 
+// Guided tours: tab hooks (the Sales tab needs none).
+const TAB_TOUR = { purchases: 'inv-tab-purchases', payments: 'inv-tab-payments' }
+
 /** exportHref: CSV of the current tab (null = disabled). onRecord: opens the Record dialog (null = disabled). */
 export function InvPageTop({ tab, exportHref, onExport, onRecord }) {
   const t = useTranslations('invoices')
@@ -35,14 +38,14 @@ export function InvPageTop({ tab, exportHref, onExport, onRecord }) {
     router.push(s.href)
   }
   const exportBtn = exportHref ? (
-    <Button key="e" variant="outline" asChild>
+    <Button key="e" variant="outline" asChild data-tour="inv-export">
       <a href={exportHref} download onClick={onExport}>
         <Icon name="document-download" size={16} />
         {t('actions.exportStatement')}
       </a>
     </Button>
   ) : (
-    <Button key="e" variant="outline" disabled>
+    <Button key="e" variant="outline" disabled data-tour="inv-export">
       <Icon name="document-download" size={16} />
       {t('actions.exportStatement')}
     </Button>
@@ -62,7 +65,7 @@ export function InvPageTop({ tab, exportHref, onExport, onRecord }) {
         <Tabs value={active} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {INVOICE_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'payments' ? 'inv-tab-payments' : undefined}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={TAB_TOUR[s.key]}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}
