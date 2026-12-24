@@ -9,10 +9,11 @@ import { Icon } from '@/components/icons'
  * Small Dashboard compositions of DS parts (map 2.D #1, #8).
  * KpiLink: Stat Card wrapped in a link (Card hover rule shadow-md + DS focus ring; gap 2.D #8 for the design chat).
  */
-export function KpiLink({ href, ...props }) {
+export function KpiLink({ href, tour, ...props }) {
   return (
     <Link
       href={href}
+      data-tour={tour}
       className="group block h-full rounded-xl text-inherit no-underline outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       <StatCard {...props} className="transition-shadow group-hover:shadow-md" />
@@ -37,9 +38,9 @@ export function SectionCard({ title, subtitle, action, gap = 'gap-4', className,
 }
 
 /** Outline sm link button; `arrow` puts the directional arrow at the logical end (map: icon end, arrow-left-2 in AR). */
-export function OutlineLink({ href, icon, arrow, variant = 'outline', children, className }) {
+export function OutlineLink({ href, icon, arrow, variant = 'outline', tour, children, className }) {
   return (
-    <Button variant={variant} size="sm" asChild className={className}>
+    <Button variant={variant} size="sm" asChild className={className} data-tour={tour}>
       <Link href={href}>
         {icon && <Icon name={icon} size={16} />}
         {children}

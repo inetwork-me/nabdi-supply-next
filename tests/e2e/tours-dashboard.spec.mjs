@@ -129,3 +129,224 @@ test('dashboard.purchasing and dashboard.sales are open to the Accountant too', 
   await expect(page.locator('[data-tour-row="dashboard.sales"]')).toHaveCount(1)
   await resetData(request)
 })
+
+// ─── v1.5: a tour for every Dashboard flow ───────────────────────────────────────────────────────────────────────────
+const STOCK_USER = 'u-saad'
+const BUYER = 'u-fahad-d'
+const SELLER = 'u-majed'
+const HIST = { ar: { accepted: 'مقبولة', edited: 'معدّلة', dismissed: 'متجاهلة' }, en: { accepted: 'Accepted', edited: 'Edited', dismissed: 'Dismissed' } }
+
+/** Open a ⋯ menu and press its item `item` (a data-tour id); again until it sticks (a re-render can close the menu). */
+async function menuTour(page, trigger, item) {
+  await page.waitForTimeout(600)
+  await expect(async () => {
+    if (!(await page.locator('[role=menuitem]:visible').count())) await page.locator(`${trigger}:visible`).first().click()
+    await page.locator(`[role=menuitem][data-tour="${item}"]:visible`).first().click({ timeout: 2000 })
+  }).toPass({ timeout: 30000 })
+}
+
+/** Press a link until the page changes: the first press may land before hydration. */
+async function press(page, selector, url) {
+  await expect(async () => {
+    if (!url.test(page.url())) await page.locator(`${selector}:visible`).first().click()
+    await expect(page).toHaveURL(url, { timeout: 5000 })
+  }).toPass({ timeout: 60000 }) // a page's first dev compile can take a while
+}
+
+async function historySteps(page, outcome) {
+  await expectStep(page, 'history')
+  await visibleTarget(page, 'assist-tab-history').click()
+  await expectStep(page, 'result')
+  await expect(visibleTarget(page, 'assist-history-newest')).toContainText(outcome)
+  await nextAny(page)
+}
+
+function tour15(id, user, steps) {
+  for (const locale of LOCALES) {
+    test(`${id} runs every step (${locale})`, async ({ page, request }) => {
+      const errors = trackErrors(page)
+      await resetData(request)
+      await asUser(request, user)
+      await startFromHelp(page, locale, id)
+      try {
+        await steps(page, locale)
+      } catch (e) {
+        await page.screenshot({ path: `test-results/fail-${id}-${locale}.png` })
+        throw e
+      }
+      await expect(card(page)).toHaveAttribute('data-tour-card', 'done')
+      await expect(card(page)).not.toContainText(EXPLAINED)
+      await expect.poll(() => progressDone(request, user, id), { timeout: 20000 }).not.toBeNull()
+      await card(page).getByRole('button', { name: locale === 'ar' ? 'إغلاق' : 'Close' }).click()
+      await expect(card(page)).toHaveCount(0)
+      expect(errors).toEqual([])
+      await resetData(request)
+    })
+  }
+}
+
+tour15('dashboard.alerts', STOCK_USER, async (page) => {
+  await expectStep(page, 'alerts')
+  await nextAny(page)
+  await expectStep(page, 'expiring')
+  await press(page, '[data-tour="dash-alert-expiring"]', /\/stock\/near-expiry/)
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.kpis', STOCK_USER, async (page) => {
+  await expectStep(page, 'kpis')
+  await nextAny(page)
+  await expectStep(page, 'stock')
+  await press(page, '[data-tour="dash-kpi-stock"]', /\/stock/)
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.charts', 'u-nouf', async (page) => {
+  await expectStep(page, 'sales')
+  await nextAny(page)
+  await expectStep(page, 'stock')
+  await nextAny(page)
+})
+
+tour15('dashboard.acceptRec', STOCK_USER, async (page, locale) => {
+  await expectStep(page, 'menu')
+  await menuTour(page, '[data-tour="dash-rec-first"] [data-row-menu]', 'dash-rec-accept')
+  await expectStep(page, 'all')
+  await press(page, '[data-tour="dash-all-recs"]', /\/assistant/)
+  await historySteps(page, HIST[locale].accepted)
+})
+
+tour15('dashboard.editRec', STOCK_USER, async (page, locale) => {
+  await expectStep(page, 'menu')
+  await menuTour(page, '[data-tour="dash-rec-first"] [data-row-menu]', 'dash-rec-edit')
+  await expectStep(page, 'fields')
+  const input = page.locator('[data-tour="assist-edit-fields"] input:visible').first()
+  const v = (await input.inputValue()).trim()
+  const n = Number(v)
+  await input.fill(v.includes('.') ? (n + 0.5).toFixed(2) : String(n > 1 ? n - 1 : n + 1))
+  await nextAny(page)
+  await expectStep(page, 'submit')
+  await visibleTarget(page, 'assist-edit-submit').click()
+  await historySteps(page, HIST[locale].edited)
+})
+
+tour15('dashboard.dismissRec', STOCK_USER, async (page, locale) => {
+  await expectStep(page, 'menu')
+  await menuTour(page, '[data-tour="dash-rec-first"] [data-row-menu]', 'dash-rec-dismiss')
+  await expectStep(page, 'reason')
+  await nextAny(page)
+  await expectStep(page, 'submit')
+  await visibleTarget(page, 'assist-dismiss-submit').click()
+  await historySteps(page, HIST[locale].dismissed)
+})
+
+tour15('dashboard.newRfq', BUYER, async (page) => {
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-new-rfq"]', /\/rfq\/new/)
+  await expectStep(page, 'form')
+  await nextAny(page)
+})
+
+tour15('dashboard.uploadShortage', BUYER, async (page) => {
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-upload-shortage"]', /\/rfq\/new\?from=upload/)
+  await expectStep(page, 'form')
+  await nextAny(page)
+})
+
+tour15('dashboard.repeatOrder', BUYER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-purchasing').click()
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-tab-action"]', /\/purchase-orders\/completed/)
+  await expectStep(page, 'list')
+  await nextAny(page)
+})
+
+tour15('dashboard.decisions', BUYER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-purchasing').click()
+  await expectStep(page, 'decisions')
+  await nextAny(page)
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-decisions"] a[href]', /\/(compare|receiving)/)
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.stockAlerts', BUYER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-purchasing').click()
+  await expectStep(page, 'alerts')
+  await nextAny(page)
+  await expectStep(page, 'product')
+  await press(page, '[data-tour="dash-stock-alerts"] a[href*="/stock/products/"]', /\/stock\/products\//)
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.rfqAll', BUYER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-purchasing').click()
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-rfq-all"]', /\/(rfq|assistant)/)
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.poRow', BUYER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-purchasing').click()
+  await expectStep(page, 'orders')
+  await nextAny(page)
+  await expectStep(page, 'menu')
+  await menuTour(page, '[data-tour="dash-po-table"] [data-row-menu]', 'dash-po-open')
+  await expect(page).toHaveURL(/\/purchase-orders\//, { timeout: 60000 }) // first dev compile
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.listProduct', SELLER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-sales').click()
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-tab-action"]', /\/listings/)
+  await expectStep(page, 'sheet')
+  await nextAny(page)
+})
+
+tour15('dashboard.sendOffer', SELLER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-sales').click()
+  await expectStep(page, 'incoming')
+  await nextAny(page)
+  await expectStep(page, 'send')
+  await press(page, '[data-tour="dash-incoming"] a[href*="offer="]', /offer=/)
+  await expectStep(page, 'sheet')
+  await nextAny(page)
+})
+
+tour15('dashboard.shipping', SELLER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-sales').click()
+  await expectStep(page, 'shipping')
+  await nextAny(page)
+  await expectStep(page, 'open')
+  await press(page, '[data-tour="dash-shipping"] a[href]', /\/sales-orders\//)
+  await expectStep(page, 'page')
+  await nextAny(page)
+})
+
+tour15('dashboard.soRow', SELLER, async (page) => {
+  await expectStep(page, 'tab')
+  await visibleTarget(page, 'dash-tab-sales').click()
+  await expectStep(page, 'orders')
+  await nextAny(page)
+  await expectStep(page, 'menu')
+  await menuTour(page, '[data-tour="dash-so-table"] [data-row-menu]', 'dash-so-open')
+  await expect(page).toHaveURL(/\/sales-orders\//, { timeout: 60000 }) // first dev compile
+  await expectStep(page, 'page')
+  await nextAny(page)
+})

@@ -379,6 +379,368 @@
           "text": "Your latest sales orders with their status and value. Press any row to open it."
         }
       }
+    },
+    "alerts": {
+      "title": "Open a Dashboard alert",
+      "summary": "Read the alerts at the top of Overview and open the near-expiry one. Changes nothing in the data.",
+      "done": "Each alert opens its page: near expiry opens Near expiry, an expired batch opens the batch, new offers open the comparison.",
+      "steps": {
+        "alerts": {
+          "title": "Alerts",
+          "text": "What needs you today: batches expiring, an expired batch, and new offers. Press Next.",
+          "missing": "There are no alerts right now."
+        },
+        "expiring": {
+          "title": "Near expiry",
+          "text": "Press the alert about batches expiring within 30 days."
+        },
+        "page": {
+          "title": "Near expiry",
+          "text": "These are the batches about to expire, with the assistant’s suggestion for each."
+        }
+      }
+    },
+    "kpis": {
+      "title": "Open a page from a number card",
+      "summary": "Each Overview card opens its page. Open Stock value. Changes nothing in the data.",
+      "done": "Each card opens its page: Stock, your listings, Reports, Near expiry and RFQs.",
+      "steps": {
+        "kpis": {
+          "title": "Number cards",
+          "text": "This month’s numbers against last month. Each card opens the page behind its number. Press Next."
+        },
+        "stock": {
+          "title": "Stock value",
+          "text": "Press the Stock value card."
+        },
+        "page": {
+          "title": "Stock",
+          "text": "This is the Stock page with all its numbers."
+        }
+      }
+    },
+    "charts": {
+      "title": "Read the Dashboard charts",
+      "summary": "Read the sales chart and the stock value by status chart. Changes nothing in the data.",
+      "done": "You know both charts: six months of sales, and where your stock value is: in stock, listed, reserved or near expiry.",
+      "steps": {
+        "sales": {
+          "title": "Sales",
+          "text": "Your sales each month over the last 6 months, with this month against the one before below. Point at a month to see its number. Press Next."
+        },
+        "stock": {
+          "title": "Stock value by status",
+          "text": "Your stock value at cost: In stock, Listed, Reserved and Near expiry. Press Next."
+        }
+      }
+    },
+    "acceptRec": {
+      "title": "Accept a recommendation from the Dashboard",
+      "summary": "From a recommendation’s ⋯, accept it without leaving the Dashboard. Applies it to the demo data.",
+      "done": "You accepted the recommendation from the Dashboard, and we applied it as if you’d accepted it on the assistant page. The decision is in History.",
+      "steps": {
+        "menu": {
+          "title": "Accept it",
+          "text": "Press ⋯ on the first recommendation and choose Accept."
+        },
+        "all": {
+          "title": "All recommendations",
+          "text": "Press All recommendations to see the rest on the assistant page."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "editRec": {
+      "title": "Edit a recommendation from the Dashboard",
+      "summary": "From a recommendation’s ⋯, open Edit on the assistant page and change its numbers. Applies it to the demo data.",
+      "done": "You edited the recommendation and we applied it with your numbers. The decision is in History as Edited.",
+      "steps": {
+        "menu": {
+          "title": "Edit it",
+          "text": "Press ⋯ on the first recommendation and choose Edit."
+        },
+        "fields": {
+          "title": "Change the numbers",
+          "text": "Change the quantity or price within the limits under them, and check the summary. Press Next."
+        },
+        "submit": {
+          "title": "Apply it",
+          "text": "Press the main button below."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "dismissRec": {
+      "title": "Dismiss a recommendation from the Dashboard",
+      "summary": "From a recommendation’s ⋯, dismiss it and say why. Changes the recommendation in the demo data.",
+      "done": "You dismissed the recommendation and it left the list; the assistant learns from your reason. The decision is in History as Dismissed.",
+      "steps": {
+        "menu": {
+          "title": "Dismiss it",
+          "text": "Press ⋯ on the first recommendation and choose Dismiss."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "Choose a Reason, and press Next."
+        },
+        "submit": {
+          "title": "Dismiss",
+          "text": "Press Dismiss."
+        },
+        "history": {
+          "title": "See the history",
+          "text": "Press History."
+        },
+        "result": {
+          "title": "Your decision",
+          "text": "Your decision is the first row in History, with who made it and its effect."
+        }
+      }
+    },
+    "newRfq": {
+      "title": "Start a quote request from the Dashboard",
+      "summary": "Open a new quote request from New RFQ. Sends nothing.",
+      "done": "You opened a new quote request. Add the products and quantities, pick the providers, and send it when you’re ready.",
+      "steps": {
+        "open": {
+          "title": "New request",
+          "text": "Press New RFQ."
+        },
+        "form": {
+          "title": "The request",
+          "text": "Here you add the products, quantities and delivery date, then send it to providers."
+        }
+      }
+    },
+    "uploadShortage": {
+      "title": "Upload a shortage list",
+      "summary": "Open a new quote request for what you’re short of, from Upload shortage list. Sends nothing.",
+      "done": "You opened a new quote request for your shortage list. Add the missing products and quantities, and send it to providers.",
+      "steps": {
+        "open": {
+          "title": "Shortage list",
+          "text": "Press Upload shortage list.",
+          "missing": "This button shows on wide screens. Use New RFQ instead."
+        },
+        "form": {
+          "title": "The request",
+          "text": "Add the missing products and quantities, then send the request to providers."
+        }
+      }
+    },
+    "repeatOrder": {
+      "title": "Repeat a past purchase order",
+      "summary": "From Purchasing, open the completed purchase orders to repeat one. Changes nothing in the data.",
+      "done": "You opened the completed purchase orders. Open any order to see its items and order them again.",
+      "steps": {
+        "tab": {
+          "title": "Open Purchasing",
+          "text": "Press Purchasing."
+        },
+        "open": {
+          "title": "Repeat a past order",
+          "text": "Press Repeat a past order."
+        },
+        "list": {
+          "title": "Completed orders",
+          "text": "These are the purchase orders that are complete, newest first."
+        }
+      }
+    },
+    "decisions": {
+      "title": "Open a decision waiting for you",
+      "summary": "From Needs your decision on Purchasing, open the first one: compare offers, receive a delivery or review a return. Changes nothing in the data.",
+      "done": "You opened the decision waiting for you. Finish it on its page: pick an offer, confirm the receipt or answer the return.",
+      "steps": {
+        "tab": {
+          "title": "Open Purchasing",
+          "text": "Press Purchasing."
+        },
+        "decisions": {
+          "title": "Needs your decision",
+          "text": "Each row waits for you: offers in, a delivery arrived, or a return. Press Next."
+        },
+        "open": {
+          "title": "Open it",
+          "text": "Press the button on the first row.",
+          "missing": "No decisions are waiting for you right now."
+        },
+        "page": {
+          "title": "The decision",
+          "text": "This is the page where you finish the decision."
+        }
+      }
+    },
+    "stockAlerts": {
+      "title": "Open a product from the stock alerts",
+      "summary": "From Stock alerts on Purchasing, open a product that’s below its reorder point. Changes nothing in the data.",
+      "done": "You opened the short product, and you can request quotes for it from the assistant’s advice right away.",
+      "steps": {
+        "tab": {
+          "title": "Open Purchasing",
+          "text": "Press Purchasing."
+        },
+        "alerts": {
+          "title": "Stock alerts",
+          "text": "Products below their reorder point, and how many days each one lasts. Press Next."
+        },
+        "product": {
+          "title": "Open a product",
+          "text": "Press the first product in the alerts.",
+          "missing": "No products are below their reorder point right now."
+        },
+        "page": {
+          "title": "The assistant’s advice",
+          "text": "This is What the assistant says about the product, with the Request quotes button."
+        }
+      }
+    },
+    "rfqAll": {
+      "title": "Request quotes for everything short",
+      "summary": "From Stock alerts, press RFQ for all to open the assistant’s request for the short products. Sends nothing.",
+      "done": "You opened the assistant’s request for the short products. Check the quantities and send it to providers.",
+      "steps": {
+        "tab": {
+          "title": "Open Purchasing",
+          "text": "Press Purchasing."
+        },
+        "open": {
+          "title": "RFQ for all",
+          "text": "Press RFQ for all.",
+          "missing": "No products are short right now."
+        },
+        "page": {
+          "title": "The request",
+          "text": "This is the draft quote request the assistant prepared, or the reorder recommendations if there’s no draft."
+        }
+      }
+    },
+    "poRow": {
+      "title": "Open a purchase order from the Dashboard",
+      "summary": "From Latest purchase orders on Purchasing, open an order from ⋯. Changes nothing in the data.",
+      "done": "You opened the purchase order. From the table’s ⋯ you can also Receive or Track, and All orders opens the full list.",
+      "steps": {
+        "tab": {
+          "title": "Open Purchasing",
+          "text": "Press Purchasing."
+        },
+        "orders": {
+          "title": "Latest purchase orders",
+          "text": "Your latest orders with their provider, items, delivery and status. Press Next."
+        },
+        "menu": {
+          "title": "Open order",
+          "text": "Press ⋯ on the first row and choose Open order."
+        },
+        "page": {
+          "title": "The purchase order",
+          "text": "This is the order’s status and its stages."
+        }
+      }
+    },
+    "listProduct": {
+      "title": "List a product from the Dashboard",
+      "summary": "From Sales, open List a product on the market. Publishes nothing unless you press List on the market.",
+      "done": "You opened the listing form. Pick the product, quantity and price, and press List on the market when you’re ready.",
+      "steps": {
+        "tab": {
+          "title": "Open Sales",
+          "text": "Press Sales."
+        },
+        "open": {
+          "title": "List a product",
+          "text": "Press List a product."
+        },
+        "sheet": {
+          "title": "The listing form",
+          "text": "Start with Product, then the quantity and price."
+        }
+      }
+    },
+    "sendOffer": {
+      "title": "Send an offer for an incoming RFQ",
+      "summary": "From RFQs waiting for your offer on Sales, open the offer form. Sends nothing unless you send it.",
+      "done": "You opened the offer form for the request. Enter your prices and terms and send it when you’re ready.",
+      "steps": {
+        "tab": {
+          "title": "Open Sales",
+          "text": "Press Sales."
+        },
+        "incoming": {
+          "title": "RFQs waiting for you",
+          "text": "Quote requests from providers waiting for your offer, and when each one closes. Press Next."
+        },
+        "send": {
+          "title": "Send offer",
+          "text": "Press Send offer on the first request.",
+          "missing": "No requests are waiting for your offer right now."
+        },
+        "sheet": {
+          "title": "The offer form",
+          "text": "Here you enter your offer’s price, delivery and payment."
+        }
+      }
+    },
+    "shipping": {
+      "title": "Follow shipping from the Dashboard",
+      "summary": "From Shipping status on Sales, open the orders that need shipping or a follow-up. Changes nothing in the data.",
+      "done": "You opened the sales orders that need shipping or a follow-up. Open an order to print its waybill or ship it.",
+      "steps": {
+        "tab": {
+          "title": "Open Sales",
+          "text": "Press Sales."
+        },
+        "shipping": {
+          "title": "Shipping status",
+          "text": "Orders ready to ship, shipped, and late. Press Next.",
+          "missing": "No shipments need anything right now."
+        },
+        "open": {
+          "title": "Open",
+          "text": "Press the button on the first row."
+        },
+        "page": {
+          "title": "The orders",
+          "text": "These are the sales orders in progress. Open one to carry on shipping it."
+        }
+      }
+    },
+    "soRow": {
+      "title": "Open a sales order from the Dashboard",
+      "summary": "From Latest sales orders on Sales, open an order from ⋯. Changes nothing in the data.",
+      "done": "You opened the sales order. All orders opens the full list.",
+      "steps": {
+        "tab": {
+          "title": "Open Sales",
+          "text": "Press Sales."
+        },
+        "orders": {
+          "title": "Latest sales orders",
+          "text": "Your latest orders with their buyer, items, due date and status. Press Next."
+        },
+        "menu": {
+          "title": "Open order",
+          "text": "Press ⋯ on the first row and choose Open order."
+        },
+        "page": {
+          "title": "The sales order",
+          "text": "These are the order’s products and batches. From the top of the page you accept or ship it."
+        }
+      }
     }
   }
 }
