@@ -16,7 +16,7 @@ Roles from the code: the Dashboard is visible to every role (admin, purchasing, 
 | 10 | Recommendation row tap / ⋯ «شوف الحسبة» | /dashboard | stock, purchasing, sales, admin | dashboard.read | Existing (rec + math steps) |
 | 11 | «كل التوصيات» | /dashboard | stock, purchasing, sales, admin | dashboard.acceptRec (new) | Step `all` |
 | 12 | «طلب تسعير جديد» | every tab | purchasing, sales, admin | dashboard.newRfq (new) | Read-only |
-| 13 | «رفع قائمة نواقص» | every tab (lg+) | purchasing, sales, admin | dashboard.uploadShortage (new) | Below lg the button is in the page ⋯ |
+| 13 | «رفع قائمة نواقص» | every tab (lg+) | purchasing, sales, admin | dashboard.uploadShortage (new) | Below lg the Page actions row drops the secondary button; the step shows its `missing` copy (use «طلب تسعير جديد») |
 | 14 | Purchasing › «إعادة طلب سابق» | /dashboard/purchasing | purchasing, stock, accountant, admin | dashboard.repeatOrder (new) | Ends on completed POs |
 | 15 | Purchasing › «تحتاج قرارك» (compare / receive / review return) | /dashboard/purchasing | purchasing, admin | dashboard.decisions (new) | Ends on whichever page the first decision opens |
 | 16 | Purchasing › «تنبيهات المخزون» › product | /dashboard/purchasing | stock, purchasing, sales, admin | dashboard.stockAlerts (new) | Read-only |

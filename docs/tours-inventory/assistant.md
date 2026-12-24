@@ -19,7 +19,7 @@ Roles from the code: the Assistant module is visible to `role-stock`, `role-purc
 | 11 | Write off an expired batch | write-off card › «سجّل الإتلاف» | ROLES | assistant.writeOff (new) | Writes |
 | 12 | Dismiss with a reason | any card › «تجاهل» | ROLES | assistant.dismiss | Existing |
 | 13 | Refresh recommendations | header «حدّث التوصيات» | ROLES | assistant.overview (new) | Last step |
-| 14 | Assistant settings | header «إعدادات المساعد» | admin | assistant.settings (new) | Ends on /settings/assistant |
+| 14 | Assistant settings | header «إعدادات المساعد» | admin | assistant.settings (new) | Ends on /settings/assistant. Below lg the button isn't shown (Page actions drop the secondary); the step shows its `missing` copy |
 | 15 | Read Product analysis, open a row's math | /assistant/analysis | ROLES | assistant.analysis | Existing |
 | 16 | Analysis: status filter, chip, search | /assistant/analysis | ROLES | assistant.analysisFilter (new) | Read-only |
 | 17 | Analysis › row ⋯ «افتح المنتج» | /assistant/analysis | ROLES | assistant.analysisProduct (new) | Ends on the Stock product page |

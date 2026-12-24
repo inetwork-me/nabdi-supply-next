@@ -376,6 +376,8 @@ tour15('assistant.writeOff', USER, async (page, locale) => {
 })
 
 tour15('assistant.settings', 'u-reem', async (page) => {
+  // Below lg the Page actions row has no secondary button: the step shows its «wide screens» note instead.
+  test.skip(!wide(page), 'wide screens only')
   await expectStep(page, 'open')
   await visibleTarget(page, 'assist-settings').click()
   await expectStep(page, 'page')

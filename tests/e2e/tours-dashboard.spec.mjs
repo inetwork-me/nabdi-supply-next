@@ -250,6 +250,8 @@ tour15('dashboard.newRfq', BUYER, async (page) => {
 })
 
 tour15('dashboard.uploadShortage', BUYER, async (page) => {
+  // Below lg the Page actions row has no secondary button: the step shows its «wide screens» note instead.
+  test.skip((page.viewportSize()?.width ?? 1440) < 1024, 'wide screens only')
   await expectStep(page, 'open')
   await press(page, '[data-tour="dash-upload-shortage"]', /\/rfq\/new\?from=upload/)
   await expectStep(page, 'form')
