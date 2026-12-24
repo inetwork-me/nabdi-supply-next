@@ -22,6 +22,7 @@ Entry points:
 - **Help › «جولات تعريفية»** (`#tours`): the user's tours, grouped by module, with a filter by module.
 - **«وريني في النظام»** on a Help article listed in a tour's `articles`.
 - **«جولة سريعة»** in the header's account menu, next to Help (v1.4). It lists every tour of the current page's module (`module` = the first URL segment) that the user can run: one tour → an item that starts it; several → a sub-menu (the page's own tour first, from `pages`; ✓ when done) + «كل الجولات», which opens this Help list in a Sheet on the current page. Below md the sub-menu is a second Bottom Sheet. So **every flow in a module needs its own tour** to show up here.
+  - v1.5: there is a tour for **every flow** (295 tours; per-module inventories in `docs/tours-inventory/<module>.md`), so the sub-menu is grouped under headings: «في هذي الصفحة» (tours whose `pages` name this page; `:id` / `*` patterns count only on pages no tour names exactly), «باقي جولات <القسم>» (the module's other tours) and «جولات عامة» (app-wide tours, below). Help › «جولات تعريفية» lists the app-wide tours first, in their own group.
 - **Dashboard first-sign-in Alert**: shown until the user starts any tour or presses «مو الحين».
 
 ## Define a tour
@@ -126,6 +127,8 @@ Then add one line to `registry.js`: `import { RFQ_TOURS } from './flows/rfq'` an
 
 ### Tour fields beyond the basics
 
+- `shell: true` (v1.5): an app-wide tour (sidebar, header search, language, bell, account menu…). It is listed under «جولات عامة» on every page and never stands in for a page's own tour. Shell tours live in `flows/help.js` (`module: 'help'`, every role) and start on `/dashboard`.
+- A step's `route` + `advanceOn: 'route'`: the step finishes on `path` only after the user has been on its `route` (v1.5), so a tour started on the page a step ends on doesn't skip that step.
 - `alsoModules: ['stock']`: the tour also walks through another module's pages; it's only listed when every one of them is on for the user.
 - **A tour never stops half-way.** When a step can't be done (its target isn't there after `waitFor`, or its button is disabled by the data), the step is *explained*: the card keeps the step's text, adds a note and Next carries on (a `route` step's Next opens its `path`). The next steps then wait only 1.5 s. If the real target shows up, the step goes back to normal. The done card adds «بعض الخطوات شرحناها لك بس…» when any step was only explained; progress still counts it as done.
 - Copy `steps.<key>.missing` (optional): the note on that step when it is explained, instead of the general «ما نقدر نوريك هذي الخطوة الحين…». Use it where an empty list is a normal state ("no orders are waiting for your approval").
