@@ -424,6 +424,286 @@
           "text": "Cancelled orders are in Completed."
         }
       }
+    },
+    "new": {
+      "title": "Read new orders",
+      "summary": "Learn what the figures and a new order row tell you, and how long you have to reply. Read only, nothing changes.",
+      "done": "You can now read new orders: who the buyer is, what they ordered, and when you must reply.",
+      "steps": {
+        "kpis": {
+          "title": "The figures",
+          "text": "New orders and the urgent ones, orders in progress, sales in the last 30 days and the average time to accept. Press Next."
+        },
+        "row": {
+          "title": "An order row",
+          "text": "The buyer and order number, the products, when it came in and its due date, and the status, such as 2 hours left to reply. Press Next.",
+          "missing": "No new order right now. Press Next."
+        },
+        "tabs": {
+          "title": "After you accept",
+          "text": "What you accept moves to In progress; what’s finished or declined goes to Completed. Press Finish."
+        }
+      }
+    },
+    "inProgress": {
+      "title": "Read In progress",
+      "summary": "See the orders you’re preparing, the ones ready to ship and the ones on the way. Read only, nothing changes.",
+      "done": "You can now tell where each accepted order is: preparing, ready, or on the way to the buyer.",
+      "steps": {
+        "tab": {
+          "title": "In progress",
+          "text": "Press In progress."
+        },
+        "prepare": {
+          "title": "Preparing",
+          "text": "An order you accepted and are preparing. Press Ready to ship on it when it’s packed. Press Next.",
+          "missing": "No order is being prepared right now. Press Next."
+        },
+        "shipped": {
+          "title": "On the way",
+          "text": "A shipped order, with when it shipped and when it arrives. Press Finish.",
+          "missing": "No order is on the way right now. Press Finish."
+        }
+      }
+    },
+    "completed": {
+      "title": "Read completed orders",
+      "summary": "Filter completed orders by period and see what was delivered with its invoice state, and what was declined or cancelled. Read only, nothing changes.",
+      "done": "You can now review your completed orders in any period, with the invoice state of each delivered one.",
+      "steps": {
+        "tab": {
+          "title": "Completed",
+          "text": "Press Completed."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose Last 30 days. On smaller screens it’s inside Filters."
+        },
+        "row": {
+          "title": "A completed order",
+          "text": "When it was delivered and the invoice state, or when it was declined and why. Press Finish.",
+          "missing": "No completed order in the last 30 days. Press Finish."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter sales orders",
+      "summary": "Filter orders by status and search by order number or buyer. Read only, nothing changes.",
+      "done": "You can now find an order fast, and Clear filters brings the whole list back. Every section has the same filters.",
+      "steps": {
+        "tab": {
+          "title": "In progress",
+          "text": "Press In progress."
+        },
+        "status": {
+          "title": "Filter by status",
+          "text": "In All statuses, choose On the way. On smaller screens it’s inside Filters."
+        },
+        "rows": {
+          "title": "The result",
+          "text": "Only orders on the way are listed. Press Next.",
+          "missing": "No order is on the way right now. Press Next."
+        },
+        "search": {
+          "title": "Search",
+          "text": "Type an order number such as SO-1448-068 or a buyer name, then press Next."
+        },
+        "clear": {
+          "title": "Back to the full list",
+          "text": "Clear filters removes the status, branch and search at once. Press Finish."
+        }
+      }
+    },
+    "export": {
+      "title": "Export sales orders",
+      "summary": "Download the orders of the section you’re on as a CSV file for Excel. Nothing changes.",
+      "done": "You downloaded the orders as CSV. The same button exports In progress and Completed from their sections.",
+      "steps": {
+        "export": {
+          "title": "Export orders",
+          "text": "Press Export orders."
+        },
+        "tabs": {
+          "title": "Each section, its own orders",
+          "text": "On In progress and Completed the same button exports their orders, with the filters you picked. Press Finish."
+        }
+      }
+    },
+    "detail": {
+      "title": "Read a sales order",
+      "summary": "Open an order to see the reserved batches, the buyer, delivery and invoice, your profit and the order history. Read only, nothing changes.",
+      "done": "You can now read any sales order end to end, and reach its invoice from Delivery and payment.",
+      "steps": {
+        "open": {
+          "title": "Open an order",
+          "text": "Press the first order in the list."
+        },
+        "status": {
+          "title": "Status",
+          "text": "Where the order is now. Press Next."
+        },
+        "items": {
+          "title": "Products and batches",
+          "text": "Each product with its quantity and the batch it’s reserved from, earliest expiry first. Press Next."
+        },
+        "buyer": {
+          "title": "Buyer",
+          "text": "Their city, how often they ordered from you and their last order. Press Next."
+        },
+        "delivery": {
+          "title": "Delivery and payment",
+          "text": "Where it goes and by when, the shipping method, payment, and the tax invoice once issued. Press Next."
+        },
+        "totals": {
+          "title": "Amount and profit",
+          "text": "Subtotal, VAT and total, the batch cost and your profit. Press Next."
+        },
+        "timeline": {
+          "title": "Order history",
+          "text": "Every step of the order and when it happened. Press Finish."
+        }
+      }
+    },
+    "acceptFromList": {
+      "title": "Accept an order from the list",
+      "summary": "Accept a new order from its options in the list, without opening it. Reserves real batches on the demo data.",
+      "done": "You accepted the order: the earliest-expiring batches are reserved for it, and it moved to In progress for preparing.",
+      "steps": {
+        "menu": {
+          "title": "Order options",
+          "text": "Press ⋯ on the first new order, then choose Accept order.",
+          "missing": "No new order to accept right now, or there isn’t enough stock. Press Next."
+        },
+        "tab": {
+          "title": "Where did it go?",
+          "text": "Press In progress."
+        },
+        "result": {
+          "title": "Preparing",
+          "text": "The order is here, waiting to be prepared. Press Finish."
+        }
+      }
+    },
+    "declineOther": {
+      "title": "Decline an order with your own reason",
+      "summary": "Decline an order from its options in the list and write the reason yourself. Declines a real order and tells the buyer on the demo data.",
+      "done": "You declined the order, and the buyer was told the reason you wrote. The order is in Completed.",
+      "steps": {
+        "menu": {
+          "title": "Order options",
+          "text": "Press ⋯ on the first new order, then choose Decline order."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "In Reason, choose Another reason."
+        },
+        "text": {
+          "title": "Write the reason",
+          "text": "Write a short reason for the buyer, then press Next."
+        },
+        "confirm": {
+          "title": "Confirm",
+          "text": "Press Decline order in the dialog."
+        },
+        "result": {
+          "title": "Completed",
+          "text": "Declined orders are in Completed with their reason. Press Finish."
+        }
+      }
+    },
+    "shipFromList": {
+      "title": "Prepare and ship from the list by courier",
+      "summary": "Mark an order Ready to ship from the list, open shipping from its row, and ship it with a courier. Changes a real order and tells the buyer on the demo data.",
+      "done": "The order shipped with the courier and the buyer got the shipment number. It shows On the way in In progress.",
+      "steps": {
+        "ready": {
+          "title": "Ready to ship",
+          "text": "Press ⋯ on the first order being prepared, then choose Ready to ship.",
+          "missing": "No order is being prepared right now. Press Next."
+        },
+        "open": {
+          "title": "Open shipping",
+          "text": "Press the ready order. Shipping opens right away."
+        },
+        "number": {
+          "title": "Shipment number",
+          "text": "Type the shipment number from the waybill, then press Next."
+        },
+        "method": {
+          "title": "Shipping method",
+          "text": "In Shipping method, choose Courier."
+        },
+        "carrier": {
+          "title": "Courier company",
+          "text": "Type the courier company name, then press Next."
+        },
+        "confirm": {
+          "title": "Confirm shipment",
+          "text": "Check the dates and channels, then press Confirm shipment."
+        },
+        "result": {
+          "title": "On the way",
+          "text": "The order is On the way. When it arrives, mark it Delivered to buyer. Press Finish."
+        }
+      }
+    },
+    "deliverFromList": {
+      "title": "Mark an order delivered from the list",
+      "summary": "Mark an order on the way as delivered from its options in the list. Completes a real order and issues its invoice on the demo data.",
+      "done": "The order is delivered, its tax invoice is issued, and it moved to Completed.",
+      "steps": {
+        "menu": {
+          "title": "Order options",
+          "text": "Press ⋯ on the first order on the way, then choose Delivered to buyer.",
+          "missing": "No order is on the way right now. Press Next."
+        },
+        "tab": {
+          "title": "Where did it go?",
+          "text": "Press Completed."
+        },
+        "result": {
+          "title": "Delivered",
+          "text": "The order is here now, with its invoice state. Press Finish."
+        }
+      }
+    },
+    "print": {
+      "title": "Print the waybill",
+      "summary": "Print the waybill of a ready or shipped order, with the buyer, address, products and batches. Nothing changes.",
+      "done": "The print dialog opened for the waybill. You can also print it from the order’s options in the list.",
+      "steps": {
+        "open": {
+          "title": "Open an order",
+          "text": "Press the first order on the way."
+        },
+        "delivery": {
+          "title": "Delivery details",
+          "text": "This is what the waybill shows: the address, shipping method and shipment number. Press Next."
+        },
+        "print": {
+          "title": "Print",
+          "text": "Press Print waybill."
+        }
+      }
+    },
+    "itemLinks": {
+      "title": "From an order line to its batch",
+      "summary": "From a product’s options in the order, open the batch reserved for it in Stock. Read only, nothing changes.",
+      "done": "You saw the batch the product sells from. When a line came from a listing, the same options show View my listings.",
+      "steps": {
+        "open": {
+          "title": "Open an order",
+          "text": "Press the first new order."
+        },
+        "menu": {
+          "title": "Product options",
+          "text": "In Products and batches, press ⋯ on a product, then choose Batch and its number."
+        },
+        "batch": {
+          "title": "The batch",
+          "text": "The search holds the batch number, and below are its quantity, expiry and branch. Press Finish."
+        }
+      }
     }
   }
 }

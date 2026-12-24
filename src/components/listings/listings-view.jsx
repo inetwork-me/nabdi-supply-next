@@ -57,7 +57,7 @@ export function useRowMenu({ onEdit, onPause, onEnd, onDelete }) {
       items.push({ key: 'p', label: t('actions.pauseListing'), icon: 'pause', onSelect: () => onPause(r) })
       items.push({ key: 'x', label: t('actions.endListing_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => onEnd(r) })
     } else if (r.status === 'paused') {
-      items.push({ key: 'r', label: t('actions.resumeListing_proposed'), icon: 'play', onSelect: () => actions.resume(r) })
+      items.push({ key: 'r', label: t('actions.resumeListing_proposed'), icon: 'play', onSelect: () => actions.resume(r), tour: 'lst-resume-item' })
       items.push({ key: 'e', label: t('actions.editListing'), icon: 'edit-2', onSelect: () => onEdit(r) })
       items.push({ key: 'x', label: t('actions.endListing_proposed'), icon: 'close-circle', variant: 'destructive', onSelect: () => onEnd(r) })
     } else if (r.relistBatchId) {
@@ -204,7 +204,7 @@ export function ListingsView({ data }) {
               rowTour={(r, i) => (r.status === 'paused' ? 'lst-row-paused' : r.status === 'draft' ? 'lst-row-draft' : r.status === 'ended' && r.relistBatchId ? 'lst-row-relist' : i === 0 ? 'lst-row-first' : undefined)}
               rowLabel={(r) => `${f.pick(r.name)} · ${r.id}`}
               actionsHeader={t('cols.actions')}
-              rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} />}
+              rowActions={(r) => <RowMenu title={f.pick(r.name)} items={menu(r)} tour={r.status === 'paused' && r.badge === 'paused' ? 'lst-resume-menu' : undefined} />}
             />
             <TableFooter text={t('pager', { from: pg.from, to: pg.to, total: pg.total })} page={pg.page} pages={pg.pages} hrefFor={query.hrefFor} />
           </>

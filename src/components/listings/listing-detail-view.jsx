@@ -52,7 +52,7 @@ export function ListingDetailView({ data }) {
   let headerActions = []
   let primary = null
   const outline = (key, label, icon, onClick) => (
-    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={{ p: 'lst-pause', r: 'lst-resume', x: 'lst-end', e: 'lst-edit-draft' }[key]}>
+    <Button key={key} variant="outline" onClick={onClick} disabled={busy} data-tour={{ p: 'lst-pause', r: 'lst-resume', x: 'lst-end', e: 'lst-edit-draft', d: 'lst-delete' }[key]}>
       <Icon name={icon} size={16} />
       {label}
     </Button>

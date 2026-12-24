@@ -12,8 +12,8 @@ Before v1.5: 5 tours. After: 17 tours (12 new).
 | Read Awaiting receipt (KPIs, a shipment row, draft caption) | `/receiving` | Admin, Purchasing, Stock | `receiving.awaiting` (new) | Read only |
 | Filter Awaiting receipt by status | `/receiving` › Status (below lg: «الفلاتر» sheet) | same | `receiving.filter` (new) | `?status=shipped` |
 | Search Awaiting receipt (order, receipt, provider) | `/receiving` › search | same | `receiving.filter` (new) | Same Filter Bar |
-| Filter by branch | all three tabs › Branch | same | `receiving.filter` (new) | Same control as Status; named in the tour's done copy via «مسح الفلاتر». One branch in most demo users' scope |
-| Clear filters | all three tabs › «مسح الفلاتر» | same | `receiving.filter`, `receiving.filterReceipts`, `receiving.filterReturns` (new) | Explained step (the Filter Bar has no hook on Reset; shared component left untouched) |
+| Filter by branch | all three tabs › Branch | same | `receiving.filter` (new) | Same Filter Bar as Status; a Branch pick works the same way |
+| Clear filters | all three tabs › «مسح الفلاتر» | same | `receiving.filter`, `receiving.filterReceipts`, `receiving.filterReturns` (new) | Manual step on the Filter Bar (no hook on the shared Reset button; the shared component is left untouched) |
 | Filter Receipts by period and match | `/receiving/receipts` › Period, Status | same | `receiving.filterReceipts` (new) | `?period=any`, `?status=discrepancy` |
 | Filter Returns by status | `/receiving/returns` › Status | same | `receiving.filterReturns` (new) | `?status=awaiting-provider` |
 | Export list (CSV) | all three tabs › «صدّر القائمة» | same | `receiving.export` (new) | lg+ only (page top has no secondary below lg): the step is explained there |

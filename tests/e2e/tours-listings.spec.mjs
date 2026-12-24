@@ -237,3 +237,196 @@ for (const locale of LOCALES) {
     await resetData(request)
   })
 }
+
+// v1.5 tours: every other listings flow (docs/tours-inventory/listings.md). As Sales.
+const L15 = {
+  ar: { filters: 'الفلاتر', show: 'اعرض النتائج', active: 'نشط', pause: 'أوقف العرض', resume: 'رجّع العرض', del: 'احذف المسودة', batch: 'شوف التشغيلة', paused: 'وقفتها أنت', pausedStatus: 'موقوف' },
+  en: { filters: 'Filters', show: 'Show results', active: 'Active', pause: 'Pause listing', resume: 'Resume listing', del: 'Delete draft', batch: 'View batch', paused: 'Paused by you', pausedStatus: 'Paused' },
+}
+const wide = (page) => (page.viewportSize()?.width ?? 1440) >= 1024
+const notExplained = (page) => expect(page.locator('[data-tour-host] [data-tour-explain]')).toHaveCount(0)
+
+async function pickFilter(page, locale, id, option) {
+  if (!wide(page)) await page.locator('[data-slot="filter-bar"]:visible button[aria-haspopup="dialog"]').click()
+  await visibleTarget(page, id).click()
+  await page.getByRole('option', { name: option, exact: true }).click()
+  if (!wide(page)) {
+    const sheet = page.getByRole('dialog', { name: L15[locale].filters })
+    await sheet.getByRole('button', { name: L15[locale].show }).click()
+    await expect(sheet).toHaveCount(0)
+    await page.evaluate(() => document.activeElement?.blur())
+  }
+}
+
+async function rowMenuPick(page, trigger, text) {
+  await page.waitForTimeout(600)
+  await page.locator(`${trigger}:visible`).first().click()
+  await page.locator('[role=menuitem]:visible').filter({ hasText: text }).first().click()
+}
+
+async function begin(page, request, locale, id) {
+  const errors = trackErrors(page)
+  await resetData(request)
+  await asUser(request, USER)
+  await startFromHelp(page, locale, id)
+  return errors
+}
+
+async function end(page, request, locale, id, errors) {
+  await finish(page, request, locale, id)
+  expect(errors).toEqual([])
+  await resetData(request)
+}
+
+async function reads(page, keys) {
+  for (const key of keys) {
+    await expectStep(page, key)
+    await notExplained(page)
+    await next(page)
+  }
+}
+
+for (const locale of LOCALES) {
+  test(`listings.active runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.active')
+    await reads(page, ['stats', 'row'])
+    await expectStep(page, 'tabs')
+    await end(page, request, locale, 'listings.active', errors)
+  })
+
+  test(`listings.pausedDrafts runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.pausedDrafts')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'lst-tab-paused').click()
+    await reads(page, ['draft'])
+    await expectStep(page, 'paused')
+    await notExplained(page)
+    await end(page, request, locale, 'listings.pausedDrafts', errors)
+  })
+
+  test(`listings.ended runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.ended')
+    await expectStep(page, 'tab')
+    await visibleTarget(page, 'lst-tab-ended').click()
+    await reads(page, ['row'])
+    await expectStep(page, 'relist')
+    await notExplained(page)
+    await end(page, request, locale, 'listings.ended', errors)
+  })
+
+  test(`listings.filter runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.filter')
+    await expectStep(page, 'status')
+    await pickFilter(page, locale, 'lst-filter-status', L15[locale].active)
+    await expectStep(page, 'rows')
+    await expect(page).toHaveURL(/status=active/)
+    await notExplained(page)
+    await next(page)
+    await expectStep(page, 'search')
+    const name = (await visibleTarget(page, 'lst-row-first').innerText()).split('\n')[0].trim().split(' ')[0]
+    await page.locator('[data-slot="filter-bar"] input[type="search"]:visible').first().fill(name)
+    await next(page)
+    await expectStep(page, 'clear')
+    await expect(page).toHaveURL(/q=/)
+    await end(page, request, locale, 'listings.filter', errors)
+  })
+
+  test(`listings.detail runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.detail')
+    await expectStep(page, 'row')
+    await visibleTarget(page, 'lst-row-first').locator('a').first().click()
+    await expectStep(page, 'kpis')
+    await expect(page).toHaveURL(/\/listings\/lst-\d+/)
+    await reads(page, ['kpis', 'batches', 'result'])
+    await expectStep(page, 'market')
+    await shot(page, `listings.detail__${locale}__middle`)
+    await reads(page, ['market'])
+    await expectStep(page, 'sales')
+    await notExplained(page)
+    await end(page, request, locale, 'listings.detail', errors)
+  })
+
+  test(`listings.saveDraft runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.saveDraft')
+    await expectStep(page, 'open')
+    await visibleTarget(page, 'lst-new').click()
+    await expectStep(page, 'product')
+    await visibleTarget(page, 'lst-sheet-product').click()
+    await pickFirstOption(page)
+    await expectStep(page, 'qty')
+    const product = (await visibleTarget(page, 'lst-sheet-product').innerText()).trim()
+    const qty = visibleTarget(page, 'lst-sheet-qty')
+    if (!(await qty.inputValue()).trim()) await qty.fill('1')
+    await next(page)
+    await expectStep(page, 'price')
+    const price = visibleTarget(page, 'lst-sheet-price')
+    if (!/[1-9]/.test(await price.inputValue())) await price.fill('25')
+    await next(page)
+    await expectStep(page, 'draft')
+    await visibleTarget(page, 'lst-sheet-draft').dispatchEvent('click')
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/listings\/paused/)
+    // drafts sort by date, not on top: the new one is somewhere in the table
+    await expect(page.locator('[data-slot="data-table"]:visible').first()).toContainText(product)
+    await notExplained(page)
+    await end(page, request, locale, 'listings.saveDraft', errors)
+  })
+
+  test(`listings.pauseFromList runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.pauseFromList')
+    await expectStep(page, 'menu')
+    await rowMenuPick(page, '[data-tour="lst-row-first"] [aria-haspopup]', L15[locale].pause)
+    await expectStep(page, 'confirm')
+    await visibleTarget(page, 'lst-pause-confirm').dispatchEvent('click')
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/listings\/paused/)
+    await expect(page.locator('[data-slot="data-table"]:visible').first()).toContainText(L15[locale].paused)
+    await notExplained(page)
+    await end(page, request, locale, 'listings.pauseFromList', errors)
+  })
+
+  test(`listings.resume runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.resume')
+    await expectStep(page, 'pause')
+    await rowMenuPick(page, '[data-tour="lst-row-first"] [aria-haspopup]', L15[locale].pause)
+    await expectStep(page, 'confirm')
+    await visibleTarget(page, 'lst-pause-confirm').dispatchEvent('click')
+    await expectStep(page, 'menu')
+    await expect(page).toHaveURL(/\/listings\/paused/)
+    await notExplained(page)
+    await page.waitForTimeout(600)
+    await visibleTarget(page, 'lst-resume-menu').click()
+    await expectStep(page, 'pick')
+    await visibleTarget(page, 'lst-resume-item').click()
+    await expectStep(page, 'tab')
+    await notExplained(page)
+    await visibleTarget(page, 'lst-tab-active').click()
+    await expectStep(page, 'result')
+    await notExplained(page)
+    await end(page, request, locale, 'listings.resume', errors)
+  })
+
+  test(`listings.deleteDraft runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.deleteDraft')
+    await expectStep(page, 'menu')
+    await expect(visibleTarget(page, 'lst-row-draft')).toBeVisible()
+    const before = await page.locator('[data-tour="lst-row-draft"]:visible').count()
+    await rowMenuPick(page, '[data-tour="lst-row-draft"] [aria-haspopup]', L15[locale].del)
+    await expectStep(page, 'confirm')
+    await visibleTarget(page, 'lst-del-confirm').dispatchEvent('click')
+    await expectStep(page, 'result')
+    await expect(page.locator('[data-tour="lst-row-draft"]:visible')).toHaveCount(before - 1)
+    await notExplained(page)
+    await end(page, request, locale, 'listings.deleteDraft', errors)
+  })
+
+  test(`listings.viewBatch runs every step as Sales (${locale})`, async ({ page, request }) => {
+    const errors = await begin(page, request, locale, 'listings.viewBatch')
+    await expectStep(page, 'menu')
+    await rowMenuPick(page, '[data-tour="lst-row-first"] [aria-haspopup]', L15[locale].batch)
+    await expectStep(page, 'batches')
+    await expect(page).toHaveURL(/\/stock\/batches\?q=B-/)
+    await notExplained(page)
+    await end(page, request, locale, 'listings.viewBatch', errors)
+  })
+}
