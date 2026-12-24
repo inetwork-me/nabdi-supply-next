@@ -83,7 +83,7 @@ export function PaymentView({ data }) {
               <ReadOnlyInput id="pay-rate" value={rate} />
             </SettingsField>
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5" data-tour="set-pay-vat-switches">
             <ChoiceRow control="switch" label={t('payment.vat.pricesIncludeVat')} description={t('payment.vat.pricesIncludeVatHint', { rate })} checked={draft.pricesIncludeVat} onCheckedChange={(v) => edit('pricesIncludeVat')(v === true)} />
             <ChoiceRow control="switch" label={t('payment.vat.eInvoiceQr')} description={t('payment.vat.eInvoiceQrHint')} checked={draft.eInvoiceQr} onCheckedChange={(v) => edit('eInvoiceQr')(v === true)} />
           </div>
@@ -109,10 +109,10 @@ export function PaymentView({ data }) {
               <Input id="pay-holder" value={draft.holder} maxLength={80} aria-invalid={!!errors.holder || undefined} onChange={(e) => edit('holder')(e.target.value)} />
             </SettingsField>
             <SettingsField id="pay-prefix" label={t('payment.account.invoicePrefix')}>
-              <ReadOnlyInput id="pay-prefix" ltr value={org.invoicePrefix} />
+              <ReadOnlyInput id="pay-prefix" data-tour="set-pay-prefix" ltr value={org.invoicePrefix} />
             </SettingsField>
             <SettingsField id="pay-next" label={t('payment.account.nextInvoiceNo')} description={t('payment.account.autoNumberHint_proposed')}>
-              <ReadOnlyInput id="pay-next" ltr value={org.nextInvoiceNo} />
+              <ReadOnlyInput id="pay-next" data-tour="set-pay-next" ltr value={org.nextInvoiceNo} />
             </SettingsField>
           </div>
         </SettingsCard>

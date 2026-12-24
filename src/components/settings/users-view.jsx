@@ -90,7 +90,7 @@ export function UsersView({ data }) {
           }}
         />
         {data.pages > 1 && (
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3" data-tour="set-users-pager">
             <span className="type-body-sm text-muted-foreground">{t('users.pager.showing', { from: data.from, to: data.to, total: data.total })}</span>
             <Pager variant="default" page={data.page} pageCount={data.pages} getHref={(p) => query.hrefFor({ page: p })} linkAs={Link} />
           </div>

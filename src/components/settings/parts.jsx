@@ -32,7 +32,7 @@ export function FormActions({ onCancel, pending }) {
   const t = useTranslations('settings')
   return (
     <ActionGroup className="justify-start gap-3">
-      <Button type="button" variant="outline" onClick={onCancel} disabled={pending}>
+      <Button type="button" variant="outline" onClick={onCancel} disabled={pending} data-tour="set-cancel">
         {t('actions.cancel')}
       </Button>
       <Button type="submit" loading={pending} disabled={pending} data-tour="set-save">

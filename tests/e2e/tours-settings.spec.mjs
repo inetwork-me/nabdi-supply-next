@@ -261,6 +261,120 @@ test('role filtering: Accountant does not see the Settings tours', async ({ page
   await asUser(request, ROLE_USER['role-accountant'])
   await page.goto('/ar/help')
   await expect(page.locator('[data-tour="help-tours-card"]')).toBeVisible()
-  for (const id of ['settings.invite', 'settings.thresholds', 'settings.company', 'settings.branch', 'settings.modules', 'settings.role', 'settings.resend', 'settings.payment']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
+  for (const id of ['settings.invite', 'settings.thresholds', 'settings.company', 'settings.branch', 'settings.modules', 'settings.role', 'settings.resend', 'settings.payment', 'settings.sections', 'settings.logo', 'settings.documents', 'settings.cancel', 'settings.branchList', 'settings.users', 'settings.vatPrices', 'settings.invoiceNumbers']) await expect(page.locator(`[data-tour-row="${id}"]`)).toHaveCount(0)
   await resetData(request)
 })
+
+// v1.5: every other Settings flow (docs/tours-inventory/settings.md). Admin, AR + EN.
+const USERS_NAV = { ar: 'المستخدمون والصلاحيات', en: 'Users & roles' }
+
+/** Press a Settings section: a link in the nav card from lg up, an option of the Section Select below. */
+async function pickSection(page, name) {
+  const link = page.locator('[data-slot="section-nav"]:visible').getByRole('link', { name })
+  if (await link.isVisible()) await link.click()
+  else {
+    await page.locator('[data-slot="section-nav"]:visible').getByRole('combobox').click()
+    await page.getByRole('option', { name }).click()
+  }
+}
+
+for (const locale of LOCALES) {
+  test(`settings.sections runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.sections')
+    await expectStep(page, 'nav')
+    await expect(page).toHaveURL(/\/settings\/company/)
+    await nextAny(page)
+    await expectStep(page, 'users')
+    await pickSection(page, USERS_NAV[locale])
+    await expectStep(page, 'result')
+    await expect(page).toHaveURL(/\/settings\/users/)
+    await finish(page, request, locale, 'settings.sections')
+    expect(errors).toEqual([])
+  })
+
+  test(`settings.logo runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.logo')
+    await expectStep(page, 'button')
+    await expect(page).toHaveURL(/\/settings\/company/)
+    await nextAny(page)
+    await expectStep(page, 'print')
+    await finish(page, request, locale, 'settings.logo')
+    expect(errors).toEqual([])
+  })
+
+  test(`settings.documents runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.documents')
+    await expectStep(page, 'docs')
+    await page.locator('[data-tour="set-co-docs"] [role=switch]:visible').last().click()
+    await expectStep(page, 'save')
+    const saved = page.waitForResponse((r) => r.url().includes('/api/actions/settings/company') && r.ok())
+    await visibleTarget(page, 'set-save').click()
+    await saved
+    await expectStep(page, 'result')
+    await finish(page, request, locale, 'settings.documents')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.cancel runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.cancel')
+    await expectStep(page, 'edit')
+    const name = visibleTarget(page, 'set-co-name')
+    const before = await name.inputValue()
+    await name.fill(`${before} X`)
+    await nextAny(page)
+    await expectStep(page, 'cancel')
+    await visibleTarget(page, 'set-cancel').click()
+    await expectStep(page, 'result')
+    await expect(name).toHaveValue(before)
+    await finish(page, request, locale, 'settings.cancel')
+    expect(errors).toEqual([])
+  })
+
+  test(`settings.branchList runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.branchList')
+    await expectStep(page, 'table')
+    await expect(page).toHaveURL(/\/settings\/branches/)
+    await nextAny(page)
+    await expectStep(page, 'card')
+    await finish(page, request, locale, 'settings.branchList')
+    expect(errors).toEqual([])
+  })
+
+  test(`settings.users runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.users')
+    await expectStep(page, 'table')
+    await expect(page).toHaveURL(/\/settings\/users/)
+    await nextAny(page)
+    await expectStep(page, 'pager')
+    await page.locator('[data-tour="set-users-pager"]:visible a').filter({ hasText: /^(2|٢)$/ }).first().click()
+    await expectStep(page, 'roles')
+    await expect(page).toHaveURL(/page=2/)
+    await finish(page, request, locale, 'settings.users')
+    expect(errors).toEqual([])
+  })
+
+  test(`settings.vatPrices runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.vatPrices')
+    await expectStep(page, 'switches')
+    await page.locator('[data-tour="set-pay-vat-switches"] [role=switch]:visible').first().click()
+    await expectStep(page, 'save')
+    const saved = page.waitForResponse((r) => r.url().includes('/api/actions/settings/payment') && r.ok())
+    await visibleTarget(page, 'set-save').click()
+    await saved
+    await expectStep(page, 'result')
+    await finish(page, request, locale, 'settings.vatPrices')
+    expect(errors).toEqual([])
+    await resetData(request)
+  })
+
+  test(`settings.invoiceNumbers runs every step (${locale})`, async ({ page, request }) => {
+    const errors = await start(page, request, locale, 'settings.invoiceNumbers')
+    await expectStep(page, 'prefix')
+    await expect(page).toHaveURL(/\/settings\/payment/)
+    await nextAny(page)
+    await expectStep(page, 'next')
+    await finish(page, request, locale, 'settings.invoiceNumbers')
+    expect(errors).toEqual([])
+  })
+}
