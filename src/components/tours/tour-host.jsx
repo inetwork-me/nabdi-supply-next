@@ -486,12 +486,14 @@ function TourRunner({ run, tour, set, end }) {
       if (e.type === 'submit' ? e.target.querySelector(sel) : e.target.closest(sel)) pressed = true
     }
     const watch = step.advanceOn === 'gone'
-    if (watch) for (const ev of ['click', 'submit']) document.addEventListener(ev, onPress, true)
+    // pointerup too: a ⋯ menu item (Radix) selects and closes on the pointer, so its click may never reach us.
+    const EVENTS = ['click', 'submit', 'pointerup']
+    if (watch) for (const ev of EVENTS) document.addEventListener(ev, onPress, true)
     tick()
     const id = window.setInterval(tick, 150)
     return () => {
       window.clearInterval(id)
-      if (watch) for (const ev of ['click', 'submit']) document.removeEventListener(ev, onPress, true)
+      if (watch) for (const ev of EVENTS) document.removeEventListener(ev, onPress, true)
     }
   }, [run.i, active, step, tour, go, set])
 
