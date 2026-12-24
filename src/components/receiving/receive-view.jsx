@@ -245,7 +245,7 @@ export function ReceiveView({ data }) {
         })}
       </div>
       {affected.map(({ l, o }) => (
-        <Alert key={l.productId} variant="warning">
+        <Alert key={l.productId} variant="warning" data-tour={l === affected[0].l ? 'rcv-discrepancy' : undefined}>
           <AlertTitle>{t(o.damaged > 0 ? 'receive.discrepancyTitle' : 'receive.shortTitle_proposed', { product: f.short(l.product?.name) })}</AlertTitle>
           <AlertDescription>
             {o.damaged > 0
@@ -256,7 +256,7 @@ export function ReceiveView({ data }) {
       ))}
       {errors.lines && <FieldError>{errors.lines}</FieldError>}
       {diff > 0 && (
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2" data-tour="rcv-open-return">
           <Checkbox id="rl-open-return" checked={openReturn} onCheckedChange={(v) => setOpenReturn(v === true)} />
           <label htmlFor="rl-open-return" className="type-body-sm text-foreground">
             {totals.short === 0

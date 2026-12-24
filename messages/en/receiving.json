@@ -481,6 +481,332 @@
           "text": "The request left Open returns, and the quantity is back in your stock. Press Finish."
         }
       }
+    },
+    "awaiting": {
+      "title": "Read Awaiting receipt",
+      "summary": "Learn what the figures and each row of incoming shipments tell you. Read only, nothing changes.",
+      "done": "You can now read incoming shipments: when they arrive, their status, and whether a draft is saved.",
+      "steps": {
+        "kpis": {
+          "title": "The figures",
+          "text": "How many shipments are waiting and how many arrive today, their value, average receiving time and this month's discrepancies. Press Next."
+        },
+        "row": {
+          "title": "A shipment row",
+          "text": "The purchase order and provider, the products, when it arrives and the status. A saved draft shows Draft receipt saved. Press Next."
+        },
+        "tabs": {
+          "title": "After receiving",
+          "text": "What you receive goes to Receipts, and return requests to Returns. Press Finish."
+        }
+      }
+    },
+    "filter": {
+      "title": "Filter incoming shipments",
+      "summary": "Filter Awaiting receipt by status and search by order or provider. Read only, nothing changes.",
+      "done": "You can now find a shipment fast, and Clear filters brings the whole list back.",
+      "steps": {
+        "status": {
+          "title": "Filter by status",
+          "text": "In Status, choose On the way. On smaller screens it’s inside Filters."
+        },
+        "rows": {
+          "title": "The result",
+          "text": "Only shipments on the way are listed. Press Next.",
+          "missing": "No shipment is on the way right now. Press Next."
+        },
+        "search": {
+          "title": "Search",
+          "text": "Type a purchase order such as PO-1448-125 or a provider name, then press Next."
+        },
+        "clear": {
+          "title": "Back to the full list",
+          "text": "Clear filters removes the status and the search at once. Press Finish."
+        }
+      }
+    },
+    "filterReceipts": {
+      "title": "Filter receipts",
+      "summary": "Filter receipts by period and match to find the ones with a discrepancy. Read only, nothing changes.",
+      "done": "You can now list the receipts with a discrepancy in any period, and Clear filters brings them all back.",
+      "steps": {
+        "tab": {
+          "title": "Receipts",
+          "text": "Press Receipts."
+        },
+        "period": {
+          "title": "Period",
+          "text": "In Period, choose All time. On smaller screens it’s inside Filters."
+        },
+        "status": {
+          "title": "Match",
+          "text": "In Status, choose Discrepancy."
+        },
+        "rows": {
+          "title": "Receipts with a discrepancy",
+          "text": "Each receipt here had something short or damaged. Open one later to see the details. Press Next.",
+          "missing": "No receipt has a discrepancy in this period. Press Next."
+        },
+        "clear": {
+          "title": "Back to the full list",
+          "text": "Clear filters goes back to the last 90 days and all statuses. Press Finish."
+        }
+      }
+    },
+    "filterReturns": {
+      "title": "Filter returns",
+      "summary": "Filter return requests by status, such as the ones still awaiting the provider. Read only, nothing changes.",
+      "done": "You can now follow open returns, and Clear filters brings them all back.",
+      "steps": {
+        "tab": {
+          "title": "Returns",
+          "text": "Press Returns."
+        },
+        "status": {
+          "title": "Filter by status",
+          "text": "In Status, choose Awaiting provider. On smaller screens it’s inside Filters."
+        },
+        "rows": {
+          "title": "Waiting for a reply",
+          "text": "The provider hasn’t answered these yet, and their quantity is held. Press Next.",
+          "missing": "No request is awaiting the provider right now. Press Next."
+        },
+        "clear": {
+          "title": "Back to the full list",
+          "text": "Clear filters brings back all statuses. Press Finish."
+        }
+      }
+    },
+    "export": {
+      "title": "Export the receiving list",
+      "summary": "Download the list of the section you’re on as a CSV file for Excel. Nothing changes.",
+      "done": "You downloaded the list as CSV. The same button exports Receipts and Returns from their sections.",
+      "steps": {
+        "export": {
+          "title": "Export list",
+          "text": "Press Export list.",
+          "missing": "Export list shows on wide screens only. Open the page on a wider screen to export. Press Next."
+        },
+        "tabs": {
+          "title": "Each section, its own list",
+          "text": "On Receipts and Returns the same button exports their list, with the filters you picked. Press Finish."
+        }
+      }
+    },
+    "viewPo": {
+      "title": "Open the purchase order of a shipment",
+      "summary": "From an incoming shipment, open its purchase order to see the products and status. Read only, nothing changes.",
+      "done": "You saw the purchase order behind the shipment. Go back with Receiving in the menu.",
+      "steps": {
+        "menu": {
+          "title": "Shipment options",
+          "text": "Press ⋯ on the first shipment, then choose View purchase order."
+        },
+        "po": {
+          "title": "Order products",
+          "text": "What you ordered, with quantities and prices. Press Next."
+        },
+        "status": {
+          "title": "Where the order is",
+          "text": "The order status and its path from sending to shipping. Press Finish."
+        }
+      }
+    },
+    "contactProvider": {
+      "title": "Contact the provider",
+      "summary": "From a shipment’s or return’s options, WhatsApp, email or call the provider. Nothing changes in the system.",
+      "done": "You can now reach the provider right from the shipment. Messages and calls open outside the system.",
+      "steps": {
+        "menu": {
+          "title": "Shipment options",
+          "text": "Press ⋯ on the first shipment."
+        },
+        "contact": {
+          "title": "Pick how",
+          "text": "WhatsApp the provider, Email the provider or Call the provider. They open outside the system. Press Finish.",
+          "missing": "This provider has no number or email on file. Press Finish."
+        }
+      }
+    },
+    "short": {
+      "title": "Receive a short delivery",
+      "summary": "Fewer arrived than ordered: record only what arrived, and the receipt shows Discrepancy. Changes real stock on the demo data.",
+      "done": "You received what arrived: it’s in stock, the receipt is saved as Discrepancy with the short quantity, and the invoice follows what you received.",
+      "steps": {
+        "open": {
+          "title": "Open the shipment",
+          "text": "Press the first shipment in the list."
+        },
+        "received": {
+          "title": "What really arrived",
+          "text": "In Received, type a number below the ordered quantity, then press Next."
+        },
+        "condition": {
+          "title": "Condition",
+          "text": "In Condition, choose Short."
+        },
+        "alert": {
+          "title": "Something is short",
+          "text": "The system shows how many arrived of the ordered quantity and records the shortage on the receipt. Press Next.",
+          "missing": "Type a number below the ordered quantity in Received to see the alert. Press Next."
+        },
+        "openReturn": {
+          "title": "Return request for the difference",
+          "text": "Leave it ticked to send the provider a return request for the difference with the receipt. Press Next.",
+          "missing": "This option shows when there is a difference. Press Next."
+        },
+        "summary": {
+          "title": "Summary",
+          "text": "Ordered, received in good condition, what goes to stock, and the received value. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm receipt",
+          "text": "Press Confirm receipt."
+        },
+        "confirmOk": {
+          "title": "Last check",
+          "text": "Check the figures and press Confirm receipt in the dialog."
+        },
+        "receipt": {
+          "title": "The receipt",
+          "text": "The new receipt is on top, marked Discrepancy. Press Finish."
+        }
+      }
+    },
+    "damaged": {
+      "title": "Receive a delivery with damage",
+      "summary": "Part of it arrived damaged: receive the good units only, and the damaged ones go back in a return request. Changes real stock and sends a return request on the demo data.",
+      "done": "The good units are in stock, the receipt is saved as Discrepancy, and a return request for the damaged units went to the provider.",
+      "steps": {
+        "open": {
+          "title": "Open the shipment",
+          "text": "Press the first shipment in the list."
+        },
+        "received": {
+          "title": "Good units only",
+          "text": "In Received, type the good units, below the ordered quantity, then press Next."
+        },
+        "condition": {
+          "title": "Condition",
+          "text": "In Condition, choose Damaged."
+        },
+        "alert": {
+          "title": "A mismatch",
+          "text": "The system shows how many arrived in good condition and how many are damaged. Damaged units don’t go to stock. Press Next.",
+          "missing": "Type a number below the ordered quantity in Received to see the alert. Press Next."
+        },
+        "openReturn": {
+          "title": "Return request for the damage",
+          "text": "Leave it ticked to open a return request for the damaged units and send it to the provider. Press Next.",
+          "missing": "This option shows when something is damaged. Press Next."
+        },
+        "confirm": {
+          "title": "Confirm receipt",
+          "text": "Press Confirm receipt."
+        },
+        "confirmOk": {
+          "title": "Last check",
+          "text": "Check the figures and press Confirm receipt in the dialog."
+        },
+        "returns": {
+          "title": "The return request",
+          "text": "Press Returns to see the request that opened."
+        },
+        "ret": {
+          "title": "Awaiting provider",
+          "text": "The new return request is on top with the damaged quantity, waiting for the provider’s reply. Press Finish."
+        }
+      }
+    },
+    "returnFromReceipt": {
+      "title": "Return goods from a receipt",
+      "summary": "Open a receipt and raise a return request with that receipt already picked. Holds the quantity and sends the request on the demo data.",
+      "done": "The return request went to the provider from the receipt, and the quantity is held until they collect it.",
+      "steps": {
+        "tab": {
+          "title": "Receipts",
+          "text": "Press Receipts."
+        },
+        "row": {
+          "title": "Open a receipt",
+          "text": "Press the first receipt in the list."
+        },
+        "return": {
+          "title": "Return request",
+          "text": "Press Return request at the bottom."
+        },
+        "line": {
+          "title": "Product",
+          "text": "The receipt is already picked. Choose the product and batch to return, or press Next."
+        },
+        "qty": {
+          "title": "Quantity",
+          "text": "Type how many to return, then press Next."
+        },
+        "reason": {
+          "title": "Reason",
+          "text": "Choose the reason, or keep Damaged and press Next."
+        },
+        "send": {
+          "title": "Send",
+          "text": "Press Send return request."
+        },
+        "sent": {
+          "title": "Sent",
+          "text": "The request is on top of Returns, awaiting the provider’s reply. Press Finish."
+        }
+      }
+    },
+    "receiptBatches": {
+      "title": "See the batches of a receipt",
+      "summary": "From a receipt’s options, open the batches it added to stock. Read only, nothing changes.",
+      "done": "You saw the batches the receipt added to stock, searched by its number.",
+      "steps": {
+        "tab": {
+          "title": "Receipts",
+          "text": "Press Receipts."
+        },
+        "menu": {
+          "title": "Receipt options",
+          "text": "Press ⋯ on the first receipt, then choose View batches."
+        },
+        "batches": {
+          "title": "The batches",
+          "text": "The search holds the receipt number, and below are the batches it added, with their expiry. Press Finish."
+        }
+      }
+    },
+    "returns": {
+      "title": "Follow a return request",
+      "summary": "Open a return request to see its status, compensation and held quantity, and go to its receipt. Read only, nothing changes.",
+      "done": "You can now follow a return from the request to the provider’s reply, and reach its receipt.",
+      "steps": {
+        "tab": {
+          "title": "Returns",
+          "text": "Press Returns."
+        },
+        "kpis": {
+          "title": "The figures",
+          "text": "Open returns and their value, what came back as credit, and the average resolution time. Press Next."
+        },
+        "row": {
+          "title": "Open a request",
+          "text": "Press the first request in the list."
+        },
+        "sheet": {
+          "title": "Request details",
+          "text": "The status and compensation, the products and the quantity held until the provider collects it. Press Next."
+        },
+        "receipt": {
+          "title": "The receipt",
+          "text": "Press View receipt at the bottom.",
+          "missing": "This request has no receipt. Press Next."
+        },
+        "grn": {
+          "title": "The receipt",
+          "text": "This is the receipt the request was raised from. Press Finish."
+        }
+      }
     }
   }
 }

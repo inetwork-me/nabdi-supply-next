@@ -71,14 +71,14 @@ export function ReceivingPageTop({ tab, onExport }) {
   return (
     <PageHeader
       title={t('title')}
-      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport }}
+      secondary={{ label: t('actions.exportList'), icon: 'export', onClick: onExport, disabled: !onExport, tour: 'rcv-export' }}
       primary={{ label: t('actions.newReturn'), icon: 'refresh', onClick: () => actions.newReturn(), tour: 'rcv-new-return' }}
       tabs={
         // Controlled by the route only: Next keeps visited routes alive (hidden), so no local "active" state that could go stale.
         <Tabs value={tab} onValueChange={go} activationMode="manual" className="min-w-0">
           <TabsList aria-label={t('tabs.label')}>
             {RECEIVING_TABS.map((s) => (
-              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'receipts' ? 'rcv-tab-receipts' : s.key === 'returns' ? 'rcv-tab-returns' : undefined}>
+              <TabsTrigger key={s.key} value={s.key} data-tour={s.key === 'receipts' ? 'rcv-tab-receipts' : s.key === 'returns' ? 'rcv-tab-returns' : 'rcv-tab-awaiting'}>
                 {t(`tabs.${s.key}`)}
               </TabsTrigger>
             ))}

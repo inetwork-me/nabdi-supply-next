@@ -167,15 +167,15 @@ export function ListingsView({ data }) {
     search: { ...search, placeholder: t('filters.search'), shortcut: true },
     controls: [
       <ResponsiveSelect
-        key="b" aria-label={t('filters.allBranches')} title={t('filters.allBranches')} value={query.get('branch')} onValueChange={(v) => query.set({ branch: v })}
+        key="b" data-tour="lst-filter-branch" aria-label={t('filters.allBranches')} title={t('filters.allBranches')} value={query.get('branch')} onValueChange={(v) => query.set({ branch: v })}
         options={[{ value: 'all', label: t('filters.allBranches') }, ...data.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
       />,
       <ResponsiveSelect
-        key="p" aria-label={t('filters.period.label')} title={t('filters.period.label')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
+        key="p" data-tour="lst-filter-period" aria-label={t('filters.period.label')} title={t('filters.period.label')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
         options={PERIODS.map((p) => ({ value: p, label: t(p === '30' ? 'filters.period.last30' : p === '90' ? 'filters.period.last90_proposed' : 'filters.period.all_proposed') }))}
       />,
       <ResponsiveSelect
-        key="s" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
+        key="s" data-tour="lst-filter-status" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
         options={[{ value: 'all', label: t('filters.allStatuses') }, ...data.statuses.map((s) => ({ value: s, label: f.status(s) }))]}
       />,
     ],

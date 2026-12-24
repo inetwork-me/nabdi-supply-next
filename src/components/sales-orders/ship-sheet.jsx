@@ -122,7 +122,7 @@ function ShipForm({ form, onDone }) {
         {method === 'courier' && (
           <Field data-invalid={!!errors.carrier || undefined}>
             <FieldLabel required htmlFor="ship-carrier">{t('shipSheet.carrier_proposed')}</FieldLabel>
-            <Input id="ship-carrier" size={size} value={carrier} maxLength={60} aria-invalid={!!errors.carrier || undefined} onChange={(e) => edit(setCarrier, 'carrier')(e.target.value)} />
+            <Input id="ship-carrier" data-tour="so-ship-carrier" size={size} value={carrier} maxLength={60} aria-invalid={!!errors.carrier || undefined} onChange={(e) => edit(setCarrier, 'carrier')(e.target.value)} />
             <FieldError>{errors.carrier}</FieldError>
           </Field>
         )}

@@ -126,17 +126,17 @@ export function SoListView({ data }) {
     search: { ...search, placeholder: t('filters.search'), shortcut: true },
     controls: [
       <ResponsiveSelect
-        key="b" aria-label={t('filters.allBranches')} title={t('filters.allBranches')} value={query.get('branch')} onValueChange={(v) => query.set({ branch: v })}
+        key="b" data-tour="so-filter-branch" aria-label={t('filters.allBranches')} title={t('filters.allBranches')} value={query.get('branch')} onValueChange={(v) => query.set({ branch: v })}
         options={[{ value: 'all', label: t('filters.allBranches') }, ...data.branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
       />,
       tab === 'completed' && (
         <ResponsiveSelect
-          key="p" aria-label={t('filters.period.label')} title={t('filters.period.label')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
+          key="p" data-tour="so-filter-period" aria-label={t('filters.period.label')} title={t('filters.period.label')} value={query.get('period')} onValueChange={(v) => query.set({ period: v })}
           options={PERIODS.map((p) => ({ value: p, label: t(p === '30' ? 'filters.period.last30' : p === '90' ? 'filters.period.last90_proposed' : 'filters.period.all_proposed') }))}
         />
       ),
       <ResponsiveSelect
-        key="s" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
+        key="s" data-tour="so-filter-status" aria-label={t('filters.allStatuses')} title={t('filters.allStatuses')} value={query.get('status')} onValueChange={(v) => query.set({ status: v })}
         options={[{ value: 'all', label: t('filters.allStatuses') }, ...data.statuses.map((s) => ({ value: s, label: f.status({ key: s, hours: 2 }) }))]}
       />,
     ].filter(Boolean),
@@ -168,7 +168,7 @@ export function SoListView({ data }) {
                 <DataTable
                   columns={columns} rows={pg.rows} caption={t(`tabs.${tab}`)}
                   rowHref={(r) => (tab === 'inProgress' && r.actions.ship ? query.hrefFor({ ship: r.id }) : `/sales-orders/${encodeURIComponent(r.id)}`)}
-                  rowTour={(r) => (r.actions.accept ? 'so-row-new' : r.actions.markReady ? 'so-row-prepare' : r.actions.deliver ? 'so-row-shipped' : undefined)}
+                  rowTour={(r, i) => (r.actions.accept ? 'so-row-new' : r.actions.markReady ? 'so-row-prepare' : r.actions.deliver ? 'so-row-shipped' : r.actions.ship ? 'so-row-ready' : i === 0 ? 'so-row-first' : undefined)}
                   rowLabel={(r) => `${r.id} · ${f.pick(r.buyerName)}`}
                   actionsHeader={t('cols.actions')}
                   rowActions={(r) => <RowMenu title={r.id} items={rowMenuItems(r, { f, router, actions, openShip: () => query.set({ ship: r.id }) })} />}
@@ -191,7 +191,7 @@ function Kpis({ k, f, zero }) {
   const delta = !zero && sales.deltaPct != null ? `${sales.deltaPct > 0 ? '+' : sales.deltaPct < 0 ? '−' : ''}${Math.abs(Math.round(sales.deltaPct))}%` : undefined
   const avg = zero || k.avgAcceptHours == null ? '—' : t('kpi.hours', { value: formatNumber(k.avgAcceptHours, { decimals: 1 }) })
   return (
-    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6">
+    <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="so-kpis">
       <StatCard
         label={t('kpi.new')} icon="receipt-2" value={f.n(z(k.newCount))} delta={f.n(z(k.newCount))} tone="warning"
         caption={t('kpi.urgent', { count: z(k.urgent) })}

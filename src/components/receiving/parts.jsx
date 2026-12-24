@@ -40,7 +40,7 @@ export function ToneBadge({ tone, children }) {
 export function contactMenuItems(contact, t) {
   if (!contact) return []
   const items = []
-  if (contact.whatsapp) items.push({ key: 'cw', label: t('rowMenu_proposed.whatsappProvider'), icon: 'whatsapp', onSelect: () => window.open(contact.whatsapp, '_blank', 'noopener,noreferrer') })
+  if (contact.whatsapp) items.push({ key: 'cw', tour: 'rcv-contact', label: t('rowMenu_proposed.whatsappProvider'), icon: 'whatsapp', onSelect: () => window.open(contact.whatsapp, '_blank', 'noopener,noreferrer') })
   if (contact.email) items.push({ key: 'ce', label: t('rowMenu_proposed.emailProvider'), icon: 'sms', onSelect: () => { window.location.href = `mailto:${contact.email}` } })
   if (contact.tel) items.push({ key: 'cc', label: t('rowMenu_proposed.callProvider'), icon: 'call', onSelect: () => { window.location.href = contact.tel } })
   return items
@@ -122,8 +122,8 @@ export function useDebouncedSearch(value, commit) {
   return { value: text, onChange }
 }
 
-export function FilterSelect({ label, value, onChange, options, className }) {
-  return <ResponsiveSelect aria-label={label} title={label} value={value} onValueChange={onChange} options={options} className={className} />
+export function FilterSelect({ label, value, onChange, options, className, tour }) {
+  return <ResponsiveSelect aria-label={label} title={label} value={value} onValueChange={onChange} options={options} className={className} data-tour={tour} />
 }
 
 /**
@@ -135,12 +135,12 @@ export function ReceivingFilters({ query, results, statuses, statusLabel, showPe
   const search = useDebouncedSearch(query.get('q') === 'all' ? '' : query.get('q'), (q) => query.set({ q }))
   const controls = [
     <FilterSelect
-      key="b" label={t('filters.branch')} value={query.get('branch')} onChange={(v) => query.set({ branch: v })}
+      key="b" tour="rcv-filter-branch" label={t('filters.branch')} value={query.get('branch')} onChange={(v) => query.set({ branch: v })}
       options={[{ value: 'all', label: t('filters.allBranches') }, ...branches.map((b) => ({ value: b.id, label: f.pick(b.name) }))]}
     />,
     showPeriod && (
       <FilterSelect
-        key="p" label={t('filters.period')} value={query.get('period') === 'all' ? periodDefault : query.get('period')} onChange={(v) => query.set({ period: v === periodDefault ? null : v })}
+        key="p" tour="rcv-filter-period" label={t('filters.period')} value={query.get('period') === 'all' ? periodDefault : query.get('period')} onChange={(v) => query.set({ period: v === periodDefault ? null : v })}
         options={[
           { value: '30', label: t('filters.last30Days_proposed') },
           { value: '90', label: t('filters.last90Days') },
@@ -150,7 +150,7 @@ export function ReceivingFilters({ query, results, statuses, statusLabel, showPe
       />
     ),
     <FilterSelect
-      key="s" label={t('filters.status')} value={query.get('status')} onChange={(v) => query.set({ status: v })}
+      key="s" tour="rcv-filter-status" label={t('filters.status')} value={query.get('status')} onChange={(v) => query.set({ status: v })}
       options={[{ value: 'all', label: t('filters.allStatuses') }, ...statuses.map((s) => ({ value: s, label: statusLabel(s) }))]}
     />,
   ].filter(Boolean)
