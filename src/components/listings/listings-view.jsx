@@ -7,6 +7,8 @@ import * as React from 'react'
 import { useRouter } from '@/i18n/navigation'
 import { Card } from '@/components/ui/card'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
+import { ProductImage } from '@/components/nabdi/product-image'
+import { categoryIcon } from '@/lib/domain/market-view'
 import { FilterBar } from '@/components/nabdi/filter-bar'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { paginate } from '@/lib/domain/stock-views'
@@ -122,7 +124,9 @@ export function ListingsView({ data }) {
 
   const product = (r) => {
     const batch = r.batchIds[0] ? (r.batchIds.length > 1 ? t('cells.moreBatches', { batch: r.batchIds[0], count: r.batchIds.length - 1 }) : r.batchIds[0]) : '—'
-    return <TwoLine value={f.pick(r.name)} caption={<bdi dir="ltr">{t('cells.productMeta', { code: r.code ?? '—', batch })}</bdi>} />
+    // v1.6 Table Row «Show thumb» on every tab (Figma Active 244:107336 / 244:108022 · EN 247:126590 / 247:127276).
+    const thumb = <ProductImage image={r.image} alt={f.pick(r.name)} icon={categoryIcon(r.category)} iconSize={16} className="size-9 rounded-md" />
+    return <TwoLine thumb={thumb} value={f.pick(r.name)} caption={<bdi dir="ltr">{t('cells.productMeta', { code: r.code ?? '—', batch })}</bdi>} />
   }
   const soldCell = (r) => {
     if (r.status === 'draft') {

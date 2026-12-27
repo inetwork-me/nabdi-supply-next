@@ -13,14 +13,57 @@ import { PageHeader, ActionGroup } from '@/components/nabdi/page-header'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { ChartCard } from '@/components/nabdi/chart-card'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
+import { ProductImage } from '@/components/nabdi/product-image'
 import { ListRow, ListRows } from '@/components/supply/list-row'
 import { ActionRow } from '@/components/supply/action-row'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { formatAmount, formatPercent } from '@/lib/money'
 import { ltr } from '@/lib/domain/ids'
+import { categoryIcon } from '@/lib/domain/market-view'
 import { StockActionsProvider, useStockActions } from './stock-frame'
 import { RowMenu, TableCard, ToneBadge } from './stock-table'
 import { BATCH_TONE, useStockFormat } from './use-stock'
+
+/**
+ * «Card / Product» (v1.6, Figma AR 237:81033 · 768 237:81250 · EN 238:81844): the product image at the start (120, 96
+ * at md, 72 on phones) + name + category · pack · carton + code, and Outline sm «غيّر الصورة» at the end, which opens
+ * the Edit sheet with the image group in view. Phones: the button drops to its own full-width line.
+ */
+function ProductStrip({ p, f, onChangeImage }) {
+  const { t, locale } = f
+  const name = f.pick(p.name)
+  const unitKey = p.unit?.en
+  const cap = (s) => (locale === 'en' && s ? s[0].toUpperCase() + s.slice(1) : s)
+  const meta = [
+    f.pick(p.category),
+    p.packSize > 1 && cap(t('productCard.pack', { unit: f.unit(p.unit, 1), count: p.packSize, n: f.n(p.packSize) })),
+    p.cartonSize > 0 &&
+      t('productCard.carton', {
+        count: p.cartonSize, n: f.n(p.cartonSize), unit: f.unit(p.unit, p.cartonSize),
+        plural: (unitKey && t.has(`productCard.cartonPlural.${unitKey}`)) ? t(`productCard.cartonPlural.${unitKey}`) : f.unit(p.unit, p.cartonSize),
+      }),
+  ].filter(Boolean).join(' · ')
+  return (
+    <Card className="flex-row flex-wrap items-center gap-4 p-4 md:flex-nowrap md:p-4" data-tour="stock-product-card" aria-label={t('productCard.title')}>
+      <ProductImage
+        image={p.image} alt={name} icon={categoryIcon(p.category)} lazy={false} iconSize={32}
+        className="size-18 rounded-lg md:size-24 lg:size-30"
+      />
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5 text-start">
+        <CardTitle as="h2" className="break-words">{name}</CardTitle>
+        {meta && <CardDescription>{meta}</CardDescription>}
+        <CardDescription>{t('productCard.code', { code: ltr(p.code) })}</CardDescription>
+      </div>
+      <Button
+        variant="outline" size="sm" className="max-md:w-full" onClick={onChangeImage}
+        aria-label={t('productCard.changeImageLabel', { name })} data-tour="stock-product-change-image"
+      >
+        <Icon name="gallery" size={16} />
+        {t('productCard.changeImage')}
+      </Button>
+    </Card>
+  )
+}
 
 export function ProductDetailView({ data }) {
   return (
@@ -110,6 +153,8 @@ function ProductInner({ data }) {
         secondary={{ label: t('actions.editProduct'), icon: 'edit-2', onClick: () => actions.editProduct(p.id), tour: 'stock-edit-product' }}
         primary={{ label: t('actions.addBatch'), icon: 'add', onClick: () => actions.addBatch(p.id) }}
       />
+
+      <ProductStrip p={p} f={f} onChangeImage={() => actions.editProduct(p.id, { focus: 'image' })} />
 
       <div className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" data-tour="stock-product-kpis">
         <StatCard

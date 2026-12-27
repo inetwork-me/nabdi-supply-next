@@ -1248,5 +1248,21 @@
     },
     "doneTitle": "{count, plural, one {أضفنا تشغيلة وحدة} two {أضفنا تشغيلتين} few {أضفنا {n} تشغيلات} other {أضفنا {n} تشغيلة}}",
     "doneDescription": "من {file} · تلقاها في الحركات باسم «إضافة يدوية»."
+  },
+  "productCard": {
+    "title": "المنتج",
+    "pack": "{unit} فيها {count, plural, few {{n} قطع} other {{n} قطعة}}",
+    "carton": "{count, plural, few {{n} {plural} في الكرتون} other {{n} {unit} في الكرتون}}",
+    "cartonPlural": {
+      "box": "علب",
+      "bag": "عبوات",
+      "bottle": "عبوات",
+      "unit": "أجهزة",
+      "piece": "حبات",
+      "roll": "لفات"
+    },
+    "code": "الكود {code}",
+    "changeImage": "غيّر الصورة",
+    "changeImageLabel": "غيّر صورة {name}"
   }
 }
