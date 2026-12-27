@@ -514,3 +514,15 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - Post-fixes after conv-en: overlays re-appended on top, sheets on the right (x = W − 400), toasts bottom-right, Footer Primary last, doc footer «Close» end-aligned, Category/Unit swapped back to Select LTR (Placeholder «Choose a category» / «Choose a unit»; Filled Consumables / Box in Field errors), Arabic-name placeholder kept Arabic and right-aligned, pagination icons and 768 Meta alignment as in Wave 2. 171 reactions remapped AR → EN by frame name.
 - Change in both languages (readability): a document line = product (name + «تشغيلة …» / "Batch …", and for imports the branch on its own line) at the start, and an «End» column with the quantity above the Outline sm «شوف المنتج» / "View product" button. Brief tells the code to match.
 - Audit: no Arabic left in EN (except the language switch and the Arabic-name placeholder), no black fills, no clipping, no frame or section overlaps.
+
+## v1.6 product images · Wave 1 Marketplace cards · Arabic (2026-12-27)
+- DS (dzx4lpdiQ1hhQP6wON2mLX, published): Service Card 36:299 + Offer Card 36:235 `Media=Icon|Image`, Cart Item 37:356 `Thumb=Icon|Image` (Type=Product). Image look = card surface + 1 px border, square image FIT (whole box, never cropped), Service Card media band 160 px (card 452 tall), Offer Card image area 150 px (card 406, badges on top, gold stays on border/badges/CTA), Cart thumb 64 (image 60). Icon variants = fallback for a product with no image. Placeholder asset 175:124 (hash 458a7e87…, from `Design Tasks/assets/supply-product-placeholder.png`, 800 px).
+- DS fix in this wave: the Image variants' Title text re-bound to `Title` / `Title (AR)` (binding was lost when the variants were made). New Skeleton variant `Type=Product card` 179:180 (key a92ca61a…): 160 px image block + 3 lines + price/button row, 452 tall = same as an image card.
+- Supply Marketplace page 3:10 — new section «Market · v1.6 Images» 230:14683 (y 24688, below States). Copies of the approved AR frames, only the picture swapped:
+  - All products 1440 230:14685 / 768 230:16704 — 8 Service Card → Media=Image, RTL; cards 452, rows equal height; frames grew to 1389 / 2349.
+  - Deals 1440 230:15299 / 768 230:17203 — 6 Offer Card → Media=Image.
+  - Cart 1440 230:15889 / 768 230:17673 — 3 Cart Item → Thumb=Image.
+  - Loading 1440 230:16311 — skeleton cards 452 tall (swap to Skeleton Type=Product card after the library publish).
+  - Checkout / Order placed: no product pictures (supplier rows only) → unchanged.
+- Card data unchanged (names, suppliers, ratings, qty, delivery, prices, CTAs). Links: same reaction counts as the originals; tab/cart/loading links repointed to the v1.6 copies, cards still → Product 87:1983 / 93:6111 (repointed in Wave 2).
+- Audit: no overflow, no black fills (only the Nabdi logo clip mask, as in the originals), no frame or section overlaps.
