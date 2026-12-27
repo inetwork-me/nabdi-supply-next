@@ -2,6 +2,8 @@
 // Offer button). Card rounded-xl border-offer bg-card shadow-sm, no padding; flex column so cards in a row are
 // equal height and the button pins to the bottom.
 // Image area 150 high bg-offer-soft, 56 px icon in offer-soft-foreground (Supply uses `box`; DS default magic-star).
+// Media=Image (v1.6, DS 175:360 / 175:337): the same 150 area on `card` with a bottom border only, the product image
+// contained (`media` = <ProductImage>); the badges stay on top. Gold never sits behind the image.
 // Badges are positioned on LOGICAL sides (Offer solid at start, Sale solid −% at end), so they never clip when the
 // card stretches (fixes the DS RTL MIN-constraint gap, map §6.6).
 // Body p-4 gap-2: title (type-title), provider line (Body sm muted), PriceTag sale sm, meta with `clock`.
@@ -24,6 +26,7 @@ export function OfferCard({
   percent,
   meta,
   icon = 'box',
+  media,
   points,
   ctaLabel,
   onCta,
@@ -38,8 +41,14 @@ export function OfferCard({
       data-slot="offer-card"
       className={cn('flex h-full flex-col overflow-hidden rounded-xl border border-offer bg-card shadow-sm transition-shadow hover:shadow-md', className)}
     >
-      <div className="relative flex h-[150px] shrink-0 items-center justify-center bg-offer-soft text-offer-soft-foreground">
-        <Icon name={icon} size={56} />
+      <div
+        data-slot="offer-card-media"
+        className={cn(
+          'relative flex h-[150px] shrink-0 items-center justify-center',
+          media ? 'border-b border-border bg-card' : 'bg-offer-soft text-offer-soft-foreground',
+        )}
+      >
+        {media ?? <Icon name={icon} size={56} />}
         <Badge variant="offer" tone="solid" className="absolute top-3 start-3">
           {offerLabel ?? OFFER[locale]}
         </Badge>

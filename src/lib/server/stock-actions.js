@@ -316,8 +316,8 @@ export function saveProduct(input) {
       await updateCollection('products', (rows) => rows.map((p) => (p.id === existing.id ? stored : p)))
     } else {
       stored = { ...value, id: newProductId(value.name.en, products), avgDaily30: null, avgDaily90: null, trendPct: null }
-      const { id, code, aliases, name, category, unit, packSize, cartonSize, avgDaily30, avgDaily90, trendPct, leadTimeDays, reorderPoint } = stored
-      stored = { id, code, aliases, name, category, unit, packSize, cartonSize, avgDaily30, avgDaily90, trendPct, leadTimeDays, reorderPoint }
+      const { id, code, aliases, name, category, unit, packSize, cartonSize, avgDaily30, avgDaily90, trendPct, leadTimeDays, reorderPoint, image } = stored
+      stored = { id, code, aliases, name, category, unit, packSize, cartonSize, avgDaily30, avgDaily90, trendPct, leadTimeDays, reorderPoint, image }
       await updateCollection('products', (rows) => [...rows, stored])
     }
     return stored

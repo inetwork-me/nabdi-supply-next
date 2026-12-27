@@ -18,11 +18,19 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow, TableCap
  * rowLabel(row) → accessible name of the row link (defaults to the title cell's text if it is a string).
  * caption → sr-only table caption. empty → node shown when rows is empty.
  */
-export function TwoLine({ value, caption, className }) {
-  return (
-    <div className={cn('flex min-w-0 flex-col', className)}>
+export function TwoLine({ value, caption, thumb, className }) {
+  const lines = (
+    <div className={cn('flex min-w-0 flex-col', !thumb && className)}>
       <span className="truncate type-label-sm text-foreground">{value}</span>
       {caption != null && <span className="truncate type-caption text-muted-foreground">{caption}</span>}
+    </div>
+  )
+  if (!thumb) return lines
+  // Table Row «Show thumb» (v1.6, DS 14:877): a 36 px square product thumb at the start of the main column, gap 10.
+  return (
+    <div data-slot="two-line-thumb" className={cn('flex min-w-0 items-center gap-2.5', className)}>
+      {thumb}
+      {lines}
     </div>
   )
 }

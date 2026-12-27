@@ -1,6 +1,8 @@
 // Product card = DS Service Card (36:299) as Supply uses it on Marketplace (there is no DS Product Card, map §6.7).
 // Card rounded-xl border bg-card shadow-sm p-5 gap-3, flex column, h-full → equal-height rows.
-// Icon tile size-11 rounded-lg bg-primary-soft (22 px icon, primary) · title (type-title) · description Body sm muted,
+// Media=Icon: tile size-11 rounded-lg bg-primary-soft (22 px icon, primary). Media=Image (v1.6, DS 175:303 / 175:283):
+// a 160 px band (card surface + 1 px border, rounded-lg) holding the product image contained (`media` = <ProductImage>);
+// the card is 452 tall in Figma, the band height is fixed so rows stay equal. · title (type-title) · description Body sm muted,
 // 2-line clamp · meta row (16 px muted icon + Body sm muted each) · SPACER · bottom row PriceTag From + Button sm
 // pinned to the bottom (fixes the DS gap). Clickable: hover shadow-md + border-primary/40; focus ring via the title link.
 import * as React from 'react'
@@ -9,9 +11,13 @@ import { Icon } from '@/components/icons'
 import { Link } from '@/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { PriceTag } from '@/components/nabdi/price-tag'
+import { Skeleton } from '@/components/ui/skeleton'
 
-/** meta: [{ icon, text }]. amount: "from" price in halalas. href: whole-card link (the CTA stays its own button). */
-export function ProductCard({ icon = 'box', title, description, meta = [], amount, priceType = 'from', ctaLabel, onCta, ctaProps = {}, href, className }) {
+/**
+ * meta: [{ icon, text }]. amount: "from" price in halalas. href: whole-card link (the CTA stays its own button).
+ * media: the product image node (Media=Image); without it the icon tile shows (Media=Icon, the fallback).
+ */
+export function ProductCard({ icon = 'box', media, title, description, meta = [], amount, priceType = 'from', ctaLabel, onCta, ctaProps = {}, href, className }) {
   return (
     <article
       data-slot="product-card"
@@ -20,9 +26,15 @@ export function ProductCard({ icon = 'box', title, description, meta = [], amoun
         className,
       )}
     >
-      <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-        <Icon name={icon} size={22} />
-      </span>
+      {media ? (
+        <div data-slot="product-card-media" className="flex h-40 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card">
+          {media}
+        </div>
+      ) : (
+        <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+          <Icon name={icon} size={22} />
+        </span>
+      )}
       <h3 className="type-title text-foreground">
         {href ? (
           <Link href={href} data-card-link="" className="outline-none after:absolute after:inset-0 after:rounded-xl">
@@ -53,5 +65,22 @@ export function ProductCard({ icon = 'box', title, description, meta = [], amoun
         )}
       </div>
     </article>
+  )
+}
+
+/** Skeleton Type=Product card (DS 179:180): the 160 px media block, 3 lines, then the price / button row; 452 tall like the card. */
+export function ProductCardSkeleton({ className }) {
+  return (
+    <div data-slot="product-card-skeleton" aria-hidden="true" className={cn('flex h-[452px] flex-col gap-3 rounded-xl border border-border bg-card p-5 shadow-sm', className)}>
+      <Skeleton className="h-40 w-full rounded-lg" />
+      <Skeleton className="h-5 w-4/5" />
+      <Skeleton className="h-3 w-full" />
+      <Skeleton className="h-3 w-3/5" />
+      <div className="flex-1" />
+      <div className="flex items-center justify-between gap-2">
+        <Skeleton className="h-5 w-24" />
+        <Skeleton className="h-8 w-20 rounded-md" />
+      </div>
+    </div>
   )
 }

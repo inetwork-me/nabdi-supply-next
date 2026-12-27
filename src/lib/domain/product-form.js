@@ -7,9 +7,12 @@
  * English names are unique, Arabic ones are not: «عبوة» is both a bag and a bottle).
  * Codes are trimmed and upper-cased; `code` and every alias must be unique across all products' code and aliases
  * (case ignored). Returns { errors: { field: key }, takenBy (the product a taken code belongs to), value (normalised) }.
- * Error keys: required · codeTaken · aliasTaken · min1 · min0.
+ * Error keys: required · codeTaken · aliasTaken · min1 · min0 · imageType · imageSize.
+ * v1.6: `image` (domain/product-image.js validateImage): a new product needs one; an edit keeps the stored one when the
+ * body leaves `image` out, and `null` (removed in the sheet) is a required error again.
  */
 import { latinDigits } from './stock-import'
+import { validateImage } from './product-image'
 
 export const normCode = (s) => latinDigits(s).trim().toUpperCase()
 
@@ -76,6 +79,10 @@ export function validateProduct(input = {}, products = []) {
   if (!(Number.isInteger(leadTimeDays) && leadTimeDays >= 1)) errors.leadTimeDays = 'min1'
   if (!(Number.isInteger(reorderPoint) && reorderPoint >= 0)) errors.reorderPoint = 'min0'
 
+  const current = id ? products.find((p) => p.id === id) : null
+  const img = validateImage(input.image, id ? (current?.image ?? null) : undefined)
+  if (img.error) errors.image = img.error
+
   return {
     errors,
     takenBy,
@@ -90,6 +97,7 @@ export function validateProduct(input = {}, products = []) {
       cartonSize,
       leadTimeDays,
       reorderPoint,
+      image: img.value,
     },
   }
 }

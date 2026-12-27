@@ -1,7 +1,8 @@
 'use client'
 
 // Nabdi Cart Item (DS 37:356), Type = Product (the only type Supply uses).
-// Card rounded-xl border bg-card p-4 gap-4. Thumb size-16 rounded-lg bg-primary-soft with a 28 px icon in primary.
+// Card rounded-xl border bg-card p-4 gap-4. Thumb=Icon: size-16 rounded-lg bg-primary-soft with a 28 px icon in primary.
+// Thumb=Image (v1.6): `thumb` = the product image node, 64 rounded-lg on the card surface + border (image 60 contained).
 // Info: title Label + meta Body sm muted + QuantityStepper (− n +, min (default 1, e.g. the offer minimum), max = stock).
 // End column: line total PriceTag + Ghost sm `trash` Icon Button (aria-label + tooltip). Amounts in halalas.
 import * as React from 'react'
@@ -15,14 +16,16 @@ import { QuantityStepper } from '@/components/nabdi/quantity-stepper'
 
 const T = { remove: { ar: 'شيله من السلة', en: 'Remove from cart' } }
 
-export function CartItem({ title, meta, icon = 'box', quantity, min = 1, max, onQuantityChange, amount, onRemove, removeLabel, className }) {
+export function CartItem({ title, meta, icon = 'box', thumb, quantity, min = 1, max, onQuantityChange, amount, onRemove, removeLabel, className }) {
   const locale = useLocale()
   const rm = removeLabel ?? `${T.remove[locale]}: ${title}`
   return (
     <div data-slot="cart-item" className={cn('flex items-start gap-4 rounded-xl border border-border bg-card p-4', className)}>
-      <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-        <Icon name={icon} size={28} />
-      </span>
+      {thumb ?? (
+        <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+          <Icon name={icon} size={28} />
+        </span>
+      )}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="type-label text-foreground">{title}</div>
         {meta && <div className="type-body-sm text-muted-foreground">{meta}</div>}

@@ -20,7 +20,7 @@ beforeEach(async () => {
 })
 
 const all = { id: 'u-reem', branchIds: 'all' }
-const fresh = { nameAr: 'كمامات طبية', nameEn: 'Medical masks (50 pcs)', category: 'Protection', unit: 'box', code: ' ns-msk-50 ', aliases: ['msk50'], packSize: 50, cartonSize: 20, leadTimeDays: 7, reorderPoint: 100 }
+const fresh = { nameAr: 'كمامات طبية', nameEn: 'Medical masks (50 pcs)', category: 'Protection', unit: 'box', code: ' ns-msk-50 ', aliases: ['msk50'], packSize: 50, cartonSize: 20, leadTimeDays: 7, reorderPoint: 100, image: { id: 'img-test-0001', name: 'masks.jpg', type: 'image/webp', size: 48000, width: 600, height: 600 } }
 
 describe('saveProduct', () => {
   it('creates a product with no assistant numbers', async () => {
@@ -38,6 +38,21 @@ describe('saveProduct', () => {
     const before = (await store.readCollection('products')).find((x) => x.id === 'prd-gloves-m')
     const p = await sa.saveProduct({ ...fresh, id: 'prd-gloves-m', code: before.code, aliases: before.aliases, nameAr: 'قفازات', nameEn: 'Gloves' })
     expect(p).toMatchObject({ id: 'prd-gloves-m', name: { ar: 'قفازات', en: 'Gloves' }, avgDaily30: before.avgDaily30 })
+  })
+  it('v1.6: a new product needs an image; an edit keeps the stored one when left out, null removes it (required)', async () => {
+    const { image: _i, ...noImage } = fresh
+    const e = await sa.saveProduct({ ...noImage, code: 'NS-NEW-1' }).catch((x) => x)
+    expect(e.extra.fields.image).toBe('required')
+    const p = await sa.saveProduct({ ...fresh, code: 'NS-IMG-1', nameEn: 'Image test' })
+    expect(p.image).toMatchObject({ id: 'img-test-0001', type: 'image/webp', width: 600 })
+    const kept = await sa.saveProduct({ ...noImage, id: p.id, code: 'NS-IMG-1', nameEn: 'Image test' })
+    expect(kept.image.id).toBe('img-test-0001')
+    const gone = await sa.saveProduct({ ...noImage, id: p.id, code: 'NS-IMG-1', nameEn: 'Image test', image: null }).catch((x) => x)
+    expect(gone.extra.fields.image).toBe('required')
+    const big = await sa.saveProduct({ ...fresh, code: 'NS-IMG-2', image: { ...fresh.image, size: 6 * 1024 * 1024 } }).catch((x) => x)
+    expect(big.extra.fields.image).toBe('imageSize')
+    const gif = await sa.saveProduct({ ...fresh, code: 'NS-IMG-3', image: { ...fresh.image, type: 'image/gif' } }).catch((x) => x)
+    expect(gif.extra.fields.image).toBe('imageType')
   })
   it('field rules: names, pack size ≥ 1, reorder ≥ 0', async () => {
     const e = await sa.saveProduct({ ...fresh, nameAr: ' ', packSize: 0, reorderPoint: -1 }).catch((x) => x)
