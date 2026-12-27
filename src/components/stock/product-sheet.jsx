@@ -160,8 +160,9 @@ function ProductForm({ mode, product, form, focus, onDone }) {
     const out = {}
     for (const [field, key] of Object.entries(fieldErrors)) out[field] = message(field, key, takenBy)
     setErrors(out)
-    const first = FIELDS.find((k) => out[k])
-    if (first) requestAnimationFrame(() => document.getElementById(ID[first])?.focus())
+    // Focus the first invalid field that is on screen (the image group may show a File Row instead of its trigger).
+    const ids = FIELDS.filter((k) => out[k]).map((k) => ID[k])
+    if (ids.length) requestAnimationFrame(() => ids.map((id) => document.getElementById(id)).find(Boolean)?.focus())
   }
 
   const addAlias = () => {
@@ -180,7 +181,7 @@ function ProductForm({ mode, product, form, focus, onDone }) {
 
   const submit = async (e) => {
     e?.preventDefault()
-    if (pending) return
+    if (pending || img.kind === 'uploading') return
     const body = { ...(isEdit ? { id: product.id } : {}), ...v, code: normCode(v.code), aliases: v.aliases.map(normCode) }
     // Image: the new pick · null (removed, or nothing picked yet) · left out = keep the current one (Edit).
     if (img.kind === 'picked') body.image = img.meta
@@ -402,7 +403,7 @@ function ProductForm({ mode, product, form, focus, onDone }) {
         <Button type="button" variant="outline" onClick={onDone}>
           {t('cancel')}
         </Button>
-        <Button type="submit" loading={pending} data-tour="stock-product-save">
+        <Button type="submit" loading={pending} disabled={img.kind === 'uploading'} data-tour="stock-product-save">
           {pending ? t('saving') : t(isEdit ? 'edit.save' : 'new.submit')}
         </Button>
       </ResponsiveDialogFooter>
@@ -414,7 +415,11 @@ function ProductForm({ mode, product, form, focus, onDone }) {
 function useImageGroup({ img, setImg, clearError }) {
   const token = React.useRef(0)
   const urls = React.useRef([])
-  React.useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), [])
+  React.useEffect(() => () => {
+    // A pick still being prepared when the sheet closes is dropped (no object URL, no state update).
+    token.current += 1
+    urls.current.forEach((u) => URL.revokeObjectURL(u))
+  }, [])
   const upload = async (file, prev) => {
     clearError()
     const bad = checkImageFile(file)
@@ -490,6 +495,7 @@ function ImageField({ img, image, error, current, productCode, productName, mobi
   }
   if (img.kind === 'uploading' || img.kind === 'failed') {
     return (
+      <div id={ID.image} tabIndex={-1} className="flex flex-col gap-1.5 outline-none">
       <FileRow
         file={img.file}
         state={img.kind === 'failed' ? 'error' : 'uploading'}
@@ -503,6 +509,13 @@ function ImageField({ img, image, error, current, productCode, productName, mobi
         onRemove={image.remove}
         disabled={disabled}
       />
+      {error && (
+        <p role="alert" className="flex items-center gap-1.5 type-caption text-destructive">
+          <Icon name="danger" size={14} />
+          <span>{error}</span>
+        </p>
+      )}
+      </div>
     )
   }
   const picked = img.kind === 'picked'

@@ -8,7 +8,7 @@ describe('product images (v1.6)', () => {
     expect(checkImageFile({ name: 'a.gif', type: 'image/gif', size: 1000 })).toBe('type')
     expect(checkImageFile({ name: 'a.pdf', type: 'application/pdf', size: 1000 })).toBe('type')
     expect(checkImageFile({ name: 'a.png', type: 'image/png', size: IMAGE_MAX_BYTES + 1 })).toBe('size')
-    expect(checkImageFile({ name: 'a.png', type: 'image/png', size: 0 })).toBe('size')
+    expect(checkImageFile({ name: 'a.png', type: 'image/png', size: 0 })).toBe(null)
     expect(checkImageFile(null)).toBe('type')
   })
   it('downscales to 600 px on the long side, keeps the ratio, never upscales', () => {

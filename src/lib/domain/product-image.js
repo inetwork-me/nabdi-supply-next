@@ -30,7 +30,8 @@ export function checkImageFile(file) {
   const ext = String(file.name ?? '').toLowerCase().split('.').pop()
   const typeOk = IMAGE_TYPES.includes(file.type) || (!file.type && Object.values(EXT).some((e) => e.includes(ext)))
   if (!typeOk) return 'type'
-  if (!(Number(file.size) > 0) || Number(file.size) > IMAGE_MAX_BYTES) return 'size'
+  // An empty file isn't "too big": it passes here and fails to load, so the File Row shows «ما انرفعت الصورة».
+  if (Number(file.size) > IMAGE_MAX_BYTES) return 'size'
   return null
 }
 

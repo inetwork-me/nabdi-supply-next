@@ -34,7 +34,7 @@ export function ImagePreview({ image = null, src, name, meta, productName, onCha
     >
       <ProductImage image={image} src={src} alt={who} lazy={false} className={cn('rounded-md', size === 'xl' ? 'size-20' : 'size-[72px]')} imgClassName="p-px" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <bdi dir="ltr" className="block truncate text-start type-label-sm text-foreground">{name}</bdi>
+        <span className="block truncate text-start type-label-sm text-foreground"><bdi dir="ltr">{name}</bdi></span>
         {meta && <span className="truncate type-caption text-muted-foreground">{meta}</span>}
       </div>
       <div className="flex shrink-0 flex-col items-stretch gap-2">

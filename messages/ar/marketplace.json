@@ -113,7 +113,7 @@
   },
   "product": {
     "card": {
-      "pack": "{unit} فيها {count} قطعة",
+      "pack": "{unit} فيها {count, plural, few {{n} قطع} other {{n} قطعة}}",
       "offers": "العروض",
       "offersCount": "{count, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}",
       "cheapest": "أرخص سعر",

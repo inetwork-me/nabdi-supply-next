@@ -170,7 +170,7 @@ function ProductCard({ product, offers, f }) {
   const name = f.pick(product.name)
   const unitOne = f.unit(product.unit, 1)
   const unitCap = f.locale === 'en' ? unitOne.charAt(0).toUpperCase() + unitOne.slice(1) : unitOne
-  const pack = product.packSize > 1 ? t('product.card.pack', { unit: unitCap, count: f.n(product.packSize) }) : null
+  const pack = product.packSize > 1 ? t('product.card.pack', { unit: unitCap, count: product.packSize, n: f.n(product.packSize) }) : null
   const prices = offers.map((o) => o.priceHalalas)
   const days = offers.map((o) => o.deliveryDays ?? 0)
   return (

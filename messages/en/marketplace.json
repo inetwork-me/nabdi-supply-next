@@ -113,7 +113,7 @@
   },
   "product": {
     "card": {
-      "pack": "{unit} of {count} pcs",
+      "pack": "{unit} of {n} pcs",
       "offers": "Offers",
       "offersCount": "{count, plural, one {1 offer} other {# offers}}",
       "cheapest": "Cheapest price",

@@ -89,6 +89,10 @@ test.describe('image group · desktop', () => {
       // 3 → 4: a file that can't be read → the File Row error with Retry / Remove; Remove → empty.
       await fileInput(sheet).setInputFiles({ name: 'broken.png', mimeType: 'image/png', buffer: Buffer.from('not really a png') })
       await expect(g.locator('[data-slot="file-row"][data-state="error"]').getByText(L.failed)).toBeVisible()
+      // Saving on a failed upload: «ضيف صورة للمنتج» under the File Row, focus on the group.
+      await sheet.getByRole('button', { name: L.add }).click()
+      await expect(g.getByText(L.required)).toBeVisible()
+      await expect(sheet.locator('#ps-image')).toBeFocused()
       await g.locator('[data-slot="file-row"] button').last().click()
       await expect(g.getByText(L.drop)).toBeVisible()
       // 3 → 5: a real image → uploading row → Image Preview with the file name and «PNG · … KB».
