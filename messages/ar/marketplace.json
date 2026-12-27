@@ -112,6 +112,13 @@
     "deals": "عرض {from} إلى {to} من {total, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}"
   },
   "product": {
+    "card": {
+      "pack": "{unit} فيها {count} قطعة",
+      "offers": "العروض",
+      "offersCount": "{count, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}}",
+      "cheapest": "أرخص سعر",
+      "fastest": "أسرع توصيل"
+    },
     "offers": {
       "title": "عروض المزوّدين",
       "caption": "{count, plural, one {عرض واحد} two {عرضين} few {# عروض} other {# عرض}} · مرتبة بالسعر · السعر للعلبة قبل الضريبة",

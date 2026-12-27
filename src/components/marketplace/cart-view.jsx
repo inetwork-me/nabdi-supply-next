@@ -15,6 +15,7 @@ import { CartItem } from '@/components/nabdi/cart-item'
 import { OrderSummary } from '@/components/nabdi/order-summary'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { notify } from '@/components/nabdi/notify'
+import { ProductImage } from '@/components/nabdi/product-image'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { ActionRow } from '@/components/supply/action-row'
 import { categoryIcon } from '@/lib/domain/market-view'
@@ -153,6 +154,8 @@ function CartLine({ line, f, cart, tour }) {
     <div className="flex flex-col gap-2" data-tour={tour}>
       <CartItem
         icon={categoryIcon(product.category)}
+        // Cart Item Thumb=Image (v1.6, 230:15889): 64 box, card surface + border, the image 60 contained.
+        thumb={<ProductImage image={product.image} alt={f.pick(product.name)} icon={categoryIcon(product.category)} iconSize={28} className="size-16 rounded-lg" imgClassName="size-[60px]" />}
         title={f.pick(product.name)}
         meta={t('cart.line', { qty: f.n(qty), unit: f.unit(product.unit, qty), price: f.money2(line.priceHalalas), date: f.monthYear(line.expiry) })}
         quantity={qty}

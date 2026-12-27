@@ -3,6 +3,9 @@
 // Marketplace product page (map §2.4, gloves M 87:1983): crumb · Page Header (Request prices) · Card / Offers (table,
 // the chosen row = `?offer=`) · Columns: Card / Market (key-value pairs + assistant advice pinned to the bottom) and
 // Card / Buy (offer tile, quantity, totals, Add to cart → cart). 768: Offers → Market → Buy stacked.
+// v1.6 (237:20443 / 237:20696 · 238:21200 / 238:21704): Card / Product (image 320 lg+ / 240 md / stacked below md, name,
+// category · pack, 3 facts from the offers) on top of the start column at lg+ (Market hugs, Buy stretches with its buttons
+// pinned), and between the offers and the Market card below lg.
 import * as React from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
@@ -14,14 +17,16 @@ import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { Separator } from '@/components/ui/separator'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
+import { ProductImage } from '@/components/nabdi/product-image'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { ListRow } from '@/components/supply/list-row'
 import { PageCrumbs } from '@/components/supply/page-crumbs'
 import { SummaryBox } from '@/components/supply/summary-box'
 import { totals } from '@/lib/money'
-import { validateBuyQty } from '@/lib/domain/market-view'
+import { categoryIcon, validateBuyQty } from '@/lib/domain/market-view'
 import { RFQ_HREF } from './market-frame'
 import { stars } from './browse-view'
 import { useCartActions, useMarketFormat } from './use-market'
@@ -138,7 +143,10 @@ export function ProductView({ data }) {
       </Card>
 
       <div className="grid items-stretch gap-4 lg:grid-cols-[1fr_360px] lg:gap-6">
-        <MarketCard data={data} f={f} unit={unit} />
+        <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
+          <ProductCard product={product} offers={data.offers} f={f} />
+          <MarketCard data={data} f={f} unit={unit} />
+        </div>
         {chosen && <BuyCard key={chosen.id} offer={chosen} product={product} defaultQty={data.defaultQty} f={f} rfqHref={rfqHref} />}
       </div>
     </>
@@ -156,12 +164,40 @@ function KeyValue({ label, value, tone }) {
   )
 }
 
+/** Card / Product (v1.6): the square image at the start, name, category · pack, divider, 3 facts from the page's offers. */
+function ProductCard({ product, offers, f }) {
+  const { t } = f
+  const name = f.pick(product.name)
+  const unitOne = f.unit(product.unit, 1)
+  const unitCap = f.locale === 'en' ? unitOne.charAt(0).toUpperCase() + unitOne.slice(1) : unitOne
+  const pack = product.packSize > 1 ? t('product.card.pack', { unit: unitCap, count: f.n(product.packSize) }) : null
+  const prices = offers.map((o) => o.priceHalalas)
+  const days = offers.map((o) => o.deliveryDays ?? 0)
+  return (
+    <Card className="min-w-0 gap-6 max-md:items-center md:flex-row md:items-start" data-tour="mkt-product-card" data-slot="market-product-card">
+      <ProductImage image={product.image} alt={name} icon={categoryIcon(product.category)} iconSize={56} lazy={false} className="size-60 rounded-lg lg:size-80" />
+      <div className="flex w-full min-w-0 flex-1 flex-col gap-4">
+        <div className="flex flex-col gap-0.5">
+          <CardTitle as="h2">{name}</CardTitle>
+          <CardDescription className="type-body-sm text-muted-foreground">{[f.pick(product.category), pack].filter(Boolean).join(' · ')}</CardDescription>
+        </div>
+        <Separator />
+        <dl className="flex flex-col gap-2.5">
+          <KeyValue label={t('product.card.offers')} value={t('product.card.offersCount', { count: offers.length })} />
+          <KeyValue label={t('product.card.cheapest')} value={prices.length ? f.money2(Math.min(...prices)) : '—'} />
+          <KeyValue label={t('product.card.fastest')} value={days.length ? t('card.deliversIn', { days: Math.min(...days) }) : '—'} />
+        </dl>
+      </div>
+    </Card>
+  )
+}
+
 function MarketCard({ data, f, unit }) {
   const { t } = f
   const m = data.market
   const a = data.advice
   return (
-    <Card className="h-full min-w-0 gap-4" data-tour="mkt-market">
+    <Card className="min-w-0 gap-4" data-tour="mkt-market">
       <div className="flex flex-col gap-1">
         <CardTitle as="h2">{t('product.market.title')}</CardTitle>
         <CardDescription className="type-body-sm text-muted-foreground">{t('product.market.caption')}</CardDescription>
@@ -178,7 +214,6 @@ function MarketCard({ data, f, unit }) {
           <KeyValue label={t('product.market.cover')} value={m.cover == null ? '—' : t('product.market.coverDays', { days: m.cover })} tone={m.lowCover ? 'warning' : undefined} />
         </dl>
       </div>
-      <div className="flex-1" />
       {a ? (
         <Alert variant="info" icon="lamp-charge">
           <AlertTitle>{t('product.market.adviceTitle', { qty: f.qty(a.qty, unit) })}</AlertTitle>

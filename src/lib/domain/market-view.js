@@ -46,7 +46,7 @@ export function cheapestOffer(offers) {
 /**
  * One card per product that has live offers. Returns rows:
  * { id, name, code, aliases, category, unit, providerCount, providerIds, topRating, minDeliveryDays, available,
- *   minPriceHalalas, cheapestOfferId, cheapestMinQty, sold30d, providerNames }
+ *   minPriceHalalas, cheapestOfferId, cheapestMinQty, sold30d, providerNames, image (the product's, v1.6; null → placeholder) }
  */
 export function productCards({ products = [], offers = [], providersById = {}, statsById = {} }) {
   const byProduct = new Map()
@@ -63,7 +63,7 @@ export function productCards({ products = [], offers = [], providersById = {}, s
     const ratings = providerIds.map((id) => providersById[id]?.rating).filter((r) => typeof r === 'number')
     const cheap = cheapestOffer(os)
     rows.push({
-      id: p.id, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
+      id: p.id, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit, image: p.image ?? null,
       providerCount: providerIds.length, providerIds,
       providerNames: providerIds.map((id) => providersById[id]?.name).filter(Boolean),
       topRating: ratings.length ? Math.max(...ratings) : null,
@@ -123,7 +123,7 @@ export function dealRows({ offers = [], productsById = {}, providersById = {}, t
       const p = productsById[o.productId]
       const days = o.expiry ? daysBetween(today, String(o.expiry).slice(0, 10)) : null
       return {
-        id: o.id, offerId: o.id, productId: o.productId, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
+        id: o.id, offerId: o.id, productId: o.productId, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit, image: p.image ?? null,
         providerId: o.providerId, provider: providersById[o.providerId]?.name ?? null,
         priceHalalas: o.priceHalalas, wasPriceHalalas: o.wasPriceHalalas ?? null, pct: discountPct(o.wasPriceHalalas ?? 0, o.priceHalalas),
         available: o.available, minQty: o.minQty ?? 1, expiry: o.expiry, daysToExpiry: days, monthsLeft: monthsLeft(o.expiry, today),
@@ -201,7 +201,7 @@ export function boughtBeforeRows({ pos = [], offers = [], productsById = {}, pro
       const p = productsById[r.productId]
       const cheap = cheapestOffer(byProduct.get(r.productId) ?? [])
       return {
-        id: r.productId, productId: r.productId, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
+        id: r.productId, productId: r.productId, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit, image: p.image ?? null,
         lastQty: r.qty, lastPoId: r.poId, lastAt: r.at, lastPriceHalalas: r.priceHalalas,
         providerId: r.providerId, provider: providersById[r.providerId]?.name ?? null,
         bestNowHalalas: cheap?.priceHalalas ?? null, bestOfferId: cheap?.id ?? null, bestMinQty: cheap?.minQty ?? null, bestAvailable: cheap?.available ?? null,
