@@ -526,3 +526,10 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - Checkout / Order placed: no product pictures (supplier rows only) → unchanged.
 - Card data unchanged (names, suppliers, ratings, qty, delivery, prices, CTAs). Links: same reaction counts as the originals; tab/cart/loading links repointed to the v1.6 copies, cards still → Product 87:1983 / 93:6111 (repointed in Wave 2).
 - Audit: no overflow, no black fills (only the Nabdi logo clip mask, as in the originals), no frame or section overlaps.
+
+## v1.6 product images · Wave 1 Marketplace cards · English (2026-12-27)
+- AR approved; library republished (Title binding fix + Skeleton `Type=Product card`). AR cards re-swapped to the published versions (titles now come from `Title (AR)`); AR Loading 230:16311 skeletons → `Type=Product card` (452, 160 image block).
+- EN = copies of the approved EN frames (not conv-en: conv-en scrambled the Cart summary rows and drifted from approved strings), only the picture swapped to the LTR Image variants, rows under the AR rows in section 230:14683:
+  - All products 1440 234:25208 / 768 234:27662 · Deals 1440 234:25993 / 768 234:28345 · Cart 1440 234:26727 / 768 234:28983 · Loading 1440 234:27205.
+- Text identical to the approved EN frames (diff = 0, no Arabic left except the «العربية» switch). Links: 37 reactions repointed to the v1.6 EN copies; cards still → approved EN Product 95:14460 / 95:15475 (Wave 2 repoints).
+- Audit: 14 frames, no overflow, no black fills, no frame or section overlaps.
