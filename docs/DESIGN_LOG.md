@@ -545,3 +545,10 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
 - **Stock product** — section «Stock · v1.6 Product» 237:80825 (page 3:4, y 96858): 1440 237:80831 / 768 237:81057 (copies of 39:2712 / 43:8190).
   - New «Card / Product» strip under the page actions: image 120 (768: 96) at the start + name + «مستهلكات · علبة فيها 100 قطعة · 10 علب في الكرتون» + «الكود NS-GLV-M100» + Outline sm «غيّر الصورة» (icon gallery) at the end → Edit product 202:17602 / 202:18426 (Wave 3 repoints it to the image group).
 - Audit: no overflow, no black fills, no frame or section overlaps.
+
+## v1.6 product images · Wave 2 Product pages · English (2026-12-27)
+- AR approved. EN = copies of the approved EN product pages + the same product block in LTR order (image at the start = left), rows under the AR rows:
+  - Marketplace product (section 237:20441): 1440 238:21200 / 768 238:21704 (from 95:14460 / 95:15475). Name "Nitrile gloves size M (100 pcs)" (EN name from the Edit sheet) · "Consumables · Box of 100 pcs" · Offers "5 offers" · Cheapest price "SAR 22.40" · Fastest delivery "In 1 day". 1440 columns equal (713 = 713).
+  - Stock product (section 237:80825): 1440 238:81389 / 768 238:81866 (from 43:22141 / 43:23251). "Consumables · Box of 100 pcs · 10 boxes per carton" · "Code NS-GLV-M100" · Outline sm "Change image" (icon gallery, last = end) → EN Edit product 205:21347 / 205:22823.
+- Links: EN v1.6 All products gloves card → 238:21200 / 238:21704; EN product breadcrumb/back → EN v1.6 All products.
+- Audit: no Arabic left (except «العربية»), no overflow, no black fills, no frame or section overlaps.
