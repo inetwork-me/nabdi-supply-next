@@ -34,16 +34,20 @@ async function expectImagesLoaded(scope, { min = 1, src = PLACEHOLDER } = {}) {
 
 /** The image box sits at the start of its card: right edge in Arabic, left edge in English. */
 async function expectAtStart(card, box, locale) {
-  const c = await card.boundingBox()
-  const b = await box.boundingBox()
-  if (locale === 'ar') expect(c.x + c.width - (b.x + b.width)).toBeLessThan(40)
-  else expect(b.x - c.x).toBeLessThan(40)
+  // The line can re-render once its data lands: measure only when both boxes are on screen.
+  await expect.poll(async () => {
+    const c = await card.boundingBox()
+    const b = await box.boundingBox()
+    if (!c || !b) return null
+    return locale === 'ar' ? c.x + c.width - (b.x + b.width) : b.x - c.x
+  }).toBeLessThan(40)
 }
 
 test.describe.configure({ timeout: 180_000 })
 
 for (const locale of ['ar', 'en']) {
-  test(`seeded products show the placeholder everywhere · ${locale}`, async ({ page }) => {
+  test(`seeded products show the placeholder everywhere · ${locale}`, async ({ page, request }) => {
+    await resetData(request)
     const errors = trackErrors(page)
     const wide = (page.viewportSize()?.width ?? 0) >= 1024
 
