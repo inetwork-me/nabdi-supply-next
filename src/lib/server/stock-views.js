@@ -78,6 +78,7 @@ async function formData(state) {
     id: p.id, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
     packSize: p.packSize, cartonSize: p.cartonSize, leadTimeDays: p.leadTimeDays ?? leadDefault, reorderPoint: p.reorderPoint,
     avgDaily30: p.avgDaily30 ?? null, avgDaily90: p.avgDaily90 ?? null, trendPct: p.trendPct ?? null,
+    image: p.image ?? null,
   }))
   return {
     today: state.today,

@@ -31,8 +31,9 @@ const TAB_TOUR = { products: 'stock-tab-products', batches: 'stock-tab-batches',
 const noop = () => {}
 const Ctx = React.createContext({ addBatch: noop, writeOff: noop, newProduct: noop, editProduct: noop, importExcel: noop, downloadTemplate: noop })
 /**
- * { addBatch(productId?), writeOff(batchId?, onlyIds?), newProduct(), editProduct(productId), importExcel(), downloadTemplate() };
- * onlyIds limits the dialog's batch list.
+ * { addBatch(productId?), writeOff(batchId?, onlyIds?), newProduct(), editProduct(productId, { focus? }), importExcel(), downloadTemplate() };
+ * onlyIds limits the dialog's batch list. editProduct(id, { focus: 'image' }) opens the sheet with the image group in view
+ * and its trigger focused (v1.6, Stock product page «غيّر الصورة»).
  */
 export const useStockActions = () => React.useContext(Ctx)
 
@@ -67,7 +68,7 @@ export function StockActionsProvider({ form, children }) {
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false })
   }
   const [dialog, setDialog] = React.useState({ open: false, batchId: null, only: null })
-  const [product, setProduct] = React.useState({ open: false, mode: 'new', productId: null })
+  const [product, setProduct] = React.useState({ open: false, mode: 'new', productId: null, focus: null })
   const urlUpload = sp.get('upload') === '1'
   const [importOpen, setImportOpen] = React.useState(false)
   const closeImport = (open) => {
@@ -78,8 +79,8 @@ export function StockActionsProvider({ form, children }) {
     () => ({
       addBatch: (productId = null) => setSheet({ open: true, productId }),
       writeOff: (batchId = null, only = null) => setDialog({ open: true, batchId, only }),
-      newProduct: () => setProduct({ open: true, mode: 'new', productId: null }),
-      editProduct: (productId) => setProduct({ open: true, mode: 'edit', productId }),
+      newProduct: () => setProduct({ open: true, mode: 'new', productId: null, focus: null }),
+      editProduct: (productId, { focus = null } = {}) => setProduct({ open: true, mode: 'edit', productId, focus }),
       importExcel: () => setImportOpen(true),
       downloadTemplate: () => downloadTemplate({ locale, form }),
     }),
@@ -98,7 +99,7 @@ export function StockActionsProvider({ form, children }) {
           />
           <ProductSheet
             open={product.open} onOpenChange={(open) => setProduct((s) => ({ ...s, open }))}
-            mode={product.mode} product={editing} form={form}
+            mode={product.mode} product={editing} form={form} focus={product.focus}
           />
           <ImportDialog open={importOpen || urlUpload} onOpenChange={closeImport} form={form} />
         </>

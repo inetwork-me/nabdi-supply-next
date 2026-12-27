@@ -1,9 +1,12 @@
 // Stock v1.3 gaps: New / Edit product sheet, Upload Excel (some errors → import the good rows), stock document sheet.
 // Writes run in the desktop project only, then the demo data is reset. Selectors use roles + accessible names.
+import path from 'node:path'
 import { test, expect as baseExpect } from '@playwright/test'
 import { trackErrors } from './helpers.mjs'
 
 const expect = baseExpect.configure({ timeout: 20_000 })
+/** v1.6: the New product sheet needs an image (a 720 px PNG, downscaled to 600 px WebP in the browser). */
+const SAMPLE_IMAGE = path.resolve('tests/fixtures/product.png')
 const resetData = (request) => request.post('/api/dev/reset', { headers: { 'x-dev-reset': '1' } })
 
 /** Click until `target` shows: the first click can land before hydration on a cold dev compile. */
@@ -28,6 +31,11 @@ test.describe('writes', () => {
     await clickUntil(page.getByRole('button', { name: 'منتج جديد', exact: true }), sheet)
     await sheet.getByRole('button', { name: 'أضف المنتج' }).click()
     await expect(sheet.getByText('اكتب اسم المنتج بالعربي')).toBeVisible()
+    // v1.6: the image is required too, and it is the first group (it gets the focus).
+    await expect(sheet.getByText('ضيف صورة للمنتج')).toBeVisible()
+    await expect(sheet.locator('#ps-image')).toBeFocused()
+    await sheet.locator('[data-tour="stock-product-image"] input[type="file"]').setInputFiles(SAMPLE_IMAGE)
+    await expect(sheet.locator('[data-slot="image-preview"]')).toBeVisible()
 
     await sheet.getByLabel('اسم المنتج بالعربي').fill('كمامات طبية (50 حبة)')
     await sheet.getByLabel('اسم المنتج بالإنجليزي').fill('Medical masks (50 pcs)')

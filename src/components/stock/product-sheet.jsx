@@ -3,10 +3,19 @@
 // Edit product / New product sheet (v1.3 gaps, brief §5.1–5.2; Figma Edit 202:17679 · New 217:49437). One form, two modes.
 // Side sheet End (400) from md up, Bottom Sheet below. Groups: heading outside + «Form / Group» card with Separators.
 // Save → validateProduct (client) → POST /api/actions/stock/product-save (422 invalidFields → field errors) → toast → refresh.
+// v1.6 (Figma section 241:61038, states 1–17): a new first group «صورة المنتج *». File Upload (DS 132:503) Dropzone from lg
+// up, Button style below · File Row (132:504) while the picked file is downscaled (uploading / failed) · Image Preview
+// (182:633) once picked, or with the current image in Edit. The 600 px WebP copy goes into IndexedDB only when the save
+// is sent; the body's `image` is the new metadata, null (removed) or left out (Edit, unchanged).
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/i18n/navigation'
 import { postAction } from '@/lib/client/api'
+import { deleteImage, prepareImage, putImage } from '@/lib/client/image-store'
+import { checkImageFile, IMAGE_TYPES, imageMeta } from '@/lib/domain/product-image'
+import { useMediaQuery } from '@/hooks/use-media-query'
+import { acceptFor, FileRow, FileUpload, useFilePick } from '@/components/nabdi/file-upload'
+import { ImagePreview } from '@/components/nabdi/image-preview'
 import { formatPercent } from '@/lib/money'
 import { latinDigits } from '@/lib/domain/stock-import'
 import { normCode, productOptions, validateProduct } from '@/lib/domain/product-form'
@@ -26,9 +35,9 @@ import { cn } from '@/lib/utils'
 import { useStockFormat } from './use-stock'
 
 /** Field order (the first invalid one gets focus) → input id. */
-const FIELDS = ['nameAr', 'nameEn', 'category', 'code', 'aliases', 'unit', 'packSize', 'cartonSize', 'leadTimeDays', 'reorderPoint']
+const FIELDS = ['image', 'nameAr', 'nameEn', 'category', 'code', 'aliases', 'unit', 'packSize', 'cartonSize', 'leadTimeDays', 'reorderPoint']
 const ID = {
-  nameAr: 'ps-name-ar', nameEn: 'ps-name-en', category: 'ps-category', code: 'ps-code', aliases: 'ps-alias', unit: 'ps-unit',
+  image: 'ps-image', nameAr: 'ps-name-ar', nameEn: 'ps-name-en', category: 'ps-category', code: 'ps-code', aliases: 'ps-alias', unit: 'ps-unit',
   packSize: 'ps-pack', cartonSize: 'ps-carton', leadTimeDays: 'ps-lead', reorderPoint: 'ps-reorder',
 }
 const PLACEHOLDER = { packSize: 'packSize', cartonSize: 'cartonSize', leadTimeDays: 'leadTime', reorderPoint: 'reorderPoint' }
@@ -37,25 +46,38 @@ const BOX = { ar: 'علبة', en: 'box' }
 const digits = (s) => latinDigits(s).replace(/[^\d]/g, '')
 const str = (n) => (n == null ? '' : String(n))
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s)
+const ACCEPT = acceptFor(IMAGE_TYPES)
+/** Server / validateProduct image error key → the Dropzone error («ضيف صورة للمنتج», wrong type, too big). */
+const IMAGE_ERROR = { required: 'image', type: 'imageType', imageType: 'imageType', size: 'imageSize', imageSize: 'imageSize' }
+/** Shortest time the uploading row shows (Figma: uploading → picked after a moment), so the state never just flickers. */
+const MIN_UPLOAD_MS = 600
 
-/** Props: { open, onOpenChange, mode: 'edit' | 'new', product (form.productsFull row in edit mode), form } */
-export function ProductSheet({ open, onOpenChange, mode = 'new', product = null, form }) {
+/**
+ * Props: { open, onOpenChange, mode: 'edit' | 'new', product (form.productsFull row in edit mode), form,
+ *          focus ('image': open with the image group in view and its trigger focused; Stock product «غيّر الصورة») }
+ */
+export function ProductSheet({ open, onOpenChange, mode = 'new', product = null, form, focus = null }) {
   const show = !!open && (mode === 'new' || !!product)
   return (
     <ResponsiveDialog kind="sheet" open={show} onOpenChange={onOpenChange}>
       <ResponsiveDialogContent>
-        {show && <ProductForm key={`${mode}:${product?.id ?? ''}`} mode={mode} product={product} form={form} onDone={() => onOpenChange(false)} />}
+        {show && <ProductForm key={`${mode}:${product?.id ?? ''}`} mode={mode} product={product} form={form} focus={focus} onDone={() => onOpenChange(false)} />}
       </ResponsiveDialogContent>
     </ResponsiveDialog>
   )
 }
 
 /** Group heading (Label sm muted, outside) + «Form / Group» card (rounded-xl, border, p-4, gap-4). */
-function Group({ id, title, card = true, tour, children }) {
+function Group({ id, title, card = true, tour, required = false, children, ...props }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-2" data-tour={tour}>
-      <h3 id={id} className="type-label-sm text-muted-foreground">
+    <section aria-labelledby={id} className="flex flex-col gap-2" data-tour={tour} {...props}>
+      <h3 id={id} className="flex items-center gap-1 type-label-sm text-muted-foreground">
         {title}
+        {required && (
+          <span aria-hidden="true" className="text-destructive">
+            *
+          </span>
+        )}
       </h3>
       {card ? (
         <div data-slot="form-group" className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4">
@@ -68,7 +90,7 @@ function Group({ id, title, card = true, tour, children }) {
   )
 }
 
-function ProductForm({ mode, product, form, onDone }) {
+function ProductForm({ mode, product, form, focus, onDone }) {
   const t = useTranslations('stock.productSheet')
   const tc = useTranslations('common')
   const f = useStockFormat(form.branches)
@@ -97,6 +119,20 @@ function ProductForm({ mode, product, form, onDone }) {
     setV((s) => ({ ...s, [k]: val }))
     setErrors((e) => ({ ...e, [k]: undefined }))
   }
+  // Image group: { kind: 'empty' | 'uploading' | 'failed' | 'picked' | 'current', error?, file?, progress?, prev?, meta?, blob?, src? }.
+  // 'current' = Edit, the stored image untouched (the body leaves `image` out). `prev` = where Cancel on the uploading
+  // row goes back to (empty, the current image, or the earlier pick).
+  const [img, setImg] = React.useState(() => (isEdit ? { kind: 'current' } : { kind: 'empty' }))
+  const image = useImageGroup({ img, setImg, clearError: () => setErrors((e) => ({ ...e, image: undefined })) })
+  React.useEffect(() => {
+    if (focus !== 'image') return
+    // After the sheet's own open focus (Radix focuses the content on mount): bring the image group into view, focus its trigger.
+    const id = window.setTimeout(() => {
+      document.getElementById('ps-g-image')?.closest('section')?.scrollIntoView({ block: 'start', behavior: 'auto' })
+      document.getElementById(ID.image)?.focus()
+    }, 320)
+    return () => window.clearTimeout(id)
+  }, [focus])
 
   const categories = React.useMemo(() => productOptions(products, 'category'), [products])
   const units = React.useMemo(() => productOptions(products, 'unit'), [products])
@@ -117,6 +153,7 @@ function ProductForm({ mode, product, form, onDone }) {
   const message = (field, key, takenBy) => {
     if (key === 'codeTaken' || key === 'aliasTaken') return t('errors.codeTaken', { name: f.pick(takenBy?.name) })
     if (key === 'min1' || key === 'min0') return t(`errors.${key}`)
+    if (field === 'image') return t(`errors.${IMAGE_ERROR[key] ?? 'image'}`)
     return t.has(`errors.${field}`) ? t(`errors.${field}`) : tc('errors.invalidBody')
   }
   const showErrors = (fieldErrors, takenBy) => {
@@ -145,18 +182,31 @@ function ProductForm({ mode, product, form, onDone }) {
     e?.preventDefault()
     if (pending) return
     const body = { ...(isEdit ? { id: product.id } : {}), ...v, code: normCode(v.code), aliases: v.aliases.map(normCode) }
+    // Image: the new pick · null (removed, or nothing picked yet) · left out = keep the current one (Edit).
+    if (img.kind === 'picked') body.image = img.meta
+    else if (img.kind !== 'current') body.image = null
     const check = validateProduct(body, products)
     if (Object.keys(check.errors).length) return showErrors(check.errors, check.takenBy)
     setPending(true)
+    // The picture is stored before the save, so every page that re-reads the product finds it; an unsaved pick is dropped.
+    const stored = img.kind === 'picked' ? img.meta.id : null
     try {
+      if (stored) await putImage(stored, img.blob)
       const res = await postAction('/api/actions/stock/product-save', body)
+      // The replaced (or removed) picture isn't used by anything else any more.
+      if (isEdit && product.image?.id && 'image' in body && product.image.id !== stored) deleteImage(product.image.id)
       const name = f.pick(res.product?.name ?? { ar: v.nameAr.trim(), en: v.nameEn.trim() })
       if (isEdit) notify.success(t('edit.savedTitle'), { description: name })
       else notify.success(t('new.addedTitle'), { description: t('new.addedDescription', { name }) })
       onDone()
       router.refresh()
     } catch (err) {
-      if (err.code === 'invalidFields' && err.data?.fields) showErrors(err.data.fields, err.data.takenBy)
+      if (stored) deleteImage(stored)
+      if (err.code === 'invalidFields' && err.data?.fields) {
+        // A pick the server turns down goes back to the Dropzone with the reason.
+        if (err.data.fields.image && img.kind === 'picked') setImg({ kind: 'empty' })
+        showErrors(err.data.fields, err.data.takenBy)
+      }
       else notify.error(tc.has(`errors.${err.code}`) ? tc(`errors.${err.code}`) : tc('errors.server'))
     } finally {
       setPending(false)
@@ -195,6 +245,15 @@ function ProductForm({ mode, product, form, onDone }) {
         <ResponsiveDialogDescription>{t(isEdit ? 'edit.description' : 'new.description')}</ResponsiveDialogDescription>
       </ResponsiveDialogHeader>
       <ResponsiveDialogBody className="gap-6">
+        <Group id="ps-g-image" title={t('groups.image')} required tour="stock-product-image" data-image-state={img.kind}>
+          <ImageField
+            img={img} image={image} error={img.error ? t(`errors.${IMAGE_ERROR[img.error]}`) : errors.image}
+            current={isEdit ? (product.image ?? null) : null} productCode={product?.code}
+            productName={f.locale === 'ar' ? v.nameAr.trim() || product?.name?.ar : v.nameEn.trim() || product?.name?.en}
+            mobile={mobile} disabled={pending}
+          />
+        </Group>
+
         <Group id="ps-g-name" title={t('groups.name')}>
           <Field data-invalid={inv('nameAr')}>
             <FieldLabel required htmlFor={ID.nameAr}>{t('fields.nameAr')}</FieldLabel>
@@ -348,5 +407,120 @@ function ProductForm({ mode, product, form, onDone }) {
         </Button>
       </ResponsiveDialogFooter>
     </form>
+  )
+}
+
+/** The image group's state changes: pick (check → uploading → picked | failed), cancel, retry, remove, change. */
+function useImageGroup({ img, setImg, clearError }) {
+  const token = React.useRef(0)
+  const urls = React.useRef([])
+  React.useEffect(() => () => urls.current.forEach((u) => URL.revokeObjectURL(u)), [])
+  const upload = async (file, prev) => {
+    clearError()
+    const bad = checkImageFile(file)
+    if (bad) return setImg({ kind: 'empty', error: bad })
+    const my = ++token.current
+    setImg({ kind: 'uploading', file, progress: 10, prev })
+    // The downscale has no real progress: the bar moves towards 90% until it is done.
+    const tick = window.setInterval(() => {
+      setImg((s) => (s.kind === 'uploading' && token.current === my ? { ...s, progress: Math.min(90, s.progress + 12) } : s))
+    }, 90)
+    const minWait = new Promise((r) => window.setTimeout(r, MIN_UPLOAD_MS))
+    try {
+      const { blob, meta } = await prepareImage(file.file ?? file)
+      await minWait
+      if (token.current !== my) return
+      const src = URL.createObjectURL(blob)
+      urls.current.push(src)
+      // The preview's meta line describes the picked file («JPG · 480 KB», Figma 245:68637); the stored copy is the WebP.
+      setImg({ kind: 'picked', meta, blob, src, source: { type: file.type, size: file.size } })
+    } catch (e) {
+      await minWait
+      if (token.current !== my) return
+      setImg(e?.code === 'type' || e?.code === 'size' ? { kind: 'empty', error: e.code } : { kind: 'failed', file, prev })
+    } finally {
+      window.clearInterval(tick)
+    }
+  }
+  return {
+    pick: (file) => upload(file, img.kind === 'picked' || img.kind === 'current' ? img : { kind: 'empty' }),
+    cancel: () => {
+      token.current += 1
+      setImg(img.prev ?? { kind: 'empty' })
+    },
+    retry: () => upload(img.file, img.prev),
+    remove: () => {
+      token.current += 1
+      setImg({ kind: 'empty' })
+    },
+  }
+}
+
+/**
+ * The «صورة المنتج» group card content for the current state (Figma 241:61038):
+ * empty / errors → File Upload (Dropzone lg+, Button below; gallery icon) · uploading / failed → File Row ·
+ * picked → Image Preview (file name + «JPG · 480 KB») · current (Edit) → Image Preview («الصورة الحالية»).
+ */
+function ImageField({ img, image, error, current, productCode, productName, mobile, disabled }) {
+  const t = useTranslations('stock.productSheet.image')
+  const wide = useMediaQuery('(min-width: 1024px)')
+  const size = mobile ? 'xl' : 'md'
+  // «غيّر» on the preview opens the same kind of hidden input the Dropzone uses (one input in the group at a time).
+  const picker = useFilePick({ accept: ACCEPT, onPick: image.pick })
+  if (img.kind === 'empty') {
+    return (
+      <FileUpload
+        key="upload"
+        variant={wide ? 'dropzone' : 'button'}
+        size={size}
+        id={ID.image}
+        types={[]}
+        maxBytes={null}
+        accept={ACCEPT}
+        icon="gallery"
+        title={t('drop')}
+        dropOver={t('dropOver')}
+        hint={t('hint')}
+        label={wide ? t('pick') : t('attach')}
+        error={error || null}
+        disabled={disabled}
+        onChange={(meta) => meta && image.pick(meta)}
+      />
+    )
+  }
+  if (img.kind === 'uploading' || img.kind === 'failed') {
+    return (
+      <FileRow
+        file={img.file}
+        state={img.kind === 'failed' ? 'error' : 'uploading'}
+        progress={img.progress}
+        size={size}
+        statusText={t('uploading', { pct: Math.round(img.progress ?? 0) })}
+        errorText={t('failed')}
+        removeLabel={t('removeFile')}
+        onCancel={image.cancel}
+        onRetry={image.retry}
+        onRemove={image.remove}
+        disabled={disabled}
+      />
+    )
+  }
+  const picked = img.kind === 'picked'
+  return (
+    <>
+      {picker.input}
+      <ImagePreview
+        image={picked ? null : current}
+        src={picked ? img.src : undefined}
+        name={picked ? img.meta.name : current?.name || `${productCode || 'product'}.webp`}
+        meta={picked ? imageMeta(img.source?.type ? img.source : img.meta) : t('current')}
+        productName={productName}
+        size={mobile ? 'xl' : 'md'}
+        disabled={disabled}
+        onChange={picker.open}
+        onRemove={image.remove}
+        changeProps={{ id: ID.image }}
+      />
+    </>
   )
 }

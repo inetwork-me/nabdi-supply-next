@@ -1,6 +1,7 @@
 // Pages build: walk the given tours (IDS=a,b) the way a user does: press the highlighted target, type a valid value,
 // pick the item the card names (PICK), press Next on explained / manual steps. Prints each tour's step trail.
 // Run: IDS=stock.editProduct npx playwright test -c tests/pages/playwright.pages.config.mjs tour-by-hand
+import path from 'node:path'
 import { test, expect } from '@playwright/test'
 import { TOURS } from '../../src/components/tours/registry.js'
 const BASE = process.env.PAGES_BASE ?? 'http://localhost:3401/nabdi-supply-next'
@@ -24,6 +25,14 @@ for (const id of IDS) test(`${id} by hand (${LOCALE})`, async ({ page }) => {
     if (same > 8) break
     const step = tour.steps.find((x) => x.key === s)
     const next = card(page).getByRole('button', { name: /^(Next|Done|Finish|Got it)/ }).last()
+    // v1.6: the product sheet's image step: attach a picture first (the save needs one), then Next.
+    if (step?.target === 'stock-product-image') {
+      const g = page.locator('[data-tour="stock-product-image"]:visible')
+      if ((await g.count()) && !(await g.locator('[data-slot=image-preview]').count())) {
+        await g.locator('input[type=file]').setInputFiles(path.resolve('tests/fixtures/product.png'))
+        await g.locator('[data-slot=image-preview]').waitFor({ timeout: 10000 }).catch(() => {})
+      }
+    }
     if (!step || step.advanceOn === 'manual' || (await card(page).locator('[data-tour-explain]').count())) { if (await next.count()) await next.dispatchEvent('click'); continue }
     const t = page.locator(sel(step.target)).locator('visible=true').first()
     if (!(await t.count())) continue
