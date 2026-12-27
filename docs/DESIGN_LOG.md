@@ -533,3 +533,15 @@ Frames: 1440 + 768 only. Arabic = default language, English designed after Arabi
   - All products 1440 234:25208 / 768 234:27662 · Deals 1440 234:25993 / 768 234:28345 · Cart 1440 234:26727 / 768 234:28983 · Loading 1440 234:27205.
 - Text identical to the approved EN frames (diff = 0, no Arabic left except the «العربية» switch). Links: 37 reactions repointed to the v1.6 EN copies; cards still → approved EN Product 95:14460 / 95:15475 (Wave 2 repoints).
 - Audit: 14 frames, no overflow, no black fills, no frame or section overlaps.
+
+## v1.6 product images · Wave 2 Product pages · Arabic (2026-12-27)
+- EN Wave 1 approved.
+- Both product pages have no title block (compact page top, name in the breadcrumb), so the image sits in a new product block. Data from the gloves product (Edit sheet 202:17679): «قفازات نيتريل مقاس M (100 قطعة)» · مستهلكات · علبة فيها 100 قطعة · 10 علب في الكرتون · NS-GLV-M100.
+- **Marketplace product** — section «Market · v1.6 Product» 237:20441 (page 3:10, y 33456): 1440 237:20443 / 768 237:20696 (copies of 87:1983 / 93:6111).
+  - New «Card / Product» = 320 px square image (card surface + border, FIT, whole box) at the start + name (card title) + «مستهلكات · علبة فيها 100 قطعة» + divider + 3 facts from the offers table in the Market-card line style: العروض «5 عروض» · أرخص سعر «22.40 ر.س» · أسرع توصيل «خلال يوم».
+  - 1440: card on top of the start column, above «السوق ومخزونك» (the offers table can't share a row with the image: its fixed columns use 668 px). Market card now hugs its content; the Buy card stretches to the column height (719 = 719) with its buttons pinned to the bottom.
+  - 768: image 240, beside the name (not above: the card has room, and it saves height), between the offers and the market card (same reading order as 1440).
+  - Links: v1.6 All products gloves card → 237:20443 / 237:20696; product page breadcrumb/back → v1.6 All products.
+- **Stock product** — section «Stock · v1.6 Product» 237:80825 (page 3:4, y 96858): 1440 237:80831 / 768 237:81057 (copies of 39:2712 / 43:8190).
+  - New «Card / Product» strip under the page actions: image 120 (768: 96) at the start + name + «مستهلكات · علبة فيها 100 قطعة · 10 علب في الكرتون» + «الكود NS-GLV-M100» + Outline sm «غيّر الصورة» (icon gallery) at the end → Edit product 202:17602 / 202:18426 (Wave 3 repoints it to the image group).
+- Audit: no overflow, no black fills, no frame or section overlaps.
