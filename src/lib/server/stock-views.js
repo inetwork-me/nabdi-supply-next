@@ -77,6 +77,8 @@ async function formData(state) {
   const productsFull = Object.values(state.productsById).map((p) => ({
     id: p.id, name: p.name, code: p.code, aliases: p.aliases ?? [], category: p.category, unit: p.unit,
     packSize: p.packSize, cartonSize: p.cartonSize, leadTimeDays: p.leadTimeDays ?? leadDefault, reorderPoint: p.reorderPoint,
+    // v1.6: the Edit sheet opens with the current image (metadata only; the file lives in browser storage).
+    image: p.image ?? null,
     avgDaily30: p.avgDaily30 ?? null, avgDaily90: p.avgDaily90 ?? null, trendPct: p.trendPct ?? null,
   }))
   return {
@@ -134,7 +136,7 @@ export async function getProductsTab({ branch = 'all', q = '', status = 'all', c
   const rows = filterProducts(scoped.products, { q, status, category, locale }).map((r) => ({
     id: r.productId, name: r.product.name, code: r.product.code, category: r.product.category, unit: r.product.unit,
     onHand: r.onHand, batchCount: r.batchCount, nearestExpiry: r.nearestExpiry, daysToNearest: r.daysToNearest,
-    status: r.status, valueHalalas: r.valueHalalas,
+    status: r.status, valueHalalas: r.valueHalalas, image: r.product.image ?? null,
   }))
   const cats = new Map()
   for (const r of all.products) if (r.batchCount > 0 && r.product.category) cats.set(r.product.category.en, r.product.category)
@@ -273,7 +275,7 @@ export async function getProductDetail(id) {
 
   return {
     today: all.today,
-    product: { ...lean(product), aliases: product.aliases ?? [], trendPct: product.trendPct ?? null, avgDaily30: daily30, avgDaily90: product.avgDaily90 ?? null },
+    product: { ...lean(product), image: product.image ?? null, packSize: product.packSize ?? null, cartonSize: product.cartonSize ?? null, aliases: product.aliases ?? [], trendPct: product.trendPct ?? null, avgDaily30: daily30, avgDaily90: product.avgDaily90 ?? null },
     provider: provider ? { id: provider.id, name: provider.name } : null,
     status: row?.status ?? 'out',
     kpis: {

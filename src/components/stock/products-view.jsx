@@ -5,9 +5,11 @@ import * as React from 'react'
 import { useRouter } from '@/i18n/navigation'
 import { CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { DataTable, TwoLine } from '@/components/nabdi/data-table'
+import { ProductImage } from '@/components/nabdi/product-image'
 import { StatCard } from '@/components/nabdi/stat-card'
 import { formatPercent } from '@/lib/money'
 import { ltr } from '@/lib/domain/ids'
+import { categoryIcon } from '@/lib/domain/market-view'
 import { PAGE_SIZE, PRODUCT_STATUSES, paginate, toCsv } from '@/lib/domain/stock-views'
 import { StockActionsProvider, StockPageTop, useStockActions } from './stock-frame'
 import { StockEmpty } from './stock-states'
@@ -82,6 +84,8 @@ function ProductsInner({ data }) {
       // The code moves to its own SKU column from md up; the phone card keeps it in the caption.
       cell: (r) => (
         <TwoLine
+          // v1.6 Table Row «Show thumb» (Figma 244:67570 / 244:68482 · EN 247:101829 / 247:102741).
+          thumb={<ProductImage image={r.image} alt={f.pick(r.name)} icon={categoryIcon(r.category)} iconSize={16} className="size-9 rounded-md" />}
           value={f.pick(r.name)}
           caption={
             <>
@@ -94,7 +98,7 @@ function ProductsInner({ data }) {
     },
     {
       key: 'sku', header: t('columns.sku'), width: 150, hideBelow: 'md',
-      cell: (r) => <bdi dir="ltr" className="type-body-sm text-foreground">{r.code}</bdi>,
+      cell: (r) => <bdi dir="ltr" className="type-body-sm whitespace-nowrap text-foreground">{r.code}</bdi>,
     },
     { key: 'stock', header: t('columns.stock'), width: 200, mobile: 'meta', cell: (r) => <TwoLine value={f.qtyUnit(r.onHand, r.unit)} caption={f.batchCount(r.batchCount)} /> },
     {

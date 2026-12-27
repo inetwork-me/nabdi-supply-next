@@ -1248,5 +1248,21 @@
     },
     "doneTitle": "{count, plural, one {Added 1 batch} other {Added {n} batches}}",
     "doneDescription": "From {file} · find them in Movements as “Added by hand”."
+  },
+  "productCard": {
+    "title": "Product",
+    "pack": "{unit} of {n} pcs",
+    "carton": "{n} {unit} per carton",
+    "cartonPlural": {
+      "box": "boxes",
+      "bag": "bags",
+      "bottle": "bottles",
+      "unit": "units",
+      "piece": "pieces",
+      "roll": "rolls"
+    },
+    "code": "Code {code}",
+    "changeImage": "Change image",
+    "changeImageLabel": "Change the image of {name}"
   }
 }

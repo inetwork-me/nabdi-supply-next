@@ -67,6 +67,8 @@ function rowOf(l, b) {
   return {
     id: l.id, status: l.status, badge,
     productId: l.productId, name: p.name ?? null, code: p.code ?? null, aliases: p.aliases ?? [], unit: p.unit ?? null,
+    // v1.6: the row thumb reads the product's own image (never copied into the listing).
+    image: p.image ?? null, category: p.category ?? null,
     branchId: l.branchId, batchIds: bs.map((x) => x.id),
     qtyListed: l.qtyListed ?? 0, soldQty: l.soldQty ?? 0, total: listingTotal(l),
     priceHalalas: l.priceHalalas, wasPriceHalalas: l.isDeal ? (l.wasPriceHalalas ?? null) : null, isDeal: !!l.isDeal,
