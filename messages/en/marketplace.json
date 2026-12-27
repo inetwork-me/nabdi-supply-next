@@ -383,6 +383,10 @@
           "title": "Provider offers",
           "text": "Each row is one provider’s offer: the batch and its expiry, delivery time and price. The cheapest is in green. Press Next."
         },
+        "card": {
+          "title": "The product",
+          "text": "The product’s image and packing, how many offers it has, the cheapest price and the fastest delivery. Press Next."
+        },
         "choose": {
           "title": "Choose an offer",
           "text": "Press another offer’s row to choose it. The chosen row is highlighted."

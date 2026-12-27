@@ -137,6 +137,10 @@ for (const locale of LOCALES) {
     await page.locator('[data-tour="mkt-product"]:visible a[data-card-link]').first().click()
     await expectStep(page, 'offers')
     await next(page)
+    // v1.6: the product card with its image.
+    await expectStep(page, 'card')
+    await expect(visibleTarget(page, 'mkt-product-card').locator('[data-slot="product-image"] img')).toBeVisible()
+    await next(page)
     await expectStep(page, 'choose')
     await visibleTarget(page, 'mkt-offer-row').click()
     await expectStep(page, 'market')

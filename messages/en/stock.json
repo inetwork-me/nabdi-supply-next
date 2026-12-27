@@ -469,6 +469,10 @@
           "title": "Edit the product",
           "text": "Press Edit product."
         },
+        "image": {
+          "title": "Product image",
+          "text": "This is the product’s current image. Press Change to pick another, or Remove it and attach a new one, then press Next."
+        },
         "name": {
           "title": "Name",
           "text": "We filled in the current name. Change it if you like, then press Next."
@@ -484,6 +488,37 @@
         "result": {
           "title": "See the change",
           "text": "Here’s the Reorder point with the new number you saved."
+        }
+      }
+    },
+    "changeImage": {
+      "title": "Change a product’s image",
+      "summary": "Open a product’s page and change its image. Saves a real change to the demo data.",
+      "done": "The image is saved. It now shows on the product card, in the Products table, in My listings and on the marketplace.",
+      "steps": {
+        "row": {
+          "title": "Open the product",
+          "text": "Press the first product in the list to open its page."
+        },
+        "card": {
+          "title": "Product card",
+          "text": "Here are the product’s image, name, packing and code. Press Next."
+        },
+        "change": {
+          "title": "Change the image",
+          "text": "Press Change image."
+        },
+        "image": {
+          "title": "Pick the new image",
+          "text": "Press Change and pick a square, clear image with the whole box in view (JPG, PNG or WebP, up to 5 MB). Then press Next."
+        },
+        "save": {
+          "title": "Save",
+          "text": "Press Save changes. If a field is missing, we show you what to fix."
+        },
+        "result": {
+          "title": "See the image",
+          "text": "Here’s the product’s image after saving. Press Next."
         }
       }
     },
@@ -668,6 +703,10 @@
         "row": {
           "title": "Open a product",
           "text": "Press the first product’s row."
+        },
+        "card": {
+          "title": "Product card",
+          "text": "The product’s image, name, packing and code. You can change the image from Change image. Press Next."
         },
         "kpis": {
           "title": "Product numbers",
@@ -1285,3 +1324,4 @@
     "changeImageLabel": "Change the image of {name}"
   }
 }
+

@@ -111,10 +111,31 @@ export const STOCK_TOURS = [
     steps: [
       { key: 'row', route: '/stock', target: 'stock-product-row', advanceOn: 'click' },
       { key: 'edit', target: 'stock-edit-product', advanceOn: 'click', waitFor: 10000 },
+      // v1.6: the image group is the sheet's first group (read-only step: the current image is kept unless changed).
+      { key: 'image', target: 'stock-product-image', advanceOn: 'manual' },
       { key: 'name', target: 'stock-product-name-en', advanceOn: 'input', match: '\\S{2,}' },
       { key: 'reorder', target: 'stock-product-reorder-point', advanceOn: 'input', match: '^[1-9]\\d*$' },
       { key: 'save', target: 'stock-product-save', advanceOn: 'gone' },
       { key: 'result', target: 'stock-product-assistant', advanceOn: 'manual' },
+    ],
+  },
+  {
+    // v1.6. A product's page › «غيّر الصورة» on the product card: the Edit sheet opens at the image group. Picking a
+    // file is a manual step (the tour never waits on a file picker); saving without a change keeps the current image.
+    id: 'stock.changeImage',
+    ns: 'stock',
+    key: 'changeImage',
+    module: 'stock',
+    roles: ROLES,
+    minutes: 2,
+    pages: ['/stock/products/:id'],
+    steps: [
+      { key: 'row', route: '/stock', target: 'stock-product-row', advanceOn: 'click' },
+      { key: 'card', target: 'stock-product-card', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'change', target: 'stock-product-change-image', advanceOn: 'open', selector: '[data-tour="stock-product-image"]' },
+      { key: 'image', target: 'stock-product-image', advanceOn: 'manual' },
+      { key: 'save', target: 'stock-product-save', advanceOn: 'gone' },
+      { key: 'result', target: 'stock-product-card', advanceOn: 'manual' },
     ],
   },
   {
@@ -238,7 +259,8 @@ export const STOCK_TOURS = [
     pages: ['/stock/products/:id'],
     steps: [
       { key: 'row', route: '/stock', target: 'stock-product-row', advanceOn: 'click' },
-      { key: 'kpis', target: 'stock-product-kpis', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'card', target: 'stock-product-card', advanceOn: 'manual', waitFor: 10000 },
+      { key: 'kpis', target: 'stock-product-kpis', advanceOn: 'manual' },
       { key: 'chart', target: '[data-slot="chart-card"]', advanceOn: 'manual' },
       { key: 'assistant', target: 'stock-product-assistant', advanceOn: 'manual' },
       { key: 'batches', target: 'stock-product-batches', advanceOn: 'manual' },

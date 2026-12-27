@@ -87,6 +87,8 @@ export const MARKETPLACE_TOURS = [
     steps: [
       { key: 'open', route: '/marketplace', target: 'mkt-product', advanceOn: 'open', selector: '[data-tour="mkt-offers"]' },
       { key: 'offers', target: 'mkt-offers', advanceOn: 'manual' },
+      // v1.6: the product card (image, packing, offers count, cheapest price, fastest delivery).
+      { key: 'card', target: 'mkt-product-card', advanceOn: 'manual' },
       { key: 'choose', target: 'mkt-offer-row', advanceOn: 'click', optional: true },
       { key: 'market', target: 'mkt-market', advanceOn: 'manual' },
       { key: 'qty', target: 'mkt-buy-qty', advanceOn: 'input', match: '^[1-9]\\d*$' },

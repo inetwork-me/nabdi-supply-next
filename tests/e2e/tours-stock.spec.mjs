@@ -247,6 +247,10 @@ for (const locale of LOCALES) {
     }).toPass({ timeout: 20000 })
     await expectStep(page, 'edit')
     await visibleTarget(page, 'stock-edit-product').click()
+    // v1.6: the image group (current image kept).
+    await expectStep(page, 'image')
+    await expect(visibleTarget(page, 'stock-product-image').locator('[data-slot="image-preview"]')).toBeVisible()
+    await next(page)
     await expectStep(page, 'name')
     await expect(visibleTarget(page, 'stock-product-name-en')).not.toHaveValue('')
     await next(page)
@@ -531,10 +535,36 @@ tour15('stock.addBatchForProduct', STOCK_USER, async (page, locale, l) => {
 tour15('stock.productPage', STOCK_USER, async (page) => {
   await expectStep(page, 'row')
   await openRow(page, 'stock-product-row', /\/stock\/products\//)
-  for (const key of ['kpis', 'chart', 'assistant', 'batches']) {
+  for (const key of ['card', 'kpis', 'chart', 'assistant', 'batches']) {
     await expectStep(page, key)
     await next(page)
   }
+})
+
+// v1.6: product page › «غيّر الصورة» → the Edit sheet at the image group → a new image → save → the card shows it.
+tour15('stock.changeImage', STOCK_USER, async (page) => {
+  await expectStep(page, 'row')
+  await openRow(page, 'stock-product-row', /\/stock\/products\//)
+  await expectStep(page, 'card')
+  await expect(visibleTarget(page, 'stock-product-card').locator('[data-slot="product-image"] img')).toHaveAttribute('src', /placeholder\.webp$/)
+  await next(page)
+  await expectStep(page, 'change')
+  await visibleTarget(page, 'stock-product-change-image').click()
+  await expectStep(page, 'image')
+  const group = visibleTarget(page, 'stock-product-image')
+  await group.locator('input[type="file"]').setInputFiles(path.resolve('tests/fixtures/product.png'))
+  await expect(group.locator('[data-slot="image-preview"] img')).toHaveAttribute('src', /^blob:/)
+  await next(page)
+  await expectStep(page, 'save')
+  // Some demo products have no lead time or reorder point yet: the sheet asks for them on save, as it would a person.
+  for (const [id, v] of [['#ps-lead', '7'], ['#ps-reorder', '30']]) {
+    const field = page.locator(id + ':visible')
+    if (!(await field.inputValue())) await field.fill(v)
+  }
+  await visibleTarget(page, 'stock-product-save').click()
+  await expectStep(page, 'result')
+  await expect(visibleTarget(page, 'stock-product-card').locator('[data-slot="product-image"] img')).toHaveAttribute('src', /^blob:/)
+  await next(page)
 })
 
 tour15('stock.productCodes', STOCK_USER, async (page) => {
