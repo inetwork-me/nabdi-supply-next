@@ -112,6 +112,13 @@
     "deals": "Showing {from} to {to} of {total, plural, one {1 deal} other {# deals}}"
   },
   "product": {
+    "card": {
+      "pack": "{unit} of {count} pcs",
+      "offers": "Offers",
+      "offersCount": "{count, plural, one {1 offer} other {# offers}}",
+      "cheapest": "Cheapest price",
+      "fastest": "Fastest delivery"
+    },
     "offers": {
       "title": "Provider offers",
       "caption": "{count, plural, one {1 offer} other {# offers}} · sorted by price · price per box before VAT",

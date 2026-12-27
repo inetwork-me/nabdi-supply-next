@@ -147,3 +147,22 @@ describe('approval and placed', () => {
     expect(parsePoIds('PO-1448-128,PO-1448-129,PO-1448-128,<x>')).toEqual(['PO-1448-128', 'PO-1448-129'])
   })
 })
+
+describe('product image (v1.6)', () => {
+  const img = { id: 'img-1', name: 'gloves-m.webp', type: 'image/webp', size: 48000, width: 600, height: 600 }
+  const withImg = { ...gloves, image: img }
+  const byId = { [withImg.id]: withImg, [bp.id]: bp }
+  it('cards, deals and bought-before rows read the image from the product (null → placeholder)', () => {
+    const cards = productCards({ products: [withImg, bp], offers, providersById })
+    expect(cards.find((c) => c.id === 'p-gl').image).toEqual(img)
+    expect(cards.find((c) => c.id === 'p-bp').image).toBeNull()
+    expect(dealRows({ offers, productsById: byId, providersById, today })[0].image).toBeNull()
+    expect(dealRows({ offers, productsById: { ...byId, [bp.id]: { ...bp, image: img } }, providersById, today })[0].image).toEqual(img)
+    const pos = [{ id: 'PO-1', branchId: 'b1', providerId: 'gulf', status: 'delivered', createdAt: '2026-11-20T09:00:00+03:00', lines: [{ productId: 'p-gl', qty: 100, priceHalalas: 2400 }] }]
+    const rows = boughtBeforeRows({ pos, offers, productsById: byId, providersById, today }, { period: '365' })
+    expect(rows.find((r) => r.productId === 'p-gl').image).toEqual(img)
+  })
+  it('offers never carry their own copy of the image', () => {
+    expect(offers.every((o) => !('image' in o))).toBe(true)
+  })
+})

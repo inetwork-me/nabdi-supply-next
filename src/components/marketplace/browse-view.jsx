@@ -13,6 +13,7 @@ import { DataTable, TwoLine } from '@/components/nabdi/data-table'
 import { FilterBar } from '@/components/nabdi/filter-bar'
 import { OfferCard } from '@/components/nabdi/offer-card'
 import { ProductCard } from '@/components/nabdi/product-card'
+import { ProductImage } from '@/components/nabdi/product-image'
 import { ResponsiveMenu } from '@/components/nabdi/responsive-dialog'
 import { ResponsiveSelect } from '@/components/nabdi/responsive-select'
 import { paginate } from '@/lib/domain/stock-views'
@@ -87,10 +88,13 @@ export function AllProductsView({ data }) {
       ) : (
         <>
           <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-4 lg:gap-6" aria-label={t('tabs.all')}>
-            {pg.rows.map((r) => (
+            {pg.rows.map((r, i) => (
               <li key={r.id} className="min-w-0" data-tour={r === pg.rows[0] ? 'mkt-product' : undefined}>
                 <ProductCard
+                  className="min-h-[452px]"
                   icon={categoryIcon(r.category)}
+                  // Service Card Media=Image (v1.6, 230:14685): the 160 band, the image square and contained; cards 452 like Figma.
+                  media={<ProductImage image={r.image} alt={f.pick(r.name)} icon={categoryIcon(r.category)} bordered={false} lazy={i >= 4} className="aspect-square h-full" />}
                   title={f.pick(r.name)}
                   href={productHref(r.id)}
                   description={
@@ -189,11 +193,13 @@ export function DealsView({ data }) {
       ) : (
         <>
           <ul className="grid grid-cols-2 items-stretch gap-4 lg:grid-cols-3 lg:gap-6" aria-label={t('tabs.deals')}>
-            {pg.rows.map((r) => (
+            {pg.rows.map((r, i) => (
               <li key={r.id} className="min-w-0" data-tour={r === pg.rows[0] ? 'mkt-deal' : undefined}>
                 <OfferCard
-                  className="relative cursor-pointer"
+                  className="relative min-h-[406px] cursor-pointer"
                   icon={categoryIcon(r.category)}
+                  // Offer Card Media=Image (v1.6, 230:15299): a 148 square contained on the card surface; badges stay on top.
+                  media={<ProductImage image={r.image} alt={f.pick(r.name)} icon={categoryIcon(r.category)} bordered={false} lazy={i >= 3} className="size-[148px]" />}
                   offerLabel={t('deal.badge')}
                   title={
                     <Link href={productHref(r.productId, r.offerId)} className="rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
@@ -240,7 +246,14 @@ export function BoughtBeforeView({ data }) {
   const fp = useFilterProps({ data, query, f, slot: period, results: t('filters.results.products', { count: data.rows.length }), withChips: true })
 
   const columns = [
-    { key: 'product', header: t('bought.cols.product'), mobile: 'title', cell: (r) => <TwoLine value={f.pick(r.name)} caption={<bdi dir="ltr">{r.code}</bdi>} /> },
+    { key: 'product', header: t('bought.cols.product'), mobile: 'title', cell: (r) => (
+        // Table Row Show thumb (v1.6, 244:90270): 36 thumb at the start; name + code truncate (one line) at md and below.
+        <TwoLine
+          thumb={<ProductImage image={r.image} alt={f.pick(r.name)} icon={categoryIcon(r.category)} iconSize={16} className="size-9 rounded-md" />}
+          value={f.pick(r.name)} caption={<bdi dir="ltr">{r.code}</bdi>}
+        />
+      ),
+    },
     {
       key: 'last', header: t('bought.cols.lastOrder'), width: 200, hideBelow: 'lg',
       cell: (r) => <TwoLine value={t('bought.lastOrder', { qty: f.n(r.lastQty), unit: f.unit(r.unit, r.lastQty), po: r.lastPoId })} caption={f.hijri(r.lastAt)} />,

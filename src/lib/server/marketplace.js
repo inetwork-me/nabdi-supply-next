@@ -16,7 +16,7 @@ import {
 
 const byId = (rows) => Object.fromEntries(rows.map((r) => [r.id, r]))
 const leanProvider = (p) => (p ? { id: p.id, name: p.name, rating: p.rating ?? null, ordersFulfilled: p.ordersFulfilled ?? null } : null)
-const leanProduct = (p) => (p ? { id: p.id, name: p.name, code: p.code, category: p.category, unit: p.unit, avgDaily30: p.avgDaily30 ?? 0 } : null)
+const leanProduct = (p) => (p ? { id: p.id, name: p.name, code: p.code, category: p.category, unit: p.unit, packSize: p.packSize ?? null, avgDaily30: p.avgDaily30 ?? 0, image: p.image ?? null } : null)
 const person = (u) => (u ? { id: u.id, name: u.name } : null)
 
 async function base() {

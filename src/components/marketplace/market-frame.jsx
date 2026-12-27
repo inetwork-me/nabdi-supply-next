@@ -10,10 +10,11 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Empty } from '@/components/ui/empty'
-import { Skeleton, SkeletonCard } from '@/components/ui/skeleton'
+import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { PageHeader } from '@/components/nabdi/page-header'
 import { Pager } from '@/components/nabdi/pager'
+import { ProductCardSkeleton } from '@/components/nabdi/product-card'
 import { MARKET_TABS } from '@/lib/domain/market-view'
 
 export const RFQ_HREF = '/rfq/new'
@@ -63,16 +64,44 @@ export function MarketPageTop({ tab, cartCount = 0 }) {
   )
 }
 
-/** Card grid skeletons (Skeleton Type=Card 262×336, map §2.8). */
+/**
+ * Card grid skeletons. All products: 8 × Skeleton Type=Product card (DS 179:180, v1.6 230:16311): 452 tall with the
+ * 160 image block, like the image cards. Deals: the Offer Card shape (406, a 150 image block on top).
+ */
 export function CardSkeletons({ tab = 'all' }) {
-  const n = tab === 'all' ? 8 : 6
-  const cols = tab === 'all' ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
   if (tab === 'boughtBefore') return <Skeleton className="h-[480px] rounded-xl" />
+  if (tab === 'all')
+    return (
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6" aria-hidden="true" data-slot="market-skeletons">
+        {Array.from({ length: 8 }, (_, i) => (
+          <ProductCardSkeleton key={i} />
+        ))}
+      </div>
+    )
   return (
-    <div className={`grid grid-cols-2 gap-4 lg:gap-6 ${cols}`} aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <SkeletonCard key={i} className={tab === 'all' ? 'h-[336px]' : 'h-[406px]'} />
+    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3 lg:gap-6" aria-hidden="true" data-slot="market-skeletons">
+      {Array.from({ length: 6 }, (_, i) => (
+        <DealSkeleton key={i} />
       ))}
+    </div>
+  )
+}
+
+/** Offer Card skeleton: 406 tall, 150 image block with a bottom border, title / provider / price / meta lines, button. */
+function DealSkeleton() {
+  return (
+    <div className="flex h-[406px] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+      <Skeleton className="h-[150px] w-full shrink-0 rounded-none" />
+      <div className="flex flex-col gap-3 p-4">
+        <Skeleton className="h-5 w-4/5" />
+        <Skeleton className="h-3 w-3/5" />
+        <Skeleton className="h-5 w-2/5" />
+        <Skeleton className="h-3 w-3/4" />
+      </div>
+      <div className="flex-1" />
+      <div className="px-4 pb-4">
+        <Skeleton className="h-9 w-full rounded-md" />
+      </div>
     </div>
   )
 }
