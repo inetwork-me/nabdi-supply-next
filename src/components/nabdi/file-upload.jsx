@@ -191,7 +191,7 @@ export function FileRow({
  * Props: { variant: 'dropzone' | 'button', size: 'md' | 'xl', types (MIME list), accept (defaults from types),
  *          maxBytes (5 MB), value ({ name, size, type } | null), onChange(meta | null), onReject(reason, meta),
  *          error (null | 'type' | 'size' | string: shown instead of the hint), hint (false hides it), invalid (border only), disabled,
- *          label (button text), title / dropTitle (dropzone title), hint, icon, id, 'aria-describedby',
+ *          label (button text), title (dropzone title), dropOver (drag-over title), hint, icon (button + dropzone circle), id, 'aria-describedby',
  *          fileState ('uploading' | 'uploaded' | 'error'), progress, onCancel, onRetry, removeLabel,
  *          demoState ('drag', showcase only), className }
  * Validates type and size itself (Error state with the Figma reason); a valid pick clears it.
@@ -210,6 +210,7 @@ export function FileUpload({
   disabled,
   label,
   title,
+  dropOver,
   hint,
   icon = 'document-upload',
   id,
@@ -356,9 +357,9 @@ export function FileUpload({
           error && !drag ? 'bg-destructive-soft text-destructive' : drag ? 'bg-card/70 text-primary' : 'bg-primary-soft text-primary',
         )}
       >
-        <Icon name={error && !drag ? 'danger' : 'document-upload'} size={xl ? 24 : 20} />
+        <Icon name={error && !drag ? 'danger' : icon} size={xl ? 24 : 20} />
       </span>
-      <p className={cn('text-center text-foreground', xl ? 'type-body' : 'type-label')}>{drag ? t('dropOver') : (title ?? t('dropTitle'))}</p>
+      <p className={cn('text-center text-foreground', xl ? 'type-body' : 'type-label')}>{drag ? (dropOver ?? t('dropOver')) : (title ?? t('dropTitle'))}</p>
       {drag ? (
         hintText !== false && <p className="text-center type-caption text-muted-foreground">{hintText}</p>
       ) : (

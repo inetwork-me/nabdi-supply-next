@@ -1,4 +1,5 @@
 // v1.2 tours: Stock › add a batch (flow 2) and write off a near-expiry batch (flow 3), as Stock, AR + EN, 1440 + 768.
+import path from 'node:path'
 import { test, expect } from '@playwright/test'
 import { LOCALES, trackErrors } from './helpers.mjs'
 import { asUser, card, expectStep, pickFirstOption, resetData, shot, startFromHelp, visibleTarget } from './tour-helpers.mjs'
@@ -193,6 +194,11 @@ for (const locale of LOCALES) {
     await expectStep(page, 'open')
     await shot(page, `stock.newProduct__${locale}__first`)
     await openFromPageTop(page, 'stock-new-product', 'stock-menu-new-product', '[data-tour="stock-product-name-ar"]:visible')
+    // v1.6: the image step (read-only, Next): attach the picture, wait for its preview, then Next.
+    await expectStep(page, 'image')
+    await page.locator('[data-tour="stock-product-image"] input[type="file"]').setInputFiles(path.resolve('tests/fixtures/product.png'))
+    await expect(page.locator('[data-tour="stock-product-image"] [data-slot="image-preview"]')).toBeVisible()
+    await next(page)
     await expectStep(page, 'nameAr')
     await visibleTarget(page, 'stock-product-name-ar').fill('قفازات جولة')
     await next(page)

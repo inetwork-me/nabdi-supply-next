@@ -86,6 +86,9 @@ export const STOCK_TOURS = [
     pages: ['/stock'],
     steps: [
       { key: 'open', route: '/stock', target: NEW_PRODUCT, advanceOn: 'open', selector: '[data-tour="stock-product-name-ar"]' },
+      // v1.6: the image group comes first in the sheet. A read-only step (Next): the tour never waits on a file picker
+      // (Pages, a phone without a photo). Without an image the save step shows «ضيف صورة للمنتج» and the user attaches it then.
+      { key: 'image', target: 'stock-product-image', advanceOn: 'manual' },
       { key: 'nameAr', target: 'stock-product-name-ar', advanceOn: 'input', match: '\\S{2,}' },
       { key: 'nameEn', target: 'stock-product-name-en', advanceOn: 'input', match: '\\S{2,}' },
       { key: 'category', target: 'stock-product-category', advanceOn: 'input' },

@@ -422,6 +422,10 @@
           "title": "Open the product form",
           "text": "Press New product. On smaller screens it’s under ⋯ More options."
         },
+        "image": {
+          "title": "Product image",
+          "text": "Add the product image: square and clear, the whole box in view. Drag it here or press Choose image, then press Next."
+        },
         "nameAr": {
           "title": "Arabic name",
           "text": "Type the Name in Arabic as buyers will see it, then press Next."
@@ -1083,6 +1087,7 @@
       "addedDescription": "{name} · add its first batch from “Add batch”."
     },
     "groups": {
+      "image": "Product image",
       "name": "Name and category",
       "codes": "Codes",
       "packing": "Unit and packing",
@@ -1130,6 +1135,17 @@
       "trend": "Trend",
       "note": "The assistant works these out from your sales; you can’t edit them."
     },
+    "image": {
+      "drop": "Drag the product image here or choose one from your device",
+      "hint": "JPG, PNG or WebP · up to 5 MB · square looks best",
+      "pick": "Choose image",
+      "attach": "Attach image",
+      "dropOver": "Drop the image here",
+      "uploading": "Uploading… {pct}%",
+      "failed": "Upload failed. Try again",
+      "current": "Current image",
+      "removeFile": "Remove the image"
+    },
     "cancel": "Cancel",
     "saving": "Saving…",
     "errors": {
@@ -1141,7 +1157,10 @@
       "codeTaken": "This code is used by another product: {name}",
       "aliasAdded": "This code is already added",
       "min1": "Must be 1 or more",
-      "min0": "Must be 0 or more"
+      "min0": "Must be 0 or more",
+      "image": "Add a product image",
+      "imageType": "This image type isn’t supported. Upload a JPG, PNG or WebP",
+      "imageSize": "The image is over 5 MB. Make it smaller and try again"
     },
     "noBatches": {
       "title": "No batches yet",

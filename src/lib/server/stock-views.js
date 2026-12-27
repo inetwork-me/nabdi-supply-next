@@ -80,6 +80,7 @@ async function formData(state) {
     // v1.6: the Edit sheet opens with the current image (metadata only; the file lives in browser storage).
     image: p.image ?? null,
     avgDaily30: p.avgDaily30 ?? null, avgDaily90: p.avgDaily90 ?? null, trendPct: p.trendPct ?? null,
+    image: p.image ?? null,
   }))
   return {
     today: state.today,

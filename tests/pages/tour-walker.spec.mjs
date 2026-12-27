@@ -4,6 +4,7 @@
 //   npm run build:pages && node <serve out on /nabdi-supply-next> && PAGES_BASE=http://localhost:3401/nabdi-supply-next \
 //   npx playwright test -c tests/pages/playwright.pages.config.mjs
 // Not part of the dev e2e run (its own config): the Pages build has no /api/dev/* from the test runner.
+import path from 'node:path'
 import { test, expect } from '@playwright/test'
 import { TOURS } from '../../src/components/tours/registry.js'
 
@@ -62,10 +63,21 @@ async function pickInOpenList(page) {
   return false
 }
 
+/** v1.6: the product image a user attaches in the product sheet (a 720 px PNG; the browser stores a 600 px WebP). */
+const SAMPLE_IMAGE = path.resolve('tests/fixtures/product.png')
+
 /** A read-only step that shows fields to fill first (unit + sizes, stars, a discount to change): fill them like a user. */
 async function fillManual(page, step, cardText) {
   const box = page.locator(sel(step.target)).locator('visible=true').first()
   if (!(await box.count())) return
+  // The product sheet's image group: attach a picture (the hidden input behind the DS trigger), wait for its preview.
+  if (step.target === 'stock-product-image') {
+    if (!(await box.locator('[data-slot=image-preview]').count())) {
+      await box.locator('input[type=file]').setInputFiles(SAMPLE_IMAGE)
+      await box.locator('[data-slot=image-preview]').waitFor({ timeout: 10000 }).catch(() => {})
+    }
+    return
+  }
   for (const g of await box.locator('[role=radiogroup]').all()) {
     const r = g.locator('[role=radio]')
     if ((await r.count()) && !(await g.locator('[role=radio][aria-checked=true]').count())) await r.last().click().catch(() => {})
