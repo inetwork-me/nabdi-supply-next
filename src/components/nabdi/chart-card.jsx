@@ -16,7 +16,7 @@ import { useMediaQuery } from '@/hooks/use-media-query'
  * line: series[0] solid chart-1 (current), series[1] dashed chart-2 (previous) · donut: max 5 slices chart-1…5,
  * centre total (Heading 3 + Caption) + legend (dot · label · value).
  * RTL: X axis reversed, Y axis on the right. Latin digits. No animation under prefers-reduced-motion. Never gold.
- * Card is h-full so cards in a grid row are equal height.
+ * Card is h-full so cards in a grid row are equal height; `fill` lets the line / area / bar plot grow into that height.
  *
  * props: data, xKey ('label'), series [{ key, label }], valueFormatter (tooltip/legend values), yTickFormatter,
  *        donut: nameKey ('label'), valueKey ('value'), total (node), totalLabel, legendValue(item, sum).
@@ -47,6 +47,7 @@ export function ChartCard({
   totalLabel,
   legendValue,
   ariaLabel,
+  fill = false,
   className,
 }) {
   const locale = useLocale()
@@ -197,7 +198,13 @@ export function ChartCard({
           </ul>
         </div>
       ) : (
-        <ChartContainer config={config} className="aspect-auto h-[220px] w-full" role="img" aria-label={ariaLabel ?? title}>
+        <ChartContainer
+          config={config}
+          // fill: the plot grows with the card (equal-height row next to a taller card), never below 220.
+          className={cn('aspect-auto w-full', fill ? 'min-h-[220px] flex-1' : 'h-[220px]')}
+          role="img"
+          aria-label={ariaLabel ?? title}
+        >
           {plot}
         </ChartContainer>
       )}

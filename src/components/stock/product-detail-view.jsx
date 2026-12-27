@@ -188,6 +188,7 @@ function ProductInner({ data }) {
           yTickFormatter={(v) => f.n(v)}
           valueFormatter={(v) => f.qtyUnit(v, p.unit)}
           footer={last ? t('product.chart.footer', { month: t(`product.chart.monthsLong.${last.month}`), qty: f.n(last.qty), unit: u(last.qty) }) : undefined}
+          fill
           className="lg:p-6"
         />
         <Card className="h-full gap-4" data-tour="stock-product-assistant">
