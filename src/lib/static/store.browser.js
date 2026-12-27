@@ -23,6 +23,15 @@ const storage = () => {
   }
 }
 
+/** v1.6: product images live in IndexedDB (src/lib/client/image-store.js); they go with the data they belong to. */
+function clearImages() {
+  try {
+    if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('nabdi-supply-images')
+  } catch {
+    /* no IndexedDB: nothing stored */
+  }
+}
+
 function checkVersion() {
   if (checked) return
   checked = true
@@ -31,6 +40,7 @@ function checkVersion() {
   if (ls.getItem(VERSION_KEY) !== VERSION) {
     for (const k of Object.keys(ls)) if (k.startsWith(PREFIX)) ls.removeItem(k)
     ls.setItem(VERSION_KEY, VERSION)
+    clearImages()
   }
 }
 
@@ -106,6 +116,7 @@ export async function resetStore() {
     cache.clear()
     const ls = storage()
     if (ls) for (const k of Object.keys(ls)) if (k.startsWith(PREFIX)) ls.removeItem(k)
+    clearImages()
   }
   const done = resetting.then(run)
   resetting = done.catch(() => {})
